@@ -89,10 +89,10 @@ def main(argv: list[str] | None = None) -> None:
     elif a.do == "write":
         from stet.desk import Brief, write_maths
         from stet.llm import connect
-        from stet.shelf import Shelf, load
+        from stet.shelf import ready
 
         b = Brief("new", a.topic, a.skill, a.level, "tita" if a.typed else "mcq")
-        cards = Shelf(load()).find(f"{a.topic.replace('-', ' ')} {a.skill}", k=4, topic=a.topic, how="words")
+        cards = ready().find(f"{a.topic.replace('-', ' ')} {a.skill}", k=4, topic=a.topic)
         o = write_maths(b, connect(a.model), [connect(r) for r in a.reader], None, "\n".join(c.brief() for c in cards))
         if not o.final:
             sys.exit(f"No usable draft. {o.problem}")
@@ -102,9 +102,9 @@ def main(argv: list[str] | None = None) -> None:
         if a.out:
             Path(a.out).write_text(json.dumps({**o.final.question, "marks": [m.dict() for m in o.final.marks], **o.final.verdict}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     elif a.do == "shelf":
-        from stet.shelf import Shelf, load
+        from stet.shelf import ready
 
-        for c in Shelf(load()).find(a.query, how="words"):
+        for c in ready().find(a.query):
             print(f"{c.id:22} {c.title}\n{'':22} {c.says}\n")
     else:
         rows = [{**printed(q), "verdict": q.get("verdict"), "risk": q.get("risk")} for q in pick(a.file, None)]

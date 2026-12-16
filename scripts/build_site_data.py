@@ -13,6 +13,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+import story
+
 from stet import exact
 from stet.checks import BOXES, check_maths, repeat_mark, verdict
 from stet.clones import Bank, Entry, behaviour, overlap, shingles
@@ -113,6 +115,15 @@ def picture(item: dict[str, Any], w: dict[str, Any]) -> list[dict[str, str]]:
     return [{"top": re.sub(r"(?i)^(units? of|street|number of|cars per hour on( street)?)\s*", "", lab.get(k, k)).split(",")[0][:22], "main": x, "sub": ""} for k, x in v.items()]
 
 
+def case_text(case: dict[str, Any] | None) -> str | None:
+    """The arrangement that defeats an option, in as few words as it takes."""
+    if not case:
+        return None
+    if len(case) > 4 and set(map(str, case.values())) <= {"0", "1"}:
+        return "the panel is " + ", ".join(k.split()[0] for k, v in case.items() if str(v) == "1")
+    return ", ".join(f"{a} {b}" for a, b in case.items()) if len(case) <= 8 else None
+
+
 def set_items(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     items, sets = [], []
     for s in rows:
@@ -147,7 +158,7 @@ def set_items(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[di
             opts = []
             for i, o in enumerate(q.get("options") or []):
                 case = next((m.get("evidence", {}).get("cases", {}).get(LABELS[i]) for m in q["marks"] if m["box"] == "options"), None)
-                opts.append({"label": LABELS[i], "text": o["text"], "case": ", ".join(f"{a} {b}" for a, b in case.items()) if case and len(case) <= 8 else None})
+                opts.append({"label": LABELS[i], "text": o["text"], "case": case_text(case)})
             items.append({"id": q["id"], "section": "DILR", "topic": s["topic"], "topicName": TOPICS[s["topic"]], "skill": s["skill"], "format": q["format"], "stem": q["stem"], "unit": "", "options": opts, "slips": [], "key": q.get("key") or str(q["answer"]), "answer": str(q.get("answer", "")), "solution": {"idea": "", "steps": [{"say": x["say"], "tex": "", "uses": x.get("uses") or [], "claim": x.get("claim")} for x in q["solution"]["steps"]], "shortcut": "", "remember": ""}, "set": s["id"], "near": [], "cards": [], **common(q, s["made"], q["lod"]), "cost": round(s["made"]["usd"] / len(s["questions"]), 4), "attempts": s["attempts"]})
         _ = names
     return items, sets
@@ -250,7 +261,9 @@ def main() -> None:
         fails = [m for m in s["marks"] if m["status"] == "fail"] or [m for m in s["marks"] if m["status"] == "query"]
         if fails:
             struck.append({"brief": s["brief"], "attempt": s["attempt"], "stem": p["stem"], "key": p.get("key") or p.get("answer_text"), "box": fails[0]["box"], "note": fails[0]["note"], "verdict": s["verdict"]})
-    results = {p.stem: read(p) for p in (ROOT / "evals" / "results").glob("*.json") if not p.stem.startswith(("altered", "faults-rows", "open-panel"))}
+    raw = {n: read(ROOT / "evals" / "results" / f"{n}.json") for n in ("faults", "retrieval", "baseline", "explanations", "fresh", "summary")}
+    results = {k: {a: b for a, b in v.items() if a != "rows"} for k, v in raw.items() if v and k not in ("fresh", "summary")}
+    results.update({k: v for k, v in (("level", story.level(raw["summary"])), ("cost", story.cost(raw["summary"], raw["fresh"])), ("accuracy", story.accuracy(raw["summary"])), ("audit", story.audit())) if v})
     data = {
         "boxes": [{"id": b, "name": n, "asks": a} for b, n, a in BOXES], "items": items, "sets": sets, "passages": passages,
         "hero": {"id": hero["id"], "tampers": tampers(hero, bank, altered, loose)}, "twins": twins, "struck": struck,

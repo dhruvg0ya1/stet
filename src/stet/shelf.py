@@ -4,8 +4,8 @@ Each card states one fact, when it applies and the usual slips. Where the fact i
 test suite tries it on hundreds of random numbers. A wrong formula on the shelf would quietly poison every question that
 leans on it, so the shelf has to earn its place as well.
 
-Search is two rankings joined: BM25 on words and cosine on embeddings, merged by reciprocal rank. The numbers behind that
-choice are in evals/results/retrieval.json.
+There are three ways to search it: BM25 on words, cosine on embeddings, and the two rankings joined. Embeddings did best when
+measured (evals/results/retrieval.json), so they are the default wherever the vectors are at hand. Words are the fallback.
 """
 
 from __future__ import annotations
@@ -25,6 +25,8 @@ from stet.sandbox import evaluate
 
 ROOT = Path(__file__).resolve().parents[2]
 CARDS = ROOT / "shelf" / "cards.json"
+VECTORS = ROOT / "shelf" / "vectors.json"
+ASK = "Represent this sentence for searching relevant passages: "  # bge wants this in front of a query, not of a card
 
 
 @dataclass(frozen=True)
@@ -136,6 +138,20 @@ def rrf(rankings: Sequence[Sequence[int]], k: int = 20, weights: Sequence[float]
     return sorted(total, key=lambda i: -total[i])
 
 
+def ready() -> Shelf:
+    """The shelf as the desk uses it: by meaning if the vectors and fastembed are there, by words if not."""
+    cards = load()
+    if not VECTORS.exists():
+        return Shelf(cards)
+    table = json.loads(VECTORS.read_text(encoding="utf-8"))["cards"]
+    if any(c.id not in table for c in cards):
+        return Shelf(cards)
+    try:
+        return Shelf(cards, [table[c.id] for c in cards], FastEmbed())
+    except ImportError:
+        return Shelf(cards)
+
+
 @dataclass
 class Shelf:
     cards: list[Card]
@@ -147,15 +163,16 @@ class Shelf:
         self.bm25 = BM25([c.text for c in self.cards])
         self.by_id = {c.id: c for c in self.cards}
 
-    def order(self, query: str, how: str = "both", qvec: Sequence[float] | None = None) -> list[int]:
-        """Card positions, best first. how is 'words', 'meaning' or 'both'."""
+    def order(self, query: str, how: str = "", qvec: Sequence[float] | None = None) -> list[int]:
+        """Card positions, best first. how is 'words', 'meaning' or 'both'. Left empty, it is the best one available."""
+        how = how or ("meaning" if self.vectors is not None and (self.embedder or qvec is not None) else "words")
         n = range(len(self.cards))
         lists = []
         if how in ("words", "both"):
             s = self.bm25.scores(query)
             lists.append(sorted(n, key=lambda i: -s[i]))
         if how in ("meaning", "both") and self.vectors is not None:
-            v = qvec if qvec is not None else self.embedder.embed([query])[0] if self.embedder else None
+            v = qvec if qvec is not None else self.embedder.embed([ASK + query])[0] if self.embedder else None
             if v is not None:
                 from stet.clones import cosine
 

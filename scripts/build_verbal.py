@@ -38,7 +38,7 @@ def main() -> None:
             read_verbal(q, [haiku, sonnet, haiku], o.spend)
             marks = check_verbal(q, text)
             v = verdict(marks)
-            rows.append({**q, "marks": [m.dict() for m in marks], **v, "attempts": 1, "made": {"version": VERSION, "writer": writer.name, "readers": [haiku.name, sonnet.name, haiku.name]}})
+            rows.append({**q, "marks": [m.dict() for m in marks], **v, "attempts": 1, "made": {"version": VERSION, "writer": writer.name, "readers": [haiku.name, sonnet.name, haiku.name], "tape": r.key}})
             print(q["id"], q["kind"], q.get("key") or q["answer"], v, [(x["answer"], x.get("rival")) for x in q["evidence"]["readers"]], flush=True)
         print(prefix, o.usage)
     save(OUT, rows)

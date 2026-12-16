@@ -214,9 +214,12 @@ function Working({ item, html, set, light }: { item: Item; html: Html; set?: Log
 function Marks({ item, html, boxes }: { item: Item; html: Html; boxes: Box[] }) {
   return (
     <div className="border-t-[1.5px] border-rule">
-      <div className="grid md:grid-cols-[minmax(0,1fr)_138px]">
-        <div className="scroll-x"><div className="min-w-[488px] [&_.nm]:text-[0.78rem]"><Boxes boxes={boxes} marks={item.marks} draw /></div></div>
-        <div className="grid min-h-[80px] place-items-center border-t-[1.5px] border-rule md:border-l-[1.5px] md:border-t-0"><Verdict word={item.verdict} delay={800} /></div>
+      <div className="scroll-x"><div className="min-w-[520px] [&_.nm]:text-[0.8rem]"><Boxes boxes={boxes} marks={item.marks} draw /></div></div>
+      <div className="flex flex-wrap items-center gap-x-9 gap-y-2 border-b border-form-deep px-5 py-5 sm:px-9">
+        <Verdict word={item.verdict} delay={800} />
+        <p className="max-w-[24em] flex-1 basis-[15em] text-[1.02rem] leading-snug text-soft">
+          {item.verdict === "struck" ? "One failed mark is enough to strike a question." : item.verdict === "waits" ? `The doubts add up to a risk of ${item.risk.toFixed(2)}. Above 0.30 a person has to look.` : `The doubts add up to a risk of ${item.risk.toFixed(2)}. Up to 0.30 is allowed to stand.`}
+        </p>
       </div>
       <dl className="grid px-5 py-6 sm:px-9">
         {boxes.map((b) => {

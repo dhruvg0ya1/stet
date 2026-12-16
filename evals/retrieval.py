@@ -53,14 +53,14 @@ def pack(path: Path, data: Any) -> None:
 
 
 def embed() -> None:
-    from stet.shelf import FastEmbed
+    from stet.shelf import ASK, FastEmbed
 
     e = FastEmbed()
     short = lambda vs: [[round(x, 3) for x in v] for v in vs]  # noqa: E731
     cards = load()
     qs = read(RESULTS / "queries.json")
     pack(VECTORS, {"model": "BAAI/bge-small-en-v1.5", "cards": dict(zip([c.id for c in cards], short(e.embed([c.text for c in cards])), strict=True))})
-    pack(RESULTS / "query-vectors.json", short(e.embed(["Represent this sentence for searching relevant passages: " + q["text"] for q in qs])))
+    pack(RESULTS / "query-vectors.json", short(e.embed([ASK + q["text"] for q in qs])))
     qa = read(BANK / "qa.json")
     masked = dict(zip([q["id"] for q in qa], short(e.embed([mask(q["stem"]) for q in qa])), strict=True))
     alt = [r for r in read(RESULTS / "altered.json") if any(q["id"] == r["id"] for q in qa)]

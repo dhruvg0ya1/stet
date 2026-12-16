@@ -1,7 +1,6 @@
 """Writes the Quant questions: one brief in, one verdict out.
 
-    python scripts/build_bank.py                       plays the tape back, no key needed
-    python scripts/build_bank.py --live                asks the models for anything not on the tape
+    python scripts/build_bank.py --live                writes every brief that has no question yet
     python scripts/build_bank.py --live --only qa-07   one brief
 
 Every attempt is kept. Questions that stand or wait go to bank/qa.json, attempts that were struck go to bank/struck.json.
@@ -17,7 +16,7 @@ from pathlib import Path
 from stet.clones import Bank
 from stet.desk import VERSION, Brief, write_maths
 from stet.llm import Tape, connect
-from stet.shelf import Shelf, load
+from stet.shelf import ready
 
 ROOT = Path(__file__).resolve().parents[1]
 QA, STRUCK = ROOT / "bank" / "qa.json", ROOT / "bank" / "struck.json"
@@ -45,7 +44,7 @@ def main() -> None:
         return Tape(ROOT / "runs" / f"qa-{name}.jsonl", connect(spec) if a.live else None, name=name)
 
     writer, readers = tape(a.writer), [tape(r) for r in a.readers]
-    shelf = Shelf(load())
+    shelf = ready()
     briefs = [Brief(*b) for b in json.loads((ROOT / "evals" / "briefs.json").read_text(encoding="utf-8"))]
     done, struck = {q["id"]: q for q in read(QA)}, read(STRUCK)
     todo = [b for b in briefs if (b.id in a.only if a.only else b.id not in done)]
@@ -69,7 +68,7 @@ def main() -> None:
             for n, d in enumerate(o.attempts, 1):
                 row = {"brief": b.id, "attempt": n, "question": d.question, "marks": [m.dict() for m in d.marks], **d.verdict}
                 if d is o.final and d.verdict["verdict"] != "struck":
-                    done[b.id] = {**d.question, "marks": row["marks"], **d.verdict, "attempts": n, "made": {"version": VERSION, "writer": writer.name, "readers": [r.name for r in readers], "shelf": [c.id for c in cards], **o.usage}}
+                    done[b.id] = {**d.question, "marks": row["marks"], **d.verdict, "attempts": n, "made": {"version": VERSION, "writer": writer.name, "readers": [r.name for r in readers], "shelf": [c.id for c in cards], "tape": d.tape, **o.usage}}
                 else:
                     struck.append(row)
             save(QA, sorted(done.values(), key=lambda q: q["id"]))

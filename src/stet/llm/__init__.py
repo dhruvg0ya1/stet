@@ -29,6 +29,7 @@ class Reply:
     cost_usd: float = 0.0
     seconds: float = 0.0
     from_tape: bool = False
+    key: str = ""
 
 
 class Model(Protocol):
@@ -65,11 +66,12 @@ class Tape:
         key = tape_key(self.name, system, prompt, schema)
         row = self._seen.get(key)
         if row:
-            return Reply(row["data"], row["model"], row["in"], row["out"], row["usd"], row["s"], from_tape=True)
+            return Reply(row["data"], row["model"], row["in"], row["out"], row["usd"], row["s"], from_tape=True, key=key)
         if self.live is None:
             raise ModelError("This prompt is not on the tape, and there is no live model to ask.")
         r = self.live.ask(prompt, schema, system)
         row = {"key": key, "model": r.model, "in": r.tokens_in, "out": r.tokens_out, "usd": round(r.cost_usd, 6), "s": round(r.seconds, 2), "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "data": r.data}
+        r.key = key
         with self._lock:
             self._seen[key] = row
             self.path.parent.mkdir(parents=True, exist_ok=True)

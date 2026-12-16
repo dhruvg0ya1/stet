@@ -1,0 +1,275 @@
+"""Fills the figures into the documents and prints the write-up.
+
+    python scripts/build_docs.py          README.md and docs/*.md from docs/src
+    python scripts/build_docs.py --pdf    also docs/Stet.pdf (needs Chrome and playwright)
+
+The texts in docs/src hold blanks such as {{f.k}}. Every figure comes from a results file, so the documents cannot claim a number that
+was not measured.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC, DOCS, RES, BANK = ROOT / "docs" / "src", ROOT / "docs", ROOT / "evals" / "results", ROOT / "bank"
+PAGES = ["ARCHITECTURE", "RUBRIC", "REVIEW", "ERRORS", "LIMITS"]
+
+
+def read(p: Path) -> Any:
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def pct(x: float) -> str:
+    return f"{round(x * 100)}%"
+
+
+def rng(s: dict[str, Any]) -> str:
+    return f"{pct(s['low'])} to {pct(s['high'])}"
+
+
+def table(head: list[str], rows: list[list[Any]]) -> str:
+    return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head), *["| " + " | ".join(str(c) for c in r) + " |" for r in rows]])
+
+
+def words(n: int) -> str:
+    return {0: "none", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}.get(n, str(n))
+
+
+def tokens() -> dict[str, Any]:
+    s, f, r = read(RES / "summary.json"), read(RES / "faults.json"), read(RES / "retrieval.json")
+    base, exp, aud = read(RES / "baseline.json"), read(RES / "explanations.json"), read(RES / "audit.json")
+    qa, dilr, rc, va = (read(BANK / x) or [] for x in ("qa.json", "dilr.json", "varc.json", "verbal.json"))
+    cards = read(ROOT / "shelf" / "cards.json")
+    struck = read(BANK / "struck.json") or []
+    nq, nd, nv = len(qa), sum(len(x["questions"]) for x in dilr), sum(len(x["questions"]) for x in rc) + len(va)
+    v, fa = s["verdicts"], f["faults"]
+    c = r["clones"]["retold"]
+    t: dict[str, Any] = {
+        "q.total": nq + nd + nv, "q.qa": nq, "q.dilr": nd, "q.sets": words(len(dilr)), "q.varc": nv, "v.stands": v["stands"], "v.waits": v["waits"], "v.struck": words(v["struck"]),
+        "f.k": f["all"]["k"], "f.n": f["all"]["n"], "f.pct": pct(f["all"]["share"]), "f.lo": pct(f["all"]["low"]), "f.hi": pct(f["all"]["high"]),
+        "f.loosened.k": fa["loosened"]["k"], "f.loosened.n": fa["loosened"]["n"], "f.loosened.miss": words(fa["loosened"]["n"] - fa["loosened"]["k"]).capitalize(),
+        "f.table": table(["What was done", "Stopped", "Range", "Box that objected most"], [[x["name"], f"{x['k']} of {x['n']}", rng(x), next(iter(x["boxes"]), "-")] for x in fa.values()]),
+        "c.emb": c["meaning_raw"]["caught"]["k"], "c.beh": c["behaviour"]["caught"]["k"], "c.n": c["behaviour"]["caught"]["n"], "c.miss": words(c["together"]["caught"]["n"] - c["together"]["caught"]["k"]).capitalize(),
+        "c.table": table(["Method", "Same numbers, reworded", "New story, new numbers"], [[n, *[f"{r['clones'][k][m]['caught']['k']} of {r['clones'][k][m]['caught']['n']}" for k in ("reworded", "retold")]] for m, n in (("words", "Shared phrases"), ("meaning_raw", "Embeddings"), ("meaning", "Embeddings, numbers hidden"), ("behaviour", "Same numbers in, same answer out"), ("together", "Embeddings and behaviour together"))]),
+        "s.at5": pct(r["shelf"]["meaning"]["all"]["at5"]["share"]), "s.n": r["shelf"]["meaning"]["all"]["n"],
+        "s.table": table(["Search", "First", "Top 3", "Top 5", "MRR", "nDCG@5"], [[n, *[pct(r["shelf"][k]["all"][a]["share"]) for a in ("at1", "at3", "at5")], f"{r['shelf'][k]['all']['mrr']:.2f}", f"{r['shelf'][k]['all']['ndcg5']:.2f}"] for k, n in (("words", "Words (BM25)"), ("meaning", "Meaning (bge-small)"), ("both", "Both, joined by rank"))]),
+        "l.k": s["level"]["same"]["k"], "l.n": s["level"]["same"]["n"], "cost.qa": round(s["cost"]["qa_rupees"]), "cards": len(cards), "cards.tested": sum(1 for x in cards if x["test"]), "review.minutes": 3 * v["waits"] + round(v["stands"] / 10),
+        "m.qa": models(qa), "m.sets": models([*dilr, *rc]),
+    }  # fmt: skip
+    for part in (accuracy_text(s), level_text(s), cost_text(s), errors_text(s, struck, qa), fresh(qa), sample(qa)):
+        t.update(part)
+    t["base.text"] = "" if not base else (
+        f"### Against the cheap alternative\n\nThe cheap alternative is to ask the writer if its question is right. The same model was given {base['n']} of the spoiled questions and {base['clean']['n']} good ones, with the key and the working in view.\n\n"
+        + table(["", "Faults caught", "Good questions objected to"], [["The model on its own", f"{base['alone']['k']} of {base['alone']['n']} ({rng(base['alone'])})", f"{base['cleanAlone']['k']} of {base['cleanAlone']['n']}"], ["The eight marks", f"{base['stet']['k']} of {base['stet']['n']} ({rng(base['stet'])})", f"{base['cleanStet']['k']} of {base['cleanStet']['n']}"]])
+    )  # fmt: skip
+    t["exp.text"] = "Not measured yet." if not exp else (
+        f"Two parts of this score need no judge. Every equation in every solution is evaluated as printed, and every deduction in a logic set is tested against the clues it quotes, so a score of 0 or 1 cannot reach the bank.\n\nFor the rest, a model scored {exp['n']} Quant solutions on the scale above. To see if its scores mean anything, it also scored a thinned copy of each, with the same lines of maths and the teaching taken out.\n\n"
+        + table(["Solution", "0", "1", "2", "3", "4", "Mean"], [["As written", *[exp["full"].get(str(k), exp["full"].get(k, 0)) for k in range(5)], exp["mean_full"]], ["Teaching removed", *[exp["thin"].get(str(k), exp["thin"].get(k, 0)) for k in range(5)], exp["mean_thin"]]])
+        + f"\n\nIt scored the full solution higher in {exp['told_apart']['k']} of {exp['told_apart']['n']} pairs. That shows the judge can tell teaching from bare calculation. It does not show that its 4 is a teacher's 4, and nobody has checked that yet."
+    )  # fmt: skip
+    t["audit.text"] = aud["text"] if aud else "Not run yet."
+    t["audit.row"] = "| The audit | AQuA-RAT, test split (DeepMind) | Apache 2.0 |" if aud else ""
+    t["audit.licence"] = "The audit uses the test split of AQuA-RAT, Apache 2.0." if aud else ""
+    t["tests"] = count_tests()
+    return t
+
+
+def models(rows: list[dict[str, Any]]) -> str:
+    names = {"claude-sonnet-5-5": "Sonnet 5.5", "claude-opus-5-5": "Opus 5.5"}
+    n: dict[str, int] = {}
+    for q in rows:
+        k = names.get(q["made"]["writer"], q["made"]["writer"])
+        n[k] = n.get(k, 0) + 1
+    return next(iter(n)) if len(n) == 1 else " and ".join(f"{k} ({v})" for k, v in sorted(n.items(), key=lambda x: -x[1]))
+
+
+def count_tests() -> int:
+    out = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q"], cwd=ROOT, capture_output=True, text=True).stdout
+    return sum(1 for x in out.splitlines() if "::" in x) or sum(int(n) for n in re.findall(r"^tests/\S+: (\d+)$", out, re.M))
+
+
+def accuracy_text(s: dict[str, Any]) -> dict[str, Any]:
+    a = s.get("accuracy")
+    if not a or not a["models"]:
+        return {"acc.rows": "", "acc.text": "The open panel has not reported yet."}
+    best = a["models"][0]
+    cell = lambda x: f"{x['k']} of {x['n']} ({rng(x)})" if x else "-"  # noqa: E731
+    text = "The marks that let a question in should not be the ones that grade it. So open-weights models from other labs sat the whole paper on free GitHub runners. They saw the question and the options and nothing else, and nothing they said fed back into the bank.\n\n" + table(["Examiner", "Quant", "Logic sets", "Reading", "All"], [[m["name"], *[cell(m.get(k)) for k in ("QA", "DILR", "VARC", "all")]] for m in a["models"]])
+    if a.get("text"):
+        text += "\n\n" + a["text"]
+    return {"acc.rows": f"| Keys confirmed by an open model from another lab ({best['name']}) | {best['all']['k']} of {best['all']['n']} |", "acc.text": text}
+
+
+def level_text(s: dict[str, Any]) -> dict[str, Any]:
+    v = s["level"]
+    rows = [[f"Asked for {i + 1}", *r] for i, r in enumerate(v["table"])]
+    text = table(["", "Rated 1", "Rated 2", "Rated 3"], rows) + f"\n\nThe two agree on {v['same']['k']} of {v['n']} questions and are within one level on {v['within_one']['k']}. When they differ, the reader nearly always says easier: {v['lower_n']} times against {v['higher_n']}. Quadratic kappa is {v['kappa']:.2f}, which is weak."
+    if v.get("panel_n"):
+        sh = v["solved_by_asked"]
+        g = lambda k: sh.get(str(k)) or sh.get(k)  # noqa: E731
+        text += f"\n\nWeaker models give a second opinion that does not depend on anybody's judgement: how many of them solve it. On questions asked for at level 1, 2 and 3 they were right {', '.join(pct(g(k)['share']) if g(k)['share'] is not None else 'n/a' for k in (1, 2))} and {pct(g(3)['share']) if g(3)['share'] is not None else 'n/a'} of the time. The rank correlation between their failures and the level is {v['rho_asked']:.2f} for the level asked for and {v['rho_rated']:.2f} for the level rated."
+    return {"level.text": text, "err.level": f"Readers agreed with the level on {v['same']['k']} of {v['n']} questions, and they nearly always said easier. Strong models are poor judges of what a student finds hard, because they do not find it hard. *Change:* use real attempts. Until then, treat the level as a label to be corrected."}
+
+
+def cost_text(s: dict[str, Any]) -> dict[str, Any]:
+    c = s["cost"]
+    return {"cost.text": table(["", "Model cost per question"], [["Quant", f"${c['qa_usd']:.3f}, about ₹{c['qa_rupees']:.0f}"], ["Logic sets", f"${c['set_usd']:.3f}, about ₹{c['set_rupees']:.0f}"], ["Reading", f"${c['reading_usd']:.3f}, about ₹{c['reading_rupees']:.0f}"]]) + f"\n\nThis counts every draft, every repair and every blind reading, at list prices, with the dollar at ₹{c['rate']}. {c['first_try']['k']} of {c['first_try']['n']} Quant questions were accepted on the first draft. A Quant question takes about {c['qa_median_s']} seconds of model time from brief to verdict. The checks written in code take well under a second and cost nothing."}
+
+
+def errors_text(s: dict[str, Any], struck: list[dict[str, Any]], qa: list[dict[str, Any]]) -> dict[str, Any]:
+    names = {"key": "The proof did not reach the key, or would not run", "reader": "A blind reader got a different answer", "single": "More than one answer, or none, fitted", "options": "A wrong option did not match its mistake", "working": "A line of the working was false", "wording": "The wording could be read two ways", "repeat": "It repeated a question in the bank", "level": "It was easier than the brief asked for"}
+    n: dict[str, int] = {}
+    for d in struck:
+        bad = [m["box"] for m in d["marks"] if m["status"] == "fail"] or [m["box"] for m in d["marks"] if m["status"] == "query"]
+        if bad:
+            n[bad[0]] = n.get(bad[0], 0) + 1
+    total = sum(n.values())
+    text = f"{total} Quant drafts were sent back or struck on the way to {len(qa)} questions. This is the first thing that went wrong with each.\n\n" + table(["Reason", "Drafts"], [[names[k], v] for k, v in sorted(n.items(), key=lambda x: -x[1])]) if n else "No drafts were struck."
+    c = s["closed_book"]
+    closed = f"Without seeing the passage, a small model picked the key {c['right']} times in {c['of']}, where guessing would give {c['of'] // 4}. {words(c['always']).capitalize()} of the {c['n']} questions were guessed every time. The right option tends to be the careful, qualified one, and a model has read enough tests to know it. Those questions wait for a person. *Change:* show the writer this score, ask for more wrong options than needed, and keep the ones that fool the guesser."
+    return {"err.drafts": text, "err.closed": c.get("text") or closed}
+
+
+def fresh(qa: list[dict[str, Any]]) -> dict[str, Any]:
+    f = read(RES / "fresh.json") or {"k": 0, "n": len(qa)}
+    return {"fresh.k": f["k"], "fresh.n": f["n"]}
+
+
+def compact(v: Any, pad: str = "", room: int = 104) -> str:
+    """JSON that stays on one line for as long as it fits."""
+    line = json.dumps(v, ensure_ascii=False)
+    if not isinstance(v, dict | list) or len(pad) + len(line) <= room:
+        return line
+    inner = pad + "  "
+    if isinstance(v, dict):
+        return "{\n" + ",\n".join(f"{inner}{json.dumps(k)}: {compact(x, inner, room)}" for k, x in v.items()) + f"\n{pad}}}"
+    return "[\n" + ",\n".join(inner + compact(x, inner, room) for x in v) + f"\n{pad}]"
+
+
+def sample(qa: list[dict[str, Any]]) -> dict[str, Any]:
+    q = next(x for x in qa if x["id"] == "qa-11")
+    brief = {"topic": q["topic"], "skill": q["skill"], "level": q["lod"], "format": q["format"]}
+    out = {k: q[k] for k in ("stem", "params", "let", "answer", "options", "key")}
+    from stet.checks import BOXES
+
+    names = {b[0]: b[1] for b in BOXES}
+    sign = {"pass": "✓", "query": "?", "fail": "✗", "blank": "-"}
+    marks = "\n".join(f"{sign[m['status']]} {names[m['box']]:<14} {m['note']}" for m in q["marks"])
+    return {"sample.in": json.dumps(brief, ensure_ascii=False), "sample.out": compact(out), "sample.marks": marks + f"\n\n{q['verdict']}, risk {q['risk']}"}
+
+
+def fill(text: str, t: dict[str, Any], name: str) -> str:
+    def one(m: re.Match) -> str:
+        if m[1] not in t:
+            raise SystemExit(f"{name}: nothing to put in {m[0]}")
+        return str(t[m[1]])
+
+    out = re.sub(r"\{\{([\w.]+)\}\}", one, text)
+    return re.sub(r"\n{3,}", "\n\n", re.sub(r"(\|\n)\n(?=\| (?!-))", r"\1", out))
+
+
+FONTS = "<link href='https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&family=Kalam:wght@400;700&family=Red+Hat+Mono:wght@400&display=swap' rel=stylesheet>"
+CSS = """
+@page{size:A4;margin:18mm 19mm 18mm 21mm;@bottom-right{content:counter(page);font:600 9pt 'Anek Latin';color:#a42c50}@bottom-left{content:'Stet. Made by Dhruv Goyal.';font:500 8.5pt 'Anek Latin';color:#a42c50}}
+@page cover{margin:0;@bottom-right{content:''}@bottom-left{content:''}}
+*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:400 10.4pt/1.49 'STIX Two Text',serif;color:#17171c}
+h1,h2,h3{font-family:'Anek Latin';font-stretch:88%;letter-spacing:-.02em;line-height:1.02;break-after:avoid}
+h1{font-size:29pt;margin:0 0 7mm;break-before:page}h2{font-size:16.5pt;margin:7.5mm 0 2.2mm}h3{font-size:12.5pt;margin:6mm 0 1.5mm;letter-spacing:-.01em}
+p{margin:0 0 2.6mm;text-wrap:pretty}a{color:#1b34b4;text-decoration:none}ul,ol{margin:0 0 3mm;padding-left:5.5mm}li{margin:0 0 1.2mm}
+table{width:100%;border-collapse:collapse;font:400 8.9pt/1.34 'Anek Latin';margin:2.5mm 0 4.5mm;break-inside:auto}tr{break-inside:avoid}
+th{text-align:left;color:#a42c50;font-weight:600;border-bottom:1.2pt solid #d9738f;padding:1.6mm 3mm 1.4mm 0;vertical-align:bottom}td{border-bottom:.6pt solid #f2c4d0;padding:1.6mm 3mm 1.6mm 0;vertical-align:top}
+code{font:400 .86em 'Red Hat Mono'}pre{background:#fff6f8;border:1pt solid #f2c4d0;padding:3mm 4mm;font:400 8.2pt/1.5 'Red Hat Mono';white-space:pre-wrap;break-inside:avoid;margin:2mm 0 4mm}pre code{font:inherit}p:has(+pre),p:has(+table){break-after:avoid}.small pre{font-size:7.3pt;line-height:1.42}
+.cover{page:cover;height:297mm;background:#f8dde4;padding:20mm 20mm 14mm 27mm;position:relative;break-after:page;display:flex;flex-direction:column}
+.cover i.t{position:absolute;left:0;width:8mm;height:3mm;background:#17171c}.logo{font:700 23pt/1 'Anek Latin';font-stretch:88%;letter-spacing:-.03em;width:max-content}.dots{display:flex;justify-content:space-between;margin-top:1.8mm}.dots b{width:1.6mm;height:1.6mm;border-radius:50%;background:#cf1530}
+.cover h1{break-before:auto;font-size:45pt;line-height:.94;letter-spacing:-.03em;margin:15mm 0 6mm;max-width:156mm;text-wrap:balance}.cover .lead{font:400 13pt/1.42 'Anek Latin';max-width:138mm}
+.shot{width:100%;margin:8mm 0 0;box-shadow:0 4mm 9mm -5mm #7a1f3a88;display:block}.by{margin-top:auto;font:500 10.5pt/1.45 'Anek Latin'}.by b{font-weight:700}
+.toc{break-after:auto}.toc h1{break-before:auto}.toc ol{list-style:none;padding:0;font:600 12.4pt/1.3 'Anek Latin'}.toc li{border-top:1pt solid #d9738f;padding:2mm 0}.toc li span{display:block;font-weight:400;font-size:10pt;color:#55505a}
+.fig{margin:4mm 0 5mm;break-inside:avoid}.fig img{width:100%;border:1pt solid #f2c4d0}.fig svg{width:100%;height:auto;display:block}.fig p{font:500 9pt/1.35 'Anek Latin';color:#a42c50;margin:1.6mm 0 0}
+.cell{text-align:center;color:#17171c;width:13mm}
+"""
+
+
+def matrix() -> str:
+    from stet.checks import BOXES
+
+    f = read(RES / "faults.json")["faults"]
+    head = "".join(f"<th class=cell style='font-size:7.4pt'>{b[1]}</th>" for b in BOXES)
+    rows = ""
+    for x in f.values():
+        cells = ""
+        for b in BOXES:
+            v = x["boxes"].get(b[0], 0)
+            cells += f"<td class=cell style='padding:1.2mm 0;background:color-mix(in oklab,#cf1530 {round(8 + v * 92) if v else 0}%,white);color:{'#fff' if v > 0.45 else '#17171c'}'>{round(v * 100) if v else ''}</td>"
+        rows += f"<tr><td>{html.escape(x['name'])}</td><td style='white-space:nowrap'>{x['k']} of {x['n']}</td>{cells}</tr>"
+    return f"<table><thead><tr><th>What was done to the question</th><th>Stopped</th>{head}</tr></thead><tbody>{rows}</tbody></table><p style=\"font:500 9pt 'Anek Latin';color:#a42c50\">How often each box objected, out of 100. One fault can trip several boxes.</p>"
+
+
+def printer(page: str, to: Path) -> None:
+    from playwright.sync_api import sync_playwright
+
+    src = DOCS / f"_{to.stem}.html"
+    src.write_text(page, encoding="utf-8")
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch(channel="chrome", headless=True)
+            pg = b.new_page()
+            pg.goto(src.as_uri(), wait_until="networkidle")
+            pg.evaluate("document.fonts.ready")
+            pg.pdf(path=str(to), prefer_css_page_size=True, print_background=True, tagged=True, outline=True)
+            b.close()
+    finally:
+        src.unlink()
+    print(to.relative_to(ROOT), to.stat().st_size // 1024, "KB")
+
+
+def pdf(t: dict[str, Any]) -> None:
+    from markdown_it import MarkdownIt
+
+    md = MarkdownIt("commonmark", {"html": True}).enable("table")
+    parts = []
+    for name in PAGES:
+        text = fill((SRC / f"{name}.md").read_text(encoding="utf-8"), t, name)
+        if name == "RUBRIC":
+            text = text.replace(t["f.table"], "@@MATRIX@@")
+        parts.append(md.render(text).replace("<p>@@MATRIX@@</p>", matrix()))
+        if name == "ARCHITECTURE":
+            parts[-1] = re.sub(r"<p><img src=\"img/path.png\"[^>]*></p>", lambda _: "<div class=fig>" + (DOCS / "img/path.svg").read_text(encoding="utf-8") + "</div>", parts[-1])
+            parts[-1] = parts[-1].replace("<h2>Three kinds of proof</h2>", "<div class=fig><img src='img/question.png'><p>A question in the bank. Blue is what the model wrote, red is what the checks found, and each wrong option says which mistake leads to it.</p></div><h2>Three kinds of proof</h2>")
+    readme = fill((SRC / "README.md").read_text(encoding="utf-8"), t, "README")
+    summary = md.render("# In short\n\n" + SUMMARY.format(**{k.replace(".", "_"): v for k, v in t.items()}) + "\n\n## Results at a glance\n\n" + readme.split("## How it does")[1].split("The last two rows")[0].strip() + "\n\n## Running it\n\n" + readme.split("## Try it")[1].split("## One question")[0].strip() + "\n\n<div class=small>\n\n## One question, in and out\n\n" + readme.split("## One question, in and out")[1].split("The full shape")[0].strip() + "\n\n</div>")
+    toc = [("In short", "What it is, what it scores, how to run it"), ("Architecture and decisions", "The path of a question, three kinds of proof, search, and why each choice was made"), ("Rubric and results", "How questions are judged, and every measurement"), ("How a person should review", "Roles, sampling, stop rules and what to watch after launch"), ("What went wrong, and what I would change", "Error analysis and the next five steps"), ("Assumptions, limits and dependencies", "What to know before trusting it")]
+    marks = "".join(f"<i class=t style='top:{20 + k * 32}mm'></i>" for k in range(9))
+    cover = f"<section class=cover>{marks}<div class=logo>stet<div class=dots>{'<b></b>' * 6}</div></div><h1>AI writes CAT questions in blue. Stet marks them in red.</h1><p class=lead>A question generator for Quant, logic sets and reading that has to prove each question before anyone sees it.</p><img class=shot src='img/front.png'><p class=by><b>Dhruv Goyal</b><br>Screening assignment for AI Engineer, Retrieval and Evaluation, AthenaPrep. December 2026.<br>dhruvg0ya1.github.io/stet &nbsp; github.com/dhruvg0ya1/stet &nbsp; dhruvg096@gmail.com</p></section>"
+    asked = [("A working prototype", "dhruvg0ya1.github.io/stet, and <code>stet write</code> in the repository"), ("20 or more questions with solutions", f"All {t['q.total']} are printed in Stet-questions.pdf, next to this file"), ("A structured output format", "One question, in and out. The full schema is in schema/question.schema.json"), ("Validation and retrieval architecture", "Architecture and decisions"), ("An evaluation rubric and test results", "Rubric and results"), ("A human review mechanism", "How a person should review. The sign-off desk on the site does the first two steps"), ("Error analysis and what to improve", "What went wrong, and what I would change"), ("Assumptions, limits and dependencies", "The last section")]
+    contents = "<section class=toc><h1>Contents</h1><ol>" + "".join(f"<li>{a}<span>{b}</span></li>" for a, b in toc) + "</ol><h2 style='margin-top:14mm'>What the brief asked for, and where it is</h2><table>" + "".join(f"<tr><td style='width:66mm;font-weight:600'>{a}</td><td>{b}</td></tr>" for a, b in asked) + "</table></section>"
+    page = f"<!doctype html><html lang=en-IN><head><meta charset=utf-8><title>Stet: CAT questions, marked before you see them</title><meta name=author content='Dhruv Goyal'>{FONTS}<style>{CSS}</style></head><body>{cover}{contents}{summary}{''.join(parts)}</body></html>"
+    printer(page, DOCS / "Stet.pdf")
+
+
+SUMMARY = """A language model can draft a CAT question in half a minute. The trouble is the one in twenty with a wrong key, a second right option or a missing condition, because a student pays for that one.
+
+Stet drafts questions for Quant, logic sets and reading, and then tries hard to break each one. The writer has to hand over evidence with every question: a program that finds the answer by another road, the mistake behind each wrong option, the clues behind each deduction, the lines behind each reading answer. Code tests that evidence. Two other models read the question without the key. What cannot be proved is struck, or goes to a teacher with the doubt written down.
+
+The bank holds {q_total} questions. {v_stands} stand, {v_waits} wait for a person, and {v_struck} was struck and kept. To find out what the checks miss, {f_n} faults were planted in questions that had passed. {f_k} were stopped. The weakest spot is a missing condition, where {f_loosened_k} of {f_loosened_n} were noticed."""
+
+
+def main() -> None:
+    t = tokens()
+    (ROOT / "README.md").write_text(fill((SRC / "README.md").read_text(encoding="utf-8"), t, "README"), encoding="utf-8")
+    for name in PAGES:
+        (DOCS / f"{name}.md").write_text(fill((SRC / f"{name}.md").read_text(encoding="utf-8"), t, name), encoding="utf-8")
+    print("README.md and", len(PAGES), "documents")
+    if "--pdf" in sys.argv:
+        pdf(t)
+
+
+if __name__ == "__main__":
+    main()

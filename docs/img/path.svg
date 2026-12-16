@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -32 1240 570" font-family="'Anek Latin','Segoe UI',Roboto,Helvetica,Arial,sans-serif" role="img" aria-labelledby="t d">
+<title id="t">The path of one question</title>
+<desc id="d">A brief goes to a shelf of reference cards, then to a writer, then to checks in code, then to two blind readers, then to a verdict. A failed draft goes back to the writer with its marks, up to three times. Questions that stand go to the bank. Questions in doubt go to a teacher. The rest are struck and kept.</desc>
+<rect y="-32" width="1240" height="570" fill="#f8dde4"/>
+<g fill="#17171c"><rect y="46" width="20" height="10"/><rect y="138" width="20" height="10"/><rect y="230" width="20" height="10"/><rect y="322" width="20" height="10"/><rect y="414" width="20" height="10"/><rect y="506" width="20" height="10"/></g>
+<g fill="#fff" stroke="#d9738f" stroke-width="2">
+<rect x="56" y="60" width="176" height="178"/><rect x="292" y="60" width="200" height="178"/><rect x="552" y="60" width="200" height="178"/><rect x="812" y="60" width="200" height="178"/>
+<rect x="552" y="342" width="200" height="158"/><rect x="292" y="342" width="200" height="158"/><rect x="812" y="342" width="200" height="158"/>
+</g>
+<g font-size="25" font-weight="700" fill="#17171c" letter-spacing="-.4">
+<text x="74" y="97">Brief</text><text x="310" y="97" fill="#1b34b4">Writer</text><text x="570" y="97" fill="#cf1530">Code</text><text x="830" y="97" fill="#cf1530">Blind readers</text>
+<text x="310" y="379">Shelf</text><text x="570" y="379">Bank</text><text x="830" y="379" fill="#07764a">Teacher</text>
+</g>
+<g font-size="17" fill="#17171c">
+<text x="74" y="127">topic, skill, level,</text><text x="74" y="149">picked or typed</text>
+<text x="310" y="127">stem, options, working,</text><text x="310" y="149">the mistake behind each</text><text x="310" y="171">wrong option, and a</text><text x="310" y="193">separate program that</text><text x="310" y="215">finds the answer again</text>
+<text x="570" y="127">runs the proof, checks</text><text x="570" y="149">every printed line, looks</text><text x="570" y="171">for a second answer,</text><text x="570" y="193">and for a repeat</text>
+<text x="830" y="127">two models that see</text><text x="830" y="149">only the question. Do</text><text x="830" y="171">they reach the key? Did</text><text x="830" y="193">it read two ways?</text>
+<text x="310" y="409">reference cards, found</text><text x="310" y="431">by meaning. The rules</text><text x="310" y="453">in them are tested too</text>
+<text x="570" y="409">with its marks, its proof,</text><text x="570" y="431">its cost and the reply</text><text x="570" y="453">it came from</text>
+<text x="830" y="409">reads what is in doubt,</text><text x="830" y="431">starting from the doubt,</text><text x="830" y="453">and signs or sends back</text>
+</g>
+<g fill="none" stroke="#17171c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M236 149h48m-11-8 11 8-11 8"/><path d="M496 149h48m-11-8 11 8-11 8"/><path d="M756 149h48m-11-8 11 8-11 8"/>
+<path d="M392 336v-90m-8 11 8-11 8 11"/>
+</g>
+<g fill="none" stroke="#cf1530" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M912 56V30C912 21 907 16 898 16H406C397 16 392 21 392 30V52m-9-10 9 11 9-11"/>
+<path d="M1016 149h66"/><path d="M1082 149C1100 149 1104 160 1104 176V300C1104 312 1098 318 1086 318H664C656 318 652 322 652 332m-8-9 8 11 8-11"/>
+<path d="M912 318v14m-8-9 8 11 8-11"/>
+<path d="M1082 149h52m-11-8 11 8-11 8"/>
+</g>
+<g font-family="'Kalam','Segoe Print','Comic Sans MS',cursive" font-size="20" fill="#cf1530">
+<text x="652" y="4" text-anchor="middle">sent back with the marks on it, three tries</text>
+<text x="1142" y="144">struck,</text><text x="1142" y="168">and kept</text>
+<text x="672" y="306" text-anchor="start" style="paint-order:stroke" stroke="#f8dde4" stroke-width="7">stands</text><text x="926" y="306" style="paint-order:stroke" stroke="#f8dde4" stroke-width="7">waits</text>
+</g>
+<path d="M808 421h-48m11-8-11 8 11 8" fill="none" stroke="#07764a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -195,7 +195,8 @@
     "claude-haiku-5-5",
     "claude-sonnet-5-5",
     "claude-haiku-5-5"
-   ]
+   ],
+   "tape": "3a298789b9762203a6b048e2"
   }
  },
  {
@@ -390,7 +391,8 @@
     "claude-haiku-5-5",
     "claude-sonnet-5-5",
     "claude-haiku-5-5"
-   ]
+   ],
+   "tape": "3a298789b9762203a6b048e2"
   }
  },
  {
@@ -595,7 +597,8 @@
     "claude-haiku-5-5",
     "claude-sonnet-5-5",
     "claude-haiku-5-5"
-   ]
+   ],
+   "tape": "3a298789b9762203a6b048e2"
   }
  },
  {
@@ -789,7 +792,8 @@
     "claude-haiku-5-5",
     "claude-sonnet-5-5",
     "claude-haiku-5-5"
-   ]
+   ],
+   "tape": "c8af87ffbe8ec72f856515bd"
   }
  },
  {
@@ -978,7 +982,8 @@
     "claude-haiku-5-5",
     "claude-sonnet-5-5",
     "claude-haiku-5-5"
-   ]
+   ],
+   "tape": "c8af87ffbe8ec72f856515bd"
   }
  },
  {
@@ -1183,7 +1188,8 @@
     "claude-haiku-5-5",
     "claude-sonnet-5-5",
     "claude-haiku-5-5"
-   ]
+   ],
+   "tape": "c8af87ffbe8ec72f856515bd"
   }
  }
 ]

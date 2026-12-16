@@ -15,7 +15,7 @@ from build_bank import read, save
 from stet.clones import Bank
 from stet.desk import VERSION, Brief, write_puzzle
 from stet.llm import Tape, connect
-from stet.shelf import Shelf, load
+from stet.shelf import ready
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT, STRUCK = ROOT / "bank" / "dilr.json", ROOT / "bank" / "struck-sets.json"
@@ -35,7 +35,7 @@ def main() -> None:
         return Tape(ROOT / "runs" / f"dilr-{name}.jsonl", connect(spec) if a.live else None, name=name)
 
     writer, readers = tape(a.writer), [tape(r) for r in a.readers]
-    shelf = Shelf(load())
+    shelf = ready()
     briefs = [Brief(i, t, s, lod) for i, t, s, lod in json.loads((ROOT / "evals" / "briefs-sets.json").read_text(encoding="utf-8"))]
     done, struck = {q["id"]: q for q in read(OUT)}, read(STRUCK)
     lock = threading.Lock()
@@ -56,7 +56,7 @@ def main() -> None:
                     q.update(marks=[m.dict() for m in row], **v)
                 last = d is drafts[-1]
                 if last and not any(v["verdict"] == "struck" for v in d.verdicts):
-                    done[b.id] = {**d.item, "attempts": k, "made": {"version": VERSION, "writer": writer.name, "readers": [r.name for r in readers], "shelf": [c.id for c in cards], **usage}}
+                    done[b.id] = {**d.item, "attempts": k, "made": {"version": VERSION, "writer": writer.name, "readers": [r.name for r in readers], "shelf": [c.id for c in cards], "tape": d.tape, **usage}}
                 else:
                     struck.append({"brief": b.id, "attempt": k, "set": d.item})
             save(OUT, sorted(done.values(), key=lambda q: q["id"]))

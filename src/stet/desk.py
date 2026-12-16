@@ -91,6 +91,7 @@ class Draft:
     question: Question
     marks: list[Mark]
     verdict: dict[str, Any]
+    tape: str = ""
 
 
 @dataclass
@@ -229,7 +230,7 @@ def write_maths(b: Brief, writer: Model, readers: list[Model], bank: Bank | None
             read_by_all(q, readers, out.spend)
             marks = check_maths(q, bank)
         v = verdict(marks)
-        out.attempts.append(Draft(q, marks, v))
+        out.attempts.append(Draft(q, marks, v, r.key))
         if v["verdict"] == "stands" or n == tries - 1:
             break
         draft = {k: q[k] for k in ("stem", "params", "let", "answer", "options", "slips", "proof", "solution") if k in q}
@@ -278,6 +279,7 @@ class SetDraft:
     item: Question
     rows: list[list[Mark]]
     verdicts: list[dict[str, Any]]
+    tape: str = ""
 
 
 def assemble_puzzle(b: Brief, d: dict[str, Any], letters: str) -> Question:
@@ -424,7 +426,7 @@ def write_puzzle(b: Brief, writer: Model, readers: list[Model], bank: Bank | Non
                 extra.append(f"- A second translator read the clues differently. This arrangement is allowed by {'their reading but not yours' if t['allowed_by'] == 'theirs' else 'your expressions but not their reading'}: {case}. Their clues were: {t['rules']}. Tighten the wording or correct the expression.")
             extra += [f"- A blind reader was unsure: {x}" for x in doubts]
         verdicts = [verdict(row) for row in rows]
-        drafts.append(SetDraft(item, rows, verdicts))
+        drafts.append(SetDraft(item, rows, verdicts, r.key))
         split = (item.get("translation") or {}).get("same") is False
         if (all(v["verdict"] == "stands" for v in verdicts) and not split) or k == tries - 1:
             break
@@ -560,7 +562,7 @@ def write_reading(b: Brief, source: dict[str, Any], writer: Model, readers: list
             read_passage(item, readers, guesser, o.spend)
             rows = check_reading(item, bank)
         verdicts = [verdict(row) for row in rows]
-        drafts.append(SetDraft(item, rows, verdicts))
+        drafts.append(SetDraft(item, rows, verdicts, r.key))
         if all(v["verdict"] == "stands" for v in verdicts) or k == tries - 1:
             break
         notes = []

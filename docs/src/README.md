@@ -43,7 +43,7 @@ pip install -e ".[dev]"
 pytest                                   # {{tests}} tests, under a minute
 stet mark bank/qa.json --id qa-11        # mark one question again, offline
 stet fresh bank/qa.json --id qa-11       # the same question with new numbers, proved again
-python scripts/build_bank.py             # rebuild the Quant bank from tape, no key
+python scripts/replay.py                 # build every question again from the taped replies
 ```
 
 To write new questions you need a model. Any of these will do:
@@ -90,6 +90,20 @@ The full shape is in [schema/question.schema.json](schema/question.schema.json).
 | Level | Is it as hard as it says? | The blind readers, who are not told |
 
 One failure strikes the question. Doubts add up to a risk, and above 0.30 the question waits for a person.
+
+## If you are marking this
+
+| The brief asked for | It is here |
+|---|---|
+| A working prototype | [The site](https://dhruvg0ya1.github.io/stet/), and `stet write` on your machine |
+| 20 or more questions with solutions | [All {{q.total}} on paper (PDF)](docs/Stet-questions.pdf), or as data in [bank/](bank) |
+| A structured output format | [schema/question.schema.json](schema/question.schema.json) |
+| Validation and retrieval architecture | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| An evaluation rubric and test results | [docs/RUBRIC.md](docs/RUBRIC.md), and the raw files in [evals/results/](evals/results) |
+| A human review mechanism | [docs/REVIEW.md](docs/REVIEW.md), and the [sign-off desk](https://dhruvg0ya1.github.io/stet/desk/) |
+| Error analysis and what to improve | [docs/ERRORS.md](docs/ERRORS.md) |
+| Assumptions, limits and dependencies | [docs/LIMITS.md](docs/LIMITS.md) |
+| Everything in one document | [docs/Stet.pdf](docs/Stet.pdf) |
 
 ## Where things are
 
