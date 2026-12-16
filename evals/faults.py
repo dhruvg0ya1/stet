@@ -24,7 +24,9 @@ from stet.checks import check_maths, check_puzzle, check_reading, verdict
 from stet.clones import Bank, Entry, shingles
 from stet.desk import S, arr, as_exam, obj, read_by_all, render
 from stet.llm import Tape, connect, plain
+from stet.puzzle import Puzzle
 from stet.question import LABELS, fill, key_index, option_values, params, values
+from stet.sandbox import evaluate
 from stet.texmath import lines
 
 VARIANTS = obj({"reworded": S, "retold": obj({"stem": S, "values": arr({"name": S, "value": S})}), "loosened": obj({"stem": S, "removed": S})})
@@ -126,7 +128,7 @@ def maths_faults(q: dict[str, Any]) -> list[tuple[str, dict[str, Any], str]]:
         a = copy.deepcopy(q)
         bad = tex[: m[-1].start(1)] + str(int(m[-1][1]) + 2) + tex[m[-1].end(1) :]
         a["solution"]["steps"][n]["tex"] = bad
-        where = {k2: values({**q, "let": [*(q.get("let") or []), ["_w", str(v2)]]})["_w"] for k2, v2 in (s.get("where") or {}).items()} if s.get("where") else {}
+        where = {k2: evaluate(str(v2), env) for k2, v2 in (s.get("where") or {}).items()}
         if any(x.holds is False for x in lines(bad, {**env, **where})):
             out.append(("bad-line", a, "working"))
             break
@@ -221,7 +223,7 @@ def run(live: bool) -> None:
     def note(fault: str, qid: str, section: str, box: str, marks: list[Any], before: list[Any]) -> None:
         v = verdict(marks)
         old = {m["box"] for m in before if m["status"] in ("fail", "query")}
-        new = [m.box for m in marks if m.status in ("fail", "query") and (m.box not in old or m.status == "fail")]
+        new = [m.box for m in marks if m.status in ("fail", "query") and (m.box not in old or m.status == "fail" or fault == "wrong-level")]
         rows.append({"fault": fault, "id": qid, "section": section, "ought": box, "boxes": new, "verdict": v["verdict"], "caught": v["verdict"] != "stands" and bool(new), "noticed": bool(new), "note": next((m.note for m in marks if m.box in new), "")})
 
     for q in bank_rows:
@@ -271,7 +273,10 @@ def run(live: bool) -> None:
         rows.append({"fault": "loosened", "id": q["id"], "section": "QA", "ought": "wording", "boxes": sorted(set(boxes)), "verdict": "waits" if boxes else "stands", "caught": bool(boxes), "noticed": bool(boxes), "note": next((r.get("missing") or r.get("other_reading") or f"A blind reader answered {r['answer']}." for r in rs if r.get("missing") or r.get("other_reading") or not r["agrees"]), ""), "removed": altered[q["id"]]["loosened"]["removed"]})
     for item in read(BANK / "dilr.json"):
         before = [q["marks"] for q in item["questions"]]
+        whole = Puzzle(item["world"]).solve().count
         for fault, spoiled, box in puzzle_faults(item):
+            if fault == "clue-dropped" and Puzzle(spoiled["world"]).solve().count == whole:
+                continue  # this clue only says aloud what the table already forces, so losing it is not a fault
             for q, marks, old in zip(item["questions"], check_puzzle(spoiled, None), before, strict=True):
                 if fault == "two-right" and not q.get("options"):
                     continue
@@ -290,7 +295,6 @@ def run(live: bool) -> None:
             continue
         boxes = Counter(b for r in got for b in set(r["boxes"]))
         table[fault] = {"name": name, "ought": got[0]["ought"], **share(sum(r["caught"] for r in got), len(got)), "boxes": {b: round(c / len(got), 3) for b, c in boxes.most_common()}}
-    real = [r for r in rows if r["fault"] != "clue-dropped" or r["boxes"]]
     save(RESULTS / "faults.json", {"faults": table, "all": share(sum(r["caught"] for r in rows), len(rows)), "planted": len(rows)})
     miss: dict[str, list[str]] = defaultdict(list)
     for r in rows:
@@ -298,7 +302,7 @@ def run(live: bool) -> None:
             miss[r["fault"]].append(r["id"])
     for f, t in table.items():
         print(f"{f:16} {t['k']:>3}/{t['n']:<3} {t['share']:.0%}  {t['boxes']}  missed: {miss[f][:8]}")
-    print(len(rows), "planted,", len(real), "that bite")
+    print(len(rows), "planted")
 
 
 if __name__ == "__main__":

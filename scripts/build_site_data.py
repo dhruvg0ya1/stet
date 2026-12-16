@@ -1,0 +1,266 @@
+"""Turns the bank and the results into the files the website is built from.
+
+Everything the site shows about a question was computed here by the same engine, at build time. Nothing is typed in by hand.
+"""
+
+from __future__ import annotations
+
+import copy
+import itertools
+import json
+import re
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+from stet import exact
+from stet.checks import BOXES, check_maths, repeat_mark, verdict
+from stet.clones import Bank, Entry, behaviour, overlap, shingles
+from stet.puzzle import Puzzle, judge
+from stet.question import _SLOT, LABELS, fill, printed, values
+from stet.sandbox import evaluate
+from stet.shelf import load
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "site" / "data"
+TOPICS = {
+    "percentages": "Percentages", "profit-and-loss": "Profit and loss", "simple-interest-compound-interest": "Interest", "averages-mixtures-alligations": "Averages and mixtures",
+    "averages-ratio-proportion": "Ratio and proportion", "time-and-work": "Time and work", "time-speed-distance": "Time, speed, distance", "linear-equations": "Linear equations",
+    "quadratic-equations": "Quadratics", "inequalities": "Inequalities", "logarithms-surds-indices": "Logs and indices", "progressions-and-series": "Progressions", "functions-graphs-and-statistics": "Functions",
+    "number-systems": "Number systems", "geometry": "Geometry", "mensuration": "Mensuration", "coordinate-geometry": "Coordinate geometry", "probability-combinatorics": "Counting and probability", "venn-diagrams": "Venn diagrams",
+    "lr-arrangement": "Arrangement", "table-based-di-sets": "Table with gaps", "lr-games-and-tournaments": "Tournament", "lr-scheduling": "Scheduling", "routes-and-networks": "Routes and networks", "lr-selection-with-condition": "Selection",
+    "reading-comprehension": "Reading comprehension", "para-jumbles": "Para jumble", "odd-one-out": "Odd sentence out", "para-summary": "Para summary",
+}  # fmt: skip
+
+
+def read(p: Path) -> Any:
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+
+
+def marked(text: str, env: dict[str, Any]) -> str:
+    """The printed sentence with every number the proof knows about wrapped in ⟦ ⟧, so the page can put the dots under it."""
+    out = []
+    for k, part in enumerate(re.split(r"(\$[^$]*\$)", text)):
+        if k % 2:
+            out.append("⟦" + fill(part, env) + "⟧" if _SLOT.search(part) else part)
+        else:
+            out.append(_SLOT.sub(lambda m: "⟦" + fill(m[0], env) + "⟧", part))
+    return "".join(out)
+
+
+def model_name(m: str) -> str:
+    return {"claude-sonnet-5-5": "Sonnet 5.5", "claude-haiku-5-5": "Haiku 5.5", "claude-opus-5-5": "Opus 5.5"}.get(m, m)
+
+
+def level(q: dict[str, Any], asked: int) -> int:
+    return ((q.get("evidence") or {}).get("level") or {}).get("final") or asked
+
+
+def common(q: dict[str, Any], made: dict[str, Any], asked: int) -> dict[str, Any]:
+    ev = q.get("evidence") or {}
+    return {
+        "verdict": q["verdict"], "risk": q["risk"], "because": q["because"], "asked": asked, "lod": level(q, asked),
+        "marks": [{k: m[k] for k in ("box", "status", "note")} for m in q["marks"]],
+        "readers": [{"model": model_name(r["model"]), "answer": r["answer"], "agrees": r["agrees"], "level": r.get("level"), "seconds": r.get("seconds"), "doubt": r.get("missing") or r.get("other_reading") or r.get("rival_why") or ""} for r in ev.get("readers") or []],
+        "rated": (ev.get("level") or {}).get("ratings") or [], "closedBook": ev.get("closed_book"), "cut": q.get("cut"),
+        "writer": model_name((made or {}).get("writer", "")), "seconds": q.get("seconds"),
+    }  # fmt: skip
+
+
+def qa_items(rows: list[dict[str, Any]], cards: dict[str, Any]) -> list[dict[str, Any]]:
+    bank = Bank([Bank.entry(q) for q in rows])
+    out = []
+    for q in rows:
+        env, p = values(q), printed(q)
+        near = [{"id": m.other, "layer": m.layer, "score": m.score, "text": m.text} for m in bank.nearest(Bank.entry(q))]
+        sol = p["solution"]
+        out.append(
+            {
+                "id": q["id"], "section": "QA", "topic": q["topic"], "topicName": TOPICS[q["topic"]], "skill": q["skill"], "format": q["format"], "stem": marked(q["stem"], env), "unit": q.get("unit", ""),
+                "options": [{"label": LABELS[i], "text": o["text"], "slip": o.get("slip")} for i, o in enumerate(p.get("options") or [])],
+                "slips": [{"text": s["text"], "slip": s["slip"]} for s in p.get("slips") or []],
+                "key": q.get("key") or p["answer_text"], "answer": p["answer_text"],
+                "solution": {"idea": sol["idea"], "steps": [{"say": s["say"], "tex": s.get("tex") or ""} for s in sol["steps"]], "shortcut": sol.get("shortcut") or "", "remember": sol.get("remember") or ""},
+                "proof": {"code": q["proof"], "note": q["proof_note"]}, "near": near, "cards": [{"id": c, "title": cards[c].title, "says": cards[c].says} for c in q.get("cards") or [] if c in cards],
+                **common(q, q["made"], q["lod"]), "cost": round(q["made"]["usd"], 4), "attempts": q["attempts"],
+            }
+        )  # fmt: skip
+    return out
+
+
+def picture(item: dict[str, Any], w: dict[str, Any]) -> list[dict[str, str]]:
+    """One arrangement as a short strip of cells."""
+    lab = item["world"]["labels"]
+    t = item["topic"]
+    v = {k: exact.show(x) for k, x in w.items()}
+    if t == "lr-arrangement":
+        seat = {w[p]: p for p in item["world"]["different"][0]}
+        coins = [k for k in w if k not in item["world"]["different"][0]]
+        return [{"top": f"Seat {s}", "main": seat[s], "sub": next((f"{w[c]} coins" for c in coins if c.upper().endswith(seat[s])), "")} for s in sorted(seat)]
+    if t == "lr-scheduling":
+        slot = {w[p]: p for p in item["world"]["different"][0]}
+        days = ["Mon am", "Mon pm", "Tue am", "Tue pm", "Wed am", "Wed pm"]
+        return [{"top": days[s - 1], "main": slot[s], "sub": ""} for s in sorted(slot)]
+    if t == "lr-selection-with-condition":
+        return [{"top": "", "main": k, "sub": "in" if w[k] else "out"} for k in w]
+    if t == "lr-games-and-tournaments":
+        pts = {c: 0 for c in "ABCDE"}
+        for k, r in w.items():
+            a, b = k[-2], k[-1]
+            pts[a] += 3 if r == 1 else 1 if r == 0 else 0
+            pts[b] += 3 if r == -1 else 1 if r == 0 else 0
+        return [{"top": c, "main": str(p), "sub": "points"} for c, p in pts.items()]
+    return [{"top": re.sub(r"(?i)^(units? of|street|number of|cars per hour on( street)?)\s*", "", lab.get(k, k)).split(",")[0][:22], "main": x, "sub": ""} for k, x in v.items()]
+
+
+def set_items(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    items, sets = [], []
+    for s in rows:
+        names, clues = s["world"]["labels"], s["world"]["rules"]
+        full = Puzzle(s["world"])
+        n = len(clues)
+        table = {}
+        for on in itertools.product((0, 1), repeat=n):
+            mask = sum(b << i for i, b in enumerate(on))
+            rules = [full.rules[i] for i in range(n) if on[i]]
+            try:
+                f = full.solve(rules, limit=600)
+            except Exception:  # noqa: BLE001 - too open to list; the page says so
+                table[mask] = {"n": -1, "show": [], "open": list(range(1, len(s["questions"]) + 1))}
+                continue
+            opened = []
+            for i, q in enumerate(s["questions"], 1):
+                if f.capped:
+                    opened.append(i)
+                    continue
+                try:
+                    r = judge(full, q, f.worlds)
+                    good = len(r["right"]) == 1 and LABELS[r["right"][0]] == q["key"] if q.get("options") else "_answer" in r and exact.same(r["_answer"], exact.read_value(str(q["answer"])))
+                except Exception:  # noqa: BLE001
+                    good = False
+                if not good:
+                    opened.append(i)
+            step = max(1, f.count // 6)
+            table[mask] = {"n": -1 if f.capped else f.count, "show": [picture(s, w) for w in f.worlds[::step][:6]], "open": opened}
+        sets.append({"id": s["id"], "title": s["title"], "topic": s["topic"], "topicName": TOPICS[s["topic"]], "setup": s["setup"], "clues": [{"text": c["text"], "expr": c["expr"]} for c in clues], "arrangements": s.get("arrangements"), "table": table, "opening": [{"say": x["say"], "claim": x.get("claim"), "uses": x.get("uses") or []} for x in s["solution"]["steps"]], "sameClues": s["translation"].get("same")})
+        for q in s["questions"]:
+            opts = []
+            for i, o in enumerate(q.get("options") or []):
+                case = next((m.get("evidence", {}).get("cases", {}).get(LABELS[i]) for m in q["marks"] if m["box"] == "options"), None)
+                opts.append({"label": LABELS[i], "text": o["text"], "case": ", ".join(f"{a} {b}" for a, b in case.items()) if case and len(case) <= 8 else None})
+            items.append({"id": q["id"], "section": "DILR", "topic": s["topic"], "topicName": TOPICS[s["topic"]], "skill": s["skill"], "format": q["format"], "stem": q["stem"], "unit": "", "options": opts, "slips": [], "key": q.get("key") or str(q["answer"]), "answer": str(q.get("answer", "")), "solution": {"idea": "", "steps": [{"say": x["say"], "tex": "", "uses": x.get("uses") or [], "claim": x.get("claim")} for x in q["solution"]["steps"]], "shortcut": "", "remember": ""}, "set": s["id"], "near": [], "cards": [], **common(q, s["made"], q["lod"]), "cost": round(s["made"]["usd"] / len(s["questions"]), 4), "attempts": s["attempts"]})
+        _ = names
+    return items, sets
+
+
+def reading_items(rows: list[dict[str, Any]], verbal: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    items, passages = [], []
+    for s in rows:
+        passages.append({"id": s["id"], "title": s["title"], "source": s["source"], "sentences": s["sentences"], "paras": s["paras"]})
+        for q in s["questions"]:
+            sol = q["solution"]
+            items.append({"id": q["id"], "section": "VARC", "topic": "reading-comprehension", "topicName": TOPICS["reading-comprehension"], "skill": q["kind"], "format": "mcq", "stem": q["stem"], "unit": "", "options": [{"label": LABELS[i], "text": o["text"], "stance": o["stance"], "lines": o["lines"], "why": o["why"]} for i, o in enumerate(q["options"])], "slips": [], "key": q["key"], "answer": "", "solution": {"idea": sol["idea"], "steps": [{"say": x["say"], "tex": ""} for x in sol["steps"]], "shortcut": "", "remember": sol["remember"]}, "passage": s["id"], "near": [], "cards": [], **common(q, s["made"], q["lod"]), "cost": round(s["made"]["usd"] / len(s["questions"]), 4), "attempts": s["attempts"]})
+    for q in verbal:
+        sol = q["solution"]
+        items.append({"id": q["id"], "section": "VARC", "topic": q["topic"], "topicName": TOPICS[q["topic"]], "skill": q["kind"], "format": q["format"], "stem": q["stem"], "unit": "", "options": [{"label": LABELS[i], "text": o["text"], "why": o["why"]} for i, o in enumerate(q.get("options") or [])], "slips": [], "key": q.get("key") or q["answer"], "answer": q.get("answer", ""), "sentences": q.get("sentences"), "paragraph": q.get("paragraph"), "source": q["source"], "solution": {"idea": sol["idea"], "steps": [{"say": x["say"], "tex": ""} for x in sol["steps"]], "shortcut": "", "remember": sol["remember"]}, "near": [], "cards": [], **common(q, q["made"], q["lod"]), "cost": 0.03, "attempts": 1})
+    return items, passages
+
+
+def tampers(q: dict[str, Any], bank: Bank, altered: dict[str, Any], loose: dict[str, Any]) -> list[dict[str, Any]]:
+    """Ways to spoil the question on the front page, each put through the real checks."""
+    from evals_faults import frozen, maths_faults
+
+    made = {f: a for f, a, _ in maths_faults(q)}
+    env = values(q)
+    out = []
+
+    def add(kind: str, label: str, what: dict[str, Any], marks: list[Any]) -> None:
+        out.append({"id": kind, "label": label, "what": what, "marks": [{"box": m.box, "status": m.status, "note": m.note} for m in marks], **verdict(marks)})
+
+    rest = Bank([e for e in bank.entries if e.id != q["id"]])
+    a = made["wrong-key"]
+    add("wrong-key", "Move the key", {"key": a["key"]}, check_maths(a, rest))
+    for name in q["params"]:
+        b = frozen(q)
+        new = {"p": 60, "d": 360}.get(name, q["params"][name] + 10)
+        b["params"] = {**q["params"], name: new}
+        b["answer"] = f"({exact.show(env['answer'], 'frac')})"
+        marks = check_maths(b, rest)
+        if any(m.box == "key" and m.status == "fail" for m in marks):
+            add("edited-number", "Change a number", {"from": exact.show(q["params"][name]), "to": exact.show(new)}, marks)
+            break
+    j = next(i for i in range(4) if LABELS[i] != q["key"] and i != 3)
+    c = copy.deepcopy(q)
+    c["options"][j] = {"text": "[[answer * 60]]/60 km/h", "expr": "answer", "slip": q["options"][j]["slip"]}
+    add("two-right", "Sneak in a second right option", {"option": LABELS[j], "text": fill("[[answer * 60]]/60 km/h", env)}, check_maths(c, rest))
+    if "bad-line" in made:
+        d = made["bad-line"]
+        n = next(i for i, (x, y) in enumerate(zip(d["solution"]["steps"], q["solution"]["steps"], strict=True)) if x.get("tex") != y.get("tex"))
+        add("bad-line", "Fudge the working", {"step": n + 1, "tex": d["solution"]["steps"][n]["tex"], "was": fill(q["solution"]["steps"][n]["tex"], env, tex=True)}, check_maths(d, rest))
+    alt = altered.get(q["id"])
+    if alt:
+        e = Entry("x", alt["retold"]["stem"], shingles(alt["retold"]["stem"]), behaviour(q))
+        m = repeat_mark(e, bank)
+        twin = alt["retold"]["stem"]
+        for x in alt["retold"]["values"]:
+            twin = re.sub(rf"(?<![A-Za-z]){{?{x['name']}}}?(?= (?:metres|km|%|per|hours|days))", x["value"], twin)
+        base = {k["box"]: k for k in q["marks"]}
+        marks = [type(m)(b, "blank", "Never got this far.") if b != "repeat" else m for b, _, _ in BOXES]
+        out.append({"id": "retold", "label": "Retell it as a new story", "what": {"stem": re.sub(r"\s*\(The answer is.*$", "", twin), "overlap": round(overlap(shingles(twin), shingles(q["stem"])), 3)}, "marks": [{"box": x.box, "status": x.status, "note": x.note} for x in marks], "verdict": "struck", "risk": 1.0, "because": ["repeat"]})
+        _ = base
+    lz = loose.get(q["id"])
+    if lz and lz["caught"]:
+        marks = [{"box": b, "status": "query" if b in lz["boxes"] else "blank", "note": lz["note"] if b == "wording" else "A blind reader got a different answer." if b == "reader" else ""} for b, _, _ in BOXES]
+        out.append({"id": "loosened", "label": "Leave out a condition", "what": {"removed": alt["loosened"]["removed"], "stem": re.sub(r"\s*\(The answer is.*$", "", alt["loosened"]["stem"])}, "marks": marks, "verdict": "waits", "risk": 0.5, "because": lz["boxes"]})
+    return out
+
+
+def main() -> None:
+    import sys
+
+    sys.path.insert(0, str(ROOT / "evals"))
+    import faults
+
+    sys.modules["evals_faults"] = faults
+    OUT.mkdir(parents=True, exist_ok=True)
+    cards = {c.id: c for c in load()}
+    qa, dilr, rc, va = (read(ROOT / "bank" / f) for f in ("qa.json", "dilr.json", "varc.json", "verbal.json"))
+    ritems, passages = reading_items(rc, va)
+    sitems, sets = set_items(dilr)
+    items = [*ritems, *sitems, *qa_items(qa, cards)]
+    for n, x in enumerate(items, 1):
+        x["n"] = n
+    altered = {r["id"]: r for r in read(ROOT / "evals/results/altered.json")}
+    loose = {r["id"]: r for r in read(ROOT / "evals/results/faults-rows.json") if r["fault"] == "loosened"}
+    hero = next(q for q in qa if q["id"] == "qa-19")
+    bank = Bank([Bank.entry(q) for q in qa])
+    twin_q = next(q for q in qa if q["id"] == "qa-15")
+    tw = altered["qa-15"]["retold"]["stem"]
+    twins = {"a": {"id": "qa-15", "stem": re.sub(r"\[\[(\w+)\]\]", r"⟦\1⟧", twin_q["stem"])}, "b": {"stem": re.sub(r"\{(\w+)\}", r"⟦\1⟧", re.sub(r"\s*\(The answer is.*$", "", tw))}, "params": twin_q["params"], "overlap": round(overlap(shingles(tw), shingles(twin_q["stem"])), 3), "points": {}}
+    for a, b, t in itertools.product((6, 8, 9, 10, 12, 15, 18, 20), (12, 15, 18, 20, 24, 30, 36), (2, 3, 4, 5)):
+        v = values(twin_q, {"a": a, "b": b, "t": t})["answer"]
+        if evaluate("a > t", {"a": a, "t": t}) and v > t:
+            twins["points"][f"{a},{b},{t}"] = exact.show(v)
+    struck = []
+    for s in read(ROOT / "bank" / "struck.json"):
+        try:
+            p = printed(s["question"])
+        except Exception:  # noqa: BLE001, S112 - a draft too broken to print
+            continue
+        fails = [m for m in s["marks"] if m["status"] == "fail"] or [m for m in s["marks"] if m["status"] == "query"]
+        if fails:
+            struck.append({"brief": s["brief"], "attempt": s["attempt"], "stem": p["stem"], "key": p.get("key") or p.get("answer_text"), "box": fails[0]["box"], "note": fails[0]["note"], "verdict": s["verdict"]})
+    results = {p.stem: read(p) for p in (ROOT / "evals" / "results").glob("*.json") if not p.stem.startswith(("altered", "faults-rows", "open-panel"))}
+    data = {
+        "boxes": [{"id": b, "name": n, "asks": a} for b, n, a in BOXES], "items": items, "sets": sets, "passages": passages,
+        "hero": {"id": hero["id"], "tampers": tampers(hero, bank, altered, loose)}, "twins": twins, "struck": struck,
+        "counts": {"questions": len(items), "verdicts": Counter(x["verdict"] for x in items), "sections": Counter(x["section"] for x in items), "cards": len(cards), "tested": sum(1 for c in cards.values() if c.test)},
+        "shelf": [{"id": c.id, "topic": c.topic, "title": c.title, "says": c.says, "when": c.when, "slips": c.slips, "tested": bool(c.test)} for c in cards.values()],
+    }  # fmt: skip
+    (OUT / "site.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    (OUT / "results.json").write_text(json.dumps(results, ensure_ascii=False), encoding="utf-8")
+    print({k: len(v) if isinstance(v, list) else v for k, v in data["counts"].items()}, "tampers", [(t["id"], t["verdict"]) for t in data["hero"]["tampers"]], "struck", len(struck), f"{(OUT / 'site.json').stat().st_size // 1024} KB")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,219 @@
+{
+ "faults": {
+  "wrong-key": {
+   "name": "The key points at a wrong option",
+   "ought": "key",
+   "k": 79,
+   "n": 79,
+   "share": 1.0,
+   "low": 0.9536,
+   "high": 1.0,
+   "boxes": {
+    "key": 0.848,
+    "working": 0.418,
+    "options": 0.354,
+    "single": 0.354,
+    "reader": 0.152
+   }
+  },
+  "no-right-option": {
+   "name": "The right value is not among the options",
+   "ought": "single",
+   "k": 28,
+   "n": 28,
+   "share": 1.0,
+   "low": 0.8794,
+   "high": 1.0,
+   "boxes": {
+    "single": 1.0,
+    "key": 1.0
+   }
+  },
+  "two-right": {
+   "name": "A second option is worth the same",
+   "ought": "single",
+   "k": 44,
+   "n": 44,
+   "share": 1.0,
+   "low": 0.9197,
+   "high": 1.0,
+   "boxes": {
+    "single": 1.0
+   }
+  },
+  "edited-number": {
+   "name": "A number in the question was edited later",
+   "ought": "key",
+   "k": 42,
+   "n": 42,
+   "share": 1.0,
+   "low": 0.9162,
+   "high": 1.0,
+   "boxes": {
+    "key": 1.0,
+    "working": 0.714,
+    "single": 0.333
+   }
+  },
+  "bad-line": {
+   "name": "One line of the working is false",
+   "ought": "working",
+   "k": 42,
+   "n": 42,
+   "share": 1.0,
+   "low": 0.9162,
+   "high": 1.0,
+   "boxes": {
+    "working": 1.0
+   }
+  },
+  "slip-misprint": {
+   "name": "A wrong option does not match its own mistake",
+   "ought": "options",
+   "k": 28,
+   "n": 28,
+   "share": 1.0,
+   "low": 0.8794,
+   "high": 1.0,
+   "boxes": {
+    "options": 1.0,
+    "single": 0.036
+   }
+  },
+  "copied-proof": {
+   "name": "The proof just returns the key it was given",
+   "ought": "key",
+   "k": 28,
+   "n": 28,
+   "share": 1.0,
+   "low": 0.8794,
+   "high": 1.0,
+   "boxes": {
+    "options": 1.0,
+    "single": 1.0,
+    "key": 1.0,
+    "working": 0.786
+   }
+  },
+  "loosened": {
+   "name": "A needed condition is missing",
+   "ought": "wording",
+   "k": 34,
+   "n": 43,
+   "share": 0.7907,
+   "low": 0.6479,
+   "high": 0.8858,
+   "boxes": {
+    "wording": 0.744,
+    "reader": 0.605
+   }
+  },
+  "reworded": {
+   "name": "Same question, reworded",
+   "ought": "repeat",
+   "k": 35,
+   "n": 43,
+   "share": 0.814,
+   "low": 0.6738,
+   "high": 0.9026,
+   "boxes": {
+    "repeat": 0.814
+   }
+  },
+  "retold": {
+   "name": "Same question, new story and new numbers",
+   "ought": "repeat",
+   "k": 23,
+   "n": 28,
+   "share": 0.8214,
+   "low": 0.6441,
+   "high": 0.9212,
+   "boxes": {
+    "repeat": 0.821
+   }
+  },
+  "wrong-level": {
+   "name": "Labelled two levels off",
+   "ought": "level",
+   "k": 17,
+   "n": 17,
+   "share": 1.0,
+   "low": 0.8157,
+   "high": 1.0,
+   "boxes": {
+    "level": 1.0,
+    "wording": 0.059
+   }
+  },
+  "clue-dropped": {
+   "name": "A clue was left out of the set",
+   "ought": "single",
+   "k": 120,
+   "n": 120,
+   "share": 1.0,
+   "low": 0.969,
+   "high": 1.0,
+   "boxes": {
+    "working": 1.0,
+    "key": 0.667,
+    "single": 0.492
+   }
+  },
+  "clue-clash": {
+   "name": "Two clues contradict each other",
+   "ought": "key",
+   "k": 24,
+   "n": 24,
+   "share": 1.0,
+   "low": 0.862,
+   "high": 1.0,
+   "boxes": {
+    "key": 1.0
+   }
+  },
+  "lazy-step": {
+   "name": "A deduction skips the clue it needs",
+   "ought": "working",
+   "k": 20,
+   "n": 24,
+   "share": 0.8333,
+   "low": 0.6415,
+   "high": 0.9332,
+   "boxes": {
+    "working": 0.833
+   }
+  },
+  "fake-quote": {
+   "name": "The explanation quotes words that are not there",
+   "ought": "working",
+   "k": 12,
+   "n": 12,
+   "share": 1.0,
+   "low": 0.7575,
+   "high": 1.0,
+   "boxes": {
+    "working": 1.0
+   }
+  },
+  "stray-line": {
+   "name": "The key rests on a line that does not exist",
+   "ought": "key",
+   "k": 12,
+   "n": 12,
+   "share": 1.0,
+   "low": 0.7575,
+   "high": 1.0,
+   "boxes": {
+    "key": 1.0
+   }
+  }
+ },
+ "all": {
+  "k": 588,
+  "n": 614,
+  "share": 0.9577,
+  "low": 0.9387,
+  "high": 0.9709
+ },
+ "planted": 614
+}

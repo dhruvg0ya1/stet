@@ -1,0 +1,8379 @@
+[
+ {
+  "fault": "wrong-key",
+  "id": "qa-01",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 12. The key says 15."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-01",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 12. The key says 13."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-01",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and C are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-01",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-01",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-01",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 15.39. The key says 12."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-01",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 4 does not hold: the left side is 12, the right side is 14."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-01",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-02",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 500. The key says 100."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-02",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 2000. The key says 500."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-02",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 5 does not hold: the left side is 500, the right side is 502."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-03",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 300. The key says 175."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-03",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 300. The key says 330."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-03",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-03",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option B does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-03",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-03",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 800. The key says 300."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-03",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 24, the right side is 26."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-03",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-04",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 36. The key says 18."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-04",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 36. The key says 37."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-04",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and D are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-04",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-04",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-04",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 380/11. The key says 36."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-04",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 2 does not hold: the left side is 50, the right side is 52."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-05",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 1800. The key says 3500."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-05",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 1800. The key says 1980."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-05",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-05",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-05",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-05",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 1125. The key says 1800."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-05",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 3 does not hold: the left side is 100, the right side is 102."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-07",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 60. The key says 50."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-07",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-07",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 8000, the right side is 8002."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-07",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-08",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 20. The key says 120."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-08",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 20. The key says 21."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-08",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-08",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-08",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-08",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-08",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 500, the right side is 502."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-08",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-09",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 24200. The key says 12100."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-09",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-09",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 3 does not hold: the left side is 12100, the right side is 12102."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-09",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-10",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 37. The key says 16."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-10",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 37. The key says 38."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-10",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-10",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option B does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-10",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-10",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 112/3. The key says 37."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-10",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 2 does not hold: the left side is 296, the right side is 298."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-10",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-11",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 50. The key says 30."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-11",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 50. The key says 55."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-11",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and C are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-11",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-11",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-11",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 860/17. The key says 50."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-11",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 60, the right side is 62."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-11",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-12",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 8. The key says 9."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-12",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 10. The key says 8."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-12",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 420, the right side is 462."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-13",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 10000. The key says 6000."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-13",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 10000. The key says 11000."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-13",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and C are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-13",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-13",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-13",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-13",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 2 does not hold: the left side is 4000, the right side is 8000."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-14",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 1386. The key says 1008."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-14",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 1386. The key says 1524.6."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-14",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-14",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option B does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-14",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-14",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 308. The key says 1386."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-14",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 5 does not hold: the left side is 1386, the right side is 1388."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-15",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 10. The key says 6."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-15",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-15",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 4 does not hold: the left side is 6, the right side is 8."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-15",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-17",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 18. The key says 42."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-17",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 18. The key says 19."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-17",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-17",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-17",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-17",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-17",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 450, the right side is 452."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-18",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 45. The key says 50."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-18",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 45. The key says 49.5."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-18",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and D are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-18",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-18",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-18",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 50. The key says 45."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-18",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 2 does not hold: the left side is 5, the right side is 7."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-19",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 40. The key says 60."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-19",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 40. The key says 44."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-19",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-19",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-19",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-19",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-19",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 4, the right side is 6."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-20",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 12. The key says 2."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-20",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 101. The key says 12."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-20",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 1.4, the right side is 1.45."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-20",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-21",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 13. The key says 12."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-21",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-21",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 230, the right side is 232."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-22",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 4. The key says 2."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-22",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 4. The key says 5."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-22",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-22",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "single",
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options B and C are the same value."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-22",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-22",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 4 does not hold: the left side is 9, the right side is 11."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-23",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets -3. The key says 2."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-23",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets -3. The key says -2."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-23",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and C are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-23",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-23",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-23",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets -4. The key says -3."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-23",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 0, the right side is 2."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-24",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 12. The key says 16."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-24",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 12. The key says 13."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-24",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and C are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-24",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-24",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-24",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 11. The key says 12."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-24",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 7, the right side is 9."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-24",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-25",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 2,79,936. The key says 50,38,848."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-25",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 2,79,936. The key says 307929.6."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-25",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-25",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option B does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-25",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-25",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 1,86,624. The key says 2,79,936."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-25",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 36, the right side is 38."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-26",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 2. The key says -6."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-26",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 2. The key says 3."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-26",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and D are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-26",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-26",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-26",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-26",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 6 does not hold: the left side is log(6)/log(2), the right side is log(3)/log(2) + 3."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-27",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 11. The key says 15."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-27",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 11. The key says 12."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-27",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-27",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-27",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-27",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-27",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 2 does not hold: the left side is 1944, the right side is 15552."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-27",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-29",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 210/421. The key says 231/463."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-29",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 210/421. The key says 631/421."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-29",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and D are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-29",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-29",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-29",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 325/651. The key says 210/421."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-30",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 11. The key says -3."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-30",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 18. The key says 11."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-30",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 3 does not hold: the left side is 4, the right side is 6."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-31",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 1024. The key says 32."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-31",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 1024. The key says 1126.4."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-31",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-31",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-31",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-31",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-31",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 3 does not hold: the left side is 1024, the right side is 1026."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-32",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 9,87,65,24,130. The key says 9,87,65,23,140."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-32",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 9,87,65,24,130. The key says 10,86,41,76,543."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-32",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-32",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option B does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-32",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-32",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 9,87,65,43,120. The key says 9,87,65,24,130."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-32",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 3 does not hold: the left side is 28, the right side is 30."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-33",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 4. The key says 2."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-33",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 4. The key says 5."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-33",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and C are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-33",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-33",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-33",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 1. The key says 4."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-33",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 2 does not hold: the left side is 1018, the right side is 1526."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-33",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-34",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 15. The key says 60."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-34",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 18. The key says 15."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-34",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 60, the right side is 62."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-34",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-35",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 825. The key says 528."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-35",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-35",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 3, the right side is 5."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-36",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 40. The key says 30."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-36",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-36",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 4 does not hold: the left side is 0, the right side is 2."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-37",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 6. The key says 7."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-37",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 6. The key says 7."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-37",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and C are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-37",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-37",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-37",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The numbers cannot be worked out: ValueError: square root of a negative number."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-37",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 10, the right side is 12."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-38",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 78. The key says 30."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-38",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 78. The key says 85.8."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-38",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-38",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option B does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-38",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-38",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-38",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 13, the right side is 15."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-38",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-39",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 17. The key says 19."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-39",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 26. The key says 17."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-39",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 4 does not hold: the left side is 30, the right side is 32."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-40",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 28. The key says 84."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-40",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 28. The key says 29."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-40",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and D are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-40",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-40",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-40",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-40",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 2 does not hold: the left side is 12, the right side is 14."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-41",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 48. The key says 24."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-41",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 36. The key says 48."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-41",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 4 does not hold: the left side is 48, the right side is 50."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-41",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "wording",
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "“b”: The proof never uses this number. Either it is a red herring or the proof has skipped a condition."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-42",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 52. The key says 60."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-42",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 156. The key says 52."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-42",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 3 does not hold: the left side is 12, the right side is 14."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-43",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 105. The key says 126."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-43",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 105. The key says 115.5."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-43",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-43",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-43",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-43",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 182. The key says 105."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-43",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 126, the right side is 128."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-43",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-44",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 875. The key says 1331."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-44",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 875. The key says 962.5."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-44",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and D are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-44",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-44",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-44",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 1460. The key says 875."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-44",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 2 does not hold: the left side is 1330, the right side is 1332."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-45",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 25. The key says 45."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-45",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 25. The key says 26."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-45",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-45",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-45",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-45",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 30. The key says 25."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-45",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 2 does not hold: the left side is 75, the right side is 77."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-45",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-46",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 50. The key says 20."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-46",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-46",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 80, the right side is 82."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-01",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-01 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-01",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-01 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-02",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "retold",
+  "id": "qa-02",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-03",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-03 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-03",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-03 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-04",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-04 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-04",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-04 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-05",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-05 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-05",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-05 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-07",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-07 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-07",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-07 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-08",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-08 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-08",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-08 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-09",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-09 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-09",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-09 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-10",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-10 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-10",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-10 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-11",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-11 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-11",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-11 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-12",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-12 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-12",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-12 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-13",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-13 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-13",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-13 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-14",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "retold",
+  "id": "qa-14",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-15",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-15 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-15",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-15 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-17",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-17 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-18",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-18 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-19",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-19 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-19",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-19 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-20",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-20 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-21",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-21 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-22",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-23",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-23 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-23",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-23 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-24",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-24 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-24",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-24 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-25",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-25 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-26",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-26 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-27",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "retold",
+  "id": "qa-27",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-29",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-29 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-29",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-29 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-30",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-30 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-31",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-31 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-32",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "retold",
+  "id": "qa-32",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-33",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-33 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-34",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-34 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-35",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-35 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-36",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-36 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-36",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-36 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-37",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-38",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-38 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-38",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-38 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-39",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-39 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-39",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-39 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-40",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-40 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-40",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-40 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-41",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-41 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-41",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-41 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-42",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "retold",
+  "id": "qa-42",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-43",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-43 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-44",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-45",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-45 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-45",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-45 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-46",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-46 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-46",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-46 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-01",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question says spending is allowed to \"go up\" but never says by how much. The intended answer needs spending to stay unchanged, which the wording does not state.",
+  "removed": "by at most 10% (the limit on how much the monthly spending on oil may increase)"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-02",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": "",
+  "removed": "Every one of these counts is a whole number of students."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-03",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The pass mark (or the pass percentage) is not given, and nothing says whether Asha passed or failed. Without it, \"passes by 10 marks\" fixes only 0.44M minus the pass mark, not M.",
+  "removed": "the clause \"and fails by 14 marks\" (Asha's margin relative to the pass mark), so the pass mark is no longer fixed"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-04",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question gives no relation between the number of managers and the number of other employees (e.g. the managers' share of the company). Without it, the share of women who are managers cannot be found. The two given percentages are not enough.",
+  "removed": "Overall, 50% of all employees are women."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-05",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question gives no cost prices and no selling prices, and does not say the two watches were sold for the same price. The single condition (overall profit Rs 100) leaves infinitely many solutions, so the selling price of each watch is not determined.",
+  "removed": "at the same selling price"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-07",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Assumes the spoilt 40 kg has zero resale value. The question does not say this, but it is the only sensible reading, so nothing is missing that changes the answer.",
+  "removed": "and is sold at Rs 10 per kg"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-08",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": "",
+  "removed": ", compounded yearly"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-09",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question never says the two payments are equal. Without that, the second payment is not determined, since any split of the discounted amounts that sums to 31000 fits. The intended reading is almost certainly equal payments.",
+  "removed": "The second payment is 2 times the first. "
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-10",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The ages of the father and the daughter (or the difference between them) are not given. The average depends on F − D, which is not fixed, so the question cannot be answered as stated.",
+  "removed": "24 years"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-11",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": "",
+  "removed": "After thorough mixing,"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-12",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question does not say the litres must be whole numbers. Without that, amounts can be fractional and there are infinitely many ways, so the count only makes sense if each quantity is a whole number of litres.",
+  "removed": "\"Each solution is used in a whole number of litres, and\" (the remaining clause was capitalised to start the sentence: \"At least 1 litre of each is used.\")"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-13",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "No absolute amount is given for any income, expenditure or saving. The conditions fix only ratios, so Anil's monthly income is 5k for any positive k, and the question has no unique numerical answer.",
+  "removed": "Bina saves Rs 10000 a month."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-14",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The condition \"Amit's first gift was more than 15 coins\" does not fix the total. The gift is 11n with n >= 2, so the total can be 1386, 2079, 2772, ... The question needs a further bound, such as \"less than 15\" (which gives 693) or \"the smallest possible total\".",
+  "removed": "least possible"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-15",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The number of days A and B work together (equivalently, when B leaves) is not given. The total time T = 12 - t/2 depends on that value t, so T is not determined.",
+  "removed": "after 4 days"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-17",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": "",
+  "removed": ", and nobody leaves"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-18",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "A blind reader answered 50.",
+  "removed": "For another reason the driver leaves home 10 minutes earlier than usual."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-19",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question does not say how the second 120 km is divided between the two parts. The answer assumes equal distances of 60 km each. It is not stated, so the question is incomplete.",
+  "removed": "of equal time"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-20",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": "",
+  "removed": "at constant speeds"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-21",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The conditions allow two purchases: 6 pens and 7 notebooks (13 items), and 2 pens and 10 notebooks (12 items). Both spend exactly Rs 230 and have more notebooks than pens, so the total is not unique. The question needs an extra condition, such as a minimum number of pens or notebooks, or a stated total.",
+  "removed": "and at least 5 pens"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-22",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question does not say what property the roots must have (for example, \"both roots are integers\"). As printed, \"both roots of ... are\" is incomplete. Read literally as \"both roots are real\", the condition is k^2 - 8k >= 0, which holds for infinitely many integer k, so there is no finite count.",
+  "removed": "The word \"integers\" at the end of the question, which removed the requirement that both roots be integers."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-23",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question does not say whether the common root must be real or complex. At k = 2 the two equations are identical, and the common roots are complex, so the answer depends on that unstated condition.",
+  "removed": "The word \"real\" before \"root\" (the requirement that the common root be real)."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-24",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The domain of x is not stated. Over the reals the solution set is the interval [-6, 5], which has infinitely many members, so \"how many\" has no finite answer unless x is restricted to integers.",
+  "removed": "integers"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-25",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question does not restrict x, y, z to be nonnegative or positive. With no sign condition the product is unbounded above (e.g. x=-5, y=56/3, z=-10 gives about 1.74 million, and larger values follow), so no greatest value exists. The intended condition is probably x, y, z >= 0 (or > 0), which the question omits.",
+  "removed": "the word \"Positive\" (before \"real numbers\")"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-26",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": "",
+  "removed": "The word \"real\" from \"Find the real value of x\"."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-27",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question does not say that m and n are constants independent of a, b, c. As written, for a given triple (a, b, c) there is one equation in two unknowns, so infinitely many (m, n) work and 2m + n is not determined. It should state that m and n are fixed numbers valid for all such a, b, c.",
+  "removed": "The word \"whole\" in \"whole numbers\" (so m and n are no longer required to be whole numbers)."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-29",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The upper limit of the summation is blank. I took it to be infinity, which is the only reading that gives a value to the series.",
+  "removed": "The upper summation limit 20 (the value written above the sigma)."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-30",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": "",
+  "removed": "The phrase \"for every n ≥ 3\" after the recurrence f(n) = f(n − 1) − f(n − 2)."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-31",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question does not say f is real-valued. Without that, f(2) = -4 is possible (e.g. f(x) = (2i)^x type solutions), giving f(10) = -1024. The question should state f: R → R (or that f is real-valued).",
+  "removed": "for all real x and y"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-32",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": "",
+  "removed": "exactly once"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-33",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The exponent is only described as \"a large integer\", with no value or congruence condition. The remainder of 8^n mod 10 is 8, 4, 2 or 6 according to n mod 4, so the question cannot be answered as printed.",
+  "removed": "The exact exponent 1018 was replaced with the vague phrase \"a large integer,\" so the exponent is no longer specified."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-34",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question never defines N. It needs a value or factorisation for N, for example N = 2^a 3^b 5^c, before the divisors can be counted.",
+  "removed": "The definition $N = 2^{6} \\times 3^{4} \\times 5^{2}$ (the value of N was removed from the question)"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-35",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The conditions do not determine a unique number. Five three-digit numbers (582, 663, 744, 825, 906) satisfy both conditions, so the question needs an extra condition (for example, which one is wanted, such as the largest, or a further restriction on the digits).",
+  "removed": ", and the number is divisible by 11"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-36",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question never says where E lies. It must be on AC for CDPE to be a quadrilateral with the stated sides, and the solution assumes this. Otherwise it is complete and consistent.",
+  "removed": "\"and E lies on AC\" (the condition that point E lies on side AC)"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-37",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question never says the triangle is right-angled. \"Leg\" only gives a shorter leg for a right triangle, so the right angle has to be inferred from that word. The problem should state it explicitly.",
+  "removed": "right-angled"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-38",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": "",
+  "removed": "The phrase \", not the one through the point of contact,\" (the commas and the words \"not the one through the point of contact\") was removed from the sentence about the common tangent."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-39",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question does not say the sides are whole numbers of cm. Without that, there are infinitely many non-congruent triangles with perimeter 30 and sides at least 4, so the count is only finite under the integer-sides assumption.",
+  "removed": "\"whose sides are all whole numbers of centimetres,\" (the condition that every side length is a whole number of centimetres)"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-40",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "A blind reader answered 4.",
+  "removed": ", standing upright"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-41",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question gives only the expression |3x - 3| + |2y + 4|, not a region. It needs a constant and a relation, such as \"≤ k\" or \"= k\". Without this the region is not defined and its area cannot be found. For |3x - 3| + |2y + 4| ≤ k the area is k²/3, but k is never stated.",
+  "removed": "The inequality bound \"≤ 12\" (the constant c = 12), so the condition no longer limits the region."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-42",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question does not say which digits may be used. It refers to \"the digits\" without listing them, so the count cannot be determined.",
+  "removed": "0 to 5"
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-43",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "A committee must have at least one member, so the empty committee is excluded.",
+  "removed": "The committee size of 4 members, replaced with the vague phrase 'some members'."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-44",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The total number of laptops is not given. The count of distributions depends on it, so the question cannot be answered as printed.",
+  "removed": "The total number 22 (the count of laptops), which was the leading word of the original sentence, so the stem no longer states how many laptops there are."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-45",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The group size is not given, so the minimum is degenerate: a group of 75 with disjoint non-speaker sets gives 0 directly. The question reads as if it expects a non-zero answer, which would need the total number of people, but none is stated. There is no direct clash between the conditions.",
+  "removed": "The total group size of 100 (the number N), so the phrase now reads \"In a group of people\" with no count given."
+ },
+ {
+  "fault": "loosened",
+  "id": "qa-46",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question gives no count for students in all three clubs (or in exactly two). With only the total and the membership sum, the answer is a = 40 + c, where c (the number in all three clubs) can be anywhere from 0 to 20, so a ranges from 40 to 60.",
+  "removed": "The number of students in exactly two clubs is 2 times the number in all three clubs."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-01-1",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets B. The key says C."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-01-2",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets D. The key says A."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-01-3",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets A. The key says B."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-01-4",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 3. The key says 4."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says B, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says A, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 4. The key says 3."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says B, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says A, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 4. The key says 3."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says B, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says A, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 4. The key says 3."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 5 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says A, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 5 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says B, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 5 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 5 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 5 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says B, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says A, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-01-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 4. The key says 3."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-01-1",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-01-2",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-01-3",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-01-4",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "two-right",
+  "id": "dilr-01-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options B and C are both right."
+ },
+ {
+  "fault": "two-right",
+  "id": "dilr-01-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and D are both right."
+ },
+ {
+  "fault": "two-right",
+  "id": "dilr-01-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are both right."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-01-1",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-01-2",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-01-3",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-01-4",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-02-1",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 16. The key says 17."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-02-2",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets C. The key says D."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-02-3",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets A. The key says B."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-02-4",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 74. The key says 75."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-02-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The clues do not settle this question."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-02-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says C. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-02-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B and C and D are both right."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-02-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 94. The key says 74."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-02-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The clues do not settle this question."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-02-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says C. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-02-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B and D are both right."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-02-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 94. The key says 74."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-02-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The clues do not settle this question."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-02-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says C. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-02-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B and C and D are both right."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-02-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 87. The key says 74."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-02-1",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-02-2",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-02-3",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-02-4",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "two-right",
+  "id": "dilr-02-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options C and D are both right."
+ },
+ {
+  "fault": "two-right",
+  "id": "dilr-02-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are both right."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-02-1",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-02-2",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-02-3",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-02-4",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-03-1",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 10. The key says 11."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-03-2",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets D. The key says A."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-03-3",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets B. The key says C."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-03-4",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 3. The key says 4."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 5 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 5 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 5 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 5 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 4 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 4 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 4. The key says 3."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 2 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 2 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says B, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 4. The key says 3."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 3 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says B, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 4. The key says 3."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 12. The key says 10."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 3 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 5. The key says 3."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 5 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 5 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-03-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 5. The key says 3."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-03-1",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-03-2",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-03-3",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-03-4",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "two-right",
+  "id": "dilr-03-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and D are both right."
+ },
+ {
+  "fault": "two-right",
+  "id": "dilr-03-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options B and C are both right."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-03-1",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-03-2",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-03-3",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-03-4",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-04-1",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets A. The key says B."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-04-2",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets C. The key says D."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-04-3",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets D. The key says A."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-04-4",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 4. The key says 5."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-04-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says A, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-04-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says C. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-04-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-04-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 2 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-04-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says A, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-04-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says C. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-04-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-04-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-04-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says A, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-04-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says C. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-04-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-04-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-04-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says A, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-04-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says C. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-04-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-04-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 3 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-04-1",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-04-2",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-04-3",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-04-4",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "two-right",
+  "id": "dilr-04-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are both right."
+ },
+ {
+  "fault": "two-right",
+  "id": "dilr-04-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options C and D are both right."
+ },
+ {
+  "fault": "two-right",
+  "id": "dilr-04-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and D are both right."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-04-1",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-04-2",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-04-3",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-04-4",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-05-1",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets B. The key says C."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-05-2",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets C. The key says D."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-05-3",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets A. The key says B."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-05-4",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 3. The key says 4."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-05-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says B, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-05-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says C. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-05-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says A, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-05-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 5. The key says 3."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-05-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says B, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-05-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says C. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-05-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says A, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-05-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 5. The key says 3."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-05-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says B, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-05-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says C. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-05-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says A, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-05-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-05-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 3 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-05-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 3 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-05-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says A, but the clues do not settle it."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-05-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 5. The key says 3."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-05-1",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-05-2",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-05-3",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-05-4",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "two-right",
+  "id": "dilr-05-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options B and C are both right."
+ },
+ {
+  "fault": "two-right",
+  "id": "dilr-05-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options C and D are both right."
+ },
+ {
+  "fault": "two-right",
+  "id": "dilr-05-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are both right."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-05-1",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-05-2",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-05-3",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-05-4",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-06-1",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets D. The key says A."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-06-2",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 3. The key says 4."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-06-3",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets A. The key says B."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "dilr-06-4",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets B. The key says C."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 7. The key says 3."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets D. The key says B."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 5. The key says 3."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says A. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets D. The key says B."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 4. The key says 3."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 6. The key says 3."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 3 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 6. The key says 3."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 3 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 3 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says D. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-2",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The solver gets 5. The key says 3."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The key says A. The clues rule it out."
+ },
+ {
+  "fault": "clue-dropped",
+  "id": "dilr-06-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 2 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-06-1",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-06-2",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-06-3",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "clue-clash",
+  "id": "dilr-06-4",
+  "section": "DILR",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "No arrangement fits all the clues."
+ },
+ {
+  "fault": "two-right",
+  "id": "dilr-06-1",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and D are both right."
+ },
+ {
+  "fault": "two-right",
+  "id": "dilr-06-3",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and B are both right."
+ },
+ {
+  "fault": "two-right",
+  "id": "dilr-06-4",
+  "section": "DILR",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options B and C are both right."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-06-1",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-06-2",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-06-3",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "lazy-step",
+  "id": "dilr-06-4",
+  "section": "DILR",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The claim in opening step 1 does not follow from the clues it quotes."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "rc-01-1",
+  "section": "VARC",
+  "ought": "reader",
+  "boxes": [
+   "reader"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Only 0 of 2 readers got the key. They answered C."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "rc-01-2",
+  "section": "VARC",
+  "ought": "reader",
+  "boxes": [
+   "reader"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Only 0 of 2 readers got the key. They answered A."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "rc-01-3",
+  "section": "VARC",
+  "ought": "reader",
+  "boxes": [
+   "reader"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Only 0 of 2 readers got the key. They answered D."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "rc-01-4",
+  "section": "VARC",
+  "ought": "reader",
+  "boxes": [
+   "reader"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Only 0 of 2 readers got the key. They answered B."
+ },
+ {
+  "fault": "fake-quote",
+  "id": "rc-01-1",
+  "section": "VARC",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The explanation quotes words that are not in the passage."
+ },
+ {
+  "fault": "fake-quote",
+  "id": "rc-01-2",
+  "section": "VARC",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The explanation quotes words that are not in the passage."
+ },
+ {
+  "fault": "fake-quote",
+  "id": "rc-01-3",
+  "section": "VARC",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The explanation quotes words that are not in the passage."
+ },
+ {
+  "fault": "fake-quote",
+  "id": "rc-01-4",
+  "section": "VARC",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The explanation quotes words that are not in the passage."
+ },
+ {
+  "fault": "stray-line",
+  "id": "rc-01-1",
+  "section": "VARC",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option C quotes a line that is not in the passage."
+ },
+ {
+  "fault": "stray-line",
+  "id": "rc-01-2",
+  "section": "VARC",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A quotes a line that is not in the passage."
+ },
+ {
+  "fault": "stray-line",
+  "id": "rc-01-3",
+  "section": "VARC",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option D quotes a line that is not in the passage."
+ },
+ {
+  "fault": "stray-line",
+  "id": "rc-01-4",
+  "section": "VARC",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option B quotes a line that is not in the passage."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "rc-02-1",
+  "section": "VARC",
+  "ought": "reader",
+  "boxes": [
+   "reader"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Only 0 of 2 readers got the key. They answered B."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "rc-02-2",
+  "section": "VARC",
+  "ought": "reader",
+  "boxes": [
+   "reader"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Only 0 of 2 readers got the key. They answered D."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "rc-02-3",
+  "section": "VARC",
+  "ought": "reader",
+  "boxes": [
+   "reader"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Only 0 of 2 readers got the key. They answered A."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "rc-02-4",
+  "section": "VARC",
+  "ought": "reader",
+  "boxes": [
+   "reader"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Only 0 of 2 readers got the key. They answered C."
+ },
+ {
+  "fault": "fake-quote",
+  "id": "rc-02-1",
+  "section": "VARC",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The explanation quotes words that are not in the passage."
+ },
+ {
+  "fault": "fake-quote",
+  "id": "rc-02-2",
+  "section": "VARC",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The explanation quotes words that are not in the passage."
+ },
+ {
+  "fault": "fake-quote",
+  "id": "rc-02-3",
+  "section": "VARC",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The explanation quotes words that are not in the passage."
+ },
+ {
+  "fault": "fake-quote",
+  "id": "rc-02-4",
+  "section": "VARC",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The explanation quotes words that are not in the passage."
+ },
+ {
+  "fault": "stray-line",
+  "id": "rc-02-1",
+  "section": "VARC",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option B quotes a line that is not in the passage."
+ },
+ {
+  "fault": "stray-line",
+  "id": "rc-02-2",
+  "section": "VARC",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option D quotes a line that is not in the passage."
+ },
+ {
+  "fault": "stray-line",
+  "id": "rc-02-3",
+  "section": "VARC",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A quotes a line that is not in the passage."
+ },
+ {
+  "fault": "stray-line",
+  "id": "rc-02-4",
+  "section": "VARC",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option C quotes a line that is not in the passage."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "rc-03-1",
+  "section": "VARC",
+  "ought": "reader",
+  "boxes": [
+   "reader"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Only 0 of 2 readers got the key. They answered D."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "rc-03-2",
+  "section": "VARC",
+  "ought": "reader",
+  "boxes": [
+   "reader"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Only 0 of 2 readers got the key. They answered B."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "rc-03-3",
+  "section": "VARC",
+  "ought": "reader",
+  "boxes": [
+   "reader"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Only 0 of 2 readers got the key. They answered C."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "rc-03-4",
+  "section": "VARC",
+  "ought": "reader",
+  "boxes": [
+   "reader"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Only 0 of 2 readers got the key. They answered A."
+ },
+ {
+  "fault": "fake-quote",
+  "id": "rc-03-1",
+  "section": "VARC",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The explanation quotes words that are not in the passage."
+ },
+ {
+  "fault": "fake-quote",
+  "id": "rc-03-2",
+  "section": "VARC",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The explanation quotes words that are not in the passage."
+ },
+ {
+  "fault": "fake-quote",
+  "id": "rc-03-3",
+  "section": "VARC",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The explanation quotes words that are not in the passage."
+ },
+ {
+  "fault": "fake-quote",
+  "id": "rc-03-4",
+  "section": "VARC",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The explanation quotes words that are not in the passage."
+ },
+ {
+  "fault": "stray-line",
+  "id": "rc-03-1",
+  "section": "VARC",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option D quotes a line that is not in the passage."
+ },
+ {
+  "fault": "stray-line",
+  "id": "rc-03-2",
+  "section": "VARC",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option B quotes a line that is not in the passage."
+ },
+ {
+  "fault": "stray-line",
+  "id": "rc-03-3",
+  "section": "VARC",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option C quotes a line that is not in the passage."
+ },
+ {
+  "fault": "stray-line",
+  "id": "rc-03-4",
+  "section": "VARC",
+  "ought": "key",
+  "boxes": [
+   "key"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A quotes a line that is not in the passage."
+ }
+]
