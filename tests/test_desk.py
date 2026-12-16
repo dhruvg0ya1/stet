@@ -16,7 +16,7 @@ class Script:
     def ask(self, prompt, schema, system=""):
         self.asked += 1
         rows = [x.strip() for x in prompt.splitlines() if x.startswith("   ")]
-        order = sorted(rows, key=lambda r: (self.likes not in r, r[3:]))
+        order = sorted(sorted(rows, key=lambda r: r[3:], reverse=True), key=lambda r: self.likes not in r)
         return Reply({"answers": [{"number": 1, "first": order[0][0], "second": order[1][0], "third": order[2][0]}]}, "script")
 
 
