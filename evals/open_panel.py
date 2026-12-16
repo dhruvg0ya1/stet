@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-from common import exam_items, read, sheet
+from common import ROOT, exam_items, read, sheet
 
 from stet import exact
 
@@ -39,6 +39,8 @@ def ollama(model: str, prompt: str, seed: int, think: bool, limit: int, host: st
 def verdict(text: str, item: dict[str, Any]) -> tuple[str, bool]:
     found = re.findall(r"ANSWER:\s*\**\s*([^\n*]+)", text)
     got = found[-1].strip().strip(".*$ ") if found else ""
+    if item.get("ask"):  # a question about a question: evals/second_family.py reads the line itself
+        return got[:200], got.lower().startswith(item["key"].lower())
     if item["options"]:
         m = re.match(r"\(?([A-E])\b", got)
         return (m[1] if m else got[:12]), bool(m and m[1] == item["key"])
@@ -59,7 +61,7 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     k, n = map(int, a.shard.split("/"))
-    items = read(Path(a.items)) if a.items else exam_items()
+    items = read(ROOT / a.items) if a.items else exam_items()
     mine = [x for i, x in enumerate(items) if i % n == k - 1]
     rows, start = [], time.time()
     for item in mine:
@@ -68,7 +70,7 @@ def main() -> None:
                 break
             began = time.time()
             try:
-                d = ollama(a.model, sheet(item) + ASK["mcq" if item["options"] else "tita"], 100 + t, a.think, a.limit, a.host)
+                d = ollama(a.model, item.get("ask") or sheet(item) + ASK["mcq" if item["options"] else "tita"], 100 + t, a.think, a.limit, a.host)
                 got, ok = verdict(d["message"]["content"], item)
                 rows.append({"id": item["id"], "model": a.model, "try": t, "answer": got, "right": ok, "tokens": d.get("eval_count", 0), "s": round(time.time() - began, 1), "stopped": d.get("done_reason")})
             except Exception as e:  # noqa: BLE001 - one lost answer should not lose the shard
