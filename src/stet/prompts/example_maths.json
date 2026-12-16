@@ -1,0 +1,26 @@
+{
+  "stem": "In an election with two candidates, [[a]]% of the registered voters did not vote and [[v]] of the votes cast were declared invalid. The winner got votes equal to [[w]]% of the registered voters and won by [[m]] votes. How many voters were registered?",
+  "params": [{"name": "a", "value": "20"}, {"name": "v", "value": "100"}, {"name": "w", "value": "45"}, {"name": "m", "value": "350"}],
+  "let": [{"name": "rest", "expr": "100 - a - w"}, {"name": "lead", "expr": "w - rest"}],
+  "answer": "(m - v) * 100 / lead",
+  "unit": "voters",
+  "right_text": "[[answer]]",
+  "wrong": [
+    {"text": "[[m * 100 / lead]]", "expr": "m * 100 / lead", "slip": "forget that the invalid votes come out of the loser's share"},
+    {"text": "[[(m + v) * 100 / lead]]", "expr": "(m + v) * 100 / lead", "slip": "take the invalid votes away from the winner"},
+    {"text": "[[(100 - a) * (m - v) / lead]]", "expr": "(100 - a) * (m - v) / lead", "slip": "answer with the votes cast, not the voters registered"}
+  ],
+  "proof": "def answer(a, v, w, m):\n    fits = []\n    for n in range(1, 20001):\n        absent, winner = n * a / 100, n * w / 100\n        if not whole(absent) or not whole(winner):\n            continue\n        loser = n - absent - v - winner\n        if loser >= 0 and winner - loser == m:\n            fits.append(n)\n    return fits",
+  "proof_note": "Tries every electorate up to 20,000 and keeps those where the votes add up and the lead is right.",
+  "idea": "Write both candidates' votes as shares of the registered voters. The invalid votes then show up in only one place, the loser's count.",
+  "steps": [
+    {"say": "Let $N$ people be registered. Those who voted are [[100 - a]]% of $N$, and [[v]] of their votes do not count.", "tex": "\\text{valid votes} = \\frac{[[100 - a]]}{100}N - [[v]]", "where": []},
+    {"say": "The winner has [[w]]% of $N$, so the loser has what is left.", "tex": "\\frac{[[100 - a]]}{100}N - [[v]] - \\frac{[[w]]}{100}N = \\frac{[[rest]]}{100}N - [[v]]", "where": [{"letter": "N", "expr": "answer"}]},
+    {"say": "The gap between them is [[m]] votes. Taking away a smaller number makes the lead bigger, so the invalid votes are added back.", "tex": "\\frac{[[w]]}{100}N - \\frac{[[rest]]}{100}N + [[v]] = [[m]]", "where": [{"letter": "N", "expr": "answer"}]},
+    {"say": "That leaves [[lead]]% of the electorate equal to [[m - v]], so [[answer]] voters were registered.", "tex": "\\frac{[[lead]]}{100}N = [[m - v]] \\implies N = [[answer]]", "where": [{"letter": "N", "expr": "answer"}]}
+  ],
+  "shortcut": "The lead before the invalid votes is [[lead]]% of $N$. Invalid votes push it up by [[v]]. So [[lead]]% of $N$ is [[m - v]].",
+  "remember": "When shares are taken of different totals, move everything to one base before you subtract.",
+  "cards": ["pct-one-base"],
+  "seconds": 110
+}

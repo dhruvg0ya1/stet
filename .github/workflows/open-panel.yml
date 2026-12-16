@@ -1,0 +1,87 @@
+name: open panel
+# Open-weights models sit the paper on free runners. Nothing here needs a key.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "JSON list of {model, shards, times, think, limit}"
+        default: '[{"model":"qwen3.5:9b","shards":12,"times":1,"think":true,"limit":6000},{"model":"gemma4:e4b","shards":4,"times":1,"think":false,"limit":2500},{"model":"qwen3.5:2b","shards":2,"times":3,"think":false,"limit":1800}]'
+      items:
+        description: "items file (empty: the bank)"
+        default: ""
+      tag:
+        description: "name of the results file"
+        default: "bank"
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      cells: ${{ steps.p.outputs.cells }}
+    steps:
+      - id: p
+        env:
+          MODELS: ${{ inputs.models }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          cells = [{**m, "shard": f"{k}/{m['shards']}", "slug": m["model"].replace(":", "-").replace(".", "_") + f"-{k}", "flag": "--think" if m["think"] else ""} for m in json.loads(os.environ["MODELS"]) for k in range(1, m["shards"] + 1)]
+          print("cells=" + json.dumps(cells))
+          PY
+  sit:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        cell: ${{ fromJson(needs.plan.outputs.cells) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -e . sympy
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      - env:
+          MODEL: ${{ matrix.cell.model }}
+        run: |
+          (ollama serve > ollama.log 2>&1 &) ; timeout 60 bash -c 'until curl -sf localhost:11434/api/version; do read -t 1 < /dev/zero || true; done'
+          ollama pull "$MODEL"
+      - env:
+          MODEL: ${{ matrix.cell.model }}
+          SHARD: ${{ matrix.cell.shard }}
+          TIMES: ${{ matrix.cell.times }}
+          LIMIT: ${{ matrix.cell.limit }}
+          FLAG: ${{ matrix.cell.flag }}
+          ITEMS: ${{ inputs.items }}
+          SLUG: ${{ matrix.cell.slug }}
+        run: python evals/open_panel.py --model "$MODEL" --shard "$SHARD" --times "$TIMES" --limit "$LIMIT" $FLAG --items "$ITEMS" --out "panel-$SLUG.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: panel-${{ matrix.cell.slug }}
+          path: panel-*.json
+  gather:
+    needs: sit
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: parts, pattern: panel-*, merge-multiple: true }
+      - env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, pathlib
+          rows = [r for f in sorted(glob.glob("parts/*.json")) for r in json.load(open(f))]
+          out = pathlib.Path(f"evals/results/open-panel-{os.environ['TAG']}.json"); out.parent.mkdir(parents=True, exist_ok=True)
+          old = json.loads(out.read_text()) if out.exists() else []
+          new = {(r["id"], r["model"], r["try"]): r for r in [*old, *rows]}
+          out.write_text(json.dumps(sorted(new.values(), key=lambda r: (r["model"], r["id"], r["try"])), ensure_ascii=False, indent=1) + "\n")
+          print(len(rows), "answers")
+          PY
+          git config user.name "Dhruv Goyal"; git config user.email "dhruvg096@gmail.com"
+          git add evals/results && git commit -qm "Open panel: results for ${{ inputs.tag }} [skip ci]" && git pull -q --rebase && git push -q

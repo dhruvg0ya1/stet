@@ -1,0 +1,1143 @@
+[
+ {
+  "id": "va-01-1",
+  "section": "VARC",
+  "topic": "para-jumbles",
+  "kind": "jumble",
+  "format": "tita",
+  "lod": 2,
+  "stem": "The four sentences below, when properly ordered, make a coherent paragraph. Type the four numbers in the right order.",
+  "sentences": [
+   "More strident authors list the names and addresses of eyewitnesses.",
+   "But that there was wariness of spurious news is evidenced, if anything, by the lengths to which their writers went to assert their credibility.",
+   "It is difficult to know how much credence a contemporary reader placed in these reports.",
+   "To prove his account of a miraculous rain shower of wheat, the author William Averell lists, among others, a clothier \"Master William Geffreyes dwelling in Ipswich\" and \"John Bull, servant to Justice Germaye\"."
+  ],
+  "answer": "3214",
+  "source": {
+   "title": "Wonderful Weather: Floods and Foreboding in 17th-Century Britain",
+   "author": "Erik Crnkovich",
+   "publication": "The Public Domain Review",
+   "url": "https://publicdomainreview.org/essay/wonderful-weather/",
+   "licence": "CC BY-SA 4.0"
+  },
+  "solution": {
+   "idea": "Find the sentence that needs nothing before it. Then follow the words that point backwards.",
+   "steps": [
+    {
+     "say": "1 to 2: “But” turns from what readers believed to what the writers did, and “their writers” means the writers of “these reports” in sentence 1. Sentence 2 cannot open the paragraph because it begins with “But”."
+    },
+    {
+     "say": "2 to 3: Sentence 2 says writers went to great lengths to prove they could be trusted. Sentence 3 gives the strongest of those lengths, and “more strident” only makes sense once those efforts have been mentioned."
+    },
+    {
+     "say": "3 to 4: This is a general claim followed by its example. Averell's list of named people with their homes and masters is exactly the “names and addresses of eyewitnesses” from sentence 3."
+    }
+   ],
+   "remember": "A pronoun, “this” or “such” never comes before the thing it points at."
+  },
+  "evidence": {
+   "readers": [
+    {
+     "model": "claude-haiku-5-5",
+     "answer": "3214",
+     "agrees": true,
+     "level": 1,
+     "seconds": 60,
+     "rival": "3241",
+     "rival_why": "A reader could place sentence 4 before sentence 1, treating Averell's list as the example that prompts the generalization \"More strident authors list the names and addresses of eyewitnesses.\" The order 3214 is still better, because \"More strident\" presupposes a prior mention of authors who list names, and \"To prove his account\" then works as a concrete example of that practice."
+    },
+    {
+     "model": "claude-sonnet-5-5",
+     "answer": "3214",
+     "agrees": true,
+     "level": 1,
+     "seconds": 60
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "answer": "3412",
+     "agrees": false,
+     "level": 1,
+     "seconds": 60,
+     "rival": "3142",
+     "rival_why": "Sentence 1 can be read as a general claim that introduces the idea of witness lists before the Averell example in sentence 4. \"More strident\" is a comparative with no explicit antecedent, so a reader could defend placing it first. Sentence 2 still has to close the paragraph, because \"their writers\" refers back to the authors who list witnesses."
+    }
+   ],
+   "level": {
+    "rated": 1,
+    "ratings": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "This is the order the author wrote them in.",
+    "risk": 0.0,
+    "evidence": {
+     "reference": "source order"
+    }
+   },
+   {
+    "box": "reader",
+    "status": "query",
+    "note": "2 of 3 readers agree with the key. The other answer was 3412.",
+    "risk": 0.35,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "3214",
+       "agrees": true,
+       "level": 1,
+       "seconds": 60,
+       "rival": "3241",
+       "rival_why": "A reader could place sentence 4 before sentence 1, treating Averell's list as the example that prompts the generalization \"More strident authors list the names and addresses of eyewitnesses.\" The order 3214 is still better, because \"More strident\" presupposes a prior mention of authors who list names, and \"To prove his account\" then works as a concrete example of that practice."
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "3214",
+       "agrees": true,
+       "level": 1,
+       "seconds": 60
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "3412",
+       "agrees": false,
+       "level": 1,
+       "seconds": 60,
+       "rival": "3142",
+       "rival_why": "Sentence 1 can be read as a general claim that introduces the idea of witness lists before the Averell example in sentence 4. \"More strident\" is a comparative with no explicit antecedent, so a reader could defend placing it first. Sentence 2 still has to close the paragraph, because \"their writers\" refers back to the authors who list witnesses."
+      }
+     ]
+    }
+   },
+   {
+    "box": "single",
+    "status": "query",
+    "note": "A reader would also defend 3142, 3241.",
+    "risk": 0.3,
+    "evidence": {
+     "rivals": [
+      "3142",
+      "3241"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "No phrase here has a second reading we know of.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "blank",
+    "note": "Typed answer, so there are no options.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "3 joins, each with the word that fixes it.",
+    "risk": 0.0
+   },
+   {
+    "box": "repeat",
+    "status": "blank",
+    "note": "There is nothing to compare it with yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 2, but it reads easier: 1.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 1,
+     "ratings": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ],
+  "verdict": "waits",
+  "risk": 0.6,
+  "because": [
+   "reader",
+   "single",
+   "level"
+  ],
+  "attempts": 1,
+  "made": {
+   "version": "2026-12-17",
+   "writer": "claude-opus-5-5",
+   "readers": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+   ]
+  }
+ },
+ {
+  "id": "va-01-2",
+  "section": "VARC",
+  "topic": "odd-one-out",
+  "kind": "odd",
+  "format": "tita",
+  "lod": 3,
+  "stem": "Four of the five sentences below can be put together to make a coherent paragraph. Type the number of the sentence that does not belong.",
+  "sentences": [
+   "But there was also a millenarian culture of moral crisis, tensions between Catholics and Protestants, Roundheads and Cavaliers, Puritans and everyone, that left the public searching for omens.",
+   "The pamphlets were immensely popular, questions about their veracity notwithstanding.",
+   "Overall, the sixteenth and seventeenth centuries witnessed an \"early modern vogue for the preternatural\", to quote historian of science Lorraine Daston, a passion for anything whiffing of oddities, the occult, witchcraft, or exotic news from beyond the horizon.",
+   "This fascination was partly academic: unusual natural phenomena of all sorts stood out in the prevailing scientific paradigm of Francis Bacon as providing a better window into the natural world than simply observing its smooth, quotidian ticking over.",
+   "While prodigious events were acknowledged as natural, they were still thought of as induced by human immorality."
+  ],
+  "answer": "5",
+  "source": {
+   "title": "Wonderful Weather: Floods and Foreboding in 17th-Century Britain",
+   "author": "Erik Crnkovich",
+   "publication": "The Public Domain Review",
+   "url": "https://publicdomainreview.org/essay/wonderful-weather/",
+   "licence": "CC BY-SA 4.0"
+  },
+  "solution": {
+   "idea": "Work out the job four of the sentences do together. The fifth has the same subject and a different job.",
+   "steps": [
+    {
+     "say": "The four sentences explain why the pamphlets sold so well. They state that the pamphlets were popular, place this inside a wider taste for the strange, and then give two reasons for that taste: scholarly interest and a fear of moral crisis that made people look for omens. The odd sentence uses the same words (prodigious, natural, immorality), but it is about what people thought caused these events. It says nothing about why readers wanted the pamphlets, so it adds nothing to the paragraph's reasoning."
+    }
+   ],
+   "remember": "Shared words do not make a paragraph. A shared point does."
+  },
+  "evidence": {
+   "readers": [
+    {
+     "model": "claude-haiku-5-5",
+     "answer": "2",
+     "agrees": false,
+     "level": 2,
+     "seconds": 75,
+     "rival": "5",
+     "rival_why": "Sentence 5 opens with \"prodigious events\" and no earlier sentence introduces them, so it also lacks a clear antecedent. A reader could argue it is the outlier. Sentence 2 is still the better choice: \"the pamphlets\" can be read as the pamphlets about prodigies, which fit after sentence 5, but nothing in the other four sentences introduces pamphlets at all."
+    },
+    {
+     "model": "claude-sonnet-5-5",
+     "answer": "2",
+     "agrees": false,
+     "level": 2,
+     "seconds": 90,
+     "rival": "5",
+     "rival_why": "Sentence 5 could be cut, since 3, 4 and 1 already form a flow and 2 could end the paragraph. But 5 links the scientific view in 4 to the moral crisis in 1, and 2 refers to \"the pamphlets\" with no earlier mention."
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "answer": "2",
+     "agrees": false,
+     "level": 1,
+     "seconds": 60,
+     "rival": "5",
+     "rival_why": "Sentence 5 also has an unanchored reference (\"prodigious events\") and could be read as off-topic. A careful reader might place it elsewhere, but it can follow sentence 4 and lead into sentence 1, so sentence 2 is the stronger choice for the intruder."
+    }
+   ],
+   "level": {
+    "rated": 2,
+    "ratings": [
+     2,
+     2,
+     1
+    ]
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "The other four follow one another in the author's text.",
+    "risk": 0.0,
+    "evidence": {
+     "reference": "source paragraph"
+    }
+   },
+   {
+    "box": "reader",
+    "status": "fail",
+    "note": "Only 0 of 3 readers got the key. They answered 2.",
+    "risk": 1.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "2",
+       "agrees": false,
+       "level": 2,
+       "seconds": 75,
+       "rival": "5",
+       "rival_why": "Sentence 5 opens with \"prodigious events\" and no earlier sentence introduces them, so it also lacks a clear antecedent. A reader could argue it is the outlier. Sentence 2 is still the better choice: \"the pamphlets\" can be read as the pamphlets about prodigies, which fit after sentence 5, but nothing in the other four sentences introduces pamphlets at all."
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "2",
+       "agrees": false,
+       "level": 2,
+       "seconds": 90,
+       "rival": "5",
+       "rival_why": "Sentence 5 could be cut, since 3, 4 and 1 already form a flow and 2 could end the paragraph. But 5 links the scientific view in 4 to the moral crisis in 1, and 2 refers to \"the pamphlets\" with no earlier mention."
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "2",
+       "agrees": false,
+       "level": 1,
+       "seconds": 60,
+       "rival": "5",
+       "rival_why": "Sentence 5 also has an unanchored reference (\"prodigious events\") and could be read as off-topic. A careful reader might place it elsewhere, but it can follow sentence 4 and lead into sentence 1, so sentence 2 is the stronger choice for the intruder."
+      }
+     ]
+    }
+   },
+   {
+    "box": "single",
+    "status": "query",
+    "note": "A reader would also defend 5.",
+    "risk": 0.15,
+    "evidence": {
+     "rivals": [
+      "5"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "No phrase here has a second reading we know of.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "blank",
+    "note": "Typed answer, so there are no options.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "The reason names what the four do together.",
+    "risk": 0.0
+   },
+   {
+    "box": "repeat",
+    "status": "blank",
+    "note": "There is nothing to compare it with yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 3, but it reads easier: 2.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 2,
+     "ratings": [
+      2,
+      2,
+      1
+     ]
+    }
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "reader"
+  ],
+  "attempts": 1,
+  "made": {
+   "version": "2026-12-17",
+   "writer": "claude-opus-5-5",
+   "readers": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+   ]
+  }
+ },
+ {
+  "id": "va-01-3",
+  "section": "VARC",
+  "topic": "para-summary",
+  "kind": "summary",
+  "format": "mcq",
+  "lod": 3,
+  "stem": "Choose the sentence that best captures the essence of the passage.",
+  "paragraph": "The church and state, as those primarily responsible for upholding a moral society, faced roundabout critique in claims that God was signalling displeasure. But the politics of weather could be particularly pointed when they correlated with specific events, as when a violent thunderstorm shook London immediately after the coronation of Charles II. In a case of seventeenth-century spin, Charles' supporters tried to frame the storm as celebratory. Prodigious storms seem to have been more likely to confirm existing biases than lead to groundswells in public sentiment or piety.",
+  "options": [
+   {
+    "text": "Reading bad weather as God's displeasure indirectly criticised church and state, and when a storm followed Charles II's coronation, his supporters tried to present it as a celebration.",
+    "why": "Lost. Every detail is accurate, but it leaves out the passage's conclusion that storms confirmed existing biases rather than changing minds, and that conclusion is the main point."
+   },
+   {
+    "text": "Reading bad weather as God's displeasure indirectly criticised church and state, and a storm after Charles II's coronation shows such signs could turn public feeling sharply against a ruler.",
+    "why": "Twisted. The passage says storms rarely caused “groundswells in public sentiment” and mostly confirmed what people already thought. This option says the opposite."
+   },
+   {
+    "text": "Reading bad weather as God's displeasure indirectly criticised church and state, but a storm after Charles II's coronation shows such signs could be spun and mostly confirmed existing views.",
+    "why": "Keeps the claim, the reason for it and the turn, and adds nothing."
+   },
+   {
+    "text": "Reading bad weather as God's displeasure indirectly criticised church and state, which therefore censored storm reports, though such signs mostly confirmed what people already believed.",
+    "why": "Added. The passage never says church or state censored or suppressed any reports. It says only that Charles' supporters tried to present the storm in a better light."
+   }
+  ],
+  "key": "C",
+  "source": {
+   "title": "Wonderful Weather: Floods and Foreboding in 17th-Century Britain",
+   "author": "Erik Crnkovich",
+   "publication": "The Public Domain Review",
+   "url": "https://publicdomainreview.org/essay/wonderful-weather/",
+   "licence": "CC BY-SA 4.0"
+  },
+  "solution": {
+   "idea": "Put the paragraph into one sentence of your own before you look at the options.",
+   "steps": [],
+   "remember": "A summary that adds a reason the author never gave is wrong, even if the reason is true."
+  },
+  "evidence": {
+   "readers": [
+    {
+     "model": "claude-haiku-5-5",
+     "answer": "C",
+     "agrees": true,
+     "level": 2,
+     "seconds": 90,
+     "rival": "A",
+     "rival_why": "A is a defensible reading because it accurately reports the two concrete points: weather as indirect criticism of church and state, and Charles's supporters spinning the storm as celebratory. It omits the passage's closing conclusion that such storms mostly confirmed existing biases rather than shifting opinion, which C includes."
+    },
+    {
+     "model": "claude-sonnet-5-5",
+     "answer": "C",
+     "agrees": true,
+     "level": 1,
+     "seconds": 60,
+     "rival": "A",
+     "rival_why": "A is accurate on the details, since it covers the indirect critique and the supporters' spin. It leaves out the passage's conclusion that storms mostly confirmed existing biases and rarely shifted public opinion. C includes that conclusion, so C is the better choice."
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "answer": "C",
+     "agrees": true,
+     "level": 2,
+     "seconds": 100,
+     "rival": "A",
+     "rival_why": "A is defensible if the reader treats the Charles II storm as the passage's main point. It accurately reports the church-and-state critique and the spin, but it leaves out the passage's closing claim that such storms mostly confirmed existing views rather than changing public feeling. C keeps both the spin and the confirmation finding, so it captures the essence better."
+    }
+   ],
+   "level": {
+    "rated": 2,
+    "ratings": [
+     2,
+     1,
+     2
+    ]
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "Checked against the author's paragraph, printed in full above the options.",
+    "risk": 0.0,
+    "evidence": {
+     "reference": "paragraph"
+    }
+   },
+   {
+    "box": "reader",
+    "status": "pass",
+    "note": "Three readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "C",
+       "agrees": true,
+       "level": 2,
+       "seconds": 90,
+       "rival": "A",
+       "rival_why": "A is a defensible reading because it accurately reports the two concrete points: weather as indirect criticism of church and state, and Charles's supporters spinning the storm as celebratory. It omits the passage's closing conclusion that such storms mostly confirmed existing biases rather than shifting opinion, which C includes."
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "C",
+       "agrees": true,
+       "level": 1,
+       "seconds": 60,
+       "rival": "A",
+       "rival_why": "A is accurate on the details, since it covers the indirect critique and the supporters' spin. It leaves out the passage's conclusion that storms mostly confirmed existing biases and rarely shifted public opinion. C includes that conclusion, so C is the better choice."
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "C",
+       "agrees": true,
+       "level": 2,
+       "seconds": 100,
+       "rival": "A",
+       "rival_why": "A is defensible if the reader treats the Charles II storm as the passage's main point. It accurately reports the church-and-state critique and the spin, but it leaves out the passage's closing claim that such storms mostly confirmed existing views rather than changing public feeling. C keeps both the spin and the confirmation finding, so it captures the essence better."
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "query",
+    "note": "A reader would also defend A.",
+    "risk": 0.15,
+    "evidence": {
+     "rivals": [
+      "A"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "query",
+    "note": "“est captures the essence of the passage.”: The stem ends without asking anything.",
+    "risk": 0.3,
+    "evidence": {
+     "notes": [
+      {
+       "code": "no-question",
+       "phrase": "est captures the essence of the passage.",
+       "why": "The stem ends without asking anything."
+      }
+     ]
+    }
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each wrong option says what it lost, added or twisted.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "Each wrong option says what it lost, added or twisted.",
+    "risk": 0.0
+   },
+   {
+    "box": "repeat",
+    "status": "blank",
+    "note": "There is nothing to compare it with yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 3, but it reads easier: 2.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 2,
+     "ratings": [
+      2,
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "verdict": "waits",
+  "risk": 0.476,
+  "because": [
+   "single",
+   "wording",
+   "level"
+  ],
+  "attempts": 1,
+  "made": {
+   "version": "2026-12-17",
+   "writer": "claude-opus-5-5",
+   "readers": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+   ]
+  }
+ },
+ {
+  "id": "va-02-1",
+  "section": "VARC",
+  "topic": "para-jumbles",
+  "kind": "jumble",
+  "format": "tita",
+  "lod": 2,
+  "stem": "The four sentences below, when properly ordered, make a coherent paragraph. Type the four numbers in the right order.",
+  "sentences": [
+   "Christians living under Ottoman rule were only allowed to build or repair churches as long as their architecture did not compete with that of the mosques.",
+   "It was precisely such a new construction that the belfries of the \"Dialogue\" were meeting to discuss.",
+   "After the withdrawal of Ottoman forces from Athens in 1833, all of the city's minarets were gradually demolished, along with many of its mosques.",
+   "In the 1840s and 50s, a number of projects for the erection of new churches or the refurbishment of existing ones began to explore new architectural possibilities, styles, and typologies, some of which involved monumental, at times freestanding bell towers."
+  ],
+  "answer": "1342",
+  "source": {
+   "title": "Bickering Buildings: A Dialogue Between the Churches of Athens in 1854",
+   "author": "Nikos Magouliotis",
+   "publication": "The Public Domain Review",
+   "url": "https://publicdomainreview.org/essay/bickering-buildings/",
+   "licence": "CC BY-SA 4.0"
+  },
+  "solution": {
+   "idea": "Find the sentence that needs nothing before it. Then follow the words that point backwards.",
+   "steps": [
+    {
+     "say": "Time order: the first sentence describes life 'under Ottoman rule', and the second begins 'After the withdrawal of Ottoman forces', so the rule must come before its end. The ban on churches competing with mosques also explains why tearing down the minarets matters."
+    },
+    {
+     "say": "Time order: the 1833 withdrawal comes before 'the 1840s and 50s'. The new churches with monumental bell towers become possible only after the minarets are gone and the Ottoman limits no longer apply."
+    },
+    {
+     "say": "'Such a new construction' points back to the new church projects with monumental, freestanding bell towers. It needs that sentence directly in front of it, so it has to come last."
+    }
+   ],
+   "remember": "A pronoun, “this” or “such” never comes before the thing it points at."
+  },
+  "evidence": {
+   "readers": [
+    {
+     "model": "claude-haiku-5-5",
+     "answer": "1342",
+     "agrees": true,
+     "level": 1,
+     "seconds": 60
+    },
+    {
+     "model": "claude-sonnet-5-5",
+     "answer": "1342",
+     "agrees": true,
+     "level": 1,
+     "seconds": 45,
+     "rival": "3142",
+     "rival_why": "Opening with the 1833 withdrawal and then explaining the earlier Ottoman restrictions is possible, but sentence 1 reads more naturally as the opening background, with 3 as the change after it."
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "answer": "1342",
+     "agrees": true,
+     "level": 1,
+     "seconds": 60
+    }
+   ],
+   "level": {
+    "rated": 1,
+    "ratings": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "This is the order the author wrote them in.",
+    "risk": 0.0,
+    "evidence": {
+     "reference": "source order"
+    }
+   },
+   {
+    "box": "reader",
+    "status": "pass",
+    "note": "Three readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "1342",
+       "agrees": true,
+       "level": 1,
+       "seconds": 60
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "1342",
+       "agrees": true,
+       "level": 1,
+       "seconds": 45,
+       "rival": "3142",
+       "rival_why": "Opening with the 1833 withdrawal and then explaining the earlier Ottoman restrictions is possible, but sentence 1 reads more naturally as the opening background, with 3 as the change after it."
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "1342",
+       "agrees": true,
+       "level": 1,
+       "seconds": 60
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "query",
+    "note": "A reader would also defend 3142.",
+    "risk": 0.15,
+    "evidence": {
+     "rivals": [
+      "3142"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "No phrase here has a second reading we know of.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "blank",
+    "note": "Typed answer, so there are no options.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "3 joins, each with the word that fixes it.",
+    "risk": 0.0
+   },
+   {
+    "box": "repeat",
+    "status": "blank",
+    "note": "There is nothing to compare it with yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 2, but it reads easier: 1.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 1,
+     "ratings": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ],
+  "verdict": "stands",
+  "risk": 0.252,
+  "because": [
+   "single",
+   "level"
+  ],
+  "attempts": 1,
+  "made": {
+   "version": "2026-12-17",
+   "writer": "claude-opus-5-5",
+   "readers": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+   ]
+  }
+ },
+ {
+  "id": "va-02-2",
+  "section": "VARC",
+  "topic": "odd-one-out",
+  "kind": "odd",
+  "format": "tita",
+  "lod": 3,
+  "stem": "Four of the five sentences below can be put together to make a coherent paragraph. Type the number of the sentence that does not belong.",
+  "sentences": [
+   "In mid-nineteenth-century Athens, the furious construction of the new capital in the recently established Greek state produced a lot of new buildings, but little architectural theory.",
+   "Academically trained architects in Athens may have been too busy designing, or too antagonistic and secretive, to share their theories in writing.",
+   "But architectural criticism abounded in the popular press, often penned by anonymous authors and frequently satirical.",
+   "On February 3, 1854, the Athenian newspaper Athena published an anonymous satirical text titled \"A Dialogue between the Belfries of the Capital\".",
+   "The end of the eighteenth century saw the emergence of \"architecture parlante\" (speaking architecture), through a group of architects who argued that buildings ought to communicate their function and meaning to people, through figurative symbols, letters, or inscriptions."
+  ],
+  "answer": "5",
+  "source": {
+   "title": "Bickering Buildings: A Dialogue Between the Churches of Athens in 1854",
+   "author": "Nikos Magouliotis",
+   "publication": "The Public Domain Review",
+   "url": "https://publicdomainreview.org/essay/bickering-buildings/",
+   "licence": "CC BY-SA 4.0"
+  },
+  "solution": {
+   "idea": "Work out the job four of the sentences do together. The fifth has the same subject and a different job.",
+   "steps": [
+    {
+     "say": "The four sentences explain where writing about architecture came from in mid-nineteenth-century Athens. The architects wrote almost no theory, so the criticism came from anonymous satirists in the popular press, and the 1854 'Dialogue' is one example. The fifth sentence also talks about architects, theory and buildings that 'speak', but it describes an earlier European movement in which architects themselves argued for a theory. That is the opposite of the Athenian situation, and it does nothing to explain how criticism moved from architects to the press."
+    }
+   ],
+   "remember": "Shared words do not make a paragraph. A shared point does."
+  },
+  "evidence": {
+   "readers": [
+    {
+     "model": "claude-haiku-5-5",
+     "answer": "5",
+     "agrees": true,
+     "level": 1,
+     "seconds": 45
+    },
+    {
+     "model": "claude-sonnet-5-5",
+     "answer": "5",
+     "agrees": true,
+     "level": 1,
+     "seconds": 60,
+     "rival": "1",
+     "rival_why": "Sentence 1 could be argued as the odd one out only if the paragraph were about satirical criticism, but it sets up the \"little theory\" contrast that 2 and 3 follow. Sentence 5 is about late-18th-century architecture parlante, which has no link to the Athens thread, so it fits much less well."
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "answer": "5",
+     "agrees": true,
+     "level": 1,
+     "seconds": 30
+    }
+   ],
+   "level": {
+    "rated": 1,
+    "ratings": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "The other four follow one another in the author's text.",
+    "risk": 0.0,
+    "evidence": {
+     "reference": "source paragraph"
+    }
+   },
+   {
+    "box": "reader",
+    "status": "pass",
+    "note": "Three readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "5",
+       "agrees": true,
+       "level": 1,
+       "seconds": 45
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "5",
+       "agrees": true,
+       "level": 1,
+       "seconds": 60,
+       "rival": "1",
+       "rival_why": "Sentence 1 could be argued as the odd one out only if the paragraph were about satirical criticism, but it sets up the \"little theory\" contrast that 2 and 3 follow. Sentence 5 is about late-18th-century architecture parlante, which has no link to the Athens thread, so it fits much less well."
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "5",
+       "agrees": true,
+       "level": 1,
+       "seconds": 30
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "query",
+    "note": "A reader would also defend 1.",
+    "risk": 0.15,
+    "evidence": {
+     "rivals": [
+      "1"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "No phrase here has a second reading we know of.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "blank",
+    "note": "Typed answer, so there are no options.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "The reason names what the four do together.",
+    "risk": 0.0
+   },
+   {
+    "box": "repeat",
+    "status": "blank",
+    "note": "There is nothing to compare it with yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 3, but it reads easier: 1.",
+    "risk": 0.35,
+    "evidence": {
+     "rated": 1,
+     "ratings": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ],
+  "verdict": "waits",
+  "risk": 0.448,
+  "because": [
+   "single",
+   "level"
+  ],
+  "attempts": 1,
+  "made": {
+   "version": "2026-12-17",
+   "writer": "claude-opus-5-5",
+   "readers": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+   ]
+  }
+ },
+ {
+  "id": "va-02-3",
+  "section": "VARC",
+  "topic": "para-summary",
+  "kind": "summary",
+  "format": "mcq",
+  "lod": 2,
+  "stem": "Choose the sentence that best captures the essence of the passage.",
+  "paragraph": "Few foreign travellers or local authorities were interested in Greece's Byzantine churches. These buildings received little attention, despite the ostensible existence of a law ordering the preservation of the Byzantine, Venetian, and Turkish \"relics of the Middle Ages\". Many of these churches were left in disrepair or demolished to make way for new streets and buildings, or even reclaimed as material for the construction of new churches. A survey of Athens in 1833 documented a total of 115 churches, of which only 30 were deemed in a good enough condition to merit repairs; a survey made roughly a decade later indicated that only half of those survived.",
+  "options": [
+   {
+    "text": "Despite a law ordering their preservation, Athens' Byzantine churches were neglected, demolished or reused, and very few of them survived.",
+    "why": "Keeps the claim, the reason for it and the turn, and adds nothing."
+   },
+   {
+    "text": "Athens' Byzantine churches were left in disrepair or pulled down to make way for new streets and buildings.",
+    "why": "It loses the main point. It leaves out the protection law that existed only on paper, and the survey figures showing how few churches survived. It gives only part of the neglect."
+   },
+   {
+    "text": "A survey in 1833 found most Athenian churches beyond repair, so the law protected only the thirty sound ones.",
+    "why": "It twists the facts. The passage never says the law protected any church. Half of those thirty were gone about ten years later, which shows the law failed."
+   },
+   {
+    "text": "Foreign travellers looted Athens' Byzantine churches, so a law was passed and repairs began on thirty of them.",
+    "why": "It adds and twists. The passage says travellers were not interested in the churches. It does not say the law came after any looting or that repairs actually started. Thirty churches were only judged worth repairing."
+   }
+  ],
+  "key": "A",
+  "source": {
+   "title": "Bickering Buildings: A Dialogue Between the Churches of Athens in 1854",
+   "author": "Nikos Magouliotis",
+   "publication": "The Public Domain Review",
+   "url": "https://publicdomainreview.org/essay/bickering-buildings/",
+   "licence": "CC BY-SA 4.0"
+  },
+  "solution": {
+   "idea": "Put the paragraph into one sentence of your own before you look at the options.",
+   "steps": [],
+   "remember": "A summary that adds a reason the author never gave is wrong, even if the reason is true."
+  },
+  "evidence": {
+   "readers": [
+    {
+     "model": "claude-haiku-5-5",
+     "answer": "A",
+     "agrees": true,
+     "level": 1,
+     "seconds": 60,
+     "rival": "B",
+     "rival_why": "B is a true statement from the passage and a careful reader could pick it as the core point, since the passage's main thread is churches being left in disrepair or pulled down. But B omits the law, the reuse of materials, and the survival figures, so it captures only part of the passage's essence. A covers all of these."
+    },
+    {
+     "model": "claude-sonnet-5-5",
+     "answer": "A",
+     "agrees": true,
+     "level": 1,
+     "seconds": 45,
+     "rival": "B",
+     "rival_why": "B is accurate but omits the ostensible preservation law and the sharp decline in surviving churches shown by the surveys, so it is less complete than A."
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "answer": "A",
+     "agrees": true,
+     "level": 1,
+     "seconds": 60,
+     "rival": "B",
+     "rival_why": "B is accurate to the passage, but it covers only one strand, the disrepair and demolition. A is the essence because it also includes the law ordering preservation, the reuse of materials, and the survival of very few churches, which is the passage's overall point."
+    }
+   ],
+   "level": {
+    "rated": 1,
+    "ratings": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "Checked against the author's paragraph, printed in full above the options.",
+    "risk": 0.0,
+    "evidence": {
+     "reference": "paragraph"
+    }
+   },
+   {
+    "box": "reader",
+    "status": "pass",
+    "note": "Three readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "A",
+       "agrees": true,
+       "level": 1,
+       "seconds": 60,
+       "rival": "B",
+       "rival_why": "B is a true statement from the passage and a careful reader could pick it as the core point, since the passage's main thread is churches being left in disrepair or pulled down. But B omits the law, the reuse of materials, and the survival figures, so it captures only part of the passage's essence. A covers all of these."
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "A",
+       "agrees": true,
+       "level": 1,
+       "seconds": 45,
+       "rival": "B",
+       "rival_why": "B is accurate but omits the ostensible preservation law and the sharp decline in surviving churches shown by the surveys, so it is less complete than A."
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "A",
+       "agrees": true,
+       "level": 1,
+       "seconds": 60,
+       "rival": "B",
+       "rival_why": "B is accurate to the passage, but it covers only one strand, the disrepair and demolition. A is the essence because it also includes the law ordering preservation, the reuse of materials, and the survival of very few churches, which is the passage's overall point."
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "query",
+    "note": "A reader would also defend B.",
+    "risk": 0.15,
+    "evidence": {
+     "rivals": [
+      "B"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "query",
+    "note": "“est captures the essence of the passage.”: The stem ends without asking anything.",
+    "risk": 0.3,
+    "evidence": {
+     "notes": [
+      {
+       "code": "no-question",
+       "phrase": "est captures the essence of the passage.",
+       "why": "The stem ends without asking anything."
+      }
+     ]
+    }
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each wrong option says what it lost, added or twisted.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "Each wrong option says what it lost, added or twisted.",
+    "risk": 0.0
+   },
+   {
+    "box": "repeat",
+    "status": "blank",
+    "note": "There is nothing to compare it with yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 2, but it reads easier: 1.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 1,
+     "ratings": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ],
+  "verdict": "waits",
+  "risk": 0.476,
+  "because": [
+   "single",
+   "wording",
+   "level"
+  ],
+  "attempts": 1,
+  "made": {
+   "version": "2026-12-17",
+   "writer": "claude-opus-5-5",
+   "readers": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+   ]
+  }
+ }
+]

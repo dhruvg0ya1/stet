@@ -1,0 +1,42 @@
+[project]
+name = "stet"
+version = "1.0.0"
+description = "Writes CAT-style questions and refuses to pass the ones it cannot prove."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Dhruv Goyal", email = "dhruvg096@gmail.com" }]
+keywords = ["CAT", "question generation", "assessment", "retrieval", "evaluation"]
+# The checks themselves need nothing but the standard library, so they also run in a browser.
+dependencies = []
+
+[project.optional-dependencies]
+maths = ["sympy>=1.13"]
+retrieval = ["numpy>=1.26", "fastembed>=0.5"]
+llm = ["httpx>=0.27"]
+serve = ["fastapi>=0.115", "uvicorn>=0.30"]
+mcp = ["mcp>=1.9"]
+dev = ["pytest>=8", "ruff>=0.6", "jsonschema>=4.22", "sympy>=1.13", "numpy>=1.26", "httpx>=0.27", "fastapi>=0.115", "hypothesis>=6"]
+docs = ["weasyprint>=62", "markdown-it-py>=3", "matplotlib>=3.9"]
+
+[project.scripts]
+stet = "stet.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stet"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501", "SIM108"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

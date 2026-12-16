@@ -1,0 +1,3419 @@
+[
+ {
+  "brief": "rc-01",
+  "attempt": 1,
+  "set": {
+   "id": "rc-01",
+   "section": "VARC",
+   "topic": "reading-comprehension",
+   "lod": 2,
+   "title": "The Myth of Blubber Town, an Arctic Metropolis",
+   "source": {
+    "title": "The Myth of Blubber Town, an Arctic Metropolis",
+    "author": "Matthew H. Birkhold",
+    "publication": "The Public Domain Review",
+    "url": "https://publicdomainreview.org/essay/the-myth-of-blubber-town-an-arctic-metropolis/",
+    "licence": "CC BY-SA 4.0"
+   },
+   "sentences": [
+    "Perched on a desolate island in the Norwegian archipelago of Svalbard — 1,500 kilometers north of the Arctic Circle — sits the settlement of Smeerenburg.",
+    "Founded by Dutch whalers in 1619, Smeerenburg — literally “Blubber Town” — was once the busiest polar site for rendering oil from blubber.",
+    "As new hunting grounds and technologies rendered land-based processing obsolete, the outpost became unnecessary.",
+    "Faraway Smeerenburg was abandoned by 1663.",
+    "Despite its brief existence, myths of a bustling Blubber Town lived on.",
+    "Sailors recounted streets lined with churches, shops, and bakeries.",
+    "Other tales described the clubs and brothels forlorn whalers could visit.",
+    "Respected scientists and historians, including William Scoresby and Fridtjof Nansen, repeated the stories, claiming tens of thousands of people dwelled on the icy island.",
+    "In reality, no more than fifteen ships carrying four hundred men visited the site.",
+    "Nevertheless, the myth persisted and grew over time.",
+    "One explanation, of course, is simply bad history.",
+    "Authors stopped visiting the settlement themselves and depended solely on first- and second-hand reports.",
+    "Eventually, these sources disappeared.",
+    "Writers had to rely on previous written accounts of Smeerenburg and a combination of misreadings and embellishments twisted into an elaborate yarn.",
+    "A long series of even small exaggerations eventually produced imaginary dance halls and brothels.",
+    "Alternatively, it is possible that authors like Scoresby and Nansen strategically deployed the far-fetched stories to attract readers interested in the fantastic.",
+    "This feels unlikely though.",
+    "Whaling itself was exciting business, full of enthralling adventures (as Moby-Dick makes clear) — there would be no need to invent a town to capture the imagination of common readers.",
+    "In any case, evidence indicates the earliest published sources relied on sailors’ tales; the myth was not simply the invention of profit-seeking scribes.",
+    "A more generous interpretation, perhaps, is that historians projected their current situation onto the past.",
+    "After the disbandment of the Noordsche Compagnie in 1642, the number of Dutch whaling ships rapidly increased from some 35 to 70 in 1654 and 148 ships by 1670.",
+    "It is possible that authors like Scoresby failed to appreciate how much the industry had grown after Smeerenburg’s abandonment, concluding the settlement must have been crowded when land-based processing was practiced in the seventeenth century.",
+    "Throughout the years, whaling remained both tedious and dangerous.",
+    "The shift to open-sea whaling meant most men did not step foot on land for months.",
+    "Quarters aboard a typical ship were damp, crowded, and typically under five feet high.",
+    "In such conditions, dreams of warm beds and quaint cottages would naturally fill even the most sober heads.",
+    "Daily servings of barreled beef might conjure illusions of freshly baked bread.",
+    "And the monotony of working with the same crew could inspire longings for gambling dens and dance halls to meet new people.",
+    "The fantasy of a Blubber Town brothel requires no explanation.",
+    "Especially for men tricked or coerced onto ships, as was not uncommonly the case, such an imaginary town enabled hopes of a getaway, particularly in the Arctic, where there was no place to flee.",
+    "Stories about Smeerenburg might have been a foil that allowed later whalers to feel justified bemoaning their comparably harder lot.",
+    "But ultimately, like many myths, Blubber Town was meant to entertain, to provide an escape for readers at sea and at home alike."
+   ],
+   "paras": [
+    0,
+    9,
+    15,
+    19,
+    22
+   ],
+   "questions": [
+    {
+     "id": "rc-01-1",
+     "format": "mcq",
+     "kind": "main",
+     "lod": 2,
+     "stem": "Which of the following best captures the central concern of the passage?",
+     "options": [
+      {
+       "text": "It shows that Smeerenburg declined once new hunting grounds made land-based processing of blubber obsolete.",
+       "stance": "off the point",
+       "lines": [
+        3,
+        4
+       ],
+       "why": "This is true, but it is only the background in the first paragraph. The rest of the passage is about the myth, not about the decline."
+      },
+      {
+       "text": "It argues that writers such as Scoresby and Nansen invented Blubber Town to attract readers fond of the fantastic.",
+       "stance": "contradicted",
+       "lines": [
+        16,
+        17,
+        19
+       ],
+       "why": "The author raises this idea only to reject it: “This feels unlikely though,” and the myth “was not simply the invention of profit-seeking scribes.”"
+      },
+      {
+       "text": "It weighs several accounts of why a small, short-lived outpost came to be remembered as a crowded, lively town.",
+       "stance": "supported",
+       "lines": [
+        5,
+        10,
+        11,
+        16,
+        20,
+        26,
+        32
+       ],
+       "why": "Every paragraph after the first gives one possible reason the myth “persisted and grew”: bad history, invention for profit (which the author rejects), projection, and the sailors' longing for escape. Only this option covers all of them."
+      },
+      {
+       "text": "It describes how damp, crowded ships led whalers to dream of warm beds, fresh bread, and busy dance halls.",
+       "stance": "off the point",
+       "lines": [
+        25,
+        26,
+        27,
+        28
+       ],
+       "why": "This is detail from the last paragraph that supports one explanation among several. It is too narrow to be the central concern."
+      }
+     ],
+     "key": "C",
+     "want": "supported",
+     "solution": {
+      "idea": "Find the question every paragraph after the opening is trying to answer, and pick the option that names that question.",
+      "steps": [
+       {
+        "say": "Paragraph 1 sets up the gap between the myth (tens of thousands) and the facts (at most four hundred men)."
+       },
+       {
+        "say": "Paragraphs 2 to 5 each give a reason the myth survived, and each opens with a signal: “One explanation”, “Alternatively”, “A more generous interpretation”."
+       },
+       {
+        "say": "Only the option about weighing explanations for the myth covers all five paragraphs. The others are single details or a view the author rejects."
+       }
+      ],
+      "remember": "When a passage moves through 'one explanation', 'alternatively' and 'another reading', the main idea is the question being explained, not any one answer to it."
+     },
+     "evidence": {
+      "readers": [
+       {
+        "model": "claude-haiku-5-5",
+        "answer": "C",
+        "agrees": true,
+        "level": 2,
+        "seconds": 120,
+        "rival": "",
+        "rival_why": ""
+       },
+       {
+        "model": "claude-sonnet-5-5",
+        "answer": "C",
+        "agrees": true,
+        "level": 1,
+        "seconds": 60,
+        "rival": "",
+        "rival_why": ""
+       }
+      ],
+      "closed_book": {
+       "right": 5,
+       "of": 5
+      },
+      "level": {
+       "rated": 1,
+       "ratings": [
+        2,
+        1
+       ]
+      }
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "Rests on lines 5, 10, 11, 16, 20, 26 and 32.",
+       "risk": 0.0,
+       "evidence": {
+        "lines": [
+         5,
+         10,
+         11,
+         16,
+         20,
+         26,
+         32
+        ]
+       }
+      },
+      {
+       "box": "reader",
+       "status": "query",
+       "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+       "risk": 0.2,
+       "evidence": {
+        "readers": [
+         {
+          "model": "claude-haiku-5-5",
+          "answer": "C",
+          "agrees": true,
+          "level": 2,
+          "seconds": 120,
+          "rival": "",
+          "rival_why": ""
+         },
+         {
+          "model": "claude-sonnet-5-5",
+          "answer": "C",
+          "agrees": true,
+          "level": 1,
+          "seconds": 60,
+          "rival": "",
+          "rival_why": ""
+         }
+        ],
+        "closed_book": {
+         "right": 5,
+         "of": 5
+        }
+       }
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "No other option is borne out by the passage.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each of A, B, D goes wrong in a way the passage shows.",
+       "risk": 0.0,
+       "evidence": {
+        "flaws": {
+         "A": "off the point",
+         "B": "contradicted",
+         "D": "off the point"
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "3 quotations, each found word for word in the passage.",
+       "risk": 0.0,
+       "evidence": {
+        "quotes": 3
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "query",
+       "note": "Asked for level 2, but it reads easier: 1.",
+       "risk": 0.12,
+       "evidence": {
+        "rated": 1,
+        "ratings": [
+         2,
+         1
+        ]
+       }
+      }
+     ],
+     "verdict": "stands",
+     "risk": 0.296,
+     "because": [
+      "reader",
+      "level"
+     ]
+    },
+    {
+     "id": "rc-01-2",
+     "format": "mcq",
+     "kind": "inference",
+     "lod": 2,
+     "stem": "Which of the following can be inferred from the passage?",
+     "options": [
+      {
+       "text": "Smeerenburg lost its purpose during a period when Dutch whaling as a whole was expanding rather than shrinking.",
+       "stance": "supported",
+       "lines": [
+        3,
+        4,
+        21
+       ],
+       "why": "The outpost was abandoned “by 1663” because land processing became “obsolete”, while Dutch ships grew from “some 35 to 70 in 1654 and 148 ships by 1670”. So the settlement emptied while the industry grew."
+      },
+      {
+       "text": "Nansen visited Smeerenburg in person and still reported that tens of thousands of people lived there.",
+       "stance": "not stated",
+       "lines": [
+        8,
+        12
+       ],
+       "why": "Line 8 says he repeated the stories, but nothing says he went there. If anything, line 12 suggests later authors “stopped visiting the settlement themselves”."
+      },
+      {
+       "text": "The disbandment of the Noordsche Compagnie in 1642 led directly to the abandonment of Smeerenburg.",
+       "stance": "not stated",
+       "lines": [
+        3,
+        21
+       ],
+       "why": "The passage never links the two. It puts the abandonment down to “new hunting grounds and technologies”, and the disbandment is tied only to more ships."
+      },
+      {
+       "text": "Most of the four hundred men who visited Smeerenburg had been tricked or forced onto their ships.",
+       "stance": "too strong",
+       "lines": [
+        9,
+        30
+       ],
+       "why": "The passage says only that such coercion happened “not uncommonly”, and it says this about whalers in general, not about the men who visited Smeerenburg."
+      }
+     ],
+     "key": "A",
+     "want": "supported",
+     "solution": {
+      "idea": "Put the dates in paragraph 1 next to the ship figures in paragraph 4 and see what they force together.",
+      "steps": [
+       {
+        "say": "Line 4: the outpost was abandoned by 1663, and line 3 says why: land-based processing became obsolete."
+       },
+       {
+        "say": "Line 21: Dutch whaling ships rose from about 35 after 1642 to 70 by 1654 and 148 by 1670."
+       },
+       {
+        "say": "Taken together, the outpost died while the industry was growing. Each of the other options adds a cause, a 'most' or a visit that the text never gives."
+       }
+      ],
+      "remember": "A good inference often comes from joining two facts in different paragraphs, and it never adds a cause the text does not state."
+     },
+     "evidence": {
+      "readers": [
+       {
+        "model": "claude-haiku-5-5",
+        "answer": "A",
+        "agrees": true,
+        "level": 2,
+        "seconds": 120,
+        "rival": "",
+        "rival_why": ""
+       },
+       {
+        "model": "claude-sonnet-5-5",
+        "answer": "A",
+        "agrees": true,
+        "level": 2,
+        "seconds": 100,
+        "rival": "",
+        "rival_why": ""
+       }
+      ],
+      "closed_book": {
+       "right": 5,
+       "of": 5
+      },
+      "level": {
+       "rated": 2,
+       "ratings": [
+        2,
+        2
+       ]
+      }
+     },
+     "cut": {
+      "lines": [
+       3,
+       4,
+       21
+      ],
+      "still_chosen": 0,
+      "of": 3,
+      "still_right": false
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "Rests on lines 3, 4 and 21. Take them out and readers stop choosing A.",
+       "risk": 0.0,
+       "evidence": {
+        "lines": [
+         3,
+         4,
+         21
+        ],
+        "cut": {
+         "lines": [
+          3,
+          4,
+          21
+         ],
+         "still_chosen": 0,
+         "of": 3,
+         "still_right": false
+        }
+       }
+      },
+      {
+       "box": "reader",
+       "status": "query",
+       "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+       "risk": 0.2,
+       "evidence": {
+        "readers": [
+         {
+          "model": "claude-haiku-5-5",
+          "answer": "A",
+          "agrees": true,
+          "level": 2,
+          "seconds": 120,
+          "rival": "",
+          "rival_why": ""
+         },
+         {
+          "model": "claude-sonnet-5-5",
+          "answer": "A",
+          "agrees": true,
+          "level": 2,
+          "seconds": 100,
+          "rival": "",
+          "rival_why": ""
+         }
+        ],
+        "closed_book": {
+         "right": 5,
+         "of": 5
+        }
+       }
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "No other option is borne out by the passage.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each of B, C, D goes wrong in a way the passage shows.",
+       "risk": 0.0,
+       "evidence": {
+        "flaws": {
+         "B": "not stated",
+         "C": "not stated",
+         "D": "too strong"
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "Each reason points to numbered lines.",
+       "risk": 0.0,
+       "evidence": {
+        "quotes": 0
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "pass",
+       "note": "Asked for level 2. Rated 2 by a reader who was not told.",
+       "risk": 0.0,
+       "evidence": {
+        "rated": 2,
+        "ratings": [
+         2,
+         2
+        ]
+       }
+      }
+     ],
+     "verdict": "stands",
+     "risk": 0.2,
+     "because": [
+      "reader"
+     ]
+    },
+    {
+     "id": "rc-01-3",
+     "format": "mcq",
+     "kind": "purpose",
+     "lod": 2,
+     "stem": "The author refers to Moby-Dick in the third paragraph primarily in order to",
+     "options": [
+      {
+       "text": "show that the myth of a bustling Blubber Town spread from sailors' tales into famous works of fiction.",
+       "stance": "not stated",
+       "lines": [
+        5,
+        18
+       ],
+       "why": "The passage never says Moby-Dick mentions Smeerenburg. It is cited only as proof that whaling was exciting."
+      },
+      {
+       "text": "suggest that respected writers like Scoresby and Nansen borrowed their stories from popular novels.",
+       "stance": "not stated",
+       "lines": [
+        8,
+        19
+       ],
+       "why": "Nothing links Scoresby or Nansen to novels. Line 19 says the earliest sources relied on “sailors' tales”."
+      },
+      {
+       "text": "illustrate how tedious and dangerous whaling remained for the men who worked aboard the ships.",
+       "stance": "off the point",
+       "lines": [
+        23,
+        18
+       ],
+       "why": "Tedium and danger belong to the last paragraph. In line 18 Moby-Dick is cited for whaling's excitement, not its hardship."
+      },
+      {
+       "text": "back the claim that real whaling was gripping enough on its own, so authors had no need to make up a town to sell books.",
+       "stance": "supported",
+       "lines": [
+        16,
+        17,
+        18
+       ],
+       "why": "The mention sits inside the author's rejection of the profit idea: whaling was “full of enthralling adventures”, so “there would be no need to invent a town”."
+      }
+     ],
+     "key": "D",
+     "want": "supported",
+     "solution": {
+      "idea": "Read the sentence before and after the mention and ask which claim it is holding up.",
+      "steps": [
+       {
+        "say": "Line 16 puts forward the idea that authors used far-fetched stories to attract readers, and line 17 says “This feels unlikely though”."
+       },
+       {
+        "say": "Line 18 gives the reason: whaling was already thrilling, “as Moby-Dick makes clear”, so nobody needed to invent a town."
+       },
+       {
+        "say": "So the reference supports the author's rejection of the profit motive."
+       }
+      ],
+      "remember": "For a 'why mention' question, name the claim the detail sits beside, not the topic it seems to belong to."
+     },
+     "evidence": {
+      "readers": [
+       {
+        "model": "claude-haiku-5-5",
+        "answer": "D",
+        "agrees": true,
+        "level": 1,
+        "seconds": 60,
+        "rival": "",
+        "rival_why": ""
+       },
+       {
+        "model": "claude-sonnet-5-5",
+        "answer": "D",
+        "agrees": true,
+        "level": 1,
+        "seconds": 60,
+        "rival": "",
+        "rival_why": ""
+       }
+      ],
+      "closed_book": {
+       "right": 0,
+       "of": 5
+      },
+      "level": {
+       "rated": 1,
+       "ratings": [
+        1,
+        1
+       ]
+      }
+     },
+     "cut": {
+      "lines": [
+       16,
+       17,
+       18
+      ],
+      "still_chosen": 0,
+      "of": 3,
+      "still_right": false
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "Rests on lines 16, 17 and 18. Take them out and readers stop choosing D.",
+       "risk": 0.0,
+       "evidence": {
+        "lines": [
+         16,
+         17,
+         18
+        ],
+        "cut": {
+         "lines": [
+          16,
+          17,
+          18
+         ],
+         "still_chosen": 0,
+         "of": 3,
+         "still_right": false
+        }
+       }
+      },
+      {
+       "box": "reader",
+       "status": "pass",
+       "note": "Two readers who saw only the question got the same answer. Without the passage, 0 of 5 got it.",
+       "risk": 0.0,
+       "evidence": {
+        "readers": [
+         {
+          "model": "claude-haiku-5-5",
+          "answer": "D",
+          "agrees": true,
+          "level": 1,
+          "seconds": 60,
+          "rival": "",
+          "rival_why": ""
+         },
+         {
+          "model": "claude-sonnet-5-5",
+          "answer": "D",
+          "agrees": true,
+          "level": 1,
+          "seconds": 60,
+          "rival": "",
+          "rival_why": ""
+         }
+        ],
+        "closed_book": {
+         "right": 0,
+         "of": 5
+        }
+       }
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "No other option is borne out by the passage.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "query",
+       "note": "“he third paragraph primarily in order to”: The stem ends without asking anything.",
+       "risk": 0.3,
+       "evidence": {
+        "notes": [
+         {
+          "code": "no-question",
+          "phrase": "he third paragraph primarily in order to",
+          "why": "The stem ends without asking anything."
+         }
+        ]
+       }
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each of A, B, C goes wrong in a way the passage shows.",
+       "risk": 0.0,
+       "evidence": {
+        "flaws": {
+         "A": "not stated",
+         "B": "not stated",
+         "C": "off the point"
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "2 quotations, each found word for word in the passage.",
+       "risk": 0.0,
+       "evidence": {
+        "quotes": 2
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "query",
+       "note": "Asked for level 2, but it reads easier: 1.",
+       "risk": 0.12,
+       "evidence": {
+        "rated": 1,
+        "ratings": [
+         1,
+         1
+        ]
+       }
+      }
+     ],
+     "verdict": "waits",
+     "risk": 0.384,
+     "because": [
+      "wording",
+      "level"
+     ]
+    },
+    {
+     "id": "rc-01-4",
+     "format": "mcq",
+     "kind": "weaken",
+     "lod": 2,
+     "stem": "Which of the following, if true, would most weaken the explanation that historians such as Scoresby imagined a crowded Smeerenburg because they projected their own times onto the past?",
+     "options": [
+      {
+       "text": "Archaeologists working at the site have found the remains of only a few small buildings.",
+       "stance": "off the point",
+       "lines": [
+        9
+       ],
+       "why": "This confirms that the myth is false, which nobody disputes. It does not touch on why historians believed it."
+      },
+      {
+       "text": "Scoresby's own notes show he knew the Dutch whaling fleet had been far smaller in Smeerenburg's day than in his own.",
+       "stance": "supported",
+       "lines": [
+        20,
+        22
+       ],
+       "why": "The explanation depends on Scoresby having “failed to appreciate how much the industry had grown”. If he knew the fleet had been small, that link breaks."
+      },
+      {
+       "text": "Many sailors on Dutch whaling ships had been tricked or coerced into joining their crews.",
+       "stance": "off the point",
+       "lines": [
+        30
+       ],
+       "why": "This bears on the sailors' longing for escape in the last paragraph. It says nothing about whether historians misread the size of the industry."
+      },
+      {
+       "text": "Records show that the number of Dutch whaling ships kept rising well into the eighteenth century.",
+       "stance": "off the point",
+       "lines": [
+        21
+       ],
+       "why": "More growth only widens the gap between Scoresby's time and Smeerenburg's. It makes the projection idea more plausible, not less."
+      }
+     ],
+     "key": "B",
+     "want": "supported",
+     "solution": {
+      "idea": "State the assumption that links the ship figures to the historians' mistake, then look for the option that breaks it.",
+      "steps": [
+       {
+        "say": "The claim (lines 20 to 22): historians saw a large industry in their own day and wrongly assumed it was just as large in the 1600s."
+       },
+       {
+        "say": "The hidden assumption is that they did not know how small the fleet had been earlier."
+       },
+       {
+        "say": "The only option that attacks this assumption shows that Scoresby did know. The others either support the claim or concern a different explanation."
+       }
+      ],
+      "remember": "To weaken an explanation, attack the assumption it rests on. Showing the myth is false or praising a rival theory does not weaken it."
+     },
+     "evidence": {
+      "readers": [
+       {
+        "model": "claude-haiku-5-5",
+        "answer": "B",
+        "agrees": true,
+        "level": 2,
+        "seconds": 120,
+        "rival": "",
+        "rival_why": ""
+       },
+       {
+        "model": "claude-sonnet-5-5",
+        "answer": "B",
+        "agrees": true,
+        "level": 2,
+        "seconds": 100,
+        "rival": "",
+        "rival_why": ""
+       }
+      ],
+      "closed_book": {
+       "right": 5,
+       "of": 5
+      },
+      "level": {
+       "rated": 2,
+       "ratings": [
+        2,
+        2
+       ]
+      }
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "Rests on lines 20 and 22.",
+       "risk": 0.0,
+       "evidence": {
+        "lines": [
+         20,
+         22
+        ]
+       }
+      },
+      {
+       "box": "reader",
+       "status": "query",
+       "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+       "risk": 0.2,
+       "evidence": {
+        "readers": [
+         {
+          "model": "claude-haiku-5-5",
+          "answer": "B",
+          "agrees": true,
+          "level": 2,
+          "seconds": 120,
+          "rival": "",
+          "rival_why": ""
+         },
+         {
+          "model": "claude-sonnet-5-5",
+          "answer": "B",
+          "agrees": true,
+          "level": 2,
+          "seconds": 100,
+          "rival": "",
+          "rival_why": ""
+         }
+        ],
+        "closed_book": {
+         "right": 5,
+         "of": 5
+        }
+       }
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "No other option is borne out by the passage.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each of A, C, D goes wrong in a way the passage shows.",
+       "risk": 0.0,
+       "evidence": {
+        "flaws": {
+         "A": "off the point",
+         "C": "off the point",
+         "D": "off the point"
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "Each reason points to numbered lines.",
+       "risk": 0.0,
+       "evidence": {
+        "quotes": 0
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "pass",
+       "note": "Asked for level 2. Rated 2 by a reader who was not told.",
+       "risk": 0.0,
+       "evidence": {
+        "rated": 2,
+        "ratings": [
+         2,
+         2
+        ]
+       }
+      }
+     ],
+     "verdict": "stands",
+     "risk": 0.2,
+     "because": [
+      "reader"
+     ]
+    }
+   ],
+   "cards": [
+    "When paragraphs open with 'One explanation', 'Alternatively' and 'A more generous interpretation', the main idea is the puzzle being explained, not any single answer.",
+    "An idea the author raises and then calls 'unlikely' is never the author's view. Options built on it are traps in main-idea questions.",
+    "An inference can join facts from two paragraphs, for example abandonment by 1663 and a fleet of 148 ships by 1670, but it must not add a cause the passage never gives.",
+    "'Not uncommonly' does not mean 'most'. Check how strong the option's words are against the passage's own words.",
+    "A 'why mention' answer names the claim the detail supports. Moby-Dick backs 'no need to invent a town', not the topic of whaling's hardship.",
+    "To weaken an explanation, find the assumption it needs (here, that historians did not know the fleet had grown) and pick the fact that breaks it."
+   ]
+  }
+ },
+ {
+  "brief": "rc-01",
+  "attempt": 2,
+  "set": {
+   "id": "rc-01",
+   "section": "VARC",
+   "topic": "reading-comprehension",
+   "lod": 2,
+   "title": "The Myth of Blubber Town, an Arctic Metropolis",
+   "source": {
+    "title": "The Myth of Blubber Town, an Arctic Metropolis",
+    "author": "Matthew H. Birkhold",
+    "publication": "The Public Domain Review",
+    "url": "https://publicdomainreview.org/essay/the-myth-of-blubber-town-an-arctic-metropolis/",
+    "licence": "CC BY-SA 4.0"
+   },
+   "sentences": [
+    "Perched on a desolate island in the Norwegian archipelago of Svalbard — 1,500 kilometers north of the Arctic Circle — sits the settlement of Smeerenburg.",
+    "Founded by Dutch whalers in 1619, Smeerenburg — literally “Blubber Town” — was once the busiest polar site for rendering oil from blubber.",
+    "As new hunting grounds and technologies rendered land-based processing obsolete, the outpost became unnecessary.",
+    "Faraway Smeerenburg was abandoned by 1663.",
+    "Despite its brief existence, myths of a bustling Blubber Town lived on.",
+    "Sailors recounted streets lined with churches, shops, and bakeries.",
+    "Other tales described the clubs and brothels forlorn whalers could visit.",
+    "Respected scientists and historians, including William Scoresby and Fridtjof Nansen, repeated the stories, claiming tens of thousands of people dwelled on the icy island.",
+    "In reality, no more than fifteen ships carrying four hundred men visited the site.",
+    "Nevertheless, the myth persisted and grew over time.",
+    "One explanation, of course, is simply bad history.",
+    "Authors stopped visiting the settlement themselves and depended solely on first- and second-hand reports.",
+    "Eventually, these sources disappeared.",
+    "Writers had to rely on previous written accounts of Smeerenburg and a combination of misreadings and embellishments twisted into an elaborate yarn.",
+    "A long series of even small exaggerations eventually produced imaginary dance halls and brothels.",
+    "Alternatively, it is possible that authors like Scoresby and Nansen strategically deployed the far-fetched stories to attract readers interested in the fantastic.",
+    "This feels unlikely though.",
+    "Whaling itself was exciting business, full of enthralling adventures (as Moby-Dick makes clear) — there would be no need to invent a town to capture the imagination of common readers.",
+    "In any case, evidence indicates the earliest published sources relied on sailors’ tales; the myth was not simply the invention of profit-seeking scribes.",
+    "A more generous interpretation, perhaps, is that historians projected their current situation onto the past.",
+    "After the disbandment of the Noordsche Compagnie in 1642, the number of Dutch whaling ships rapidly increased from some 35 to 70 in 1654 and 148 ships by 1670.",
+    "It is possible that authors like Scoresby failed to appreciate how much the industry had grown after Smeerenburg’s abandonment, concluding the settlement must have been crowded when land-based processing was practiced in the seventeenth century.",
+    "Throughout the years, whaling remained both tedious and dangerous.",
+    "The shift to open-sea whaling meant most men did not step foot on land for months.",
+    "Quarters aboard a typical ship were damp, crowded, and typically under five feet high.",
+    "In such conditions, dreams of warm beds and quaint cottages would naturally fill even the most sober heads.",
+    "Daily servings of barreled beef might conjure illusions of freshly baked bread.",
+    "And the monotony of working with the same crew could inspire longings for gambling dens and dance halls to meet new people.",
+    "The fantasy of a Blubber Town brothel requires no explanation.",
+    "Especially for men tricked or coerced onto ships, as was not uncommonly the case, such an imaginary town enabled hopes of a getaway, particularly in the Arctic, where there was no place to flee.",
+    "Stories about Smeerenburg might have been a foil that allowed later whalers to feel justified bemoaning their comparably harder lot.",
+    "But ultimately, like many myths, Blubber Town was meant to entertain, to provide an escape for readers at sea and at home alike."
+   ],
+   "paras": [
+    0,
+    9,
+    15,
+    19,
+    22
+   ],
+   "questions": [
+    {
+     "id": "rc-01-1",
+     "format": "mcq",
+     "kind": "main",
+     "lod": 2,
+     "stem": "Which of the following best captures the central concern of the passage?",
+     "options": [
+      {
+       "text": "It traces how a busy Arctic whaling town shrank to a small outpost once newer methods made it unnecessary.",
+       "stance": "contradicted",
+       "lines": [
+        3,
+        4,
+        9
+       ],
+       "why": "The town was never busy. “no more than fifteen ships carrying four hundred men visited the site”. The bustling town is the myth, not the history."
+      },
+      {
+       "text": "It explains how repeated copying of older written accounts, not any wish to sell books, turned a small outpost into a legend.",
+       "stance": "half right",
+       "lines": [
+        14,
+        15,
+        19,
+        20,
+        26
+       ],
+       "why": "Copying and “embellishments” are one explanation, and the author does doubt the profit motive. But the passage goes on to projection and to sailors' longings, so this is one paragraph, not the whole."
+      },
+      {
+       "text": "It asks why a small, short-lived station came to be remembered as a crowded town, and sets out more than one way of accounting for that.",
+       "stance": "supported",
+       "lines": [
+        5,
+        10,
+        11,
+        16,
+        20,
+        26,
+        32
+       ],
+       "why": "After the first paragraph, each paragraph gives a separate reason the myth “persisted and grew”: bad history, invention for readers (which the author doubts), projection, and the longings of men at sea. Only this option covers all of them."
+      },
+      {
+       "text": "It shows that respected scientists of the past repeated sailors' stories about distant places without checking them.",
+       "stance": "too strong",
+       "lines": [
+        8,
+        19,
+        20
+       ],
+       "why": "The passage is about one place, Smeerenburg, and it even offers “a more generous interpretation” of the scientists. It never makes a general charge about distant places."
+      }
+     ],
+     "key": "C",
+     "want": "supported",
+     "solution": {
+      "idea": "Find the one question every paragraph after the first is trying to answer, then choose the option that covers all the answers, not just one.",
+      "steps": [
+       {
+        "say": "Line 10 sets the question: why did the myth persist and grow?"
+       },
+       {
+        "say": "Paragraphs 2, 3, 4 and 5 each give a different answer, and the author rejects one of them."
+       },
+       {
+        "say": "Only the option that speaks of more than one explanation covers the whole passage. The others are a single paragraph, the myth taken as fact, or an overstatement."
+       }
+      ],
+      "remember": "When a passage lists rival explanations, the main idea is the question they answer, not any one of the answers."
+     },
+     "evidence": {
+      "readers": [
+       {
+        "model": "claude-haiku-5-5",
+        "answer": "C",
+        "agrees": true,
+        "level": 1,
+        "seconds": 75,
+        "rival": "",
+        "rival_why": ""
+       },
+       {
+        "model": "claude-sonnet-5-5",
+        "answer": "C",
+        "agrees": true,
+        "level": 2,
+        "seconds": 90,
+        "rival": "B",
+        "rival_why": "B captures one explanation the author weighs, but it is too narrow and leaves out the other accounts."
+       }
+      ],
+      "closed_book": {
+       "right": 5,
+       "of": 5
+      },
+      "level": {
+       "rated": 1,
+       "ratings": [
+        1,
+        2
+       ]
+      }
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "Rests on lines 5, 10, 11, 16, 20, 26 and 32.",
+       "risk": 0.0,
+       "evidence": {
+        "lines": [
+         5,
+         10,
+         11,
+         16,
+         20,
+         26,
+         32
+        ]
+       }
+      },
+      {
+       "box": "reader",
+       "status": "query",
+       "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+       "risk": 0.2,
+       "evidence": {
+        "readers": [
+         {
+          "model": "claude-haiku-5-5",
+          "answer": "C",
+          "agrees": true,
+          "level": 1,
+          "seconds": 75,
+          "rival": "",
+          "rival_why": ""
+         },
+         {
+          "model": "claude-sonnet-5-5",
+          "answer": "C",
+          "agrees": true,
+          "level": 2,
+          "seconds": 90,
+          "rival": "B",
+          "rival_why": "B captures one explanation the author weighs, but it is too narrow and leaves out the other accounts."
+         }
+        ],
+        "closed_book": {
+         "right": 5,
+         "of": 5
+        }
+       }
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "No other option is borne out by the passage.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each of A, B, D goes wrong in a way the passage shows.",
+       "risk": 0.0,
+       "evidence": {
+        "flaws": {
+         "A": "contradicted",
+         "B": "half right",
+         "D": "too strong"
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "Each reason points to numbered lines.",
+       "risk": 0.0,
+       "evidence": {
+        "quotes": 0
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "query",
+       "note": "Asked for level 2, but it reads easier: 1.",
+       "risk": 0.12,
+       "evidence": {
+        "rated": 1,
+        "ratings": [
+         1,
+         2
+        ]
+       }
+      }
+     ],
+     "verdict": "stands",
+     "risk": 0.296,
+     "because": [
+      "reader",
+      "level"
+     ]
+    },
+    {
+     "id": "rc-01-2",
+     "format": "mcq",
+     "kind": "inference",
+     "lod": 2,
+     "stem": "Which of the following can be inferred from the passage?",
+     "options": [
+      {
+       "text": "Whalers made use of the settlement for less than half a century.",
+       "stance": "supported",
+       "lines": [
+        2,
+        4
+       ],
+       "why": "It was “Founded by Dutch whalers in 1619” and “abandoned by 1663”. That is at most 44 years, so less than fifty is certain."
+      },
+      {
+       "text": "The disbandment of the Noordsche Compagnie hastened the end of land-based processing at Smeerenburg.",
+       "stance": "not stated",
+       "lines": [
+        3,
+        21
+       ],
+       "why": "The passage blames “new hunting grounds and technologies” for the end of land processing. The disbandment is linked only to the rise in ship numbers."
+      },
+      {
+       "text": "Smeerenburg had already been abandoned by the time the Dutch fleet reached seventy ships.",
+       "stance": "not stated",
+       "lines": [
+        4,
+        21
+       ],
+       "why": "The fleet reached 70 “in 1654”. “Abandoned by 1663” gives only the latest date, so the station may still have been in use in 1654. The order of events cannot be fixed."
+      },
+      {
+       "text": "Scoresby and Nansen based their population figures on visits they had made to the island.",
+       "stance": "not stated",
+       "lines": [
+        8,
+        12
+       ],
+       "why": "Line 8 says only that they “repeated the stories”. Line 12 points the other way: authors “stopped visiting the settlement themselves”."
+      }
+     ],
+     "key": "A",
+     "want": "supported",
+     "solution": {
+      "idea": "Look for the option that follows from two facts put together, and test every date for what it really fixes.",
+      "steps": [
+       {
+        "say": "Line 2 gives the founding year as 1619. Line 4 says the station was abandoned “by 1663”, which is the latest date."
+       },
+       {
+        "say": "1663 minus 1619 is 44, so the station was used for less than fifty years in any case."
+       },
+       {
+        "say": "“By 1663” cannot place the abandonment before 1654, so the fleet option is not forced. The other two link facts the passage keeps apart."
+       }
+      ],
+      "remember": "\"By\" a date gives an upper limit only. Check whether an option needs an exact date that the passage does not give."
+     },
+     "evidence": {
+      "readers": [
+       {
+        "model": "claude-haiku-5-5",
+        "answer": "A",
+        "agrees": true,
+        "level": 1,
+        "seconds": 80,
+        "rival": "",
+        "rival_why": ""
+       },
+       {
+        "model": "claude-sonnet-5-5",
+        "answer": "A",
+        "agrees": true,
+        "level": 2,
+        "seconds": 100,
+        "rival": "",
+        "rival_why": ""
+       }
+      ],
+      "closed_book": {
+       "right": 3,
+       "of": 5
+      },
+      "level": {
+       "rated": 1,
+       "ratings": [
+        1,
+        2
+       ]
+      }
+     },
+     "cut": {
+      "lines": [
+       2,
+       4
+      ],
+      "still_chosen": 0,
+      "of": 3,
+      "still_right": false
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "Rests on lines 2 and 4. Take them out and readers stop choosing A.",
+       "risk": 0.0,
+       "evidence": {
+        "lines": [
+         2,
+         4
+        ],
+        "cut": {
+         "lines": [
+          2,
+          4
+         ],
+         "still_chosen": 0,
+         "of": 3,
+         "still_right": false
+        }
+       }
+      },
+      {
+       "box": "reader",
+       "status": "pass",
+       "note": "Two readers who saw only the question got the same answer. Without the passage, 3 of 5 got it.",
+       "risk": 0.0,
+       "evidence": {
+        "readers": [
+         {
+          "model": "claude-haiku-5-5",
+          "answer": "A",
+          "agrees": true,
+          "level": 1,
+          "seconds": 80,
+          "rival": "",
+          "rival_why": ""
+         },
+         {
+          "model": "claude-sonnet-5-5",
+          "answer": "A",
+          "agrees": true,
+          "level": 2,
+          "seconds": 100,
+          "rival": "",
+          "rival_why": ""
+         }
+        ],
+        "closed_book": {
+         "right": 3,
+         "of": 5
+        }
+       }
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "No other option is borne out by the passage.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each of B, C, D goes wrong in a way the passage shows.",
+       "risk": 0.0,
+       "evidence": {
+        "flaws": {
+         "B": "not stated",
+         "C": "not stated",
+         "D": "not stated"
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "2 quotations, each found word for word in the passage.",
+       "risk": 0.0,
+       "evidence": {
+        "quotes": 2
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "query",
+       "note": "Asked for level 2, but it reads easier: 1.",
+       "risk": 0.12,
+       "evidence": {
+        "rated": 1,
+        "ratings": [
+         1,
+         2
+        ]
+       }
+      }
+     ],
+     "verdict": "stands",
+     "risk": 0.12,
+     "because": [
+      "level"
+     ]
+    },
+    {
+     "id": "rc-01-3",
+     "format": "mcq",
+     "kind": "purpose",
+     "lod": 2,
+     "stem": "Why does the author give the number of Dutch whaling ships in 1654 and in 1670?",
+     "options": [
+      {
+       "text": "To explain why the station was given up: a larger fleet working at sea no longer needed a base on the island.",
+       "stance": "not stated",
+       "lines": [
+        3,
+        21
+       ],
+       "why": "Line 3 puts the abandonment down to “new hunting grounds and technologies”. The ship numbers are never given as its cause."
+      },
+      {
+       "text": "To show that the end of the Noordsche Compagnie let whaling grow, which in turn let sailors' tales reach more ears.",
+       "stance": "not stated",
+       "lines": [
+        19,
+        21
+       ],
+       "why": "The disbandment comes before the rise in ships, but the passage never connects that rise with how sailors' tales spread."
+      },
+      {
+       "text": "To suggest that the reports of tens of thousands of people were close to the truth in the station's final years.",
+       "stance": "contradicted",
+       "lines": [
+        8,
+        9
+       ],
+       "why": "The author says plainly that “no more than fifteen ships carrying four hundred men visited the site”. The figures do not rescue the myth."
+      },
+      {
+       "text": "To show how a later writer could take the much larger whaling of his own day as a picture of the station's day, and so imagine it crowded.",
+       "stance": "supported",
+       "lines": [
+        20,
+        21,
+        22
+       ],
+       "why": "The figures support the idea that historians “projected their current situation onto the past”, failing “to appreciate how much the industry had grown after Smeerenburg's abandonment”."
+      }
+     ],
+     "key": "D",
+     "want": "supported",
+     "solution": {
+      "idea": "Read the sentence before and the sentence after the numbers, and ask which claim they are there to support.",
+      "steps": [
+       {
+        "say": "Line 20 makes the claim: historians may have projected their present onto the past."
+       },
+       {
+        "say": "Line 21 gives the figures, and line 22 explains them: writers missed how much the industry had grown later."
+       },
+       {
+        "say": "So the numbers support the projection explanation. They are not a cause of the abandonment, and they do not confirm the myth."
+       }
+      ],
+      "remember": "Numbers in an RC passage nearly always back the claim next to them. Name that claim before you look at the options."
+     },
+     "evidence": {
+      "readers": [
+       {
+        "model": "claude-haiku-5-5",
+        "answer": "D",
+        "agrees": true,
+        "level": 1,
+        "seconds": 60,
+        "rival": "",
+        "rival_why": ""
+       },
+       {
+        "model": "claude-sonnet-5-5",
+        "answer": "D",
+        "agrees": true,
+        "level": 1,
+        "seconds": 60,
+        "rival": "",
+        "rival_why": ""
+       }
+      ],
+      "closed_book": {
+       "right": 5,
+       "of": 5
+      },
+      "level": {
+       "rated": 1,
+       "ratings": [
+        1,
+        1
+       ]
+      }
+     },
+     "cut": {
+      "lines": [
+       20,
+       21,
+       22
+      ],
+      "still_chosen": 0,
+      "of": 3,
+      "still_right": false
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "Rests on lines 20, 21 and 22. Take them out and readers stop choosing D.",
+       "risk": 0.0,
+       "evidence": {
+        "lines": [
+         20,
+         21,
+         22
+        ],
+        "cut": {
+         "lines": [
+          20,
+          21,
+          22
+         ],
+         "still_chosen": 0,
+         "of": 3,
+         "still_right": false
+        }
+       }
+      },
+      {
+       "box": "reader",
+       "status": "query",
+       "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+       "risk": 0.2,
+       "evidence": {
+        "readers": [
+         {
+          "model": "claude-haiku-5-5",
+          "answer": "D",
+          "agrees": true,
+          "level": 1,
+          "seconds": 60,
+          "rival": "",
+          "rival_why": ""
+         },
+         {
+          "model": "claude-sonnet-5-5",
+          "answer": "D",
+          "agrees": true,
+          "level": 1,
+          "seconds": 60,
+          "rival": "",
+          "rival_why": ""
+         }
+        ],
+        "closed_book": {
+         "right": 5,
+         "of": 5
+        }
+       }
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "No other option is borne out by the passage.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each of A, B, C goes wrong in a way the passage shows.",
+       "risk": 0.0,
+       "evidence": {
+        "flaws": {
+         "A": "not stated",
+         "B": "not stated",
+         "C": "contradicted"
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "Each reason points to numbered lines.",
+       "risk": 0.0,
+       "evidence": {
+        "quotes": 0
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "query",
+       "note": "Asked for level 2, but it reads easier: 1.",
+       "risk": 0.12,
+       "evidence": {
+        "rated": 1,
+        "ratings": [
+         1,
+         1
+        ]
+       }
+      }
+     ],
+     "verdict": "stands",
+     "risk": 0.296,
+     "because": [
+      "reader",
+      "level"
+     ]
+    },
+    {
+     "id": "rc-01-4",
+     "format": "mcq",
+     "kind": "except",
+     "lod": 2,
+     "stem": "The author treats each of the following as a believable cause of the growth of the Smeerenburg myth EXCEPT",
+     "options": [
+      {
+       "text": "Men confined at sea picturing the comforts and company their ships could not offer.",
+       "stance": "supported",
+       "lines": [
+        24,
+        25,
+        26,
+        28
+       ],
+       "why": "The author finds this natural: in cramped quarters, “dreams of warm beds and quaint cottages would naturally fill even the most sober heads”."
+      },
+      {
+       "text": "Authors choosing to describe a lively town because colourful tales drew more readers.",
+       "stance": "contradicted",
+       "lines": [
+        16,
+        17,
+        18,
+        19
+       ],
+       "why": "The author raises this idea and drops it at once: “This feels unlikely though.” Whaling was exciting enough already, and the myth “was not simply the invention of profit-seeking scribes”."
+      },
+      {
+       "text": "Writers assuming that the whaling of the station's day matched the larger whaling of their own.",
+       "stance": "supported",
+       "lines": [
+        20,
+        22
+       ],
+       "why": "The author offers this as “A more generous interpretation”: writers may have “failed to appreciate how much the industry had grown”."
+      },
+      {
+       "text": "Later writers working only from older texts, each adding a little to what they found.",
+       "stance": "supported",
+       "lines": [
+        11,
+        14,
+        15
+       ],
+       "why": "This is the “bad history” explanation: “A long series of even small exaggerations eventually produced imaginary dance halls and brothels.”"
+      }
+     ],
+     "key": "B",
+     "want": "contradicted",
+     "solution": {
+      "idea": "All four ideas appear in the passage, so the test is whether the author accepts each one, not whether it is mentioned.",
+      "steps": [
+       {
+        "say": "Find the paragraph for each option: copying (2), selling to readers (3), projection (4), longing at sea (5)."
+       },
+       {
+        "say": "Check the author's verdict on each. Paragraph 3 alone ends with “This feels unlikely”."
+       },
+       {
+        "say": "The explanation the author raises only to doubt is the exception."
+       }
+      ],
+      "remember": "Being mentioned is not the same as being endorsed. Watch for the line where the author turns against an idea he has just raised."
+     },
+     "evidence": {
+      "readers": [
+       {
+        "model": "claude-haiku-5-5",
+        "answer": "B",
+        "agrees": true,
+        "level": 1,
+        "seconds": 60,
+        "rival": "",
+        "rival_why": ""
+       },
+       {
+        "model": "claude-sonnet-5-5",
+        "answer": "B",
+        "agrees": true,
+        "level": 1,
+        "seconds": 80,
+        "rival": "",
+        "rival_why": ""
+       }
+      ],
+      "closed_book": {
+       "right": 5,
+       "of": 5
+      },
+      "level": {
+       "rated": 1,
+       "ratings": [
+        1,
+        1
+       ]
+      }
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "Rests on lines 16, 17, 18 and 19.",
+       "risk": 0.0,
+       "evidence": {
+        "lines": [
+         16,
+         17,
+         18,
+         19
+        ]
+       }
+      },
+      {
+       "box": "reader",
+       "status": "query",
+       "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+       "risk": 0.2,
+       "evidence": {
+        "readers": [
+         {
+          "model": "claude-haiku-5-5",
+          "answer": "B",
+          "agrees": true,
+          "level": 1,
+          "seconds": 60,
+          "rival": "",
+          "rival_why": ""
+         },
+         {
+          "model": "claude-sonnet-5-5",
+          "answer": "B",
+          "agrees": true,
+          "level": 1,
+          "seconds": 80,
+          "rival": "",
+          "rival_why": ""
+         }
+        ],
+        "closed_book": {
+         "right": 5,
+         "of": 5
+        }
+       }
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "No other option is borne out by the passage.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "query",
+       "note": "“he growth of the Smeerenburg myth EXCEPT”: The stem ends without asking anything.",
+       "risk": 0.3,
+       "evidence": {
+        "notes": [
+         {
+          "code": "no-question",
+          "phrase": "he growth of the Smeerenburg myth EXCEPT",
+          "why": "The stem ends without asking anything."
+         }
+        ]
+       }
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each of A, C, D goes wrong in a way the passage shows.",
+       "risk": 0.0,
+       "evidence": {
+        "flaws": {
+         "A": "supported",
+         "C": "supported",
+         "D": "supported"
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "1 quotation, each found word for word in the passage.",
+       "risk": 0.0,
+       "evidence": {
+        "quotes": 1
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "query",
+       "note": "Asked for level 2, but it reads easier: 1.",
+       "risk": 0.12,
+       "evidence": {
+        "rated": 1,
+        "ratings": [
+         1,
+         1
+        ]
+       }
+      }
+     ],
+     "verdict": "waits",
+     "risk": 0.507,
+     "because": [
+      "reader",
+      "wording",
+      "level"
+     ]
+    }
+   ],
+   "cards": [
+    "I rewrote all four questions, since each one had a mark against it.",
+    "Question 1 (main idea): two wrong options are now real lures. One treats the bustling town as fact. The other covers only the copying explanation, and it borrows the author's own doubt about the profit motive.",
+    "Question 2 (inference): the answer now comes from working out a span of years from lines 2 and 4. The lure plays on 'abandoned by 1663', which gives only the latest date and cannot be ordered against 1654. None of the options can be decided from general knowledge.",
+    "Question 3 (purpose): the stem is now a full question. It asks about the ship figures in line 21, which you can only place by reading lines 20 and 22 together.",
+    "Question 4: I replaced the weaken question with an EXCEPT question. All four options appear in the passage, so the student has to find the one the author raises and then doubts ('This feels unlikely')."
+   ]
+  }
+ },
+ {
+  "brief": "rc-02",
+  "attempt": 1,
+  "set": {
+   "id": "rc-02",
+   "section": "VARC",
+   "topic": "reading-comprehension",
+   "lod": 3,
+   "title": "The Art of Making Debts: Accounting for an Obsession in 19th-Century France",
+   "source": {
+    "title": "The Art of Making Debts: Accounting for an Obsession in 19th-Century France",
+    "author": "Erika Vause",
+    "publication": "The Public Domain Review",
+    "url": "https://publicdomainreview.org/essay/the-art-of-making-debts/",
+    "licence": "CC BY-SA 4.0"
+   },
+   "sentences": [
+    "At the dawn of the nineteenth century, France was a country held together by chains of credit and debt that bound workers to employers and producers to consumers.",
+    "Peasants strained under hefty mortgages.",
+    "Merchants relied on promissory notes and bills of exchange to buy and sell.",
+    "Aristocrats ran up bills with their tailors and booters.",
+    "Workers hocked their meager possessions at municipal pawnshops.",
+    "Thousands of people were incarcerated each year when they couldn’t pay up, held at the private request of their creditors.",
+    "Thousands more filed for bankruptcy before the nation’s commercial courts, undergoing a process fraught with social and legal dishonor.",
+    "Historians of credit have argued that its logic was not entirely, or even primarily, financial.",
+    "Relations of credit were relations of power.",
+    "In French eighteenth-century aristocratic culture, as historian Clare Crowston has argued, credit operated according to an “economy of regard” in which the very word “credit” more frequently referred to status or reputation than it did to a monetary transaction.",
+    "The French Revolution of 1789 had represented a seismic shift in understandings of wealth.",
+    "Napoleon’s 1804 Civil Code placed the inalienable right to private property at the foundation of French society.",
+    "Under such rigid notions of property, those who owed — rather than owned — could easily be regarded as criminals.",
+    "This insistence on contractual agreements and punctuality in paying debts did not mean that the “economy of regard” had vanished.",
+    "Moreover, the tumultuous events of the French Revolution itself — which had included the confiscation of land from aristocrats and the Catholic Church, protracted war, a disastrous experiment with paper money that spiraled into inflation, and national bankruptcy — had revealed the fragile bases of private fortunes.",
+    "Simultaneously instructed in the virtues of a new socioeconomic paradigm and presented with dramatic evidence of its arbitrary and even absurd character, French people eagerly sought guidance, and perhaps also comic relief.",
+    "The “art of making debts” grew out of attempts to make the new post-revolutionary financial world more legible.",
+    "In early nineteenth-century French cities, an emerging culture of print and press democratized aristocratic savoir-faire and produced guides for navigating a newly mobile social order.",
+    "Authors and illustrators also illuminated a country torn between an older aristocratic culture of extravagance, where the payment of debts to one’s social inferiors was considered at best unimportant and at worst taboo, and a new bourgeois society based on contractual obligation and legal equality.",
+    "The French public must have delighted in depictions of these awkward and all-too-familiar encounters, but these satires resonated more deeply as well, reflecting a keen awareness of the absurdities of wealth and inequality.",
+    "Debtors’ manuals were avowedly designed not for the “general population who makes debts left and right”, but rather for the “proper gentleman” (an homme comme il faut).",
+    "In L’art de faire des dettes, Ymbert described this figure as a dispossessed aristocrat.",
+    "As victims of the nation’s turbulent decades, they were entitled to a certain standard of luxury as their birthright.",
+    "“You were brought up to occupy a certain position in society”, Ymbert assured his readers, “unforeseeable circumstances have knocked you out of it.",
+    "But your parents still invested a lot in you to prepare you for the state of a proper gentlemen . . . your person remains your capital”.",
+    "Such pesky problems as utter insolvency should not keep a gentleman from the lifestyle that “society and civilization owe [him]”."
+   ],
+   "paras": [
+    0,
+    7,
+    10,
+    16,
+    20
+   ],
+   "questions": [
+    {
+     "id": "rc-02-1",
+     "format": "mcq",
+     "kind": "main",
+     "lod": 3,
+     "stem": "Which of the following best states the central concern of the passage?",
+     "options": [
+      {
+       "text": "Early nineteenth-century France was held together by chains of credit and debt that reached every class from peasants to aristocrats.",
+       "stance": "off the point",
+       "lines": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "why": "This is true, but it only sums up the opening paragraph. That paragraph sets the scene for the manuals and is not the claim the whole passage serves."
+      },
+      {
+       "text": "Comic handbooks on borrowing in post-revolutionary France caught a society torn between honour-based and contract-based ideas of obligation.",
+       "stance": "supported",
+       "lines": [
+        14,
+        16,
+        17,
+        19,
+        20,
+        21
+       ],
+       "why": "Each paragraph leads to the debt manuals. They grew out of a country “torn between an older aristocratic culture of extravagance” and “a new bourgeois society based on contractual obligation”, and the passage then looks at one of them in detail."
+      },
+      {
+       "text": "The 1804 Civil Code turned debtors into criminals and so put an end to the aristocratic economy of regard in France.",
+       "stance": "contradicted",
+       "lines": [
+        13,
+        14
+       ],
+       "why": "Line 13 says only that debtors “could easily be regarded as criminals”. Line 14 then says the “economy of regard” had not “vanished”."
+      },
+      {
+       "text": "Debtors' manuals were written to help the ordinary French population escape the harsh legal penalties for unpaid debts.",
+       "stance": "contradicted",
+       "lines": [
+        6,
+        21
+       ],
+       "why": "The manuals were “avowedly designed not for the general population” but for the “proper gentleman”. The penalties in line 6 are background and are not what the manuals were for."
+      }
+     ],
+     "key": "B",
+     "want": "supported",
+     "solution": {
+      "idea": "Find the one claim that every paragraph leads to. Do not stop at the paragraph that opens the passage.",
+      "steps": [
+       {
+        "say": "Give each paragraph a label: credit everywhere, credit as power, upheaval and the hunger for guidance, the manuals as satire, Ymbert's gentleman."
+       },
+       {
+        "say": "Notice that paragraphs 3 to 5 all lead to the 'art of making debts' and the clash it shows."
+       },
+       {
+        "say": "Pick the option that covers the manuals and the clash together. Drop the options that give only the background or that misstate a detail."
+       }
+      ],
+      "remember": "A main-idea option has to cover where the passage ends up, not only how it begins."
+     },
+     "evidence": {
+      "readers": [
+       {
+        "model": "claude-haiku-5-5",
+        "answer": "B",
+        "agrees": true,
+        "level": 2,
+        "seconds": 120,
+        "rival": "",
+        "rival_why": ""
+       },
+       {
+        "model": "claude-sonnet-5-5",
+        "answer": "B",
+        "agrees": true,
+        "level": 2,
+        "seconds": 100,
+        "rival": "A",
+        "rival_why": "A is true of the opening, but it is only the setting, not the central concern."
+       }
+      ],
+      "closed_book": {
+       "right": 5,
+       "of": 5
+      },
+      "level": {
+       "rated": 2,
+       "ratings": [
+        2,
+        2
+       ]
+      }
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "Rests on lines 14, 16, 17, 19, 20 and 21.",
+       "risk": 0.0,
+       "evidence": {
+        "lines": [
+         14,
+         16,
+         17,
+         19,
+         20,
+         21
+        ]
+       }
+      },
+      {
+       "box": "reader",
+       "status": "query",
+       "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+       "risk": 0.2,
+       "evidence": {
+        "readers": [
+         {
+          "model": "claude-haiku-5-5",
+          "answer": "B",
+          "agrees": true,
+          "level": 2,
+          "seconds": 120,
+          "rival": "",
+          "rival_why": ""
+         },
+         {
+          "model": "claude-sonnet-5-5",
+          "answer": "B",
+          "agrees": true,
+          "level": 2,
+          "seconds": 100,
+          "rival": "A",
+          "rival_why": "A is true of the opening, but it is only the setting, not the central concern."
+         }
+        ],
+        "closed_book": {
+         "right": 5,
+         "of": 5
+        }
+       }
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "No other option is borne out by the passage.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each of A, C, D goes wrong in a way the passage shows.",
+       "risk": 0.0,
+       "evidence": {
+        "flaws": {
+         "A": "off the point",
+         "C": "contradicted",
+         "D": "contradicted"
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "Each reason points to numbered lines.",
+       "risk": 0.0,
+       "evidence": {
+        "quotes": 0
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "query",
+       "note": "Asked for level 3, but it reads easier: 2.",
+       "risk": 0.12,
+       "evidence": {
+        "rated": 2,
+        "ratings": [
+         2,
+         2
+        ]
+       }
+      }
+     ],
+     "verdict": "stands",
+     "risk": 0.296,
+     "because": [
+      "reader",
+      "level"
+     ]
+    },
+    {
+     "id": "rc-02-2",
+     "format": "mcq",
+     "kind": "inference",
+     "lod": 3,
+     "stem": "It can be inferred from the passage that, in Ymbert's portrayal, the proper gentleman:",
+     "options": [
+      {
+       "text": "was the kind of reader who actually made up most of the audience for such manuals.",
+       "stance": "not stated",
+       "lines": [
+        20,
+        21
+       ],
+       "why": "Line 21 tells us who the manuals were “avowedly designed” for, not who read them. Line 20 suggests that the wider “French public” enjoyed these satires."
+      },
+      {
+       "text": "was told by Ymbert, who sincerely held the view, that debts need never be repaid.",
+       "stance": "too strong",
+       "lines": [
+        20,
+        26
+       ],
+       "why": "Line 26 says that insolvency should not limit the gentleman's lifestyle, but it never says debts need never be repaid. The passage also treats these manuals as satire, so we cannot say Ymbert “sincerely” believed it."
+      },
+      {
+       "text": "had fallen from his position mainly because of his own wasteful habits and pride.",
+       "stance": "contradicted",
+       "lines": [
+        23,
+        24
+       ],
+       "why": "Ymbert blames “unforeseeable circumstances” and calls such men “victims of the nation's turbulent decades”. He does not blame their own conduct."
+      },
+      {
+       "text": "was invited to treat his upbringing as a stand-in for the fortune he no longer had.",
+       "stance": "supported",
+       "lines": [
+        22,
+        24,
+        25
+       ],
+       "why": "Ymbert tells the ruined gentleman that his parents “invested a lot in you” and that “your person remains your capital”. His breeding takes the place of the wealth he lost."
+      }
+     ],
+     "key": "D",
+     "want": "supported",
+     "solution": {
+      "idea": "Keep only what Ymbert's own lines force. Be careful about stated audience and about the author's sincerity.",
+      "steps": [
+       {
+        "say": "Read lines 22 to 26, where Ymbert describes the gentleman."
+       },
+       {
+        "say": "“Your person remains your capital”, said to a man who has lost his position, means his breeding stands in for lost wealth."
+       },
+       {
+        "say": "Check the others against lines 20, 21 and 24. Who the book was aimed at is not who read it, the cause of his fall is the reverse of what Ymbert says, and satire cannot be read as sincere belief."
+       }
+      ],
+      "remember": "Who a text says it is written for is not proof of who actually read it."
+     },
+     "evidence": {
+      "readers": [
+       {
+        "model": "claude-haiku-5-5",
+        "answer": "D",
+        "agrees": true,
+        "level": 2,
+        "seconds": 120,
+        "rival": "",
+        "rival_why": ""
+       },
+       {
+        "model": "claude-sonnet-5-5",
+        "answer": "D",
+        "agrees": true,
+        "level": 1,
+        "seconds": 60,
+        "rival": "",
+        "rival_why": ""
+       }
+      ],
+      "closed_book": {
+       "right": 5,
+       "of": 5
+      },
+      "level": {
+       "rated": 1,
+       "ratings": [
+        2,
+        1
+       ]
+      }
+     },
+     "cut": {
+      "lines": [
+       22,
+       24,
+       25
+      ],
+      "still_chosen": 0,
+      "of": 3,
+      "still_right": false
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "Rests on lines 22, 24 and 25. Take them out and readers stop choosing D.",
+       "risk": 0.0,
+       "evidence": {
+        "lines": [
+         22,
+         24,
+         25
+        ],
+        "cut": {
+         "lines": [
+          22,
+          24,
+          25
+         ],
+         "still_chosen": 0,
+         "of": 3,
+         "still_right": false
+        }
+       }
+      },
+      {
+       "box": "reader",
+       "status": "query",
+       "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+       "risk": 0.2,
+       "evidence": {
+        "readers": [
+         {
+          "model": "claude-haiku-5-5",
+          "answer": "D",
+          "agrees": true,
+          "level": 2,
+          "seconds": 120,
+          "rival": "",
+          "rival_why": ""
+         },
+         {
+          "model": "claude-sonnet-5-5",
+          "answer": "D",
+          "agrees": true,
+          "level": 1,
+          "seconds": 60,
+          "rival": "",
+          "rival_why": ""
+         }
+        ],
+        "closed_book": {
+         "right": 5,
+         "of": 5
+        }
+       }
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "No other option is borne out by the passage.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each of A, B, C goes wrong in a way the passage shows.",
+       "risk": 0.0,
+       "evidence": {
+        "flaws": {
+         "A": "not stated",
+         "B": "too strong",
+         "C": "contradicted"
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "1 quotation, each found word for word in the passage.",
+       "risk": 0.0,
+       "evidence": {
+        "quotes": 1
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "query",
+       "note": "Asked for level 3, but it reads easier: 1.",
+       "risk": 0.35,
+       "evidence": {
+        "rated": 1,
+        "ratings": [
+         2,
+         1
+        ]
+       }
+      }
+     ],
+     "verdict": "waits",
+     "risk": 0.48,
+     "because": [
+      "reader",
+      "level"
+     ]
+    },
+    {
+     "id": "rc-02-3",
+     "format": "mcq",
+     "kind": "purpose",
+     "lod": 3,
+     "stem": "The author lists the confiscation of land, protracted war, the experiment with paper money and national bankruptcy mainly in order to:",
+     "options": [
+      {
+       "text": "show that recent upheavals had made the new faith in secure property look shaky, which explains the appetite for advice and satire.",
+       "stance": "supported",
+       "lines": [
+        15,
+        16
+       ],
+       "why": "The list shows “the fragile bases of private fortunes”. Line 16 then says that people, faced with this “dramatic evidence” of the new paradigm's “absurd character”, “sought guidance, and perhaps also comic relief”."
+      },
+      {
+       "text": "prove that the aristocratic economy of regard survived the French Revolution entirely unchanged.",
+       "stance": "too strong",
+       "lines": [
+        14
+       ],
+       "why": "Line 14 says only that the economy of regard had not “vanished”, which is far weaker than “entirely unchanged”. The list also points forward to line 16, not back to this claim."
+      },
+      {
+       "text": "explain why Napoleon's Civil Code placed the inalienable right to private property at the foundation of French society.",
+       "stance": "not stated",
+       "lines": [
+        12,
+        15
+       ],
+       "why": "The passage never says the turmoil caused the Code. The list instead pulls against the Code's “rigid notions of property”."
+      },
+      {
+       "text": "identify the causes of the hefty mortgages and pawnshop debts that weighed on French peasants and workers.",
+       "stance": "not stated",
+       "lines": [
+        2,
+        5
+       ],
+       "why": "The mortgages and pawnshops belong to the opening picture of credit. The passage does not link them to the events in line 15."
+      }
+     ],
+     "key": "A",
+     "want": "supported",
+     "solution": {
+      "idea": "Look at the sentence the list leads into. A purpose is a job done in the argument, not a cause from history.",
+      "steps": [
+       {
+        "say": "Find the list in line 15 and note what it is said to reveal: “the fragile bases of private fortunes”."
+       },
+       {
+        "say": "Read line 16. That evidence of the new paradigm's absurdity is why people wanted guidance and comic relief."
+       },
+       {
+        "say": "Reject the options that invent a causal link (the Code, the mortgages) or that overstate line 14."
+       }
+      ],
+      "remember": "For a 'why mention' question, read the sentence after the detail. The payoff usually comes there."
+     },
+     "evidence": {
+      "readers": [
+       {
+        "model": "claude-haiku-5-5",
+        "answer": "A",
+        "agrees": true,
+        "level": 1,
+        "seconds": 75,
+        "rival": "",
+        "rival_why": ""
+       },
+       {
+        "model": "claude-sonnet-5-5",
+        "answer": "A",
+        "agrees": true,
+        "level": 2,
+        "seconds": 90,
+        "rival": "",
+        "rival_why": ""
+       }
+      ],
+      "closed_book": {
+       "right": 5,
+       "of": 5
+      },
+      "level": {
+       "rated": 1,
+       "ratings": [
+        1,
+        2
+       ]
+      }
+     },
+     "cut": {
+      "lines": [
+       15,
+       16
+      ],
+      "still_chosen": 0,
+      "of": 3,
+      "still_right": false
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "Rests on lines 15 and 16. Take them out and readers stop choosing A.",
+       "risk": 0.0,
+       "evidence": {
+        "lines": [
+         15,
+         16
+        ],
+        "cut": {
+         "lines": [
+          15,
+          16
+         ],
+         "still_chosen": 0,
+         "of": 3,
+         "still_right": false
+        }
+       }
+      },
+      {
+       "box": "reader",
+       "status": "query",
+       "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+       "risk": 0.2,
+       "evidence": {
+        "readers": [
+         {
+          "model": "claude-haiku-5-5",
+          "answer": "A",
+          "agrees": true,
+          "level": 1,
+          "seconds": 75,
+          "rival": "",
+          "rival_why": ""
+         },
+         {
+          "model": "claude-sonnet-5-5",
+          "answer": "A",
+          "agrees": true,
+          "level": 2,
+          "seconds": 90,
+          "rival": "",
+          "rival_why": ""
+         }
+        ],
+        "closed_book": {
+         "right": 5,
+         "of": 5
+        }
+       }
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "No other option is borne out by the passage.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each of B, C, D goes wrong in a way the passage shows.",
+       "risk": 0.0,
+       "evidence": {
+        "flaws": {
+         "B": "too strong",
+         "C": "not stated",
+         "D": "not stated"
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "1 quotation, each found word for word in the passage.",
+       "risk": 0.0,
+       "evidence": {
+        "quotes": 1
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "query",
+       "note": "Asked for level 3, but it reads easier: 1.",
+       "risk": 0.35,
+       "evidence": {
+        "rated": 1,
+        "ratings": [
+         1,
+         2
+        ]
+       }
+      }
+     ],
+     "verdict": "waits",
+     "risk": 0.48,
+     "because": [
+      "reader",
+      "level"
+     ]
+    },
+    {
+     "id": "rc-02-4",
+     "format": "mcq",
+     "kind": "phrase",
+     "lod": 3,
+     "stem": "As used in the passage, the claim that print culture \"democratized aristocratic savoir-faire\" most nearly means that it:",
+     "options": [
+      {
+       "text": "spread the wealth of the former aristocracy more evenly across the new social classes.",
+       "stance": "contradicted",
+       "lines": [
+        18,
+        22,
+        23
+       ],
+       "why": "What spread was savoir-faire, which is know-how, not money. The passage also shows aristocrats who had lost their wealth rather than handed it on."
+      },
+      {
+       "text": "gave ordinary citizens the same legal rights that aristocrats had enjoyed before the Revolution.",
+       "stance": "not stated",
+       "lines": [
+        19
+       ],
+       "why": "This takes “legal equality” from line 19, but that phrase describes the new bourgeois society. It does not explain what print did with aristocratic know-how."
+      },
+      {
+       "text": "made the social know-how once confined to the nobility available to a much wider circle of readers.",
+       "stance": "supported",
+       "lines": [
+        18
+       ],
+       "why": "Savoir-faire means knowing how to behave, and to democratize something is to open it to many people. The same sentence says print produced “guides for navigating a newly mobile social order”."
+      },
+      {
+       "text": "turned the manners and habits of the old nobility into objects of open public mockery.",
+       "stance": "half right",
+       "lines": [
+        19,
+        20
+       ],
+       "why": "The satires did mock these habits, as lines 19 and 20 show. But “democratized” means spreading something to more people, not ridiculing it."
+      }
+     ],
+     "key": "C",
+     "want": "supported",
+     "solution": {
+      "idea": "Break the phrase into its parts and test each option against both parts, in the sentence where it stands.",
+      "steps": [
+       {
+        "say": "Savoir-faire is know-how. 'Democratized' means made open to many."
+       },
+       {
+        "say": "Line 18 links this to print producing “guides” for a mobile society, so what spread was knowledge."
+       },
+       {
+        "say": "Reject the options that swap in rights, ridicule or money, even though each borrows something nearby."
+       }
+      ],
+      "remember": "In a phrase question, an option can describe the passage correctly and still not be what the phrase means."
+     },
+     "evidence": {
+      "readers": [
+       {
+        "model": "claude-haiku-5-5",
+        "answer": "C",
+        "agrees": true,
+        "level": 1,
+        "seconds": 60,
+        "rival": "",
+        "rival_why": ""
+       },
+       {
+        "model": "claude-sonnet-5-5",
+        "answer": "C",
+        "agrees": true,
+        "level": 1,
+        "seconds": 45,
+        "rival": "",
+        "rival_why": ""
+       }
+      ],
+      "closed_book": {
+       "right": 5,
+       "of": 5
+      },
+      "level": {
+       "rated": 1,
+       "ratings": [
+        1,
+        1
+       ]
+      }
+     },
+     "cut": {
+      "lines": [
+       18
+      ],
+      "still_chosen": 0,
+      "of": 3,
+      "still_right": false
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "Rests on line 18. Take them out and readers stop choosing C.",
+       "risk": 0.0,
+       "evidence": {
+        "lines": [
+         18
+        ],
+        "cut": {
+         "lines": [
+          18
+         ],
+         "still_chosen": 0,
+         "of": 3,
+         "still_right": false
+        }
+       }
+      },
+      {
+       "box": "reader",
+       "status": "query",
+       "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+       "risk": 0.2,
+       "evidence": {
+        "readers": [
+         {
+          "model": "claude-haiku-5-5",
+          "answer": "C",
+          "agrees": true,
+          "level": 1,
+          "seconds": 60,
+          "rival": "",
+          "rival_why": ""
+         },
+         {
+          "model": "claude-sonnet-5-5",
+          "answer": "C",
+          "agrees": true,
+          "level": 1,
+          "seconds": 45,
+          "rival": "",
+          "rival_why": ""
+         }
+        ],
+        "closed_book": {
+         "right": 5,
+         "of": 5
+        }
+       }
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "No other option is borne out by the passage.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "query",
+       "note": "“nearly”: Say how far to round, or two options may both look right.",
+       "risk": 0.08,
+       "evidence": {
+        "notes": [
+         {
+          "code": "vague-round",
+          "phrase": "nearly",
+          "why": "Say how far to round, or two options may both look right."
+         }
+        ]
+       }
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each of A, B, D goes wrong in a way the passage shows.",
+       "risk": 0.0,
+       "evidence": {
+        "flaws": {
+         "A": "contradicted",
+         "B": "not stated",
+         "D": "half right"
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "1 quotation, each found word for word in the passage.",
+       "risk": 0.0,
+       "evidence": {
+        "quotes": 1
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "query",
+       "note": "Asked for level 3, but it reads easier: 1.",
+       "risk": 0.35,
+       "evidence": {
+        "rated": 1,
+        "ratings": [
+         1,
+         1
+        ]
+       }
+      }
+     ],
+     "verdict": "waits",
+     "risk": 0.522,
+     "because": [
+      "reader",
+      "wording",
+      "level"
+     ]
+    }
+   ],
+   "cards": [
+    "Main idea: label every paragraph and choose the claim the last paragraphs build towards, not the opening scene.",
+    "Inference: who a text says it is written for is not evidence of who actually read it.",
+    "Satire: do not credit an author with sincerely holding a view he presents for laughs.",
+    "Purpose: the job of a list is usually stated in the sentence that follows it.",
+    "Too strong: 'had not vanished' is a long way from 'survived unchanged'.",
+    "Phrase: split the phrase into its words and test each option against both parts."
+   ]
+  }
+ },
+ {
+  "brief": "rc-02",
+  "attempt": 2,
+  "set": {
+   "id": "rc-02",
+   "section": "VARC",
+   "topic": "reading-comprehension",
+   "lod": 3,
+   "title": "The Art of Making Debts: Accounting for an Obsession in 19th-Century France",
+   "source": {
+    "title": "The Art of Making Debts: Accounting for an Obsession in 19th-Century France",
+    "author": "Erika Vause",
+    "publication": "The Public Domain Review",
+    "url": "https://publicdomainreview.org/essay/the-art-of-making-debts/",
+    "licence": "CC BY-SA 4.0"
+   },
+   "sentences": [
+    "At the dawn of the nineteenth century, France was a country held together by chains of credit and debt that bound workers to employers and producers to consumers.",
+    "Peasants strained under hefty mortgages.",
+    "Merchants relied on promissory notes and bills of exchange to buy and sell.",
+    "Aristocrats ran up bills with their tailors and booters.",
+    "Workers hocked their meager possessions at municipal pawnshops.",
+    "Thousands of people were incarcerated each year when they couldn’t pay up, held at the private request of their creditors.",
+    "Thousands more filed for bankruptcy before the nation’s commercial courts, undergoing a process fraught with social and legal dishonor.",
+    "Historians of credit have argued that its logic was not entirely, or even primarily, financial.",
+    "Relations of credit were relations of power.",
+    "In French eighteenth-century aristocratic culture, as historian Clare Crowston has argued, credit operated according to an “economy of regard” in which the very word “credit” more frequently referred to status or reputation than it did to a monetary transaction.",
+    "The French Revolution of 1789 had represented a seismic shift in understandings of wealth.",
+    "Napoleon’s 1804 Civil Code placed the inalienable right to private property at the foundation of French society.",
+    "Under such rigid notions of property, those who owed — rather than owned — could easily be regarded as criminals.",
+    "This insistence on contractual agreements and punctuality in paying debts did not mean that the “economy of regard” had vanished.",
+    "Moreover, the tumultuous events of the French Revolution itself — which had included the confiscation of land from aristocrats and the Catholic Church, protracted war, a disastrous experiment with paper money that spiraled into inflation, and national bankruptcy — had revealed the fragile bases of private fortunes.",
+    "Simultaneously instructed in the virtues of a new socioeconomic paradigm and presented with dramatic evidence of its arbitrary and even absurd character, French people eagerly sought guidance, and perhaps also comic relief.",
+    "The “art of making debts” grew out of attempts to make the new post-revolutionary financial world more legible.",
+    "In early nineteenth-century French cities, an emerging culture of print and press democratized aristocratic savoir-faire and produced guides for navigating a newly mobile social order.",
+    "Authors and illustrators also illuminated a country torn between an older aristocratic culture of extravagance, where the payment of debts to one’s social inferiors was considered at best unimportant and at worst taboo, and a new bourgeois society based on contractual obligation and legal equality.",
+    "The French public must have delighted in depictions of these awkward and all-too-familiar encounters, but these satires resonated more deeply as well, reflecting a keen awareness of the absurdities of wealth and inequality.",
+    "Debtors’ manuals were avowedly designed not for the “general population who makes debts left and right”, but rather for the “proper gentleman” (an homme comme il faut).",
+    "In L’art de faire des dettes, Ymbert described this figure as a dispossessed aristocrat.",
+    "As victims of the nation’s turbulent decades, they were entitled to a certain standard of luxury as their birthright.",
+    "“You were brought up to occupy a certain position in society”, Ymbert assured his readers, “unforeseeable circumstances have knocked you out of it.",
+    "But your parents still invested a lot in you to prepare you for the state of a proper gentlemen . . . your person remains your capital”.",
+    "Such pesky problems as utter insolvency should not keep a gentleman from the lifestyle that “society and civilization owe [him]”."
+   ],
+   "paras": [
+    0,
+    7,
+    10,
+    16,
+    20
+   ],
+   "questions": [
+    {
+     "id": "rc-02-1",
+     "format": "mcq",
+     "kind": "main",
+     "lod": 3,
+     "stem": "Which of the following best states the central concern of the passage?",
+     "options": [
+      {
+       "text": "Ruined aristocrats turned to the new print culture to defend their right to luxury against a bourgeois society that treated debtors as criminals.",
+       "stance": "not stated",
+       "lines": [
+        13,
+        21,
+        22,
+        23
+       ],
+       "why": "The manuals describe the dispossessed gentleman, but the passage never says aristocrats wrote them or used print to defend themselves. This option also covers only the last paragraph."
+      },
+      {
+       "text": "Satirical guides to borrowing arose in a France pulled between credit as social standing and credit as legal duty, at a time when fortunes had proved fragile.",
+       "stance": "supported",
+       "lines": [
+        14,
+        15,
+        16,
+        17,
+        19,
+        20
+       ],
+       "why": "The passage moves from the old “economy of regard” to the new contract order and shows that the first had not “vanished”. Upheavals had “revealed the fragile bases of private fortunes”, and the “art of making debts” grew out of this split. Every paragraph leads to that point."
+      },
+      {
+       "text": "The Revolution replaced a credit system based on reputation with one based on contract, and comic manuals mocked those who failed to adjust to the change.",
+       "stance": "contradicted",
+       "lines": [
+        14,
+        19
+       ],
+       "why": "Line 14 says the new insistence on contracts “did not mean that the economy of regard had vanished”. The two systems existed side by side. One did not replace the other."
+      },
+      {
+       "text": "Credit in France was more a relation of power and status than of money, a truth that the popular press of the early nineteenth century brought to ordinary readers.",
+       "stance": "half right",
+       "lines": [
+        8,
+        9,
+        18
+       ],
+       "why": "Lines 8 and 9 do support the first half. But the press “democratized aristocratic savoir-faire”, which means it spread know-how, not this truth about credit. The option also says nothing about the manuals, which the whole passage leads up to."
+      }
+     ],
+     "key": "B",
+     "want": "supported",
+     "solution": {
+      "idea": "Pick the option that every paragraph serves. Reject any that rests on one paragraph or misstates how the old and new orders relate.",
+      "steps": [
+       {
+        "say": "Trace the line of thought: credit as status (para 2), the new property order that did not wipe out the old one (para 3), the manuals that grew out of this split (paras 4 and 5)."
+       },
+       {
+        "say": "Test each option against line 14. Anything that says one system replaced the other is wrong."
+       },
+       {
+        "say": "Of what remains, only one option links the manuals to both codes and to the fragility of fortunes."
+       }
+      ],
+      "remember": "In main-idea questions, look for a 'but' sentence such as line 14. It usually decides which summaries survive."
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "Rests on lines 14, 15, 16, 17, 19 and 20.",
+       "risk": 0.0,
+       "evidence": {
+        "lines": [
+         14,
+         15,
+         16,
+         17,
+         19,
+         20
+        ]
+       }
+      },
+      {
+       "box": "reader",
+       "status": "blank",
+       "note": "Nobody has read this one yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "No other option is borne out by the passage.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each of A, C, D goes wrong in a way the passage shows.",
+       "risk": 0.0,
+       "evidence": {
+        "flaws": {
+         "A": "not stated",
+         "C": "contradicted",
+         "D": "half right"
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "Each reason points to numbered lines.",
+       "risk": 0.0,
+       "evidence": {
+        "quotes": 0
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "blank",
+       "note": "Nobody has rated it yet.",
+       "risk": 0.0
+      }
+     ],
+     "verdict": "waits",
+     "risk": 0,
+     "because": [
+      "reader"
+     ]
+    },
+    {
+     "id": "rc-02-2",
+     "format": "mcq",
+     "kind": "inference",
+     "lod": 3,
+     "stem": "Which of the following can be inferred from the passage?",
+     "options": [
+      {
+       "text": "After 1804, imprisonment for debt fell mostly on aristocrats who had treated their tailors' bills as beneath their notice.",
+       "stance": "not stated",
+       "lines": [
+        4,
+        6
+       ],
+       "why": "Line 6 says “thousands” were jailed but never says who they mostly were. The word “mostly” is added by the option, not taken from the passage."
+      },
+      {
+       "text": "Peasants and workers, unlike aristocrats, could not draw on their social standing to put off the demands of their creditors.",
+       "stance": "not stated",
+       "lines": [
+        2,
+        5,
+        19
+       ],
+       "why": "This sounds likely, but the passage never compares how far each class could put off its creditors. It is a guess from real life, not something the lines force."
+      },
+      {
+       "text": "The Civil Code made the economy of regard irrelevant in business dealings, though it lingered on in aristocratic social life.",
+       "stance": "not stated",
+       "lines": [
+        14
+       ],
+       "why": "Line 14 says only that the economy of regard had not “vanished”. It never says where it survived, so splitting business from social life is the option's own addition."
+      },
+      {
+       "text": "Conduct that the old nobility thought acceptable towards a tradesman could, under the new order, mark a man as something close to a lawbreaker.",
+       "stance": "supported",
+       "lines": [
+        4,
+        13,
+        19
+       ],
+       "why": "Aristocrats ran up bills with “tailors and booters”, and in their culture paying “social inferiors” was “at best unimportant”. Under the new order, those who owed “could easily be regarded as criminals”. Put the two lines together and the inference is forced."
+      }
+     ],
+     "key": "D",
+     "want": "supported",
+     "solution": {
+      "idea": "Look for an option that needs two separate lines put together, and check that it adds nothing those lines do not give.",
+      "steps": [
+       {
+        "say": "Line 19 gives the old view: paying debts to inferiors was unimportant or even taboo."
+       },
+       {
+        "say": "Line 13 gives the new view: those who owed could be seen as criminals."
+       },
+       {
+        "say": "Only one option joins the two lines and keeps the hedge “could”. The others add a “mostly”, a split the passage never makes, or a comparison it never draws."
+       }
+      ],
+      "remember": "A forced inference often joins two lines that are far apart. A likely guess about real life is not an inference."
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "Rests on lines 4, 13 and 19.",
+       "risk": 0.0,
+       "evidence": {
+        "lines": [
+         4,
+         13,
+         19
+        ]
+       }
+      },
+      {
+       "box": "reader",
+       "status": "blank",
+       "note": "Nobody has read this one yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "No other option is borne out by the passage.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each of A, B, C goes wrong in a way the passage shows.",
+       "risk": 0.0,
+       "evidence": {
+        "flaws": {
+         "A": "not stated",
+         "B": "not stated",
+         "C": "not stated"
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "fail",
+       "note": "The explanation quotes words that are not in the passage.",
+       "risk": 1.0,
+       "evidence": {
+        "lost": [
+         "mostly"
+        ]
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "blank",
+       "note": "Nobody has rated it yet.",
+       "risk": 0.0
+      }
+     ],
+     "verdict": "struck",
+     "risk": 1.0,
+     "because": [
+      "working"
+     ]
+    },
+    {
+     "id": "rc-02-3",
+     "format": "mcq",
+     "kind": "purpose",
+     "lod": 3,
+     "stem": "The author refers to Clare Crowston's work on eighteenth-century aristocratic culture mainly in order to:",
+     "options": [
+      {
+       "text": "support the view that credit expressed social power, by showing that in one elite setting the word itself pointed more to standing than to money.",
+       "stance": "supported",
+       "lines": [
+        8,
+        9,
+        10
+       ],
+       "why": "Line 9 states that “Relations of credit were relations of power”. Line 10 backs this up: in aristocratic culture the word “more frequently referred to status or reputation” than to money."
+      },
+      {
+       "text": "show that historians have stressed the social side of credit too heavily, a view that the passage then goes on to correct.",
+       "stance": "contradicted",
+       "lines": [
+        8,
+        9,
+        14
+       ],
+       "why": "The author adopts the historians' view and repeats it in a flat statement in line 9, then confirms that the economy of regard survived in line 14. Nothing is corrected."
+      },
+      {
+       "text": "establish that before 1789 French lenders judged borrowers by their reputation rather than by their ability to repay.",
+       "stance": "not stated",
+       "lines": [
+        10
+       ],
+       "why": "Crowston's point is about what the word “credit” usually meant in aristocratic culture. The passage says nothing about how lenders actually judged borrowers."
+      },
+      {
+       "text": "prepare a contrast with the Civil Code, which in the author's account stripped credit of its links to reputation.",
+       "stance": "contradicted",
+       "lines": [
+        12,
+        14
+       ],
+       "why": "The author says the new stress on contracts “did not mean that the economy of regard had vanished”. The Code did not strip credit of reputation."
+      }
+     ],
+     "key": "A",
+     "want": "supported",
+     "solution": {
+      "idea": "Find the claim that the reference sits beside, then check the scope of the reference: one word, one milieu, \"more frequently\".",
+      "steps": [
+       {
+        "say": "Read line 9 just before the reference: credit relations were relations of power."
+       },
+       {
+        "say": "Line 10 supports this, but only for what the word meant in aristocratic culture, and only “more frequently”."
+       },
+       {
+        "say": "Reject options that turn word usage into lending practice or that claim the author disagrees with the historians."
+       }
+      ],
+      "remember": "A purpose answer names the job a detail does for the nearby claim. Keep its scope exactly as narrow as the detail itself."
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "Rests on lines 8, 9 and 10.",
+       "risk": 0.0,
+       "evidence": {
+        "lines": [
+         8,
+         9,
+         10
+        ]
+       }
+      },
+      {
+       "box": "reader",
+       "status": "blank",
+       "note": "Nobody has read this one yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "No other option is borne out by the passage.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each of B, C, D goes wrong in a way the passage shows.",
+       "risk": 0.0,
+       "evidence": {
+        "flaws": {
+         "B": "contradicted",
+         "C": "not stated",
+         "D": "contradicted"
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "1 quotation, each found word for word in the passage.",
+       "risk": 0.0,
+       "evidence": {
+        "quotes": 1
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "blank",
+       "note": "Nobody has rated it yet.",
+       "risk": 0.0
+      }
+     ],
+     "verdict": "waits",
+     "risk": 0,
+     "because": [
+      "reader"
+     ]
+    },
+    {
+     "id": "rc-02-4",
+     "format": "mcq",
+     "kind": "except",
+     "lod": 3,
+     "stem": "The passage presents each of the following as part of the background from which guides to 'the art of making debts' emerged EXCEPT:",
+     "options": [
+      {
+       "text": "a growing press that carried the manners of the elite to readers in a society where rank was less fixed",
+       "stance": "supported",
+       "lines": [
+        18
+       ],
+       "why": "Print “democratized aristocratic savoir-faire” and produced guides “for navigating a newly mobile social order”."
+      },
+      {
+       "text": "a property-centred legal order under which a person in debt might be seen as little better than a lawbreaker",
+       "stance": "supported",
+       "lines": [
+        12,
+        13
+       ],
+       "why": "Under the Code's “rigid notions of property”, those who owed “could easily be regarded as criminals”."
+      },
+      {
+       "text": "a new civil code whose firm guarantee of property had reassured the French that their private fortunes were safe",
+       "stance": "contradicted",
+       "lines": [
+        12,
+        15,
+        16
+       ],
+       "why": "The Code did put property “at the foundation” of society. But recent events had “revealed the fragile bases of private fortunes”, and people found the new paradigm “arbitrary and even absurd”. They were left unsettled, not reassured."
+      },
+      {
+       "text": "recent events, from seizures of land to runaway inflation, that had shown how easily private wealth could vanish",
+       "stance": "supported",
+       "lines": [
+        15
+       ],
+       "why": "Line 15 lists confiscation, war, a paper-money “experiment” that “spiraled into inflation” and national bankruptcy."
+      }
+     ],
+     "key": "C",
+     "want": "contradicted",
+     "solution": {
+      "idea": "Match each option to a line in paragraphs 3 and 4. The odd one out is the one that reverses what those lines say.",
+      "steps": [
+       {
+        "say": "Find the background in paragraphs 3 and 4: the property order (12, 13), the upheavals (15), the print culture (18)."
+       },
+       {
+        "say": "Three options paraphrase these lines closely."
+       },
+       {
+        "say": "The remaining option takes the Code from line 12 but attaches reassurance to it, which lines 15 and 16 deny."
+       }
+      ],
+      "remember": "In EXCEPT questions, an option can borrow a real detail and still be the answer if it gets the effect of that detail wrong."
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "Rests on lines 12, 15 and 16.",
+       "risk": 0.0,
+       "evidence": {
+        "lines": [
+         12,
+         15,
+         16
+        ]
+       }
+      },
+      {
+       "box": "reader",
+       "status": "blank",
+       "note": "Nobody has read this one yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "No other option is borne out by the passage.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each of A, B, D goes wrong in a way the passage shows.",
+       "risk": 0.0,
+       "evidence": {
+        "flaws": {
+         "A": "supported",
+         "B": "supported",
+         "D": "supported"
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "Each reason points to numbered lines.",
+       "risk": 0.0,
+       "evidence": {
+        "quotes": 0
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "blank",
+       "note": "Nobody has rated it yet.",
+       "risk": 0.0
+      }
+     ],
+     "verdict": "waits",
+     "risk": 0,
+     "because": [
+      "reader"
+     ]
+    }
+   ],
+   "cards": [
+    "Line 14 is the hinge: the new contract order did not make the old economy of regard vanish. Any option that says one replaced the other is wrong.",
+    "Inference = two lines joined, nothing added. Old view (19): paying inferiors is unimportant or taboo. New view (13): owing could make you look like a criminal.",
+    "Crowston (line 10) backs line 9. The word 'credit' more frequently meant status, in aristocratic culture only. Watch the scope.",
+    "Civil Code put property at the foundation (12), but the upheavals showed fortunes were fragile (15) and the new paradigm looked absurd (16). That is unsettling, not reassuring.",
+    "Print 'democratized aristocratic savoir-faire' means it spread elite know-how to more readers. It did not spread wealth, rights or mockery."
+   ]
+  }
+ }
+]

@@ -1,0 +1,28 @@
+name: ci
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "site/**", "*.md"]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}", cache: pip }
+      - run: pip install -q -e ".[dev]"
+      - run: ruff check .
+      - run: pytest
+  standard-library-only:
+    # The checks have to run in a browser, so they may not need anything that is not in Python itself.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -q --no-deps -e .
+      - run: python -c "import json, stet.checks as c, stet.puzzle; q = json.load(open('bank/qa.json'))[0]; print([m.status for m in c.check_maths(q)])"

@@ -1,0 +1,8 @@
+[
+ ["dilr-01", "lr-arrangement", "six people in a row who also each hold a different amount of something, so position and amount have to be worked out together", 2],
+ ["dilr-02", "table-based-di-sets", "a table of sales for four shops and three products with several cells missing, filled from totals, ratios and whole-number conditions", 3],
+ ["dilr-03", "lr-games-and-tournaments", "a small league where everyone plays everyone once, points for win, draw and loss are given, and the final table is only partly known", 3],
+ ["dilr-04", "lr-scheduling", "talks or exams placed in slots over a few days with gaps, orders and rooms", 2],
+ ["dilr-05", "routes-and-networks", "traffic or water flowing through one-way streets between junctions, with what comes in equal to what goes out", 3],
+ ["dilr-06", "lr-selection-with-condition", "a panel or a menu chosen from a longer list under conditions of the kind 'if this then not that', where the size of the choice is fixed", 2]
+]

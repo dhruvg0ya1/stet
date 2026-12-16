@@ -1,0 +1,2606 @@
+[
+ {
+  "brief": "qa-16",
+  "attempt": 1,
+  "question": {
+   "id": "qa-16",
+   "section": "QA",
+   "topic": "time-and-work",
+   "skill": "a pipe with a leak that only works above a certain height of the tank",
+   "lod": 3,
+   "format": "mcq",
+   "stem": "An empty tank holds [[C]] litres. An inlet pipe delivers [[p]] litres per hour but runs only in alternate hours, hours 1, 3, 5 and so on, and is shut in the other hours. A leak at a height of [[h]] litres on the tank's volume scale drains [[q]] litres per hour, in every hour, whenever the water is above that height, and does nothing when the water is at or below it. After how many hours from the start is the tank first full?",
+   "params": {
+    "C": 1000,
+    "p": 120,
+    "h": 300,
+    "q": 40
+   },
+   "let": [
+    [
+     "s",
+     "p - q"
+    ],
+    [
+     "g",
+     "s - q"
+    ],
+    [
+     "k",
+     "floor(h / p)"
+    ],
+    [
+     "f",
+     "(h - k*p) / p"
+    ],
+    [
+     "t1",
+     "2*k + 2"
+    ],
+    [
+     "m",
+     "ceil((C - h - s) / g)"
+    ],
+    [
+     "lvl",
+     "h + g*m"
+    ]
+   ],
+   "answer": "t1 + 2*m + (C - h - g*m)/s",
+   "unit": "hours",
+   "options": [
+    {
+     "text": "[[h/(p/2) + (C-h)/(p/2 - q)]]",
+     "expr": "h/(p/2) + (C-h)/(p/2 - q)",
+     "slip": "replace the pipe by its average of half its rate and never check the last on-hour"
+    },
+    {
+     "text": "[[2*floor(h/p + (C-h)/s) + (h/p + (C-h)/s - floor(h/p + (C-h)/s))]]",
+     "expr": "2*floor(h/p + (C-h)/s) + (h/p + (C-h)/s - floor(h/p + (C-h)/s))",
+     "slip": "let the leak work only in the hours when the pipe is on"
+    },
+    {
+     "text": "[[2*ceil((C - s)/g) + (C - g*ceil((C - s)/g))/s]]",
+     "expr": "2*ceil((C - s)/g) + (C - g*ceil((C - s)/g))/s",
+     "slip": "let the leak work from the very start, ignoring that it does nothing below the hole"
+    },
+    {
+     "text": "[[answer]]",
+     "expr": "answer"
+    }
+   ],
+   "key": "D",
+   "proof": "def answer(C, p, h, q):\n    level = Fraction(0)\n    step = Fraction(1, 8)\n    for i in range(0, 8 * 400):\n        t = i * step\n        on = (floor(t) % 2 == 0)\n        rate = p if on else 0\n        if level > h or (level == h and on):\n            rate -= q\n        level += rate * step\n        if level >= C:\n            return [t + step]\n    return []",
+   "proof_note": "Simulates the tank in steps of one eighth of an hour, with the pipe on in hours 1, 3, 5 and so on and the leak working only when the water is above the hole, and reports the first moment the tank is full.",
+   "solution": {
+    "idea": "Split the job by what the leak does. Below the hole there is no leak. Above it, one on-and-off pair of hours adds the same amount every time. Find that gain, count whole pairs, then finish inside one on-hour.",
+    "steps": [
+     {
+      "say": "Below the hole the leak does nothing, so only on-hours add water. The hole is reached in the third on-hour, after [[k]] full on-hours and a fraction of the next one.",
+      "tex": "[[k]]\\times[[p]] = [[k*p]] < [[h]]"
+     },
+     {
+      "say": "In the rest of that on-hour the leak starts, so the net gain is [[s]] litres per hour. Then comes an off-hour in which the leak drains [[q]] litres. The water returns exactly to the hole at hour [[t1]].",
+      "tex": "[[h]] + [[s]]\\times[[1 - f]] - [[q]] = [[h + s*(1-f) - q]]"
+     },
+     {
+      "say": "From here each pair of hours is the same: [[s]] litres gained in the on-hour and [[q]] lost in the off-hour. The gain per pair is [[g]] litres.",
+      "tex": "[[s]] - [[q]] = [[g]]"
+     },
+     {
+      "say": "The tank cannot fill in an on-hour while the level at its start plus [[s]] is still below [[C]]. That holds for the first [[m]] pairs, so the tank is not full before hour [[t1 + 2*m]], when the level is as shown.",
+      "tex": "[[h]] + [[g]]\\times[[m]] = [[lvl]]"
+     },
+     {
+      "say": "The next on-hour starts at [[lvl]] litres and needs [[C - lvl]] more, at net [[s]] litres per hour. That takes part of the hour only.",
+      "tex": "\\frac{[[C - lvl]]}{[[s]]} = [[(C - lvl)/s]]"
+     },
+     {
+      "say": "Total time is the time to reach the start of that on-hour plus this part.",
+      "tex": "[[t1]] + 2\\times[[m]] + [[(C - lvl)/s]] = [[answer]]"
+     }
+    ],
+    "shortcut": "After the first 6 hours the tank sits exactly at the hole and each 2-hour pair gains [[g]] litres. Ask how many pairs leave less than one on-hour's net gain still to fill, then finish in the next on-hour.",
+    "remember": "When a rate switches on at a level, work out the first stretch separately. Then find the gain per full repeat above that level and count whole repeats before the last partial one."
+   },
+   "cards": [
+    "work-leak",
+    "work-turns"
+   ],
+   "seconds": 200,
+   "evidence": {
+    "readers": [
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "36.75",
+      "agrees": false,
+      "level": 3,
+      "seconds": 180,
+      "missing": "The question does not say whether the inflow and the leak act continuously through each hour or as whole-hour lumps (inflow, then leak once per hour). It also does not say whether \"full\" means the instant the level reaches 1000 or the level at the end of an hour. The answer depends on this, so the wording is incomplete.",
+      "other_reading": "Hourly lumps: each hour the 120 inflow (odd hours) is added first, then one 40 leak is taken if the level is above 300, and the tank counts as full when the level reaches 1000 after an inflow.",
+      "other_answer": "37"
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "answer": "38.75",
+      "agrees": true,
+      "level": 2,
+      "seconds": 150,
+      "missing": "The question does not say whether the leak switches on mid-hour as the level crosses 300 or is checked only at the start of each hour. It also does not say whether 'full' means exactly 1000 L reached at any instant.",
+      "other_reading": "The leak is checked only at the start of each hour, so it is on for the whole hour if the level at that hour's start is above 300. The tank then reaches 1000 exactly at the end of hour 37.",
+      "other_answer": "37"
+     }
+    ],
+    "level": {
+     "rated": 2,
+     "ratings": [
+      3,
+      2
+     ]
+    }
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 38.75 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "38.75"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "fail",
+    "note": "Only 1 of 2 readers got the key. They answered 36.75.",
+    "risk": 1.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "36.75",
+       "agrees": false,
+       "level": 3,
+       "seconds": 180,
+       "missing": "The question does not say whether the inflow and the leak act continuously through each hour or as whole-hour lumps (inflow, then leak once per hour). It also does not say whether \"full\" means the instant the level reaches 1000 or the level at the end of an hour. The answer depends on this, so the wording is incomplete.",
+       "other_reading": "Hourly lumps: each hour the 120 inflow (odd hours) is added first, then one 40 leak is taken if the level is above 300, and the tank counts as full when the level reaches 1000 after an inflow.",
+       "other_answer": "37"
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "38.75",
+       "agrees": true,
+       "level": 2,
+       "seconds": 150,
+       "missing": "The question does not say whether the leak switches on mid-hour as the level crosses 300 or is checked only at the start of each hour. It also does not say whether 'full' means exactly 1000 L reached at any instant.",
+       "other_reading": "The leak is checked only at the start of each hour, so it is on for the whole hour if the level at that hour's start is above 300. The tank then reaches 1000 exactly at the end of hour 37.",
+       "other_answer": "37"
+      }
+     ]
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "Only option D matches.",
+    "risk": 0.0,
+    "evidence": {
+     "right": [
+      "D"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "query",
+    "note": "“3,”: This number is typed into the sentence, so the proof does not know about it. (1 more)",
+    "risk": 0.16,
+    "evidence": {
+     "notes": [
+      {
+       "code": "loose-number",
+       "phrase": "3,",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      },
+      {
+       "code": "loose-number",
+       "phrase": "5",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      }
+     ]
+    }
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of A, B, C is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 7 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 7,
+     "unread": 0
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 11 questions. The closest scores 0.01.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-11",
+       "layer": "words",
+       "score": 0.0133,
+       "text": "A vessel holds 80 litres of pure milk. 20 litres are drawn off and replaced by water. After thorough mixing, 40 litres of the mixture are drawn off and again replaced by water. How many litres of water are in the vessel now?"
+      }
+     ],
+     "compared": 11
+    }
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 3, but it reads easier: 2.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 2,
+     "ratings": [
+      3,
+      2
+     ]
+    }
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "reader"
+  ]
+ },
+ {
+  "brief": "qa-16",
+  "attempt": 2,
+  "question": {
+   "id": "qa-16",
+   "section": "QA",
+   "topic": "time-and-work",
+   "skill": "a pipe with a leak that only works above a certain height of the tank",
+   "lod": 3,
+   "format": "mcq",
+   "stem": "An empty tank holds [[C]] litres when full. An inlet pipe delivers [[p]] litres per hour, steadily. Starting at time zero, it runs for one hour, is shut for one hour, and keeps repeating this. A leak at the [[h]]-litre mark of the tank drains [[q]] litres per hour, steadily, whenever the water level is above that mark. It drains nothing when the level is at or below the mark. Water flows in and out continuously, and when the pipe is running and the level is above the mark, both act at the same time. After how many hours from the start does the water level first reach [[C]] litres?",
+   "params": {
+    "C": 915,
+    "p": 100,
+    "h": 250,
+    "q": 40
+   },
+   "let": [
+    [
+     "s",
+     "p - q"
+    ],
+    [
+     "g",
+     "s - q"
+    ],
+    [
+     "k",
+     "floor(h / p)"
+    ],
+    [
+     "f",
+     "(h - k*p) / p"
+    ],
+    [
+     "tc",
+     "2*k + f"
+    ],
+    [
+     "t1",
+     "2*k + 2"
+    ],
+    [
+     "m",
+     "ceil((C - h - s) / g)"
+    ],
+    [
+     "lvl",
+     "h + g*m"
+    ]
+   ],
+   "answer": "t1 + 2*m + (C - h - g*m)/s",
+   "unit": "hours",
+   "options": [
+    {
+     "text": "[[2*ceil((C - s)/g) + (C - g*ceil((C - s)/g))/s]]",
+     "expr": "2*ceil((C - s)/g) + (C - g*ceil((C - s)/g))/s",
+     "slip": "let the leak work from the very start, ignoring that it does nothing below the hole"
+    },
+    {
+     "text": "[[2*floor(h/p + (C-h)/s) + (h/p + (C-h)/s - floor(h/p + (C-h)/s))]]",
+     "expr": "2*floor(h/p + (C-h)/s) + (h/p + (C-h)/s - floor(h/p + (C-h)/s))",
+     "slip": "let the leak work only in the hours when the pipe is on, so the off-hours lose nothing"
+    },
+    {
+     "text": "[[h/(p/2) + (C-h)/(p/2 - q)]]",
+     "expr": "h/(p/2) + (C-h)/(p/2 - q)",
+     "slip": "treat the on-off pipe as a steady pipe of half its rate, with the leak running steadily above the hole"
+    },
+    {
+     "text": "[[answer]]",
+     "expr": "answer"
+    }
+   ],
+   "key": "D",
+   "proof": "from fractions import Fraction\n\ndef answer(C, p, h, q):\n    level = Fraction(0)\n    step = Fraction(1, 8)\n    for i in range(8 * 1000):\n        t = i * step\n        on = (int(t) % 2 == 0)\n        inflow = p * step if on else Fraction(0)\n        if on:\n            leak = q * step if level >= h else Fraction(0)\n        else:\n            leak = min(q * step, max(level - h, Fraction(0)))\n        new = level + inflow - leak\n        if new >= C:\n            return [t + step]\n        level = new\n    return []",
+   "proof_note": "The proof moves time forward in steps of one-eighth of an hour and tracks the water level. The pipe is on or off by the hour. The leak works only above the mark, and in an off-hour it cannot pull the level below the mark. It uses no pair gains and no formula. The key times (the mark is reached, the leak stops, the tank fills) all fall exactly on the steps, so no error creeps in.",
+   "solution": {
+    "idea": "Split the job by what the leak does. Below the hole there is no leak. Just above it, the first off-hour is special, because the leak can only drain down to the hole and then stops. After that, every on-off pair adds the same amount. Find that gain, count the whole pairs that cannot fill the tank, then finish inside one on-hour.",
+    "steps": [
+     {
+      "say": "Below the hole there is no leak, so only on-hours add water, at [[p]] litres an hour. After [[k]] full on-hours the level is [[k*p]] litres, still under [[h]]. The hole is reached [[f]] of an hour into the next on-hour, at hour [[tc]].",
+      "tex": "[[k]]\\times[[p]] = [[k*p]] < [[h]]"
+     },
+     {
+      "say": "In the rest of that on-hour, [[1-f]] of an hour, the pipe and the leak work together, so the net gain is [[s]] litres an hour. The level at the end of that on-hour is above the hole.",
+      "tex": "[[h]] + [[s]]\\times[[1-f]] = [[h + s*(1-f)]]"
+     },
+     {
+      "say": "In the off-hour that follows, the leak drains [[q]] litres an hour, but only until the level is back at [[h]]. There are just [[s*(1-f)]] litres above the hole, which is less than [[q]]. So the leak stops before the hour ends, and the level sits at [[h]] at hour [[t1]].",
+      "tex": "[[s*(1-f)]] < [[q]]"
+     },
+     {
+      "say": "From hour [[t1]] on, each on-off pair starts at a level at or just above the hole, and the leak works in every hour. The pipe adds [[s]] net in the on-hour and the leak takes [[q]] in the off-hour. The gain per pair is [[g]] litres.",
+      "tex": "[[s]] - [[q]] = [[g]]"
+     },
+     {
+      "say": "An on-hour cannot fill the tank if the level at its start plus [[s]] is still below [[C]]. This holds for the last of the first [[m]] pairs, and it fails for the next on-hour.",
+      "tex": "[[h]] + [[g]]\\times[[m-1]] + [[s]] = [[h + g*(m-1) + s]] < [[C]]"
+     },
+     {
+      "say": "So the tank is not full before hour [[t1 + 2*m]], and the level at that moment is as shown.",
+      "tex": "[[h]] + [[g]]\\times[[m]] = [[lvl]]"
+     },
+     {
+      "say": "The next on-hour starts at [[lvl]] litres and needs [[C - lvl]] more, at a net [[s]] litres an hour. That takes only part of the hour.",
+      "tex": "\\frac{[[C - lvl]]}{[[s]]} = [[(C - lvl)/s]]"
+     },
+     {
+      "say": "Total time is the time to reach the start of that on-hour plus this part.",
+      "tex": "[[t1]] + 2\\times[[m]] + [[(C - lvl)/s]] = [[answer]]"
+     }
+    ],
+    "shortcut": "Get the level to exactly [[h]] at hour [[t1]]. After that each 2-hour pair gains [[g]] litres. Ask how many pairs still leave more than one on-hour's net gain of [[s]] litres to fill. Then finish in the next on-hour.",
+    "remember": "When a rate switches on at a level, work out the first stretch separately, and check that the leak cannot push the level below its own mark. Then find the gain per full repeat above that level and count whole repeats before the last partial one."
+   },
+   "cards": [
+    "A leak that works only above a mark can never drain the level below that mark.",
+    "Find the start of the steady cycle first, then the gain per cycle.",
+    "Count whole cycles that cannot finish the job, then solve the last one on its own.",
+    "Check the last on-hour: the tank fills mid-hour, so do not round up to a whole hour."
+   ],
+   "seconds": 240
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "fail",
+    "note": "The proof was refused: ImportFrom is not allowed here.",
+    "risk": 1.0
+   },
+   {
+    "box": "reader",
+    "status": "blank",
+    "note": "Nobody has read this one yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "single",
+    "status": "blank",
+    "note": "No proved answer to compare the options with.",
+    "risk": 0.0
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "No phrase here has a second reading we know of.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of A, B, C is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 10 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 10,
+     "unread": 0
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 11 questions. The closest scores 0.01.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-11",
+       "layer": "words",
+       "score": 0.0111,
+       "text": "A vessel holds 80 litres of pure milk. 20 litres are drawn off and replaced by water. After thorough mixing, 40 litres of the mixture are drawn off and again replaced by water. How many litres of water are in the vessel now?"
+      }
+     ],
+     "compared": 11
+    }
+   },
+   {
+    "box": "level",
+    "status": "blank",
+    "note": "Nobody has rated it yet.",
+    "risk": 0.0
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "key"
+  ]
+ },
+ {
+  "brief": "qa-16",
+  "attempt": 3,
+  "question": {
+   "id": "qa-16",
+   "section": "QA",
+   "topic": "time-and-work",
+   "skill": "a pipe with a leak that only works above a certain height of the tank",
+   "lod": 3,
+   "format": "mcq",
+   "stem": "An empty tank holds [[C]] litres when full. An inlet pipe delivers [[p]] litres per hour, steadily. Starting at time zero, it runs for one hour, is shut for one hour, and keeps repeating this. A leak at the [[h]]-litre mark of the tank drains [[q]] litres per hour, steadily, whenever the water level is above that mark. It drains nothing when the level is at or below the mark. Water flows in and out continuously, and when the pipe is running and the level is above the mark, both act at the same time. After how many hours from the start does the water level first reach [[C]] litres?",
+   "params": {
+    "C": 915,
+    "p": 100,
+    "h": 250,
+    "q": 40
+   },
+   "let": [
+    [
+     "s",
+     "p - q"
+    ],
+    [
+     "g",
+     "s - q"
+    ],
+    [
+     "k",
+     "floor(h / p)"
+    ],
+    [
+     "f",
+     "(h - k*p) / p"
+    ],
+    [
+     "tc",
+     "2*k + f"
+    ],
+    [
+     "t1",
+     "2*k + 2"
+    ],
+    [
+     "m",
+     "ceil((C - h - s) / g)"
+    ],
+    [
+     "lvl",
+     "h + g*m"
+    ]
+   ],
+   "answer": "t1 + 2*m + (C - h - g*m)/s",
+   "unit": "hours",
+   "options": [
+    {
+     "text": "[[h/(p/2) + (C-h)/(p/2 - q)]]",
+     "expr": "h/(p/2) + (C-h)/(p/2 - q)",
+     "slip": "treat the on-off pipe as a steady pipe of half its rate, with the leak running steadily above the hole"
+    },
+    {
+     "text": "[[2*floor(h/p + (C-h)/s) + (h/p + (C-h)/s - floor(h/p + (C-h)/s))]]",
+     "expr": "2*floor(h/p + (C-h)/s) + (h/p + (C-h)/s - floor(h/p + (C-h)/s))",
+     "slip": "let the leak work only in the hours when the pipe is on, so the off-hours lose nothing"
+    },
+    {
+     "text": "[[2*ceil((C - s)/g) + (C - g*ceil((C - s)/g))/s]]",
+     "expr": "2*ceil((C - s)/g) + (C - g*ceil((C - s)/g))/s",
+     "slip": "let the leak work from the very start, ignoring that it does nothing below the hole"
+    },
+    {
+     "text": "[[answer]]",
+     "expr": "answer"
+    }
+   ],
+   "key": "D",
+   "proof": "def answer(C, p, h, q):\n    # Time step = 1/8 hour. Level is kept in 1/8-litre units, so every number is a whole number.\n    # In one step the pipe adds p units and the leak removes q units.\n    H = 8 * h\n    T = 8 * C\n    level = 0\n    for i in range(8 * 1000):\n        on = ((i // 8) % 2 == 0)\n        if on:\n            leak = q if level > H else 0\n            new = level + p - leak\n        else:\n            leak = min(q, max(level - H, 0))\n            new = level - leak\n        if new >= T:\n            return [(i + 1) / 8]\n        level = new\n    return []",
+   "proof_note": "The proof has no imports. It steps through time in eighths of an hour, using whole numbers only, and adds the pipe's water and takes away the leak's water at each step. The leak works only when the level is above the mark. In an off-hour it cannot take the level below the mark. It returns the first time the level reaches the full mark. It does not use the pair-gain or counting algebra of the solution.",
+   "solution": {
+    "idea": "Split the job by what the leak does. Below the hole there is no leak. Just above it, the first off-hour is special, because the leak can only drain down to the hole and then stops. After that, every on-off pair adds the same amount. Find that gain, count the whole pairs that cannot fill the tank, then finish inside one on-hour.",
+    "steps": [
+     {
+      "say": "Below the hole there is no leak, so only on-hours add water, at [[p]] litres an hour. After [[k]] full on-hours the level is [[k*p]] litres, still under [[h]]. The hole is reached [[f]] of an hour into the next on-hour, at hour [[tc]].",
+      "tex": "[[k]]\\times[[p]] = [[k*p]] < [[h]]"
+     },
+     {
+      "say": "In the rest of that on-hour, [[1-f]] of an hour, the pipe and the leak work together, so the net gain is [[s]] litres an hour. The level at the end of that on-hour is above the hole.",
+      "tex": "[[h]] + [[s]]\\times[[1-f]] = [[h + s*(1-f)]]"
+     },
+     {
+      "say": "In the off-hour that follows, the leak drains [[q]] litres an hour, but only until the level is back at [[h]]. There are just [[s*(1-f)]] litres above the hole, which is less than [[q]]. So the leak stops before the hour ends, and the level sits at [[h]] at hour [[t1]].",
+      "tex": "[[s*(1-f)]] < [[q]]"
+     },
+     {
+      "say": "From hour [[t1]] on, each on-off pair starts at a level at or just above the hole, and the leak works in every hour. The pipe adds [[s]] net in the on-hour and the leak takes [[q]] in the off-hour. The gain per pair is [[g]] litres.",
+      "tex": "[[s]] - [[q]] = [[g]]"
+     },
+     {
+      "say": "An on-hour cannot fill the tank if the level at its start plus [[s]] is still below [[C]]. This holds for the last of the first [[m]] pairs, and it fails for the next on-hour.",
+      "tex": "[[h]] + [[g]]\\times[[m-1]] + [[s]] = [[h + g*(m-1) + s]] < [[C]]"
+     },
+     {
+      "say": "So the tank is not full before hour [[t1 + 2*m]], and the level at that moment is as shown.",
+      "tex": "[[h]] + [[g]]\\times[[m]] = [[lvl]]"
+     },
+     {
+      "say": "The next on-hour starts at [[lvl]] litres and needs [[C - lvl]] more, at a net [[s]] litres an hour. That takes only part of the hour.",
+      "tex": "\\frac{[[C - lvl]]}{[[s]]} = [[(C - lvl)/s]]"
+     },
+     {
+      "say": "Total time is the time to reach the start of that on-hour plus this part.",
+      "tex": "[[t1]] + 2\\times[[m]] + [[(C - lvl)/s]] = [[answer]]"
+     }
+    ],
+    "shortcut": "Get the level to exactly [[h]] at hour [[t1]]. After that each 2-hour pair gains [[g]] litres. Ask how many pairs still leave more than one on-hour's net gain of [[s]] litres to fill. Then finish in the next on-hour.",
+    "remember": "When a rate switches on at a level, work out the first stretch separately, and check that the leak cannot push the level below its own mark. Then find the gain per full repeat above that level and count whole repeats before the last partial one."
+   },
+   "cards": [
+    "A leak that works only above a mark does nothing at or below that mark.",
+    "In an off-hour the leak can drain only down to the mark, not below it.",
+    "After the first stretch, find the gain of one full on-off pair, then count whole pairs.",
+    "Check whether the last on-hour alone can finish the job before you count one more pair."
+   ],
+   "seconds": 150
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "fail",
+    "note": "The proof gets 67. The key says 68.75.",
+    "risk": 1.0,
+    "evidence": {
+     "found": [
+      "67"
+     ],
+     "key": "68.75",
+     "how": "search"
+    }
+   },
+   {
+    "box": "reader",
+    "status": "blank",
+    "note": "Nobody has read this one yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "single",
+    "status": "fail",
+    "note": "None of the options is 67.",
+    "risk": 1.0,
+    "evidence": {
+     "answer": "67"
+    }
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "No phrase here has a second reading we know of.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of A, B, C is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 10 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 10,
+     "unread": 0
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 11 questions. The closest scores 0.01.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-11",
+       "layer": "words",
+       "score": 0.0111,
+       "text": "A vessel holds 80 litres of pure milk. 20 litres are drawn off and replaced by water. After thorough mixing, 40 litres of the mixture are drawn off and again replaced by water. How many litres of water are in the vessel now?"
+      }
+     ],
+     "compared": 11
+    }
+   },
+   {
+    "box": "level",
+    "status": "blank",
+    "note": "Nobody has rated it yet.",
+    "risk": 0.0
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "key",
+   "single"
+  ]
+ },
+ {
+  "brief": "qa-27",
+  "attempt": 1,
+  "question": {
+   "id": "qa-27",
+   "section": "QA",
+   "topic": "logarithms-surds-indices",
+   "skill": "three powers with different bases that are equal, linking the exponents",
+   "lod": 2,
+   "format": "mcq",
+   "stem": "Positive numbers $a$, $b$, $c$ satisfy $2^a = 3^b = [[N]]^c$, and none of them is 0. It is known that $\\dfrac{1}{c} = \\dfrac{m}{a} + \\dfrac{n}{b}$ for some whole numbers $m$ and $n$. What is $m+n$?",
+   "params": {
+    "N": 144
+   },
+   "let": [
+    [
+     "m",
+     "max(k for k in range(20) if N % 2**k == 0)"
+    ],
+    [
+     "n",
+     "max(k for k in range(20) if (N // 2**m) % 3**k == 0)"
+    ]
+   ],
+   "answer": "m + n",
+   "unit": "",
+   "options": [
+    {
+     "text": "[[m * n]]",
+     "expr": "m * n",
+     "slip": "multiply the two exponents instead of adding them"
+    },
+    {
+     "text": "[[answer]]",
+     "expr": "answer"
+    },
+    {
+     "text": "[[n]]",
+     "expr": "n",
+     "slip": "count only the power of 3 in the number and forget the power of 2"
+    },
+    {
+     "text": "[[m]]",
+     "expr": "m",
+     "slip": "count only the power of 2 in the number and forget the power of 3"
+    }
+   ],
+   "key": "B",
+   "proof": "def answer(N):\n    fits = []\n    for m in range(0, 30):\n        for n in range(0, 30):\n            if 2**m * 3**n == N:\n                fits.append(m + n)\n    return fits",
+   "proof_note": "Tries every pair of whole numbers m and n up to 29 with 2^m times 3^n equal to the number, since that is exactly what makes 1/c = m/a + n/b hold.",
+   "solution": {
+    "idea": "Call the common value k. Then 2, 3 and N are all powers of k, with exponents 1/a, 1/b and 1/c. Write N as a product of powers of 2 and 3 and the link appears.",
+    "steps": [
+     {
+      "say": "Call the common value $k$. Then $k>1$ and each base is a power of $k$.",
+      "tex": "2 = k^{1/a}, \\quad 3 = k^{1/b}, \\quad [[N]] = k^{1/c}"
+     },
+     {
+      "say": "Break [[N]] into prime factors.",
+      "tex": "[[N]] = 2^{[[m]]} \\cdot 3^{[[n]]}"
+     },
+     {
+      "say": "Put the powers of $k$ in place of 2, 3 and [[N]].",
+      "tex": "k^{1/c} = \\left(k^{1/a}\\right)^{[[m]]} \\left(k^{1/b}\\right)^{[[n]]}"
+     },
+     {
+      "say": "Now both sides are powers of the same base $k$, so the exponents are equal.",
+      "tex": "\\frac{1}{c} = \\frac{[[m]]}{a} + \\frac{[[n]]}{b}"
+     },
+     {
+      "say": "So $m=[[m]]$ and $n=[[n]]$, and the answer is their sum.",
+      "tex": "m + n = [[m]] + [[n]] = [[answer]]"
+     }
+    ],
+    "shortcut": "Take logs of 2^a = 3^b = N^c, so a log 2 = b log 3 = c log N. Then 1/c = log N / (c log N) and log N = m log 2 + n log 3 give the same link at once. You only need N = 2^m · 3^n.",
+    "remember": "When different bases have equal powers, set the common value to k and write each base as k to a power. Then factorise the bases into primes."
+   },
+   "cards": [
+    "idx-same-base",
+    "log-rules"
+   ],
+   "seconds": 120,
+   "evidence": {
+    "readers": [
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "6",
+      "agrees": true,
+      "level": 2,
+      "seconds": 120
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "answer": "6",
+      "agrees": true,
+      "level": 1,
+      "seconds": 60
+     }
+    ],
+    "level": {
+     "rated": 1,
+     "ratings": [
+      2,
+      1
+     ]
+    }
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 6 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "6"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "pass",
+    "note": "Two readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "6",
+       "agrees": true,
+       "level": 2,
+       "seconds": 120
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "6",
+       "agrees": true,
+       "level": 1,
+       "seconds": 60
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "Only option B matches.",
+    "risk": 0.0,
+    "evidence": {
+     "right": [
+      "B"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "query",
+    "note": "“none of them”: CAT options do not use this. It also hides a missing answer. (2 more)",
+    "risk": 0.45,
+    "evidence": {
+     "notes": [
+      {
+       "code": "none-of-these",
+       "phrase": "none of them",
+       "why": "CAT options do not use this. It also hides a missing answer."
+      },
+      {
+       "code": "loose-number",
+       "phrase": "3",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      },
+      {
+       "code": "loose-number",
+       "phrase": "0",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      }
+     ]
+    }
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of A, C, D is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "A",
+      "C",
+      "D"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 3 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 3,
+     "unread": 5
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 22 questions. The closest scores 0.07.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-24",
+       "layer": "words",
+       "score": 0.0667,
+       "text": "How many integers $x$ satisfy $|x-3|+|x+4|\\le 11$?"
+      }
+     ],
+     "compared": 22
+    }
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 2, but it reads easier: 1.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 1,
+     "ratings": [
+      2,
+      1
+     ]
+    }
+   }
+  ],
+  "verdict": "waits",
+  "risk": 0.516,
+  "because": [
+   "wording",
+   "level"
+  ]
+ },
+ {
+  "brief": "qa-27",
+  "attempt": 2,
+  "question": {
+   "id": "qa-27",
+   "section": "QA",
+   "topic": "logarithms-surds-indices",
+   "skill": "three powers with different bases that are equal, linking the exponents",
+   "lod": 2,
+   "format": "mcq",
+   "stem": "Positive numbers $a$, $b$, $c$ satisfy $2^a = 3^b = [[N]]^c$. It is known that $\\dfrac{1}{c} = \\dfrac{m}{a} + \\dfrac{n}{b}$ for some whole numbers $m$ and $n$. What is the value of $2m+n$?",
+   "params": {
+    "N": 1944
+   },
+   "let": [
+    [
+     "m",
+     "max(k for k in range(30) if N % 2**k == 0)"
+    ],
+    [
+     "n",
+     "max(k for k in range(30) if (N // 2**m) % 3**k == 0)"
+    ]
+   ],
+   "answer": "2*m + n",
+   "unit": "",
+   "options": [
+    {
+     "text": "[[m + n]]",
+     "expr": "m + n",
+     "slip": "add the two exponents and forget the factor 2 on m in the asked expression"
+    },
+    {
+     "text": "[[answer]]",
+     "expr": "answer"
+    },
+    {
+     "text": "[[m + 2*n]]",
+     "expr": "m + 2*n",
+     "slip": "attach the factor 2 to n instead of m"
+    },
+    {
+     "text": "[[m * n]]",
+     "expr": "m * n",
+     "slip": "multiply the two exponents instead of forming 2m + n"
+    }
+   ],
+   "key": "B",
+   "proof": "import math\n\ndef answer(N):\n    # choose a real triple with 2^a = 3^b = N^c by taking a = 1\n    a = 1.0\n    b = math.log(2) / math.log(3)\n    c = math.log(2) / math.log(N)\n    fits = []\n    for m in range(0, 30):\n        for n in range(0, 30):\n            if math.isclose(1 / c, m / a + n / b, rel_tol=1e-9):\n                fits.append(2 * m + n)\n    return fits",
+   "proof_note": "Builds actual numbers a, b, c with 2^a = 3^b = N^c, then searches whole m, n that satisfy the stated relation. It should return exactly one value, equal to the answer.",
+   "solution": {
+    "idea": "Call the common value k. Then 2, 3 and N are all powers of k, with exponents 1/a, 1/b and 1/c. Write N as a product of powers of 2 and 3, and the link between the exponents appears.",
+    "steps": [
+     {
+      "say": "Call the common value $k$. Since $a>0$, $k>1$, and each base is a power of $k$.",
+      "tex": "2 = k^{1/a}, \\quad 3 = k^{1/b}, \\quad [[N]] = k^{1/c}"
+     },
+     {
+      "say": "Break [[N]] into prime factors.",
+      "tex": "[[N]] = 2^{[[m]]} \\cdot 3^{[[n]]}"
+     },
+     {
+      "say": "Put the powers of $k$ in place of 2, 3 and [[N]].",
+      "tex": "k^{1/c} = \\left(k^{1/a}\\right)^{[[m]]} \\left(k^{1/b}\\right)^{[[n]]}"
+     },
+     {
+      "say": "Both sides are powers of the same base $k>1$, so the exponents are equal.",
+      "tex": "\\frac{1}{c} = \\frac{[[m]]}{a} + \\frac{[[n]]}{b}"
+     },
+     {
+      "say": "Since the prime factorisation is unique, $m=[[m]]$ and $n=[[n]]$. Now find the asked value.",
+      "tex": "2m + n = 2\\times [[m]] + [[n]] = [[answer]]"
+     }
+    ],
+    "shortcut": "Let a log 2 = b log 3 = c log N = L. Then 1/a = log 2 / L, 1/b = log 3 / L, 1/c = log N / L. So the relation is just log N = m log 2 + n log 3, which means N = 2^m · 3^n. Factorise N and read off m and n.",
+    "remember": "When different bases have equal powers, set the common value to k and write each base as k to a power. Then factorise the bases into primes and compare exponents."
+   },
+   "cards": [
+    "2^a = 3^b = N^c means 2 = k^(1/a), 3 = k^(1/b), N = k^(1/c).",
+    "If N = 2^m · 3^n, then 1/c = m/a + n/b.",
+    "Read the asked expression carefully: here it is 2m + n, not m + n."
+   ],
+   "seconds": 90
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "fail",
+    "note": "The proof was refused: Import is not allowed here.",
+    "risk": 1.0
+   },
+   {
+    "box": "reader",
+    "status": "blank",
+    "note": "Nobody has read this one yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "single",
+    "status": "blank",
+    "note": "No proved answer to compare the options with.",
+    "risk": 0.0
+   },
+   {
+    "box": "wording",
+    "status": "query",
+    "note": "“3”: This number is typed into the sentence, so the proof does not know about it.",
+    "risk": 0.08,
+    "evidence": {
+     "notes": [
+      {
+       "code": "loose-number",
+       "phrase": "3",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      }
+     ]
+    }
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of A, C, D is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "A",
+      "C",
+      "D"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 3 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 3,
+     "unread": 5
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 22 questions. The closest scores 0.07.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-24",
+       "layer": "words",
+       "score": 0.0714,
+       "text": "How many integers $x$ satisfy $|x-3|+|x+4|\\le 11$?"
+      }
+     ],
+     "compared": 22
+    }
+   },
+   {
+    "box": "level",
+    "status": "blank",
+    "note": "Nobody has rated it yet.",
+    "risk": 0.0
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "key"
+  ]
+ },
+ {
+  "brief": "qa-32",
+  "attempt": 1,
+  "question": {
+   "id": "qa-32",
+   "section": "QA",
+   "topic": "number-systems",
+   "skill": "a digit or remainder condition where the search collapses once one structural fact is seen",
+   "lod": 3,
+   "format": "mcq",
+   "stem": "What is the largest four digit number, with all four digits different, that is divisible by [[k]]?",
+   "params": {
+    "k": 99
+   },
+   "let": [
+    [
+     "top",
+     "k * 100"
+    ],
+    [
+     "first",
+     "k - 1"
+    ]
+   ],
+   "answer": "k * k",
+   "unit": "",
+   "options": [
+    {
+     "text": "[[answer]]",
+     "expr": "answer"
+    },
+    {
+     "text": "[[9873]]",
+     "expr": "9873",
+     "slip": "test only divisibility by 9 and forget the test for 11"
+    },
+    {
+     "text": "[[9867]]",
+     "expr": "9867",
+     "slip": "test only divisibility by 11 and forget the test for 9"
+    },
+    {
+     "text": "[[9900]]",
+     "expr": "9900",
+     "slip": "take the largest multiple of 99 and forget that the digits must be different"
+    }
+   ],
+   "key": "A",
+   "proof": "def answer(k):\n    fits = []\n    for n in range(1000, 10000):\n        if n % k == 0 and len(set(digits(n))) == 4:\n            fits.append(n)\n    return [max(fits)]",
+   "proof_note": "Goes through every four digit number, keeps those divisible by 99 with four different digits, and picks the largest.",
+   "solution": {
+    "idea": "Split the four digit number into its two halves. Since 100 is one more than [[k]], the number is [[k]] times the first half plus the sum of the two halves. So the halves must add up to a multiple of [[k]], and with two digit halves that sum can only be [[k]] itself.",
+    "steps": [
+     {
+      "say": "Write the number as two halves: $P$ is the first two digits and $Q$ is the last two digits, so $N = 100P + Q$. Then $N = 99P + (P + Q)$.",
+      "tex": ""
+     },
+     {
+      "say": "The number is divisible by [[k]] only if $P + Q$ is. Both halves are at most [[k]], so $P + Q$ is at most [[2 * k]]. The sum [[2 * k]] needs $P = Q = [[k]]$, which repeats digits. So $P + Q = [[k]]$.",
+      "tex": "P + Q = [[k]]"
+     },
+     {
+      "say": "Now $P + Q = [[k]]$ means the digit pairs add with no carry. Each digit of the second half is 9 minus the digit above it, so the number looks like $a, b, 9-a, 9-b$.",
+      "tex": "a + (9 - a) = 9, \\quad b + (9 - b) = 9",
+      "where": {
+       "a": "9",
+       "b": "8"
+      }
+     },
+     {
+      "say": "Take $a = 9$, the largest. Then the third digit is 0. Take $b = 9$ next and the number would be 9900, which repeats digits. So $b = 8$ and the last digit is 1.",
+      "tex": "9801"
+     },
+     {
+      "say": "Check: the digits 9, 8, 0, 1 are different and $9801 = [[k]] \\times [[k]]$. The answer is [[answer]].",
+      "tex": "[[k]] \\times [[k]] = [[k * k]]"
+     }
+    ],
+    "shortcut": "A four digit multiple of [[k]] is [[k]] times a number from 11 to [[k]]. The largest is [[k]] times [[k]], which is [[k * k]], and its digits 9, 8, 0, 1 are all different. Only [[k * 100]] and [[k * k + k]] lie above it, and neither has four different digits.",
+    "remember": "When the divisor is one less than a power of 10, cut the number into blocks of digits and add the blocks."
+   },
+   "cards": [
+    "num-nine-eleven",
+    "num-digit-form"
+   ],
+   "seconds": 180,
+   "evidence": {
+    "readers": [
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "9801",
+      "agrees": true,
+      "level": 1,
+      "seconds": 60
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "answer": "9801",
+      "agrees": true,
+      "level": 2,
+      "seconds": 90
+     }
+    ],
+    "level": {
+     "rated": 1,
+     "ratings": [
+      1,
+      2
+     ]
+    }
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 9801 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "9801"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "pass",
+    "note": "Two readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "9801",
+       "agrees": true,
+       "level": 1,
+       "seconds": 60
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "9801",
+       "agrees": true,
+       "level": 2,
+       "seconds": 90
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "Only option A matches.",
+    "risk": 0.0,
+    "evidence": {
+     "right": [
+      "A"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "No phrase here has a second reading we know of.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of B, C, D is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "B",
+      "C",
+      "D"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 3 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 3,
+     "unread": 1
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 25 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-03",
+       "layer": "words",
+       "score": 0.0,
+       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+      }
+     ],
+     "compared": 25
+    }
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 3, but it reads easier: 1.",
+    "risk": 0.35,
+    "evidence": {
+     "rated": 1,
+     "ratings": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "verdict": "waits",
+  "risk": 0.35,
+  "because": [
+   "level"
+  ]
+ },
+ {
+  "brief": "qa-32",
+  "attempt": 2,
+  "question": {
+   "id": "qa-32",
+   "section": "QA",
+   "topic": "number-systems",
+   "skill": "a digit or remainder condition where the search collapses once one structural fact is seen",
+   "lod": 3,
+   "format": "mcq",
+   "stem": "A ten digit number uses each of the digits 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 exactly once. What is the largest such number that is divisible by [[k]]?",
+   "params": {
+    "k": 11
+   },
+   "let": [
+    [
+     "total",
+     "45"
+    ],
+    [
+     "big",
+     "(total + k) / 2"
+    ],
+    [
+     "small",
+     "(total - k) / 2"
+    ]
+   ],
+   "answer": "9876524130",
+   "unit": "",
+   "options": [
+    {
+     "text": "Digits 9, 7, 5, 4, 3 sit in the odd places and add to 28. Digits 8, 6, 2, 1, 0 sit in the even places and add to 17. The difference is 11, and no larger arrangement does this.",
+     "expr": "answer"
+    },
+    {
+     "text": "[[9857261403]]",
+     "expr": "9857261403",
+     "slip": "consider only the case where the even places have the larger sum, so the odd places add to 17, and miss the case where they add to 28"
+    },
+    {
+     "text": "[[9876523140]]",
+     "expr": "9876523140",
+     "slip": "find the right digits for the odd places but put 3 before 4, so the number is not the largest"
+    },
+    {
+     "text": "[[9876543210]]",
+     "expr": "9876543210",
+     "slip": "write the largest arrangement of the ten digits and forget to apply the test for 11 (its odd places add to 25 and even places to 20, a difference of 5)"
+    }
+   ],
+   "key": "A",
+   "proof": "def answer(k):\n    from itertools import permutations\n    # permutations of a descending string come out in descending order,\n    # so the first one divisible by k is the largest\n    for p in permutations('9876543210'):\n        n = int(''.join(p))\n        if n % k == 0:\n            return [n]\n    return []",
+   "proof_note": "The search lists the arrangements of the ten digits from the largest downwards and stops at the first one divisible by k. It does not use the digit sum or the alternating sum. The first digit is 9, so there is no leading zero.",
+   "solution": {
+    "idea": "All ten digits are used, so the digit sum is fixed at [[total]]. That means the test for [[k]] (odd place sum minus even place sum) can only give two possible splits. Once the split is known, the largest number is built from the front.",
+    "steps": [
+     {
+      "say": "Let $O$ be the sum of the digits in places 1, 3, 5, 7, 9 and $E$ the sum in places 2, 4, 6, 8, 10. All ten digits are used, so $O + E = [[total]]$. The number is divisible by [[k]] only if $O - E$ is a multiple of [[k]].",
+      "tex": "O + E = [[total]], \\quad O - E = [[k]]m"
+     },
+     {
+      "say": "$O - E$ is odd, because [[total]] is odd. So it is $\\pm [[k]]$ or $\\pm [[3 * k]]$. A difference of $\\pm [[3 * k]]$ would need $O = 39$ or $O = 6$, but five different digits add to between 10 and 35. So $O$ is [[big]] or [[small]].",
+      "tex": "O = [[big]] \\ \\text{or} \\ O = [[small]]"
+     },
+     {
+      "say": "Try to keep 98765 at the front. Places 1, 3, 5 hold 9, 7, 5 and add to 21. Places 2, 4 hold 8, 6. The digits 0 to 4 fill places 6 to 10, and the odd places 7 and 9 must add to $[[big]] - 21 = 7$. The only pair from 0 to 4 is 3 and 4. ($O = [[small]]$ is impossible here, since it needs $-4$.)",
+      "tex": "21 + 7 = [[big]]"
+     },
+     {
+      "say": "The even places 6, 8, 10 get 0, 1, 2. For the largest number, place 6 is 2, place 7 is 4, place 8 is 1, place 9 is 3, place 10 is 0.",
+      "tex": "9876524130"
+     },
+     {
+      "say": "Check: odd places $9 + 7 + 5 + 4 + 3 = 28$, even places $8 + 6 + 2 + 1 + 0 = 17$, and the difference is 11.",
+      "tex": "28 - 17 = [[k]]"
+     }
+    ],
+    "shortcut": "The digit sum is [[total]], so the odd place sum must be [[big]] or [[small]]. Start with 98765. Then the odd places 7 and 9 must hold 3 and 4, and the even places 6, 8, 10 must hold 0, 1, 2. Placing the largest digit first in each case gives 9876524130.",
+    "remember": "When a number uses all ten digits once, the digit sum is always 45. The test for 11 then reduces to one condition on the sum of the odd places."
+   },
+   "cards": [
+    "Digits 0 to 9 used once: digit sum is 45, so the number is always divisible by 9.",
+    "Test for 11: (sum of odd place digits) - (sum of even place digits) must be a multiple of 11.",
+    "If the total is odd, the difference of the two place sums is odd. Check which odd multiples of 11 are possible.",
+    "For the largest number, fix the biggest front digits first. Then see what the remaining places must add to."
+   ],
+   "seconds": 150
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "fail",
+    "note": "The proof was refused: ImportFrom is not allowed here.",
+    "risk": 1.0
+   },
+   {
+    "box": "reader",
+    "status": "blank",
+    "note": "Nobody has read this one yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "single",
+    "status": "blank",
+    "note": "No proved answer to compare the options with.",
+    "risk": 0.0
+   },
+   {
+    "box": "wording",
+    "status": "query",
+    "note": "“0,”: This number is typed into the sentence, so the proof does not know about it. (7 more)",
+    "risk": 0.45,
+    "evidence": {
+     "notes": [
+      {
+       "code": "loose-number",
+       "phrase": "0,",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      },
+      {
+       "code": "loose-number",
+       "phrase": "3,",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      },
+      {
+       "code": "loose-number",
+       "phrase": "4,",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      },
+      {
+       "code": "loose-number",
+       "phrase": "5,",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      },
+      {
+       "code": "loose-number",
+       "phrase": "6,",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      },
+      {
+       "code": "loose-number",
+       "phrase": "7,",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      },
+      {
+       "code": "loose-number",
+       "phrase": "8,",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      },
+      {
+       "code": "loose-number",
+       "phrase": "9",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      }
+     ]
+    }
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of B, C, D is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "B",
+      "C",
+      "D"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 2 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 2,
+     "unread": 4
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 25 questions. The closest scores 0.05.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-25",
+       "layer": "words",
+       "score": 0.0455,
+       "text": "Positive real numbers $x$, $y$, $z$ satisfy $2x + 3y + z = 36$. What is the greatest possible value of $x\\,y^2 z^3$?"
+      }
+     ],
+     "compared": 25
+    }
+   },
+   {
+    "box": "level",
+    "status": "blank",
+    "note": "Nobody has rated it yet.",
+    "risk": 0.0
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "key"
+  ]
+ },
+ {
+  "brief": "qa-33",
+  "attempt": 1,
+  "question": {
+   "id": "qa-33",
+   "section": "QA",
+   "topic": "number-systems",
+   "skill": "remainder of a large power",
+   "lod": 1,
+   "format": "mcq",
+   "stem": "What is the remainder when $[[a]]^{[[n]]}$ is divided by 10?",
+   "params": {
+    "a": 8,
+    "n": 1018
+   },
+   "let": [
+    [
+     "m",
+     "(n - 1) % 4 + 1"
+    ],
+    [
+     "p",
+     "a**m"
+    ]
+   ],
+   "answer": "p % 10",
+   "unit": "",
+   "options": [
+    {
+     "text": "[[n % 4]]",
+     "expr": "n % 4",
+     "slip": "stop at the remainder of the exponent on division by 4 and report it as the answer"
+    },
+    {
+     "text": "[[a % 10]]",
+     "expr": "a % 10",
+     "slip": "think the last digit of the base never changes and report [[a]]"
+    },
+    {
+     "text": "[[answer]]",
+     "expr": "answer"
+    },
+    {
+     "text": "[[a**(n % 10) % 10]]",
+     "expr": "a**(n % 10) % 10",
+     "slip": "use the last digit of the exponent, [[n % 10]], instead of the remainder on division by 4"
+    }
+   ],
+   "key": "C",
+   "proof": "def answer(a, n):\n    r = 1\n    for _ in range(n):\n        r = r * a % 10\n    return [d for d in range(10) if d == r]",
+   "proof_note": "Multiplies by the base one at a time, keeping only the remainder on division by 10, for the full exponent.",
+   "solution": {
+    "idea": "The remainder on division by 10 is the last digit. Last digits of powers repeat in a short cycle, so only the exponent's place in the cycle matters.",
+    "steps": [
+     {
+      "say": "List the last digits of the first four powers of [[a]]. They are 8, 4, 2, 6, and then the cycle repeats with period 4.",
+      "tex": "8^1 \\to 8,\\ 8^2 \\to 4,\\ 8^3 \\to 2,\\ 8^4 \\to 6"
+     },
+     {
+      "say": "Divide the exponent [[n]] by 4 and find the remainder.",
+      "tex": "[[n]] = 4 \\times [[n // 4]] + [[n % 4]]"
+     },
+     {
+      "say": "So [[a]] to the power [[n]] has the same last digit as [[a]] to the power [[m]].",
+      "tex": "[[a]]^{[[m]]} = [[p]]"
+     },
+     {
+      "say": "The last digit of [[p]] is [[answer]], so the remainder is [[answer]].",
+      "tex": ""
+     }
+    ],
+    "shortcut": "Only the last digit of the base and the exponent mod 4 matter. Here 8 squared is 64, so the answer is 4.",
+    "remember": "For last digits, reduce the exponent mod 4, not mod 10, and use 4 in place of 0."
+   },
+   "cards": [
+    "num-cycle"
+   ],
+   "seconds": 60
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "fail",
+    "note": "The proof was refused: the name _ is not allowed here.",
+    "risk": 1.0
+   },
+   {
+    "box": "reader",
+    "status": "blank",
+    "note": "Nobody has read this one yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "single",
+    "status": "blank",
+    "note": "No proved answer to compare the options with.",
+    "risk": 0.0
+   },
+   {
+    "box": "wording",
+    "status": "query",
+    "note": "“10”: This number is typed into the sentence, so the proof does not know about it.",
+    "risk": 0.08,
+    "evidence": {
+     "notes": [
+      {
+       "code": "loose-number",
+       "phrase": "10",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      }
+     ]
+    }
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of A, B, D is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "A",
+      "B",
+      "D"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 2 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 2,
+     "unread": 0
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 26 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-03",
+       "layer": "words",
+       "score": 0.0,
+       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+      }
+     ],
+     "compared": 26
+    }
+   },
+   {
+    "box": "level",
+    "status": "blank",
+    "note": "Nobody has rated it yet.",
+    "risk": 0.0
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "key"
+  ]
+ },
+ {
+  "brief": "qa-36",
+  "attempt": 1,
+  "question": {
+   "id": "qa-36",
+   "section": "QA",
+   "topic": "geometry",
+   "skill": "areas inside a triangle cut by two cevians",
+   "lod": 3,
+   "format": "tita",
+   "stem": "In triangle ABC, D lies on BC and E lies on AC. The lines AD and BE meet at P. Triangle PBD has area [[u]] square units, triangle PAB has area [[v]], and quadrilateral CDPE has area [[x]]. Find the area of triangle ABC in square units.",
+   "params": {
+    "u": 4,
+    "v": 6,
+    "x": 16
+   },
+   "let": [
+    [
+     "b",
+     "u + 2*v + x"
+    ],
+    [
+     "k",
+     "x*v**2/u"
+    ],
+    [
+     "disc",
+     "(u*b)**2 + 4*u*x*v**2"
+    ],
+    [
+     "w",
+     "(-u*b + sqrt(disc))/(2*u)"
+    ],
+    [
+     "other",
+     "b + w"
+    ],
+    [
+     "p",
+     "u*w*(v+w)/(v**2 - u*w)"
+    ],
+    [
+     "q",
+     "x - p"
+    ]
+   ],
+   "answer": "u + v + w + x",
+   "unit": "square units",
+   "slips": [
+    {
+     "text": "[[u + v + x]]",
+     "expr": "u + v + x",
+     "slip": "add only the three given areas and forget triangle APE"
+    },
+    {
+     "text": "[[u + 2*v + x]]",
+     "expr": "u + 2*v + x",
+     "slip": "take triangle APE to be equal to triangle PAB"
+    }
+   ],
+   "proof": "def answer(u, v, x):\n    fr = set()\n    for d in range(2, 25):\n        for i in range(1, d):\n            fr.add(Fraction(i, d))\n    found = set()\n    for s in fr:\n        for t in fr:\n            g = 1 / (1/s + 1/t - 1)\n            a = (1 - t) / t * g\n            bb = (1 - s) / s * g\n            T = v / g\n            if a * s * T == u and T * (1 - g - a * s - bb * t) == x:\n                found.add(T)\n    return sorted(found)",
+   "proof_note": "Tries every position of D on BC and E on AC with denominators up to 24, fixes the total area from triangle PAB, and keeps the cases where PBD and CDPE also match.",
+   "solution": {
+    "idea": "Join C to P. Every piece then shares an apex with a neighbour along a cevian, so every ratio of areas is a ratio of bases. Call the missing small triangles by letters and let the ratios tie them together.",
+    "steps": [
+     {
+      "say": "Join CP. Let triangle APE have area $w$, triangle PEC area $p$ and triangle PDC area $q$. The quadrilateral is $p + q$.",
+      "tex": "p + q = [[x]]",
+      "where": {
+       "p": "p",
+       "q": "q"
+      }
+     },
+     {
+      "say": "On BC, the ratio BD : DC can be read from triangles with apex P and also from triangles with apex A. Both must agree.",
+      "tex": "\\frac{[[u]]}{q} = \\frac{[[u + v]]}{w + p + q} \\implies [[u]]w + [[u]]p = [[v]]q",
+      "where": {
+       "w": "w",
+       "p": "p",
+       "q": "q"
+      }
+     },
+     {
+      "say": "On AC, do the same for AE : EC, using apex P and apex B.",
+      "tex": "\\frac{w}{p} = \\frac{[[v]] + w}{[[u]] + q + p} \\implies [[u]]w + wq = [[v]]p",
+      "where": {
+       "w": "w",
+       "p": "p",
+       "q": "q"
+      }
+     },
+     {
+      "say": "Eliminate $q$ and $p$ using these two relations and $p + q = [[x]]$. This gives one quadratic in $w$.",
+      "tex": "[[u]]w^2 + [[u*b]]w - [[x*v**2]] = 0",
+      "where": {
+       "w": "w"
+      }
+     },
+     {
+      "say": "Divide by [[u]] and factor. The other root is negative, so an area cannot take it.",
+      "tex": "w^2 + [[b]]w - [[k]] = (w - [[w]])(w + [[other]]) = 0",
+      "where": {
+       "w": "w"
+      }
+     },
+     {
+      "say": "So triangle APE has area [[w]]. Add all four known parts.",
+      "tex": "[[u]] + [[v]] + [[w]] + [[x]] = [[answer]]"
+     }
+    ],
+    "shortcut": "Guess a neat split and test it. Trying APE = [[w]] gives p = q = [[p]], and both cevian ratios then check out with total [[answer]]. The quadratic confirms it is the only positive choice.",
+    "remember": "When two cevians cross, join the vertex to their meeting point. Each cevian then gives one equation, since two ratios of the same bases must agree."
+   },
+   "cards": [
+    "geo-cevian-area"
+   ],
+   "seconds": 210,
+   "evidence": {
+    "readers": [
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "14+6√6",
+      "agrees": false,
+      "level": 3,
+      "seconds": 240
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "answer": "30",
+      "agrees": true,
+      "level": 2,
+      "seconds": 150
+     }
+    ],
+    "level": {
+     "rated": 2,
+     "ratings": [
+      3,
+      2
+     ]
+    }
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 30 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "30"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "fail",
+    "note": "Only 1 of 2 readers got the key. They answered 14+6√6.",
+    "risk": 1.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "14+6√6",
+       "agrees": false,
+       "level": 3,
+       "seconds": 240
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "30",
+       "agrees": true,
+       "level": 2,
+       "seconds": 150
+      }
+     ]
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "One value fits, and it is typed in, so there are no options to clash.",
+    "risk": 0.0
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "No phrase here has a second reading we know of.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "blank",
+    "note": "Typed answer, so there are no options.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 9 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 9,
+     "unread": 0
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 29 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-03",
+       "layer": "words",
+       "score": 0.0,
+       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+      }
+     ],
+     "compared": 29
+    }
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 3, but it reads easier: 2.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 2,
+     "ratings": [
+      3,
+      2
+     ]
+    }
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "reader"
+  ]
+ },
+ {
+  "brief": "qa-36",
+  "attempt": 2,
+  "question": {
+   "id": "qa-36",
+   "section": "QA",
+   "topic": "geometry",
+   "skill": "areas inside a triangle cut by two cevians",
+   "lod": 3,
+   "format": "tita",
+   "stem": "In triangle ABC, D lies on BC and E lies on AC. The lines AD and BE meet at P. Triangle PBD has area [[u]] square units, triangle PAB has area [[v]] square units, and quadrilateral CDPE has area [[x]] square units. Find the area of triangle ABC in square units.",
+   "params": {
+    "u": 4,
+    "v": 20,
+    "x": 6
+   },
+   "let": [
+    [
+     "b",
+     "u + 2*v + x"
+    ],
+    [
+     "k",
+     "x*v**2/u"
+    ],
+    [
+     "disc",
+     "(u*b)**2 + 4*u*x*v**2"
+    ],
+    [
+     "w",
+     "(-u*b + sqrt(disc))/(2*u)"
+    ],
+    [
+     "other",
+     "b + w"
+    ]
+   ],
+   "answer": "u + v + w + x",
+   "unit": "square units",
+   "slips": [
+    {
+     "text": "[[u + v + x]]",
+     "expr": "u + v + x",
+     "slip": "add only the three given areas and forget triangle APE"
+    },
+    {
+     "text": "[[u + 2*v + x]]",
+     "expr": "u + 2*v + x",
+     "slip": "take triangle APE to be equal to triangle PAB"
+    },
+    {
+     "text": "[[2*u + v + x]]",
+     "expr": "2*u + v + x",
+     "slip": "take triangle APE to be equal to triangle PBD, treating them as opposite triangles at P"
+    }
+   ],
+   "proof": "def answer(u, v, x):\n    from fractions import Fraction as F\n    def area(a, b, c):\n        return abs((b[0]-a[0])*(c[1]-a[1]) - (c[0]-a[0])*(b[1]-a[1])) / 2\n    fr = set()\n    for d in range(2, 25):\n        for i in range(1, d):\n            fr.add(F(i, d))\n    A = (F(0), F(0)); B = (F(1), F(0)); C = (F(0), F(1))\n    found = set()\n    for s in fr:\n        for t in fr:\n            D = (1 - s, s)\n            E = (F(0), t)\n            lam = t / (t*(1 - s) + s)\n            P = (lam*(1 - s), lam*s)\n            pab = area(P, A, B)\n            pbd = area(P, B, D)\n            quad = area(C, D, P) + area(C, P, E)\n            k = v / pab\n            if pbd*k == u and quad*k == x:\n                found.add(k * area(A, B, C))\n    return sorted(found)",
+   "proof_note": "Brute force over rational positions of D and E, using coordinates with A=(0,0), B=(1,0), C=(0,1). For each pair it scales the figure so that PAB equals v, then checks PBD and the quadrilateral against u and x. It collects the resulting area of ABC and does not use the area-ratio equations or the quadratic.",
+   "solution": {
+    "idea": "Join C to P. Every piece then shares an apex with a neighbour along a cevian, so every ratio of areas is a ratio of bases. Call the missing small triangles by letters and let the ratios tie them together.",
+    "steps": [
+     {
+      "say": "Join CP. Let triangle APE have area $w$, triangle PEC area $p$ and triangle PDC area $q$. The quadrilateral CDPE is made of PEC and PDC.",
+      "tex": "p + q = [[x]]"
+     },
+     {
+      "say": "On BC, the ratio BD : DC can be read from triangles with apex P and also from triangles with apex A. Both must agree.",
+      "tex": "\\frac{[[u]]}{q} = \\frac{[[u + v]]}{w + p + q} \\implies [[u]]w + [[u]]p = [[v]]q"
+     },
+     {
+      "say": "On AC, do the same for AE : EC, using apex P and apex B.",
+      "tex": "\\frac{w}{p} = \\frac{[[v]] + w}{[[u]] + q + p} \\implies [[u]]w + wq = [[v]]p"
+     },
+     {
+      "say": "Solve the two relations for $p$ and $q$ in terms of $w$, then use $p + q = [[x]]$. This gives one quadratic in $w$.",
+      "tex": "[[u]]w^2 + [[u*b]]w - [[x*v**2]] = 0"
+     },
+     {
+      "say": "Divide by [[u]] and factor. The other root is negative, so an area cannot take it.",
+      "tex": "w^2 + [[b]]w - [[k]] = (w - [[w]])(w + [[other]]) = 0"
+     },
+     {
+      "say": "So triangle APE has area [[w]]. Add all four known parts.",
+      "tex": "[[u]] + [[v]] + [[w]] + [[x]] = [[answer]]"
+     }
+    ],
+    "shortcut": "Triangles PAB and PBD share the base BP's line through A and D, so AP : PD = [[v]] : [[u]]. That ties the two cevian ratios together. Try simple ratios for BD : DC and AE : EC that respect this, and test the quadrilateral. The pair that gives CDPE = [[x]] makes APE = [[w]] and the total [[answer]]. The quadratic shows no other positive value is possible.",
+    "remember": "When two cevians cross, join the third vertex to their meeting point. Each cevian then gives one equation, because two ratios of the same bases must agree."
+   },
+   "cards": [
+    "Triangles with the same apex and bases on one line have areas in the ratio of the bases.",
+    "Two cevians in a triangle: join the third vertex to their meeting point to get three unknown areas and two ratio equations.",
+    "Check a quadratic from areas for a negative root and discard it.",
+    "Mass points give a quick check: cevian ratios fix every sub-area as a fraction of the whole."
+   ],
+   "seconds": 150
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "fail",
+    "note": "The proof was refused: ImportFrom is not allowed here.",
+    "risk": 1.0
+   },
+   {
+    "box": "reader",
+    "status": "blank",
+    "note": "Nobody has read this one yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "single",
+    "status": "blank",
+    "note": "Nothing to compare yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "No phrase here has a second reading we know of.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "blank",
+    "note": "Typed answer, so there are no options.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 4 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 4,
+     "unread": 5
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 29 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-03",
+       "layer": "words",
+       "score": 0.0,
+       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+      }
+     ],
+     "compared": 29
+    }
+   },
+   {
+    "box": "level",
+    "status": "blank",
+    "note": "Nobody has rated it yet.",
+    "risk": 0.0
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "key"
+  ]
+ },
+ {
+  "brief": "qa-42",
+  "attempt": 1,
+  "question": {
+   "id": "qa-42",
+   "section": "QA",
+   "topic": "probability-combinatorics",
+   "skill": "numbers formed from given digits with a divisibility condition, no digit repeated",
+   "lod": 2,
+   "format": "tita",
+   "stem": "How many 4-digit numbers divisible by [[m]] can be formed using the digits 0, 1, 2, 3, 4 and 5, with no digit repeated within a number? A number cannot begin with 0.",
+   "params": {
+    "top": 5,
+    "k": 4,
+    "m": 6
+   },
+   "let": [
+    [
+     "a1",
+     "2*factorial(3)"
+    ],
+    [
+     "a2",
+     "factorial(3) + 2*2"
+    ],
+    [
+     "a3",
+     "factorial(3) + 2*2 + 2*2"
+    ],
+    [
+     "a4",
+     "factorial(3)"
+    ],
+    [
+     "a5",
+     "factorial(3) + 2*2"
+    ],
+    [
+     "w1",
+     "12 + 12 + 18 + 6 + 12"
+    ],
+    [
+     "w2",
+     "24 + 18 + 18 + 18 + 18"
+    ],
+    [
+     "w3",
+     "5*4*3 + 2*4*4*3"
+    ]
+   ],
+   "answer": "a1 + a2 + a3 + a4 + a5",
+   "unit": "numbers",
+   "slips": [
+    {
+     "text": "[[w1]]",
+     "expr": "w1",
+     "slip": "allow a leading 0 when you count the arrangements"
+    },
+    {
+     "text": "[[w2]]",
+     "expr": "w2",
+     "slip": "check only that the digit sum is a multiple of 3 and forget that the number must be even"
+    },
+    {
+     "text": "[[w3]]",
+     "expr": "w3",
+     "slip": "check only that the number is even and forget the test for 3"
+    }
+   ],
+   "proof": "def answer(top, k, m):\n    count = 0\n    for p in permutations(range(top + 1), k):\n        if p[0] == 0:\n            continue\n        n = 0\n        for d in p:\n            n = n * 10 + d\n        if n % m == 0:\n            count += 1\n    return [count]",
+   "proof_note": "Lists every arrangement of [[k]] different digits from 0 to [[top]], drops those starting with 0, and counts the multiples of [[m]].",
+   "solution": {
+    "idea": "A number is divisible by 6 when it is even and its digit sum is a multiple of 3. The digits 0 to 5 add to 15, so choosing which two digits to leave out settles the digit sum at once.",
+    "steps": [
+     {
+      "say": "A number divisible by 6 is even and has a digit sum that is a multiple of 3. The six digits add to 15, so the two digits left out must add to a multiple of 3.",
+      "tex": ""
+     },
+     {
+      "say": "The pairs to leave out are {0,3}, {1,2}, {1,5}, {2,4} and {4,5}. That gives five digit sets. Now count arrangements of each with an even last digit and no leading 0.",
+      "tex": ""
+     },
+     {
+      "say": "Set {1,2,4,5} has no zero. The last digit is 2 or 4, and the other three digits go in any order.",
+      "tex": "2\\cdot 3! = [[a1]]"
+     },
+     {
+      "say": "Set {0,3,4,5}: last digit 0 gives 3! numbers. Last digit 4 leaves 0, 3, 5 with first digit not 0.",
+      "tex": "3! + 2\\cdot 2 = [[a2]]"
+     },
+     {
+      "say": "Set {0,2,3,4}: last digit 0, then last digit 2, then last digit 4. The last two cases each have 2 choices for the first digit and 2 for the next.",
+      "tex": "3! + 2\\cdot 2 + 2\\cdot 2 = [[a3]]"
+     },
+     {
+      "say": "Set {0,1,3,5} allows only 0 as the last digit. Set {0,1,2,3} allows last digit 0 or 2. Adding all five sets gives the answer.",
+      "tex": "[[a1]] + [[a2]] + [[a3]] + [[a4]] + [[a5]] = [[answer]]"
+     }
+    ],
+    "shortcut": "Leaving out the pair {0,3} gives a set with no zero, and {1,5} gives the most arrangements. Do not list the numbers, only count by last digit for each of the five sets.",
+    "remember": "For divisibility by 3 with no repeats, fix the digit set first through the digit sum, then arrange it with the last-digit and first-digit rules."
+   },
+   "cards": [
+    "cnt-none"
+   ],
+   "seconds": 150,
+   "evidence": {
+    "readers": [
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "52",
+      "agrees": true,
+      "level": 3,
+      "seconds": 200
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "answer": "52",
+      "agrees": true,
+      "level": 2,
+      "seconds": 150
+     }
+    ],
+    "level": {
+     "rated": 2,
+     "ratings": [
+      3,
+      2
+     ]
+    }
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 52 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "52"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "pass",
+    "note": "Two readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "52",
+       "agrees": true,
+       "level": 3,
+       "seconds": 200
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "52",
+       "agrees": true,
+       "level": 2,
+       "seconds": 150
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "One value fits, and it is typed in, so there are no options to clash.",
+    "risk": 0.0
+   },
+   {
+    "box": "wording",
+    "status": "query",
+    "note": "“4”: This number is typed into the sentence, so the proof does not know about it. (7 more)",
+    "risk": 0.45,
+    "evidence": {
+     "notes": [
+      {
+       "code": "loose-number",
+       "phrase": "4",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      },
+      {
+       "code": "loose-number",
+       "phrase": "0,",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      },
+      {
+       "code": "loose-number",
+       "phrase": "3,",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      },
+      {
+       "code": "loose-number",
+       "phrase": "4",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      },
+      {
+       "code": "loose-number",
+       "phrase": "5,",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      },
+      {
+       "code": "loose-number",
+       "phrase": "0",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      },
+      {
+       "code": "hidden-number",
+       "phrase": "top",
+       "why": "The proof uses a number the student is never told."
+      },
+      {
+       "code": "hidden-number",
+       "phrase": "k",
+       "why": "The proof uses a number the student is never told."
+      }
+     ]
+    }
+   },
+   {
+    "box": "options",
+    "status": "blank",
+    "note": "Typed answer, so there are no options.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 4 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 4,
+     "unread": 0
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 35 questions. The closest scores 0.04.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-32",
+       "layer": "words",
+       "score": 0.0357,
+       "text": "A number uses each of the digits from 0 to 9 exactly once. What is the largest such number that is divisible by 11?"
+      }
+     ],
+     "compared": 35
+    }
+   },
+   {
+    "box": "level",
+    "status": "pass",
+    "note": "Asked for level 2. Rated 2 by a reader who was not told.",
+    "risk": 0.0,
+    "evidence": {
+     "rated": 2,
+     "ratings": [
+      3,
+      2
+     ]
+    }
+   }
+  ],
+  "verdict": "waits",
+  "risk": 0.45,
+  "because": [
+   "wording"
+  ]
+ },
+ {
+  "brief": "qa-42",
+  "attempt": 2,
+  "question": {
+   "id": "qa-42",
+   "section": "QA",
+   "topic": "probability-combinatorics",
+   "skill": "numbers formed from given digits with a divisibility condition, no digit repeated",
+   "lod": 2,
+   "format": "tita",
+   "stem": "How many [[k]]-digit numbers divisible by [[m]] can be formed using the digits 0 to [[top]], with no digit used more than once in a number? A number cannot begin with 0.",
+   "params": {
+    "top": 5,
+    "k": 4,
+    "m": 6
+   },
+   "let": [
+    [
+     "s",
+     "top*(top+1)/2"
+    ],
+    [
+     "a1",
+     "2*factorial(3)"
+    ],
+    [
+     "a2",
+     "factorial(3) + 2*2"
+    ],
+    [
+     "a3",
+     "factorial(3) + 2*2 + 2*2"
+    ],
+    [
+     "a4",
+     "factorial(3)"
+    ],
+    [
+     "a5",
+     "factorial(3) + 2*2"
+    ],
+    [
+     "w1",
+     "12 + 12 + 18 + 6 + 12"
+    ],
+    [
+     "w2",
+     "24 + 18 + 18 + 18 + 18"
+    ],
+    [
+     "w3",
+     "5*4*3 + 2*4*4*3"
+    ]
+   ],
+   "answer": "a1 + a2 + a3 + a4 + a5",
+   "unit": "numbers",
+   "slips": [
+    {
+     "text": "[[w1]]",
+     "expr": "w1",
+     "slip": "allow a leading 0 when you count the arrangements"
+    },
+    {
+     "text": "[[w2]]",
+     "expr": "w2",
+     "slip": "check only that the digit sum is a multiple of 3 and forget that the number must be even"
+    },
+    {
+     "text": "[[w3]]",
+     "expr": "w3",
+     "slip": "check only that the number is even and forget the test for 3"
+    }
+   ],
+   "proof": "from itertools import permutations\n\ndef answer(top, k, m):\n    count = 0\n    for p in permutations(range(top + 1), k):\n        if p[0] == 0:\n            continue\n        n = 0\n        for d in p:\n            n = n * 10 + d\n        if n % m == 0:\n            count += 1\n    return [count]",
+   "proof_note": "Brute force: build every arrangement of [[k]] different digits from 0 to [[top]], drop those starting with 0, and count those divisible by [[m]]. It does not use the digit-set method.",
+   "solution": {
+    "idea": "A number is divisible by [[m]] when it is even and its digit sum is a multiple of 3. The digits 0 to [[top]] add to [[s]], so choosing which two digits to leave out settles the digit sum at once.",
+    "steps": [
+     {
+      "say": "A number divisible by [[m]] is even and has a digit sum that is a multiple of 3. All the digits add to [[s]], so the two digits left out must add to a multiple of 3.",
+      "tex": ""
+     },
+     {
+      "say": "The pairs to leave out are {0,3}, {1,2}, {1,5}, {2,4} and {4,5}. That gives five digit sets. Now count the arrangements of each set with an even last digit and no leading 0.",
+      "tex": ""
+     },
+     {
+      "say": "Set {1,2,4,5} has no zero. The last digit is 2 or 4, and the other three digits go in any order.",
+      "tex": "2\\cdot 3! = [[a1]]"
+     },
+     {
+      "say": "Set {0,3,4,5}: last digit 0 gives 3! numbers. Last digit 4 leaves 0, 3, 5, with the first digit not 0: 2 choices, then 2 for the next place.",
+      "tex": "3! + 2\\cdot 2 = [[a2]]"
+     },
+     {
+      "say": "Set {0,2,3,4}: last digit 0 gives 3!. Last digit 2 and last digit 4 each leave three digits with one of them 0, so each gives 2 choices for the first digit and 2 for the next.",
+      "tex": "3! + 2\\cdot 2 + 2\\cdot 2 = [[a3]]"
+     },
+     {
+      "say": "Set {0,1,3,5} allows only 0 as the last digit. Set {0,1,2,3} allows last digit 0 or 2, which works as in the set with 0, 3, 4, 5. Adding all five sets gives the answer.",
+      "tex": "3! = [[a4]], \\quad 3! + 2\\cdot 2 = [[a5]], \\quad [[a1]] + [[a2]] + [[a3]] + [[a4]] + [[a5]] = [[answer]]"
+     }
+    ],
+    "shortcut": "Do not list the numbers. Fix the five digit sets from the digit sum, then count each set only by its last digit.",
+    "remember": "For divisibility by 3 with no repeats, fix the digit set first through the digit sum, then arrange it with the last-digit and first-digit rules."
+   },
+   "cards": [
+    "A number is divisible by 6 if it is even and its digit sum is a multiple of 3.",
+    "With digits 0 to 5 (sum 15), leave out two digits whose sum is a multiple of 3 to keep the digit sum a multiple of 3.",
+    "When 0 is in the set, count last digit 0 separately from the other even last digits, because the first digit cannot be 0."
+   ],
+   "seconds": 150
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "fail",
+    "note": "The proof was refused: ImportFrom is not allowed here.",
+    "risk": 1.0
+   },
+   {
+    "box": "reader",
+    "status": "blank",
+    "note": "Nobody has read this one yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "single",
+    "status": "blank",
+    "note": "Nothing to compare yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "wording",
+    "status": "query",
+    "note": "“0”: This number is typed into the sentence, so the proof does not know about it. (1 more)",
+    "risk": 0.16,
+    "evidence": {
+     "notes": [
+      {
+       "code": "loose-number",
+       "phrase": "0",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      },
+      {
+       "code": "loose-number",
+       "phrase": "0",
+       "why": "This number is typed into the sentence, so the proof does not know about it."
+      }
+     ]
+    }
+   },
+   {
+    "box": "options",
+    "status": "blank",
+    "note": "Typed answer, so there are no options.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 6 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 6,
+     "unread": 0
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 35 questions. The closest scores 0.04.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-32",
+       "layer": "words",
+       "score": 0.0357,
+       "text": "A number uses each of the digits from 0 to 9 exactly once. What is the largest such number that is divisible by 11?"
+      }
+     ],
+     "compared": 35
+    }
+   },
+   {
+    "box": "level",
+    "status": "blank",
+    "note": "Nobody has rated it yet.",
+    "risk": 0.0
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "key"
+  ]
+ }
+]

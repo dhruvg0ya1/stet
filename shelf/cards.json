@@ -1,0 +1,2462 @@
+[
+ {
+  "id": "pct-one-base",
+  "topic": "percentages",
+  "title": "Percentages of different totals",
+  "says": "If $p\\%$ of a group of size $A$ and $q\\%$ of a group of size $B$ are taken, the combined share is $\\frac{pA+qB}{A+B}\\%$ of the combined total. It equals the simple average $\\frac{p+q}{2}$ only when $p=q$ or $A=B$.",
+  "when": "Use whenever two percentages refer to different totals and you need one overall percentage; always bring each percentage back to a count first.",
+  "slips": [
+   "averaging the two percentages directly",
+   "adding percentages of different bases",
+   "using the wrong total in the denominator",
+   "forgetting to convert each percentage to a count first"
+  ],
+  "test": {
+   "vars": {
+    "p": "1..99",
+    "q": "1..99",
+    "A": "1..50",
+    "B": "1..50"
+   },
+   "given": "",
+   "claim": "(Fraction(p,100)*A + Fraction(q,100)*B)/(A+B)*100 == Fraction(p*A+q*B, A+B) and ((Fraction(p*A+q*B, A+B) == Fraction(p+q,2)) == (p==q or A==B))"
+  }
+ },
+ {
+  "id": "pct-change",
+  "topic": "percentages",
+  "title": "Percentage change and its base",
+  "says": "Percentage change is $\\frac{\\text{new}-\\text{old}}{\\text{old}}\\times 100$, where the base is the old (starting) value. A rise from $a$ to $b$ and a fall from $b$ to $a$ are different percentages unless $a=b$.",
+  "when": "Use for any rise or fall; the base is the value you start from, whatever the question wording makes you want to divide by.",
+  "slips": [
+   "dividing by the new value",
+   "assuming a 20% rise is undone by a 20% fall",
+   "dividing by the larger of the two values",
+   "stating the change without saying rise or fall"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..200",
+    "b": "1..200"
+   },
+   "given": "",
+   "claim": "a + a*Fraction(100*(b-a),a)/100 == b and (a==b or abs(Fraction(100*(b-a),a)) != abs(Fraction(100*(a-b),b)))"
+  }
+ },
+ {
+  "id": "pct-successive",
+  "topic": "percentages",
+  "title": "Successive percentage changes",
+  "says": "A rise of $p\\%$ followed by a fall of $q\\%$ changes a quantity by $p-q-\\frac{pq}{100}$ per cent of the original. In general the multipliers are multiplied: $(1+\\frac{p}{100})(1-\\frac{q}{100})$.",
+  "when": "Use when changes are applied one after another to the new value each time; each change has the previous result as its base.",
+  "slips": [
+   "adding the percentages and ignoring the $\\frac{pq}{100}$ term",
+   "applying the second change to the original value",
+   "getting the sign of the cross term wrong for a rise then a fall",
+   "assuming order changes the net result"
+  ],
+  "test": {
+   "vars": {
+    "p": "1..99",
+    "q": "1..99"
+   },
+   "given": "",
+   "claim": "Fraction((100+p)*(100-q),100) - 100 == p - q - Fraction(p*q,100)"
+  }
+ },
+ {
+  "id": "pct-reverse",
+  "topic": "percentages",
+  "title": "Undoing a percentage change",
+  "says": "After a rise of $p\\%$, a fall of $\\frac{100p}{100+p}\\%$ restores the original value. After a fall of $p\\%$ (with $p<100$), a rise of $\\frac{100p}{100-p}\\%$ restores it.",
+  "when": "Use when asked what change brings a value back; the new value is the base for the reverse change, so the reverse percentage is not equal to $p$.",
+  "slips": [
+   "using the same percentage in reverse",
+   "dividing by 100 instead of $100+p$ for the fall",
+   "using $100+p$ for the rise after a fall",
+   "applying the reverse percentage to the original value"
+  ],
+  "test": {
+   "vars": {
+    "p": "1..200",
+    "x": "1..100"
+   },
+   "given": "",
+   "claim": "x*(1+Fraction(p,100))*(1-Fraction(100*p,100+p)/100) == x"
+  }
+ },
+ {
+  "id": "pct-expenditure",
+  "topic": "percentages",
+  "title": "Price up, quantity down, spending the same",
+  "says": "If the price rises by $p\\%$ and spending is to stay the same, the quantity bought must fall by $\\frac{100p}{100+p}\\%$. Quantity multiplied by price is the spending, so the multipliers must have product 1.",
+  "when": "Use when spending (or income) is held fixed while price changes; the fall is measured on the old quantity.",
+  "slips": [
+   "cutting quantity by the same $p\\%$",
+   "dividing by $100-p$ instead of $100+p$",
+   "forgetting that spending is price times quantity",
+   "treating a price fall the same way as a rise"
+  ],
+  "test": {
+   "vars": {
+    "price": "1..50",
+    "p": "1..100",
+    "q": "1..60"
+   },
+   "given": "",
+   "claim": "price*Fraction(100+p,100)*q*(1-Fraction(p,100+p)) == price*q"
+  }
+ },
+ {
+  "id": "pct-whole-count",
+  "topic": "percentages",
+  "title": "Percentage of people must be a whole number",
+  "says": "If $p\\%$ of $N$ people is a count, then $\\frac{pN}{100}$ must be a whole number, so $N$ must be a multiple of $\\frac{100}{\\gcd(p,100)}$.",
+  "when": "Use to find the possible totals or to reject answer options when the quantity counts people or objects; check it for every percentage given in the problem.",
+  "slips": [
+   "accepting a total that gives a fractional number of people",
+   "checking only one of several percentages",
+   "using $p$ instead of $\\frac{100}{\\gcd(p,100)}$ as the step",
+   "assuming $N$ must be a multiple of 100 in every case"
+  ],
+  "test": {
+   "vars": {
+    "p": "1..99",
+    "N": "1..200"
+   },
+   "given": "",
+   "claim": "whole(Fraction(p*N,100)) == (N % (100//gcd(p,100)) == 0)"
+  }
+ },
+ {
+  "id": "pl-basics",
+  "topic": "profit-and-loss",
+  "title": "Profit per cent is on cost",
+  "says": "Profit per cent is $\\frac{SP-CP}{CP}\\times 100$, where $SP$ is the selling price and $CP$ is the cost price, so $SP=CP\\left(1+\\frac{r}{100}\\right)$ for a profit of $r\\%$. Loss per cent is $\\frac{CP-SP}{CP}\\times 100$.",
+  "when": "Use unless the question says explicitly that the profit is on the selling price; then the base changes to $SP$.",
+  "slips": [
+   "dividing the profit by the selling price",
+   "taking the percentage on marked price",
+   "mixing up CP and SP when finding one from the other",
+   "finding a loss per cent on the selling price"
+  ],
+  "test": {
+   "vars": {
+    "cp": "1..200",
+    "sp": "1..300"
+   },
+   "given": "",
+   "claim": "cp*(1+Fraction(100*(sp-cp),cp)/100) == sp and (sp <= cp or Fraction(100*(sp-cp),cp) > Fraction(100*(sp-cp),sp))"
+  }
+ },
+ {
+  "id": "pl-markup-discount",
+  "topic": "profit-and-loss",
+  "title": "Marked price, discount and profit",
+  "says": "If the marked price is $m\\%$ above cost $CP$ and a discount of $d\\%$ is given on the marked price, then $SP=CP\\cdot\\frac{(100+m)(100-d)}{10000}$ and the profit per cent is $m-d-\\frac{md}{100}$.",
+  "when": "Use when a price is marked up and then discounted; the discount is on the marked price, the profit is on the cost.",
+  "slips": [
+   "subtracting $d$ from $m$ and ignoring the cross term",
+   "taking the discount on cost price",
+   "taking the markup on selling price",
+   "treating the marked price as the cost price"
+  ],
+  "test": {
+   "vars": {
+    "cp": "1..100",
+    "m": "1..100",
+    "d": "1..60"
+   },
+   "given": "",
+   "claim": "Fraction(cp*(100+m)*(100-d),10000) - cp == cp*(m - d - Fraction(m*d,100))/100"
+  }
+ },
+ {
+  "id": "pl-same-sp",
+  "topic": "profit-and-loss",
+  "title": "Two items, same selling price, equal gain and loss per cent",
+  "says": "If two items are sold at the same price, one at a gain of $x\\%$ and the other at a loss of $x\\%$ (with $x<100$), the whole deal is a loss of $\\frac{x^2}{100}\\%$ of the total cost.",
+  "when": "Use only when the selling prices are equal; if the cost prices are equal instead, the gain and loss cancel.",
+  "slips": [
+   "saying there is no profit and no loss",
+   "applying it when the cost prices are equal",
+   "using $x^2$ without dividing by 100",
+   "taking the loss per cent on the selling price"
+  ],
+  "test": {
+   "vars": {
+    "sp": "1..500",
+    "x": "1..99"
+   },
+   "given": "",
+   "claim": "100*(sum([Fraction(100*sp,100+x), Fraction(100*sp,100-x)]) - 2*sp)/sum([Fraction(100*sp,100+x), Fraction(100*sp,100-x)]) == Fraction(x*x,100)"
+  }
+ },
+ {
+  "id": "pl-false-weight",
+  "topic": "profit-and-loss",
+  "title": "Gain from a short weight",
+  "says": "If a seller gives $w$ grams but charges for 1000 grams, and sells at the cost price per gram, the gain per cent is $\\frac{1000-w}{w}\\times 100$. The gain is on the weight actually given, which is the real cost.",
+  "when": "Use when a false weight is the only source of gain; if a markup is also charged, combine the multipliers $(1+g)(1+\\text{markup})$.",
+  "slips": [
+   "dividing by 1000 instead of $w$",
+   "using $\\frac{1000-w}{1000}$ as the gain",
+   "adding a markup to the weight gain instead of multiplying",
+   "confusing the weight claimed with the weight given"
+  ],
+  "test": {
+   "vars": {
+    "w": "1..999",
+    "c": "1..50"
+   },
+   "given": "",
+   "claim": "(c - Fraction(w*c,1000))/Fraction(w*c,1000)*100 == Fraction(100*(1000-w), w)"
+  }
+ },
+ {
+  "id": "pl-cost-equals-sale",
+  "topic": "profit-and-loss",
+  "title": "Cost of x items equals sale of y items",
+  "says": "If the cost price of $x$ items equals the selling price of $y$ items, the profit per cent is $\\frac{x-y}{y}\\times 100$. If $x<y$ the result is negative and means a loss of $\\frac{y-x}{y}\\times 100\\%$.",
+  "when": "Use when the same money buys $x$ items and is received for $y$ items; the base is the number of items sold, $y$.",
+  "slips": [
+   "dividing by $x$ instead of $y$",
+   "swapping $x$ and $y$",
+   "reporting a negative answer as a profit",
+   "comparing item counts without relating them to money"
+  ],
+  "test": {
+   "vars": {
+    "x": "1..60",
+    "y": "1..60",
+    "c": "1..30"
+   },
+   "given": "",
+   "claim": "(Fraction(x*c,y) - c)/c*100 == Fraction(100*(x-y), y)"
+  }
+ },
+ {
+  "id": "pl-free-goods",
+  "topic": "profit-and-loss",
+  "title": "Buy x get y free as a discount",
+  "says": "Buying $x$ items and getting $y$ free means paying for $x$ items and receiving $x+y$, so the discount is $\\frac{y}{x+y}\\times 100\\%$ of the full price of all items received.",
+  "when": "Use when a free-items offer must be treated as a discount; the base is the total number of items received, not the number paid for.",
+  "slips": [
+   "dividing $y$ by $x$",
+   "treating the offer as a $y\\%$ discount",
+   "using $x-y$ in the denominator",
+   "ignoring that the free items still count in the full price"
+  ],
+  "test": {
+   "vars": {
+    "x": "1..30",
+    "y": "1..30",
+    "price": "1..50"
+   },
+   "given": "",
+   "claim": "Fraction((x+y)*price - x*price, (x+y)*price)*100 == Fraction(100*y, x+y)"
+  }
+ },
+ {
+  "id": "ci-growth",
+  "topic": "simple-interest-compound-interest",
+  "title": "Compound interest amount",
+  "says": "With principal $P$, rate $r$ percent per year and $n$ years, compounded yearly, the amount is $A=P\\left(1+\\frac{r}{100}\\right)^n$ and the interest is $A-P$.",
+  "when": "Use it when interest is added to the principal once a year and $n$ is the number of compounding periods; for half-yearly or quarterly compounding, change the rate and the period count together.",
+  "slips": [
+   "forgetting to subtract $P$ when the interest is asked",
+   "using $r$ instead of $r/100$",
+   "using years as $n$ for half-yearly compounding without doubling it",
+   "adding $rn/100$ like simple interest"
+  ],
+  "test": {
+   "vars": {
+    "P": "1..60",
+    "r": "1..30",
+    "n": "1..6"
+   },
+   "given": "",
+   "claim": "P*(1+Fraction(r,100))**n - P == sum(P*(1+Fraction(r,100))**k*Fraction(r,100) for k in range(n))"
+  }
+ },
+ {
+  "id": "ci-si-two",
+  "topic": "simple-interest-compound-interest",
+  "title": "CI minus SI, two years",
+  "says": "For two years at $r$ percent per year on principal $P$, compound interest exceeds simple interest by $P\\left(\\frac{r}{100}\\right)^2$.",
+  "when": "It holds only for exactly two years with yearly compounding and the same rate in both years.",
+  "slips": [
+   "using $P\\frac{r}{100}$ without squaring",
+   "writing $r^2$ without dividing by $100^2$",
+   "using it for three years",
+   "using it when the rate changes between years"
+  ],
+  "test": {
+   "vars": {
+    "P": "1..60",
+    "r": "1..30"
+   },
+   "given": "",
+   "claim": "P*(1+Fraction(r,100))**2 - P - Fraction(P*r*2,100) == P*Fraction(r,100)**2"
+  }
+ },
+ {
+  "id": "ci-si-three",
+  "topic": "simple-interest-compound-interest",
+  "title": "CI minus SI, three years",
+  "says": "For three years at $r$ percent per year on principal $P$, compound interest exceeds simple interest by $P\\left(\\frac{r}{100}\\right)^2\\left(3+\\frac{r}{100}\\right)$.",
+  "when": "It holds only for exactly three years with yearly compounding and a constant rate.",
+  "slips": [
+   "using the two year formula",
+   "writing $3+r$ instead of $3+\\frac{r}{100}$",
+   "forgetting the square on $\\frac{r}{100}$",
+   "multiplying by $3$ only"
+  ],
+  "test": {
+   "vars": {
+    "P": "1..60",
+    "r": "1..30"
+   },
+   "given": "",
+   "claim": "P*(1+Fraction(r,100))**3 - P - Fraction(P*r*3,100) == P*Fraction(r,100)**2*(3+Fraction(r,100))"
+  }
+ },
+ {
+  "id": "ci-year-ratio",
+  "topic": "simple-interest-compound-interest",
+  "title": "Ratio of yearly compound interests",
+  "says": "Under yearly compounding at $r$ percent, the interest earned in any year is $1+\\frac{r}{100}$ times the interest of the year before. The difference between two successive years' interests is the interest on the earlier year's interest.",
+  "when": "It applies to consecutive years at one fixed rate with yearly compounding, and it compares interests earned, not amounts.",
+  "slips": [
+   "comparing total amounts as if they were interests",
+   "using $\\frac{r}{100}$ as the ratio instead of $1+\\frac{r}{100}$",
+   "using it for simple interest, where yearly interests are equal",
+   "applying it across years where the rate changed"
+  ],
+  "test": {
+   "vars": {
+    "P": "1..60",
+    "r": "1..30",
+    "k": "1..6"
+   },
+   "given": "",
+   "claim": "(P*(1+Fraction(r,100))**(k+1) - P*(1+Fraction(r,100))**k) / (P*(1+Fraction(r,100))**k - P*(1+Fraction(r,100))**(k-1)) == 1+Fraction(r,100)"
+  }
+ },
+ {
+  "id": "ci-instalments",
+  "topic": "simple-interest-compound-interest",
+  "title": "Equal instalments and present value",
+  "says": "If a loan is cleared by $n$ equal yearly instalments of $x$, paid at the end of each year, at $r$ percent compounded yearly, the loan equals $\\sum_{k=1}^{n}\\frac{x}{(1+r/100)^k}$. Equivalently, the loan grown for $n$ years equals the instalments grown to the end of year $n$.",
+  "when": "Use it when the first instalment is one full year after the loan and the interest is charged on the unpaid balance; if the first instalment is paid at once, each discount power drops by one.",
+  "slips": [
+   "adding the instalments without discounting",
+   "discounting every instalment by the same number of years",
+   "dividing the loan by $n$ to get $x$",
+   "taking the first payment at time zero when it is at year one"
+  ],
+  "test": {
+   "vars": {
+    "x": "1..60",
+    "r": "1..30",
+    "n": "1..5"
+   },
+   "given": "",
+   "claim": "sum(x/(1+Fraction(r,100))**k for k in range(1,n+1))*(1+Fraction(r,100))**n == sum(x*(1+Fraction(r,100))**(n-k) for k in range(1,n+1))"
+  }
+ },
+ {
+  "id": "avg-weighted",
+  "topic": "averages-mixtures-alligations",
+  "title": "Average of two groups joined",
+  "says": "If a group of $n_1$ items has average $a_1$ and a group of $n_2$ items has average $a_2$, the combined average is $\\frac{n_1a_1+n_2a_2}{n_1+n_2}$.",
+  "when": "It works when the averages are of the same quantity and each is weighted by its own group size; the answer lies between $a_1$ and $a_2$, nearer the larger group's average.",
+  "slips": [
+   "taking $\\frac{a_1+a_2}{2}$ when the groups differ in size",
+   "dividing the weighted sum by $2$",
+   "weighting each average by the other group's size",
+   "adding group sizes wrongly in the denominator"
+  ],
+  "test": {
+   "vars": {
+    "n1": "1..30",
+    "a1": "1..100",
+    "n2": "1..30",
+    "a2": "1..100"
+   },
+   "given": "",
+   "claim": "Fraction(n1*a1+n2*a2,n1+n2) == Fraction(sum([a1]*n1+[a2]*n2),n1+n2)"
+  }
+ },
+ {
+  "id": "avg-swap",
+  "topic": "averages-mixtures-alligations",
+  "title": "One member replaced by another",
+  "says": "If one member of value $x$ in a group of $n$ is replaced by a member of value $y$, the average changes by $\\frac{y-x}{n}$, and the total changes by $y-x$.",
+  "when": "Use it when the group size stays the same; if a member joins or leaves without replacement, $n$ changes and this rule does not apply.",
+  "slips": [
+   "dividing by $n-1$ or $n+1$",
+   "reversing the sign of $y-x$",
+   "adding $y-x$ to the average without dividing by $n$",
+   "using it when the group size has changed"
+  ],
+  "test": {
+   "vars": {
+    "n": "2..20",
+    "S": "1..500",
+    "x": "1..100",
+    "y": "1..100"
+   },
+   "given": "S>=x",
+   "claim": "Fraction(S-x+y,n) - Fraction(S,n) == Fraction(y-x,n)"
+  }
+ },
+ {
+  "id": "avg-alligation",
+  "topic": "averages-mixtures-alligations",
+  "title": "Alligation ratio of two strengths",
+  "says": "To get a mixture of mean value $m$ from a cheaper one of value $a$ and a dearer one of value $b$, where $a<m<b$, the quantities are in the ratio $(b-m):(m-a)$ for cheaper to dearer.",
+  "when": "Use it when the values are per unit quantity, such as price per kg or percent concentration of the same base, and $m$ lies strictly between $a$ and $b$.",
+  "slips": [
+   "putting the ratio the wrong way round",
+   "subtracting $a$ from $b$ instead of using the distances from $m$",
+   "using it on totals instead of per unit values",
+   "mixing up which value is cheaper and which dearer"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..50",
+    "b": "2..100",
+    "m": "2..99"
+   },
+   "given": "a<m<b",
+   "claim": "Fraction((b-m)*a+(m-a)*b,(b-m)+(m-a)) == m"
+  }
+ },
+ {
+  "id": "mix-replace",
+  "topic": "averages-mixtures-alligations",
+  "title": "Repeated draw off and top up",
+  "says": "A vessel holds $V$ units of pure liquid. If $x$ units are drawn off and replaced by water, and this is done $n$ times, the pure liquid left is $V\\left(1-\\frac{x}{V}\\right)^n$.",
+  "when": "It holds when the same amount $x$ is drawn from the well mixed contents each time and the vessel is refilled to $V$ with the other liquid; $x$ must be less than $V$.",
+  "slips": [
+   "subtracting $nx$ from $V$",
+   "putting $n$ outside the bracket as a multiplier",
+   "using $x$ in place of $\\frac{x}{V}$ inside the bracket",
+   "reading the result as the water left when pure liquid is asked"
+  ],
+  "test": {
+   "vars": {
+    "V": "2..60",
+    "x": "1..59",
+    "n": "1..6"
+   },
+   "given": "x<V",
+   "claim": "all(V*(1-Fraction(x,V))**(k+1) == V*(1-Fraction(x,V))**k - V*(1-Fraction(x,V))**k*Fraction(x,V) for k in range(n))"
+  }
+ },
+ {
+  "id": "ratio-parts",
+  "topic": "averages-ratio-proportion",
+  "title": "Splitting a quantity in a ratio",
+  "says": "To split a total $N$ in the ratio $a:b$, divide it into $a+b$ equal parts. The shares are $\\frac{aN}{a+b}$ and $\\frac{bN}{a+b}$.",
+  "when": "Use it when the ratio is given in whole-number terms and the total is the sum of the shares; if the ratio is given as a difference, find the part value from that difference instead.",
+  "slips": [
+   "dividing by $a$ or $b$ instead of $a+b$",
+   "giving the shares in the wrong order",
+   "using the ratio terms as the actual amounts",
+   "forgetting to reduce fractions or decimals to whole-number terms first"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..9",
+    "b": "1..9",
+    "k": "1..20"
+   },
+   "given": "",
+   "claim": "[x for x in range(k*(a+b)+1) if x*b == (k*(a+b)-x)*a] == [a*k]"
+  }
+ },
+ {
+  "id": "ratio-shift",
+  "topic": "averages-ratio-proportion",
+  "title": "Adding the same amount to both terms of a ratio",
+  "says": "If $a<b$ and the same positive amount $x$ is added to both, the ratio $a:b$ becomes $(a+x):(b+x)$, which is closer to $1:1$. So $\\frac{a}{b}<\\frac{a+x}{b+x}<1$.",
+  "when": "It applies to any two unequal positive terms; the ratio stays unchanged only if $a=b$, and adding $x$ to each term does not scale the ratio.",
+  "slips": [
+   "assuming the ratio stays the same after adding to both terms",
+   "adding $x$ to only one term by mistake",
+   "multiplying instead of adding when the quantity changes",
+   "moving the ratio away from $1:1$ instead of toward it"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..30",
+    "b": "1..30",
+    "x": "1..30"
+   },
+   "given": "a < b",
+   "claim": "Fraction(a,b) < Fraction(a+x,b+x) < 1"
+  }
+ },
+ {
+  "id": "ratio-chain",
+  "topic": "averages-ratio-proportion",
+  "title": "Joining two ratios through a common term",
+  "says": "If $a:b=p:q$ and $b:c=r:s$, then $a:b:c=pr:qr:qs$. Equivalently, scale both ratios so that the value of $b$ is $\\operatorname{lcm}(q,r)$.",
+  "when": "Use it when the middle term $b$ is shared; the two values of $b$ must be made equal before the ratios are joined.",
+  "slips": [
+   "joining the ratios without making the middle term equal",
+   "multiplying the wrong terms, such as $p s$ for the first term",
+   "forgetting to simplify the final three-term ratio",
+   "placing the shared term in the wrong position"
+  ],
+  "test": {
+   "vars": {
+    "p": "1..9",
+    "q": "1..9",
+    "r": "1..9",
+    "s": "1..9"
+   },
+   "given": "",
+   "claim": "Fraction(p*lcm(q,r),q)*(q*r) == lcm(q,r)*(p*r) and Fraction(s*lcm(q,r),r)*(q*r) == lcm(q,r)*(q*s)"
+  }
+ },
+ {
+  "id": "ratio-capital",
+  "topic": "averages-ratio-proportion",
+  "title": "Profit shared by capital and time",
+  "says": "If two partners invest $c_1$ for $t_1$ months and $c_2$ for $t_2$ months, profit is shared in the ratio $c_1t_1:c_2t_2$.",
+  "when": "Use the product of capital and time for each partner; if the capital changes during the year, add the separate capital-times-time products for each partner.",
+  "slips": [
+   "using capital alone when the times differ",
+   "mixing months and years in the same problem",
+   "adding capital and time instead of multiplying",
+   "ignoring a change in capital part-way through"
+  ],
+  "test": {
+   "vars": {
+    "c1": "1..20",
+    "c2": "1..20",
+    "t1": "1..12",
+    "t2": "1..12",
+    "k": "1..3"
+   },
+   "given": "",
+   "claim": "[x for x in range(k*(c1*t1+c2*t2)+1) if x*c2*t2 == (k*(c1*t1+c2*t2)-x)*c1*t1] == [k*c1*t1]"
+  }
+ },
+ {
+  "id": "work-rate",
+  "topic": "time-and-work",
+  "title": "Daily share of a job",
+  "says": "If a person finishes a whole job in $d$ days, that person does $\\frac{1}{d}$ of the job each day, and $\\frac{n}{d}$ of it in $n$ days.",
+  "when": "It holds when the person works at a steady pace; treat the whole job as 1 and add fractions of work, never days.",
+  "slips": [
+   "adding days instead of daily shares",
+   "taking the daily share as $d$ instead of $\\frac{1}{d}$",
+   "forgetting the whole job is 1",
+   "using a rate that changes during the job without saying so"
+  ],
+  "test": {
+   "vars": {
+    "d": "1..30"
+   },
+   "given": "",
+   "claim": "min(m for m in range(1,d+1) if m*Fraction(1,d) >= 1) == d"
+  }
+ },
+ {
+  "id": "work-together",
+  "topic": "time-and-work",
+  "title": "Two people on one job",
+  "says": "If $A$ alone takes $a$ days and $B$ alone takes $b$ days, together they take $\\frac{ab}{a+b}$ days, because their daily shares add to $\\frac{1}{a}+\\frac{1}{b}$.",
+  "when": "It applies when both work at the same time at steady rates; the time together is always less than the smaller of $a$ and $b$.",
+  "slips": [
+   "averaging the two times",
+   "adding $a$ and $b$ for the time together",
+   "writing $\\frac{a+b}{ab}$ and stopping there",
+   "forgetting to invert the combined daily share"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..40",
+    "b": "1..40"
+   },
+   "given": "",
+   "claim": "Fraction(a*b,a+b)*(Fraction(1,a)+Fraction(1,b)) == 1 and Fraction(a*b,a+b) < min(a,b)"
+  }
+ },
+ {
+  "id": "work-man-days",
+  "topic": "time-and-work",
+  "title": "Men, days and hours",
+  "says": "For the same kind of work, $\\frac{M_1D_1H_1}{W_1}=\\frac{M_2D_2H_2}{W_2}$, where $M$ is men, $D$ is days, $H$ is hours per day and $W$ is the amount of work.",
+  "when": "It applies when every man works at the same rate; men, days and hours are inversely related to each other, but directly related to the work.",
+  "slips": [
+   "putting the work $W$ on the same side as the men",
+   "treating days as directly proportional to men",
+   "ignoring the hours per day",
+   "assuming men with different efficiency work at the same rate"
+  ],
+  "test": {
+   "vars": {
+    "m1": "1..20",
+    "d1": "1..20",
+    "h1": "1..10",
+    "w1": "1..10",
+    "m2": "1..20",
+    "h2": "1..10",
+    "w2": "1..10"
+   },
+   "given": "",
+   "claim": "Fraction(m2*h2,w2)*Fraction(m1*d1*h1*w2,m2*h2*w1) == Fraction(m1*d1*h1,w1)"
+  }
+ },
+ {
+  "id": "work-leak",
+  "topic": "time-and-work",
+  "title": "Filling pipe against a leak",
+  "says": "If a pipe fills a tank in $a$ hours and a leak empties it in $b$ hours with $b>a$, the tank fills in $\\frac{ab}{b-a}$ hours, because the net hourly share is $\\frac{1}{a}-\\frac{1}{b}$.",
+  "when": "It applies only when the leak is slower than the pipe, so that $b>a$; otherwise the tank never fills.",
+  "slips": [
+   "adding the two rates instead of subtracting",
+   "using $a+b$ in the denominator",
+   "not checking that $b>a$",
+   "subtracting the times instead of the hourly shares"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..30",
+    "b": "1..40"
+   },
+   "given": "a < b",
+   "claim": "Fraction(a*b,b-a)*(Fraction(1,a)-Fraction(1,b)) == 1 and Fraction(a*b,b-a) > a"
+  }
+ },
+ {
+  "id": "work-turns",
+  "topic": "time-and-work",
+  "title": "Working on alternate days",
+  "says": "If $A$ (alone $a$ days) and $B$ (alone $b$ days) work on alternate days starting with $A$, each two-day cycle completes $\\frac{1}{a}+\\frac{1}{b}$ of the job. Count the full cycles that leave some work, then check the last days one at a time.",
+  "when": "Use it when the job may finish part-way through a cycle; the answer depends on who starts, and the last cycle may need only one person.",
+  "slips": [
+   "dividing the whole job by the cycle share and stopping",
+   "ignoring who works first",
+   "counting a full last cycle when the job ends on the first day of it",
+   "giving the answer in cycles instead of days"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..20",
+    "b": "1..20"
+   },
+   "given": "",
+   "claim": "next(d for d in range(1,200) if sum(Fraction(1,a) if i%2 else Fraction(1,b) for i in range(1,d+1)) >= 1) == (2*(ceil(1/(Fraction(1,a)+Fraction(1,b)))-1)+1 if 1-(ceil(1/(Fraction(1,a)+Fraction(1,b)))-1)*(Fraction(1,a)+Fraction(1,b)) <= Fraction(1,a) else 2*(ceil(1/(Fraction(1,a)+Fraction(1,b)))-1)+2)"
+  }
+ },
+ {
+  "id": "tsd-average",
+  "topic": "time-speed-distance",
+  "title": "Average speed over equal distances",
+  "says": "If the same distance is covered at speed $u$ and then at speed $v$, the average speed is $\\frac{2uv}{u+v}$ (the harmonic mean), not $\\frac{u+v}{2}$. In general, average speed is total distance divided by total time.",
+  "when": "Use the harmonic mean only when the distances are equal; if the times are equal, the average is $\\frac{u+v}{2}$.",
+  "slips": [
+   "averaging the two speeds when distances are equal",
+   "using the harmonic mean when the times are equal",
+   "forgetting that the return trip takes longer, so it carries more weight",
+   "adding speeds to get the total"
+  ],
+  "test": {
+   "vars": {
+    "u": "1..60",
+    "v": "1..60",
+    "d": "1..60"
+   },
+   "given": "",
+   "claim": "Fraction(2*d)/(Fraction(d)/u + Fraction(d)/v) == Fraction(2*u*v, u+v)"
+  }
+ },
+ {
+  "id": "tsd-meet-root",
+  "topic": "time-speed-distance",
+  "title": "Times taken after two travellers meet",
+  "says": "Two travellers start together from points A and B towards each other. After they meet, the one from A takes $a$ hours to reach B and the one from B takes $b$ hours to reach A. Then the speed ratio (A : B) is $\\sqrt{b}:\\sqrt{a}$, and the time to meeting is $\\sqrt{ab}$ hours.",
+  "when": "They must start at the same moment and travel at constant speeds until they meet; $a$ is the A-traveller's remaining time, so the ratio of speeds is inverted compared with the times.",
+  "slips": [
+   "writing the speed ratio as $\\sqrt{a}:\\sqrt{b}$ the wrong way round",
+   "using $a:b$ without the square root",
+   "adding $a+b$ instead of multiplying to get the meeting time",
+   "applying it when the start times differ"
+  ],
+  "test": {
+   "vars": {
+    "p": "1..20",
+    "q": "1..20",
+    "t": "1..20"
+   },
+   "given": "",
+   "claim": "all(a*b == t*t and b/a == Fraction(p,q)**2 for a,b in [(Fraction(q*t,p), Fraction(p*t,q))])"
+  }
+ },
+ {
+  "id": "tsd-relative",
+  "topic": "time-speed-distance",
+  "title": "Closing and opening speed",
+  "says": "For two objects moving at speeds $u$ and $v$, the gap changes at $u+v$ when they move in opposite directions and at $|u-v|$ when they move in the same direction. A gap $d$ closes in time $\\frac{d}{u+v}$ (towards each other) or $\\frac{d}{u-v}$ (the faster one chasing, $u>v$).",
+  "when": "Use the sum or difference of speeds only if both speeds are in the same units and both objects start at the same moment.",
+  "slips": [
+   "subtracting speeds for objects moving towards each other",
+   "adding speeds for a chase in the same direction",
+   "mixing km/h with m/s",
+   "using the chaser's full speed instead of the relative speed"
+  ],
+  "test": {
+   "vars": {
+    "d": "1..100",
+    "u": "2..40",
+    "v": "1..39"
+   },
+   "given": "u > v",
+   "claim": "all(u*t1 == d - v*t1 and u*t2 == d + v*t2 for t1,t2 in [(Fraction(d,u+v), Fraction(d,u-v))])"
+  }
+ },
+ {
+  "id": "tsd-train-length",
+  "topic": "time-speed-distance",
+  "title": "Train passing a pole, platform or another train",
+  "says": "A train of length $L$ at speed $s$ takes $\\frac{L}{s}$ to pass a pole, and $\\frac{L+P}{s}$ to pass a platform of length $P$. To pass a train of length $M$ at speed $r$ it takes $\\frac{L+M}{s+r}$ if they move in opposite directions and $\\frac{L+M}{s-r}$ if they move the same way ($s>r$). To change km/h to m/s multiply by $\\frac{5}{18}$.",
+  "when": "The distance to cover is the sum of the lengths, and it must be in the same units as the speed.",
+  "slips": [
+   "leaving out the train's own length when crossing a platform",
+   "using only one train's length when two trains cross",
+   "adding speeds for same-direction overtaking",
+   "forgetting to convert km/h to m/s"
+  ],
+  "test": {
+   "vars": {
+    "L": "1..300",
+    "M": "1..300",
+    "s": "2..40",
+    "r": "1..39"
+   },
+   "given": "s > r",
+   "claim": "all(-M-L+s*t1 == r*t1 and -L+s*t2 == M-r*t2 for t1,t2 in [(Fraction(L+M,s-r), Fraction(L+M,s+r))])"
+  }
+ },
+ {
+  "id": "tsd-stream",
+  "topic": "time-speed-distance",
+  "title": "Boat upstream and downstream",
+  "says": "If a boat has speed $b$ in still water and the stream has speed $c$ ($b>c$), the downstream speed is $b+c$ and the upstream speed is $b-c$. So $b=\\frac{\\text{down}+\\text{up}}{2}$ and $c=\\frac{\\text{down}-\\text{up}}{2}$. A trip of distance $D$ each way takes $\\frac{2bD}{b^2-c^2}$ in total.",
+  "when": "The boat's speed is steady relative to the water; it needs $b>c$ or the boat cannot go upstream.",
+  "slips": [
+   "averaging up and down speeds to get a round-trip average speed",
+   "swapping which speed gets the plus sign",
+   "halving the difference to get $b$ instead of the sum",
+   "using $b^2+c^2$ in the round-trip time"
+  ],
+  "test": {
+   "vars": {
+    "b": "2..40",
+    "c": "1..39",
+    "D": "1..100"
+   },
+   "given": "c < b",
+   "claim": "((b+c)+(b-c))/2 == b and ((b+c)-(b-c))/2 == c and Fraction(D,b+c)+Fraction(D,b-c) == Fraction(2*b*D, b*b-c*c)"
+  }
+ },
+ {
+  "id": "tsd-circle",
+  "topic": "time-speed-distance",
+  "title": "First meeting on a circular track",
+  "says": "Two runners start together on a track of length $L$ at speeds $u$ and $v$. They first meet anywhere after $\\frac{L}{u+v}$ (opposite directions) or $\\frac{L}{u-v}$ (same direction, $u>v$). They are first together at the starting point after $\\frac{L}{\\gcd(u,v)}$ for whole-number speeds, which is the LCM of their lap times.",
+  "when": "Use the gcd rule for meeting at the start only when the speeds are whole numbers, and the first meeting anywhere is not the same as the first meeting at the start.",
+  "slips": [
+   "treating the first meeting as a meeting at the start point",
+   "using the sum of speeds for runners going the same way",
+   "taking the LCM of the speeds instead of the lap times",
+   "forgetting that the speeds must be whole numbers for the gcd form"
+  ],
+  "test": {
+   "vars": {
+    "L": "1..100",
+    "u": "2..30",
+    "v": "1..29"
+   },
+   "given": "u > v",
+   "claim": "min(Fraction(L*k,u) for k in range(1,u+1) if (Fraction(L*k,u)*v/L).denominator == 1) == Fraction(L, gcd(u,v)) and all(u*t+v*t == L and u*s-v*s == L for t,s in [(Fraction(L,u+v), Fraction(L,u-v))])"
+  }
+ },
+ {
+  "id": "tsd-escalator",
+  "topic": "time-speed-distance",
+  "title": "Steps on a moving escalator",
+  "says": "Let the escalator move $e$ steps per second and a person walk $w$ steps per second, taking $n$ steps in all. Walking with the escalator, the visible steps are $S=\\frac{n(w+e)}{w}$. Walking against it ($w>e$), $S=\\frac{n(w-e)}{w}$.",
+  "when": "It applies when the person's speed is measured in steps relative to the escalator and the escalator speed is constant; the time spent is $\\frac{n}{w}$.",
+  "slips": [
+   "using $n$ as the number of visible steps",
+   "adding $e$ when walking against the escalator",
+   "measuring $w$ and $e$ in different units",
+   "forgetting the time on the escalator is $\\frac{n}{w}$, not $\\frac{S}{w}$"
+  ],
+  "test": {
+   "vars": {
+    "n": "1..50",
+    "w": "2..20",
+    "e": "1..19"
+   },
+   "given": "w > e",
+   "claim": "all(w*t + e*t == Fraction(n*(w+e),w) and w*t - e*t == Fraction(n*(w-e),w) and Fraction(n*(w+e),w)/n == 1 + Fraction(e,w) for t in [Fraction(n,w)])"
+  }
+ },
+ {
+  "id": "eq-whole-solutions",
+  "topic": "linear-equations",
+  "title": "Whole-number solutions of ax + by = c",
+  "says": "For whole numbers $a$, $b$, $c$ with $a,b>0$, the equation $ax+by=c$ has integer solutions only if $\\gcd(a,b)$ divides $c$. Once one solution $(x_0,y_0)$ is found, the others are $x=x_0+\\frac{b}{g}k$, $y=y_0-\\frac{a}{g}k$ for integer $k$, where $g=\\gcd(a,b)$.",
+  "when": "Divisibility gives integer solutions; for non-negative solutions you must also keep $x\\ge0$ and $y\\ge0$, which may leave none or only a few.",
+  "slips": [
+   "assuming a solution exists without checking that $g$ divides $c$",
+   "stepping $x$ by $b$ instead of $\\frac{b}{g}$",
+   "forgetting to check that $x$ and $y$ stay non-negative",
+   "dividing through by $g$ when $g$ does not divide $c$"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..30",
+    "b": "1..30",
+    "c": "1..200"
+   },
+   "given": "",
+   "claim": "any((c-a*x)%b == 0 for x in range(b)) == (c % gcd(a,b) == 0) and all(all(xs[i+1]-xs[i] == b//gcd(a,b) for i in range(len(xs)-1)) for xs in [[x for x in range(c//a+1) if (c-a*x)%b == 0]])"
+  }
+ },
+ {
+  "id": "eq-system",
+  "topic": "linear-equations",
+  "title": "When two lines meet once, never or always",
+  "says": "For $a_1x+b_1y=c_1$ and $a_2x+b_2y=c_2$, there is exactly one solution if $a_1b_2\\ne a_2b_1$. If $a_1b_2=a_2b_1$, there is no solution when $\\frac{a_1}{a_2}=\\frac{b_1}{b_2}\\ne\\frac{c_1}{c_2}$, and infinitely many when all three ratios are equal.",
+  "when": "The ratio form assumes no coefficient on the bottom is zero, so use the cross-product form $a_1b_2$ versus $a_2b_1$ when in doubt.",
+  "slips": [
+   "calling the lines parallel without checking the constants",
+   "treating equal $a$ and $b$ ratios as always giving infinitely many solutions",
+   "comparing $\\frac{a_1}{b_1}$ with $\\frac{a_2}{b_2}$ in the wrong order",
+   "dividing by a zero coefficient"
+  ],
+  "test": {
+   "vars": {
+    "a1": "1..6",
+    "b1": "1..6",
+    "c1": "1..6",
+    "a2": "1..6",
+    "b2": "1..6",
+    "c2": "1..6"
+   },
+   "given": "",
+   "claim": "(a1*b2 != a2*b1 and all(a1*x+b1*y == c1 and a2*x+b2*y == c2 for x,y in [(Fraction(c1*b2-c2*b1, a1*b2-a2*b1), Fraction(a1*c2-a2*c1, a1*b2-a2*b1))])) or (a1*b2 == a2*b1 and (c1*a2 == c2*a1) == (Fraction(a2,a1)*c1 == c2 and Fraction(a2,a1)*b1 == b2))"
+  }
+ },
+ {
+  "id": "quad-vieta",
+  "topic": "quadratic-equations",
+  "title": "Sum and product of roots",
+  "says": "If $ax^2+bx+c=0$ with $a\\ne 0$ has roots $r$ and $s$, then $r+s=-b/a$ and $rs=c/a$. Here $a$, $b$, $c$ are the coefficients of $x^2$, $x$ and the constant term.",
+  "when": "Use it whenever the equation is written with all terms on one side as $ax^2+bx+c=0$; it holds for complex roots too, and a repeated root counts twice.",
+  "slips": [
+   "forgetting the minus sign in $-b/a$",
+   "using $c$ for the product when $a\\ne 1$",
+   "reading $b$ and $c$ before moving every term to one side",
+   "dropping a repeated root instead of counting it twice"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..9",
+    "b": "-20..20",
+    "c": "-20..20"
+   },
+   "given": "b*b-4*a*c>=0 and is_square(b*b-4*a*c)",
+   "claim": "Fraction(-b+floor(sqrt(b*b-4*a*c)),2*a)+Fraction(-b-floor(sqrt(b*b-4*a*c)),2*a)==Fraction(-b,a) and Fraction(-b+floor(sqrt(b*b-4*a*c)),2*a)*Fraction(-b-floor(sqrt(b*b-4*a*c)),2*a)==Fraction(c,a)"
+  }
+ },
+ {
+  "id": "quad-discriminant",
+  "topic": "quadratic-equations",
+  "title": "Discriminant and number of real roots",
+  "says": "For $ax^2+bx+c=0$ with $a\\ne 0$, let $D=b^2-4ac$. If $D>0$ there are two distinct real roots, if $D=0$ there is one repeated real root, and if $D<0$ there are no real roots.",
+  "when": "It counts real roots only when $a$, $b$, $c$ are real and $a\\ne 0$; if $a$ may be zero, the equation can be linear.",
+  "slips": [
+   "calling $D=0$ 'no roots' instead of one repeated root",
+   "writing $D=b^2-4c$ and leaving out $a$",
+   "forgetting that $a=0$ makes it linear",
+   "taking $D<0$ to mean no roots at all rather than no real roots"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..9",
+    "b": "-12..12",
+    "c": "-12..12"
+   },
+   "given": "",
+   "claim": "(2 if b*b-4*a*c>0 else 1 if b*b-4*a*c==0 else 0) == (0 if c-Fraction(b*b,4*a)>0 else 1 if c-Fraction(b*b,4*a)==0 else 2)"
+  }
+ },
+ {
+  "id": "quad-vertex",
+  "topic": "quadratic-equations",
+  "title": "Largest or smallest value of a quadratic",
+  "says": "The quadratic $f(x)=ax^2+bx+c$ with $a\\ne 0$ has its extreme value at $x=-b/(2a)$, and that value is $c-b^2/(4a)$. It is a minimum if $a>0$ and a maximum if $a<0$.",
+  "when": "It gives the extreme over all real $x$; if $x$ is limited to an interval or to whole numbers, check the ends or the nearest allowed values to $-b/(2a)$.",
+  "slips": [
+   "calling it a maximum when $a>0$",
+   "using $x=-b/a$ instead of $-b/(2a)$",
+   "using the vertex when $x$ is restricted to integers or an interval",
+   "writing the extreme value as $-b^2/(4a)$ without adding $c$"
+  ],
+  "test": {
+   "vars": {
+    "a": "-9..9",
+    "b": "-20..20",
+    "c": "-20..20"
+   },
+   "given": "a!=0",
+   "claim": "a*(Fraction(-b,2*a))**2+b*Fraction(-b,2*a)+c==c-Fraction(b*b,4*a) and all((a*x*x+b*x+c-(c-Fraction(b*b,4*a)))*a>=0 for x in range(-30,31))"
+  }
+ },
+ {
+  "id": "quad-whole-roots",
+  "topic": "quadratic-equations",
+  "title": "When both roots are whole numbers",
+  "says": "For $x^2+bx+c=0$ with integers $b$ and $c$ (leading coefficient 1), both roots are integers exactly when $b^2-4c$ is a perfect square. The roots are then a pair of integers with sum $-b$ and product $c$.",
+  "when": "It needs the leading coefficient to be 1 (or the equation scaled to that); for $ax^2+bx+c$ with $a\\ne 1$ a square discriminant only makes the roots rational.",
+  "slips": [
+   "using it when the leading coefficient is not 1",
+   "treating a negative $b^2-4c$ as a square",
+   "finding a factor pair of $c$ but not checking that the sum is $-b$",
+   "forgetting negative factor pairs of $c$"
+  ],
+  "test": {
+   "vars": {
+    "b": "-15..15",
+    "c": "-30..30"
+   },
+   "given": "",
+   "claim": "(b*b-4*c>=0 and is_square(b*b-4*c)) == any(x*x+b*x+c==0 for x in range(-40,41))"
+  }
+ },
+ {
+  "id": "quad-common-root",
+  "topic": "quadratic-equations",
+  "title": "Two quadratics with a common root",
+  "says": "If $a_1x^2+b_1x+c_1=0$ and $a_2x^2+b_2x+c_2=0$ share a root, then $(c_1a_2-c_2a_1)^2=(a_1b_2-a_2b_1)(b_1c_2-b_2c_1)$. To find the shared root itself, eliminate $x^2$ between the two equations and solve the resulting linear equation.",
+  "when": "The condition is for at least one shared root and needs $a_1\\ne 0$ and $a_2\\ne 0$; after finding a candidate root, check it in both equations.",
+  "slips": [
+   "subtracting the equations without first making the $x^2$ coefficients equal",
+   "assuming a shared root means both roots are shared",
+   "not checking the candidate root in both equations",
+   "mixing up the signs in the cross-multiplied condition"
+  ],
+  "test": {
+   "vars": {
+    "a1": "1..4",
+    "a2": "1..4",
+    "r": "-6..6",
+    "s": "-6..6",
+    "t": "-6..6"
+   },
+   "given": "",
+   "claim": "all((c1*a2-c2*a1)**2==(a1*b2-a2*b1)*(b1*c2-b2*c1) for b1,c1,b2,c2 in [(-a1*(r+s),a1*r*s,-a2*(r+t),a2*r*t)])"
+  }
+ },
+ {
+  "id": "ineq-am-gm",
+  "topic": "inequalities",
+  "title": "Smallest sum for a fixed product",
+  "says": "For positive numbers $a$ and $b$, $a+b\\ge 2\\sqrt{ab}$, with equality only when $a=b$. So if the product $ab$ is fixed, the least possible sum is $2\\sqrt{ab}$.",
+  "when": "It needs $a>0$ and $b>0$, and the minimum is reached only if $a=b$ is actually allowed (for example, not when $a$ and $b$ must be different integers).",
+  "slips": [
+   "using it when a number is negative or zero",
+   "claiming the minimum when $a=b$ is not possible under the given conditions",
+   "using it for a fixed sum to find the least product, when it gives the greatest product",
+   "writing $a+b\\ge\\sqrt{ab}$ and leaving out the 2"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..40",
+    "b": "1..40"
+   },
+   "given": "",
+   "claim": "(a+b)**2>=4*a*b and (((a+b)**2==4*a*b)==(a==b))"
+  }
+ },
+ {
+  "id": "ineq-modulus-sum",
+  "topic": "inequalities",
+  "title": "Least value of |x - a| + |x - b|",
+  "says": "For real numbers $a$ and $b$, the least value of $|x-a|+|x-b|$ over real $x$ is $|a-b|$. It is reached for every $x$ between $a$ and $b$, ends included.",
+  "when": "It applies when $x$ can take any value between $a$ and $b$; if $x$ is restricted, check the allowed value nearest to that interval.",
+  "slips": [
+   "giving $a+b$ or $|a+b|$ as the least value",
+   "giving $0$ as the least value",
+   "thinking the least value happens at only one point",
+   "using it when $x$ is limited to a range that does not reach the interval between $a$ and $b$"
+  ],
+  "test": {
+   "vars": {
+    "a": "-20..20",
+    "b": "-20..20"
+   },
+   "given": "",
+   "claim": "min(abs(x-a)+abs(x-b) for x in range(-25,26))==abs(a-b)"
+  }
+ },
+ {
+  "id": "ineq-signs",
+  "topic": "inequalities",
+  "title": "Sign of a product of factors",
+  "says": "A product of real factors is negative exactly when an odd number of the factors are negative, and positive when an even number are negative (with no factor zero). For $(x-a)(x-b)(x-c)$, the factor $x-t$ is negative when $x<t$.",
+  "when": "Use it for inequalities such as $(x-a)(x-b)(x-c)>0$; the sign changes at a root only if that factor appears an odd number of times, and the product is zero at each root.",
+  "slips": [
+   "changing sign at a root that appears twice",
+   "including the roots when the inequality is strict",
+   "counting the positive factors instead of the negative ones",
+   "starting the sign pattern from the left end instead of the right end, where the sign is positive when all factors are $x-t$"
+  ],
+  "test": {
+   "vars": {
+    "x": "-15..15",
+    "a": "-10..10",
+    "b": "-10..10",
+    "c": "-10..10"
+   },
+   "given": "x!=a and x!=b and x!=c",
+   "claim": "((x-a)*(x-b)*(x-c)<0) == (len([t for t in [a,b,c] if t>x])%2==1)"
+  }
+ },
+ {
+  "id": "ineq-flip",
+  "topic": "inequalities",
+  "title": "Multiplying an inequality by a negative or an unknown",
+  "says": "Multiplying or dividing both sides of an inequality by a negative number reverses the inequality sign: if $a<b$ and $c<0$ then $ac>bc$. If the sign of the multiplier is not known, do not multiply; split into cases or move everything to one side.",
+  "when": "It matters whenever you clear a denominator or multiply by an expression containing $x$, because its sign may change with $x$.",
+  "slips": [
+   "keeping the sign the same after multiplying by a negative",
+   "cross-multiplying $\\frac{p}{x-a}>q$ without checking the sign of $x-a$",
+   "dividing both sides by $x$ and losing the case $x=0$ or $x<0$",
+   "reversing the sign when multiplying by a positive"
+  ],
+  "test": {
+   "vars": {
+    "a": "-20..20",
+    "b": "-20..20",
+    "c": "-9..-1"
+   },
+   "given": "a<b",
+   "claim": "a*c>b*c and Fraction(a,c)>Fraction(b,c) and a*(-c)<b*(-c)"
+  }
+ },
+ {
+  "id": "log-rules",
+  "topic": "logarithms-surds-indices",
+  "title": "Log of product, quotient and power",
+  "says": "For base $b>0$, $b\\ne1$ and $x,y>0$: $\\log_b(xy)=\\log_b x+\\log_b y$, $\\log_b(x/y)=\\log_b x-\\log_b y$, and $\\log_b(x^n)=n\\log_b x$, where $n$ is any real number.",
+  "when": "Use it only when every quantity inside a log is positive; the rules do not split a sum, so $\\log_b(x+y)$ stays as it is.",
+  "slips": [
+   "writing log(x+y) as log x + log y",
+   "writing log(x)/log(y) as log(x/y)",
+   "dropping the power rule for even n when x is negative",
+   "treating (log x)^n as n log x"
+  ],
+  "test": {
+   "vars": {
+    "b": "2..9",
+    "m": "1..6",
+    "n": "1..6"
+   },
+   "given": "",
+   "claim": "[k for k in range(0,20) if b**k == b**m * b**n] == [m+n] and [k for k in range(0,60) if b**k == (b**m)**n] == [m*n]"
+  }
+ },
+ {
+  "id": "log-base",
+  "topic": "logarithms-surds-indices",
+  "title": "Change of base",
+  "says": "For $x>0$ and bases $a,b,c>0$ not equal to 1: $\\log_b x=\\dfrac{\\log_c x}{\\log_c b}$, and in particular $\\log_b a=\\dfrac{1}{\\log_a b}$.",
+  "when": "Use it to bring all logs to one common base; the new base $c$ must be positive and not 1, and the base $b$ goes in the denominator.",
+  "slips": [
+   "putting log of the base on top instead of below",
+   "writing log_b x as log_c b / log_c x",
+   "changing the base but forgetting the new base must not be 1",
+   "cancelling log_c x with log_c b as if they were common factors"
+  ],
+  "test": {
+   "vars": {
+    "p": "1..12",
+    "q": "1..12",
+    "r": "1..12"
+   },
+   "given": "True",
+   "claim": "Fraction(p,r)/Fraction(q,r) == Fraction(p,q) and (2**q)**p == (2**p)**q and Fraction(p,q)*Fraction(q,p) == 1"
+  }
+ },
+ {
+  "id": "log-domain",
+  "topic": "logarithms-surds-indices",
+  "title": "What a log accepts",
+  "says": "$\\log_b x$ is defined only when $x>0$, $b>0$ and $b\\ne1$, because $b^k$ is positive for every real $k$ and $1^k$ is always 1. The result itself can be negative or zero.",
+  "when": "Check the domain before solving a log equation, since solutions that make any argument or base zero or negative must be thrown out.",
+  "slips": [
+   "accepting roots that make the argument negative",
+   "allowing base 1 or a negative base",
+   "thinking the answer of a log cannot be negative",
+   "checking the domain only on the final answer line and not on each log"
+  ],
+  "test": {
+   "vars": {
+    "b": "2..9"
+   },
+   "given": "",
+   "claim": "all(Fraction(b)**k > 0 for k in range(-6,7)) and all(1**k == 1 for k in range(-6,7))"
+  }
+ },
+ {
+  "id": "idx-same-base",
+  "topic": "logarithms-surds-indices",
+  "title": "Equal powers of one base",
+  "says": "If $a^x=a^y$ with $a>0$ and $a\\ne1$, then $x=y$. So an equation is solved by writing both sides as powers of the same base and equating the exponents.",
+  "when": "It needs $a>0$ and $a\\ne1$; for $a=1$, $a=0$ or $a=-1$ the equation $a^x=a^y$ can hold with $x\\ne y$.",
+  "slips": [
+   "equating exponents when the bases are different",
+   "missing that base 1 makes every exponent work",
+   "missing the cases base 0 or -1",
+   "not reducing both sides to a common base first, such as 4 and 8 to 2"
+  ],
+  "test": {
+   "vars": {
+    "a": "2..9",
+    "x": "0..10",
+    "y": "0..10"
+   },
+   "given": "a**x == a**y",
+   "claim": "x == y"
+  }
+ },
+ {
+  "id": "surd-conjugate",
+  "topic": "logarithms-surds-indices",
+  "title": "Rationalise a denominator",
+  "says": "For $a,b\\ge0$ with $a\\ne b$: $\\dfrac{1}{\\sqrt a+\\sqrt b}=\\dfrac{\\sqrt a-\\sqrt b}{a-b}$, since $(\\sqrt a+\\sqrt b)(\\sqrt a-\\sqrt b)=a-b$.",
+  "when": "Multiply top and bottom by the conjugate (same terms, opposite sign in the middle); it works only if the denominator has two terms and $a\\ne b$.",
+  "slips": [
+   "multiplying only the denominator",
+   "using the same sign instead of the opposite sign",
+   "writing the new denominator as a+b",
+   "forgetting the square on the root, so a-b becomes sqrt a - sqrt b"
+  ],
+  "test": {
+   "vars": {
+    "p": "1..20",
+    "q": "1..20"
+   },
+   "given": "p != q",
+   "claim": "Fraction(1, p+q) == Fraction(p-q, p*p-q*q) and (p+q)*(p-q) == p*p - q*q"
+  }
+ },
+ {
+  "id": "surd-nested",
+  "topic": "logarithms-surds-indices",
+  "title": "Root inside a root",
+  "says": "For $x,y\\ge0$: $\\sqrt{x+y+2\\sqrt{xy}}=\\sqrt x+\\sqrt y$, and $\\sqrt{x+y-2\\sqrt{xy}}=|\\sqrt x-\\sqrt y|$. To simplify $\\sqrt{m+2\\sqrt n}$, find $x,y$ with $x+y=m$ and $xy=n$.",
+  "when": "The surd part must be written as $2\\sqrt n$ first; for $\\sqrt{m+\\sqrt n}$ write $\\sqrt n$ as $2\\sqrt{n/4}$.",
+  "slips": [
+   "leaving out the factor 2 in front of the inner root",
+   "giving sqrt x - sqrt y as negative when y is larger",
+   "picking x and y that add to n and multiply to m",
+   "using x+y=m without checking xy=n"
+  ],
+  "test": {
+   "vars": {
+    "p": "1..30",
+    "q": "1..30"
+   },
+   "given": "",
+   "claim": "[r for r in range(0,70) if r*r == p*p+q*q+2*p*q] == [p+q] and [r for r in range(0,40) if r*r == p*p+q*q-2*p*q] == [abs(p-q)]"
+  }
+ },
+ {
+  "id": "ap-sum",
+  "topic": "progressions-and-series",
+  "title": "nth term and sum of an AP",
+  "says": "For an AP with first term $a$ and common difference $d$: $T_n=a+(n-1)d$ and $S_n=\\dfrac n2\\,[2a+(n-1)d]=\\dfrac n2\\,(a+l)$, where $l$ is the last term and $n$ is the number of terms.",
+  "when": "Use it when the gap between consecutive terms is constant; $n$ must be the count of terms, so find it first from $l=a+(n-1)d$.",
+  "slips": [
+   "using n*d instead of (n-1)*d in the nth term",
+   "miscounting n for a list such as 7, 10, ..., 100",
+   "using n/2 times (a + d) for the sum",
+   "forgetting d can be negative"
+  ],
+  "test": {
+   "vars": {
+    "a": "-20..20",
+    "d": "-9..9",
+    "n": "1..30"
+   },
+   "given": "",
+   "claim": "sum(a+i*d for i in range(n)) == Fraction(n,2)*(2*a+(n-1)*d) and sum(a+i*d for i in range(n)) == Fraction(n,2)*(a + a+(n-1)*d)"
+  }
+ },
+ {
+  "id": "ap-middle",
+  "topic": "progressions-and-series",
+  "title": "Middle term and mean of an AP",
+  "says": "Three numbers $a,b,c$ are in AP exactly when $2b=a+c$. In an AP with an odd number $n$ of terms, the middle term equals the average of all terms, which is $S_n/n$.",
+  "when": "The middle term exists only for an odd number of terms; for an even number the average is the mean of the two middle terms.",
+  "slips": [
+   "using the middle-term rule for an even count of terms",
+   "taking the average of the first and last terms as the middle term of a non-AP list",
+   "writing b = a - c over 2",
+   "taking the middle position as n/2 instead of (n+1)/2"
+  ],
+  "test": {
+   "vars": {
+    "a": "-20..20",
+    "d": "-9..9",
+    "n": "1..31 step 2"
+   },
+   "given": "",
+   "claim": "(lambda t: t[n//2] == Fraction(sum(t),n) and 2*t[n//2] == t[0]+t[-1])([a+i*d for i in range(n)])"
+  }
+ },
+ {
+  "id": "gp-sum",
+  "topic": "progressions-and-series",
+  "title": "Sum of a GP",
+  "says": "For a GP with first term $a$, common ratio $r\\ne1$ and $n$ terms, $S_n=\\dfrac{a(r^n-1)}{r-1}=\\dfrac{a(1-r^n)}{1-r}$. If $r=1$ then $S_n=na$.",
+  "when": "Use it for a finite number of terms with $r\\ne1$; either form is correct, so pick the one with a positive denominator.",
+  "slips": [
+   "using r^(n-1) in place of r^n in the formula",
+   "using the formula when r = 1",
+   "mixing signs, such as a(r^n - 1)/(1 - r)",
+   "counting n wrongly when the list starts at the zeroth power"
+  ],
+  "test": {
+   "vars": {
+    "a": "-9..9",
+    "r": "-5..5",
+    "n": "1..12"
+   },
+   "given": "r != 1",
+   "claim": "sum(a*r**i for i in range(n)) == Fraction(a*(r**n-1), r-1) and sum(a*r**i for i in range(n)) == Fraction(a*(1-r**n), 1-r)"
+  }
+ },
+ {
+  "id": "gp-forever",
+  "topic": "progressions-and-series",
+  "title": "Sum of an endless GP",
+  "says": "For a GP with first term $a$ and common ratio $r$ where $|r|<1$, the sum of all terms is $S_\\infty=\\dfrac{a}{1-r}$. The gap $S_\\infty-S_n$ equals $S_\\infty r^n$.",
+  "when": "It holds only when $-1<r<1$; if $|r|\\ge1$ the terms do not shrink and there is no finite sum.",
+  "slips": [
+   "using it when r = 1 or r = -1",
+   "using a/(r-1) with the wrong sign",
+   "using it for r = 2 by treating the result as negative",
+   "taking a as the second term"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..20",
+    "p": "1..9",
+    "q": "2..12"
+   },
+   "given": "p < q",
+   "claim": "(lambda r: all(a/(1-r) - sum(a*r**i for i in range(n)) == (a/(1-r))*r**n for n in range(1,12)) and a/(1-r) > sum(a*r**i for i in range(11)))(Fraction(p,q))"
+  }
+ },
+ {
+  "id": "ap-shared",
+  "topic": "progressions-and-series",
+  "title": "Terms common to two APs",
+  "says": "If two APs have common differences $d_1$ and $d_2$ and share at least one term, the shared terms form an AP with common difference $\\operatorname{lcm}(d_1,d_2)$. A shared term exists only if the gap between the first terms is divisible by $\\gcd(d_1,d_2)$.",
+  "when": "Find the first shared term by listing or solving, then step by the lcm; both APs must run that far, so check the term counts.",
+  "slips": [
+   "using the hcf of the differences as the new difference",
+   "using d1 times d2 when they have a common factor",
+   "starting the common AP from the first term of one list",
+   "assuming a common term always exists"
+  ],
+  "test": {
+   "vars": {
+    "a1": "1..20",
+    "d1": "2..12",
+    "a2": "1..20",
+    "d2": "2..12"
+   },
+   "given": "",
+   "claim": "(lambda c: all(c[i+1]-c[i] == lcm(d1,d2) for i in range(len(c)-1)) and ((len(c) > 0) == ((a2-a1) % gcd(d1,d2) == 0)))([x for x in range(max(a1,a2), 1000) if (x-a1) % d1 == 0 and (x-a2) % d2 == 0])"
+  }
+ },
+ {
+  "id": "series-telescope",
+  "topic": "progressions-and-series",
+  "title": "Terms that cancel in a chain",
+  "says": "Split each term into a difference so the middle pieces cancel. For example $\\dfrac1{k(k+d)}=\\dfrac1d\\left(\\dfrac1k-\\dfrac1{k+d}\\right)$, so $\\sum_{k=1}^{n}\\dfrac1{k(k+1)}=1-\\dfrac1{n+1}=\\dfrac n{n+1}$.",
+  "when": "It works when each term has the form $f(k)-f(k+d)$; for $d>1$, $d$ terms are left at each end, not just one.",
+  "slips": [
+   "cancelling only one leftover term when d is more than 1",
+   "dropping the factor 1/d",
+   "stopping at n-1 and getting the last leftover term wrong",
+   "splitting the term without checking that the parts add back to the original"
+  ],
+  "test": {
+   "vars": {
+    "n": "1..30",
+    "d": "1..6"
+   },
+   "given": "",
+   "claim": "sum(Fraction(1,k*(k+d)) for k in range(1,n+1)) == Fraction(1,d)*(sum(Fraction(1,k) for k in range(1,d+1)) - sum(Fraction(1,k) for k in range(n+1,n+d+1))) and sum(Fraction(1,k*(k+1)) for k in range(1,n+1)) == Fraction(n,n+1)"
+  }
+ },
+ {
+  "id": "series-powers",
+  "topic": "progressions-and-series",
+  "title": "Sums of squares and cubes",
+  "says": "For the first $n$ natural numbers: $\\sum k=\\dfrac{n(n+1)}2$, $\\sum k^2=\\dfrac{n(n+1)(2n+1)}6$, and $\\sum k^3=\\left[\\dfrac{n(n+1)}2\\right]^2$.",
+  "when": "Use them for sums that start at $k=1$; for a sum starting at $k=m$, subtract the sum up to $m-1$.",
+  "slips": [
+   "forgetting to square the bracket in the sum of cubes",
+   "using 2n+1 as 2n-1 in the squares formula",
+   "starting at k = 0 or k = m and not subtracting",
+   "dividing by 3 instead of 6"
+  ],
+  "test": {
+   "vars": {
+    "n": "1..60"
+   },
+   "given": "",
+   "claim": "sum(k for k in range(1,n+1)) == n*(n+1)/2 and sum(k*k for k in range(1,n+1)) == n*(n+1)*(2*n+1)/6 and sum(k**3 for k in range(1,n+1)) == (n*(n+1)/2)**2"
+  }
+ },
+ {
+  "id": "fn-additive",
+  "topic": "functions-graphs-and-statistics",
+  "title": "Functions with f(x+y) rules",
+  "says": "If f(x + y) = f(x) f(y) for all x, y and f is not zero, then f(0) = 1 and f(x) = a^x, where a = f(1). If f(x + y) = f(x) + f(y), then f(0) = 0 and f(x) = kx, where k = f(1).",
+  "when": "Use it when the rule holds for all x and y in the domain; for non-integer x the form kx or a^x also needs f to be well behaved, such as continuous.",
+  "slips": [
+   "saying f(0) = 1 for the sum rule",
+   "saying f(0) = 0 for the product rule",
+   "using f(2) = 2 f(1) for the product rule instead of f(1) squared",
+   "assuming f(x) = kx without f(0) = 0"
+  ],
+  "test": {
+   "vars": {
+    "a": "2..9",
+    "k": "1..20",
+    "x": "0..10",
+    "y": "0..10"
+   },
+   "given": "",
+   "claim": "a**(x+y) == a**x * a**y and a**0 == 1 and k*(x+y) == k*x + k*y and k*0 == 0"
+  }
+ },
+ {
+  "id": "fn-cycle",
+  "topic": "functions-graphs-and-statistics",
+  "title": "Repeated function that returns",
+  "says": "If applying f to x a total of k times first gives x back, the values repeat with period k, so applying f n times equals applying it (n mod k) times. For example, f(x) = 1/(1 - x) gives f(f(f(x))) = x.",
+  "when": "Use it when the first return to the starting value is found; the period is the first such k, and the cycle only holds for x where every step is defined.",
+  "slips": [
+   "using a k that is not the first return",
+   "taking n mod k = 0 to mean no application instead of a full return to x",
+   "forgetting values of x where a step is undefined, such as x = 1 here",
+   "counting the starting value as an extra step"
+  ],
+  "test": {
+   "vars": {
+    "x": "2..50"
+   },
+   "given": "",
+   "claim": "1/(1-1/(1-1/(1-Fraction(x)))) == x"
+  }
+ },
+ {
+  "id": "fn-symmetry",
+  "topic": "functions-graphs-and-statistics",
+  "title": "Symmetry of a function",
+  "says": "If f(a - x) = f(x) for all x, the graph is mirror symmetric about the line x = a/2. If f(a - x) = -f(x) for all x, the graph is symmetric about the point (a/2, 0).",
+  "when": "Use it when the relation holds for every x; the centre is the midpoint a/2 of x and a - x, not a itself.",
+  "slips": [
+   "taking the line of symmetry as x = a",
+   "mixing up f(a - x) = f(x) with f(-x) = f(x)",
+   "mixing the mirror line with the centre point for the minus sign case",
+   "checking the rule for one x only"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..30",
+    "x": "-20..40"
+   },
+   "given": "",
+   "claim": "(a-x)*(a-(a-x)) == x*(a-x) and (Fraction(a-x)-Fraction(a,2))**3 == -((x-Fraction(a,2))**3)"
+  }
+ },
+ {
+  "id": "num-cycle",
+  "topic": "number-systems",
+  "title": "Cycle of last digits",
+  "says": "The last digit of a^n repeats with a period of 1, 2 or 4 as n grows, so for n at least 1 the last digit of a^n equals that of a^m, where m is the remainder of n divided by 4, with 4 used in place of 0.",
+  "when": "Use it for the last digit (remainder on division by 10) of a power with a positive whole exponent n.",
+  "slips": [
+   "using exponent 0 when the remainder is 0, which gives last digit 1",
+   "dividing n by 10 instead of 4",
+   "using only the last digit of n instead of n mod 4",
+   "applying the cycle of 4 to remainders other than for 10"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..99",
+    "n": "1..300"
+   },
+   "given": "",
+   "claim": "pow(a,n,10) == pow(a,(n-1)%4+1,10)"
+  }
+ },
+ {
+  "id": "num-two-remainders",
+  "topic": "number-systems",
+  "title": "Number with two remainders",
+  "says": "If N leaves remainder a - k when divided by a and remainder b - k when divided by b, then N + k is a multiple of lcm(a, b), so the least positive N is lcm(a, b) - k. If both remainders equal r, N = lcm(a, b) t + r.",
+  "when": "Use it when the gaps a - r1 and b - r2 are equal, or the remainders are equal, and k is less than both a and b.",
+  "slips": [
+   "using the product ab instead of the lcm",
+   "adding k instead of subtracting it in the equal gap case",
+   "using lcm - k when the remainders are equal instead of lcm + r",
+   "forgetting that the remainder must be smaller than the divisor"
+  ],
+  "test": {
+   "vars": {
+    "a": "3..12",
+    "b": "3..12",
+    "k": "1..6"
+   },
+   "given": "k < min(a, b)",
+   "claim": "min(n for n in range(1, lcm(a,b)+1) if n%a == a-k and n%b == b-k) == lcm(a,b) - k"
+  }
+ },
+ {
+  "id": "num-divisor-count",
+  "topic": "number-systems",
+  "title": "Number of divisors",
+  "says": "If N = p^a q^b with p and q different primes, N has (a + 1)(b + 1) positive divisors. In general, add 1 to each prime exponent and multiply.",
+  "when": "Use it with the full prime factorisation; the count includes 1 and N itself.",
+  "slips": [
+   "multiplying the exponents without adding 1",
+   "leaving out 1 and N from the count",
+   "using a factorisation with repeated or non-prime bases",
+   "adding the (exponent + 1) terms instead of multiplying"
+  ],
+  "test": {
+   "vars": {
+    "p": "2..7",
+    "q": "2..7",
+    "a": "1..3",
+    "b": "1..3"
+   },
+   "given": "is_prime(p) and is_prime(q) and p != q",
+   "claim": "len(divisors(p**a*q**b)) == (a+1)*(b+1)"
+  }
+ },
+ {
+  "id": "num-trailing-zeros",
+  "topic": "number-systems",
+  "title": "Zeros at the end of n factorial",
+  "says": "The number of trailing zeros of n! is floor(n/5) + floor(n/25) + floor(n/125) + ..., continuing while the power of 5 is at most n. Here n is a positive whole number.",
+  "when": "Use it because each zero needs a factor 10 = 2 x 5 and factors of 2 are always more plentiful than factors of 5.",
+  "slips": [
+   "stopping after floor(n/5)",
+   "counting factors of 2 as well and taking the smaller by mistake",
+   "dividing without taking the whole part",
+   "adding n/5 and n/25 as fractions"
+  ],
+  "test": {
+   "vars": {
+    "n": "1..100"
+   },
+   "given": "",
+   "claim": "max(k for k in range(0,40) if factorial(n)%10**k == 0) == sum(floor(n/5**k) for k in range(1,8))"
+  }
+ },
+ {
+  "id": "num-nine-eleven",
+  "topic": "number-systems",
+  "title": "Digit tests for 9 and 11",
+  "says": "A whole number leaves the same remainder on division by 9 as its digit sum does. It leaves the same remainder on division by 11 as its alternating digit sum (units digit minus tens digit plus hundreds digit, and so on).",
+  "when": "Use the alternating sum for 11 with signs starting from the units digit; a total divisible by 11, including 0 or a negative multiple, means the number is divisible by 11.",
+  "slips": [
+   "adding all digits for the test of 11",
+   "treating a negative alternating sum as not divisible",
+   "using the digit sum for 3 or 9 to test 6 or 18 alone",
+   "starting the alternating signs inconsistently across digits"
+  ],
+  "test": {
+   "vars": {
+    "n": "1..99999"
+   },
+   "given": "",
+   "claim": "n%9 == sum((n//10**i)%10 for i in range(8))%9 and n%11 == sum(((n//10**i)%10)*(-1)**i for i in range(8))%11"
+  }
+ },
+ {
+  "id": "num-hcf-lcm",
+  "topic": "number-systems",
+  "title": "HCF times LCM",
+  "says": "For two positive whole numbers a and b, HCF(a, b) x LCM(a, b) = a x b.",
+  "when": "Use it for exactly two numbers; it does not hold for three or more numbers.",
+  "slips": [
+   "using it for three numbers",
+   "adding HCF and LCM instead of multiplying",
+   "using the lcm as the product when the numbers share a factor",
+   "forgetting that HCF divides both numbers"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..60",
+    "b": "1..60"
+   },
+   "given": "",
+   "claim": "a*b == gcd(a,b)*min(m for m in range(1,a*b+1) if m%a == 0 and m%b == 0)"
+  }
+ },
+ {
+  "id": "num-digit-form",
+  "topic": "number-systems",
+  "title": "Number written by its digits",
+  "says": "A three digit number with digits a, b, c (hundreds, tens, units) equals 100a + 10b + c, and the number with digits reversed is 100c + 10b + a, so the difference is 99(a - c). A two digit number 10a + b gives 9(a - b) in the same way.",
+  "when": "Use it when digits are unknown letters; a is not 0 for the leading digit, and each digit is from 0 to 9.",
+  "slips": [
+   "writing the number as abc, which is a product",
+   "letting the leading digit be 0",
+   "forgetting that the middle digit cancels in the reverse difference",
+   "using 9 for the difference of three digit numbers instead of 99"
+  ],
+  "test": {
+   "vars": {
+    "n": "100..999"
+   },
+   "given": "",
+   "claim": "n - (100*(n%10) + 10*((n//10)%10) + n//100) == 99*(n//100 - n%10)"
+  }
+ },
+ {
+  "id": "num-square-diff",
+  "topic": "number-systems",
+  "title": "Difference of two squares",
+  "says": "a^2 - b^2 = (a - b)(a + b). A positive whole number n is a difference of two squares of whole numbers exactly when n does not leave remainder 2 on division by 4.",
+  "when": "Use it when a and b must be whole numbers, with b = 0 allowed; the factors a - b and a + b must have the same parity.",
+  "slips": [
+   "allowing numbers of the form 4k + 2",
+   "using factor pairs with one odd and one even factor",
+   "forgetting that 1 and the squares themselves work",
+   "writing a^2 - b^2 as (a - b)^2"
+  ],
+  "test": {
+   "vars": {
+    "n": "1..60"
+   },
+   "given": "",
+   "claim": "any(a*a - b*b == n for a in range(n+1) for b in range(a+1)) == (n%4 != 2)"
+  }
+ },
+ {
+  "id": "geo-cevian-area",
+  "topic": "geometry",
+  "title": "Areas on either side of a cevian",
+  "says": "If D lies on side BC of triangle ABC, then area(ABD) : area(ADC) = BD : DC, because both triangles have the same height from A. Here BD and DC are the lengths of the two parts of BC.",
+  "when": "Use it when the two triangles share the apex A and their bases lie on one line; the ratio is a ratio of bases only because the height is common.",
+  "slips": [
+   "using AB : AC instead of BD : DC",
+   "comparing triangles whose heights differ",
+   "squaring the ratio as if the triangles were similar",
+   "taking D off the line BC"
+  ],
+  "test": {
+   "vars": {
+    "m": "1..30",
+    "n": "1..30",
+    "h": "1..30"
+   },
+   "given": "",
+   "claim": "(m*h/2)/(n*h/2) == Fraction(m, n) and m*h/2 + n*h/2 == (m+n)*h/2"
+  }
+ },
+ {
+  "id": "geo-similar-area",
+  "topic": "geometry",
+  "title": "Areas of similar triangles",
+  "says": "If two triangles are similar and their corresponding sides are in the ratio $k : 1$, their areas are in the ratio $k^2 : 1$. The same holds for perimeters in the ratio $k : 1$.",
+  "when": "It applies only to similar figures, and the sides compared must be corresponding sides (opposite equal angles).",
+  "slips": [
+   "forgetting to square the ratio",
+   "pairing sides that do not correspond",
+   "using the ratio of sides as the ratio of areas",
+   "applying it to triangles that are not similar"
+  ],
+  "test": {
+   "vars": {
+    "a": "2..20",
+    "b": "2..20",
+    "c": "2..20",
+    "k": "2..9"
+   },
+   "given": "a+b>c and b+c>a and a+c>b",
+   "claim": "(k*a+k*b+k*c)*(-k*a+k*b+k*c)*(k*a-k*b+k*c)*(k*a+k*b-k*c) == k**4*((a+b+c)*(-a+b+c)*(a-b+c)*(a+b-c))"
+  }
+ },
+ {
+  "id": "geo-bisector",
+  "topic": "geometry",
+  "title": "Angle bisector divides the opposite side",
+  "says": "In triangle ABC with $a = BC$, $b = CA$, $c = AB$, the bisector of angle A meets BC at D with $BD : DC = c : b$. So $BD = \\frac{ac}{b+c}$ and $DC = \\frac{ab}{b+c}$.",
+  "when": "It is for the internal bisector of the angle at A, and the parts of BC are in the ratio of the two sides that meet at A.",
+  "slips": [
+   "writing BD : DC = b : c, the wrong way round",
+   "treating the bisector as a median and halving BC",
+   "using it for the external bisector, which cuts BC externally",
+   "using the sides that do not meet at the bisected angle"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..30",
+    "b": "1..30",
+    "c": "1..30"
+   },
+   "given": "a+b>c and b+c>a and a+c>b",
+   "claim": "Fraction(a*c, b+c) + Fraction(a*b, b+c) == a and Fraction(a*c, b+c)/Fraction(a*b, b+c) == Fraction(c, b)"
+  }
+ },
+ {
+  "id": "geo-median",
+  "topic": "geometry",
+  "title": "Length of a median",
+  "says": "In triangle ABC with $a = BC$, $b = CA$, $c = AB$, the median $m_a$ from A to the midpoint of BC satisfies $4m_a^2 = 2b^2 + 2c^2 - a^2$.",
+  "when": "The side with the minus sign is the one the median is drawn to; the other two sides are added.",
+  "slips": [
+   "leaving out the factor 4 on the left",
+   "subtracting the wrong side",
+   "forgetting to take the square root at the end",
+   "using $b^2 + c^2 - a^2$ without the 2s"
+  ],
+  "test": {
+   "vars": {
+    "x1": "0..15",
+    "y1": "0..15",
+    "x2": "0..15",
+    "y2": "0..15",
+    "x3": "0..15",
+    "y3": "0..15"
+   },
+   "given": "(x2,y2) != (x3,y3)",
+   "claim": "4*((x1-(x2+x3)/2)**2 + (y1-(y2+y3)/2)**2) == 2*((x1-x3)**2+(y1-y3)**2) + 2*((x1-x2)**2+(y1-y2)**2) - ((x2-x3)**2+(y2-y3)**2)"
+  }
+ },
+ {
+  "id": "geo-altitude-right",
+  "topic": "geometry",
+  "title": "Altitude to the hypotenuse",
+  "says": "In triangle ABC with a right angle at A, let D be the foot of the altitude from A to BC. Then $AD^2 = BD \\cdot DC$, $AB^2 = BD \\cdot BC$ and $AC^2 = DC \\cdot BC$.",
+  "when": "The right angle must be at A, the vertex the altitude comes from; each leg pairs with the hypotenuse segment next to it.",
+  "slips": [
+   "writing $AD = BD \\cdot DC$ without the square",
+   "pairing AB with DC instead of BD",
+   "using it when the right angle is not at A",
+   "using the altitude formula for a non-right triangle"
+  ],
+  "test": {
+   "vars": {
+    "m": "2..12",
+    "n": "1..11"
+   },
+   "given": "n < m",
+   "claim": "Fraction((m*m-n*n)**2, m*m+n*n)*Fraction((2*m*n)**2, m*m+n*n) == Fraction((m*m-n*n)*2*m*n, m*m+n*n)**2 and Fraction((m*m-n*n)**2, m*m+n*n) + Fraction((2*m*n)**2, m*m+n*n) == m*m+n*n and Fraction((m*m-n*n)**2, m*m+n*n)*(m*m+n*n) == (m*m-n*n)**2"
+  }
+ },
+ {
+  "id": "geo-inradius",
+  "topic": "geometry",
+  "title": "Area, perimeter and inradius",
+  "says": "For a triangle with area $K$, inradius $r$ and semi-perimeter $s = \\frac{a+b+c}{2}$, $K = r s$, so $r = K / s$. For a right triangle with legs $p, q$ and hypotenuse $h$, $r = \\frac{p+q-h}{2}$.",
+  "when": "Use $K = rs$ with the semi-perimeter, not the full perimeter; the shortcut for $r$ holds only for right triangles.",
+  "slips": [
+   "using the full perimeter in place of $s$",
+   "using $r = (p+q-h)/2$ on a triangle with no right angle",
+   "mixing up the inradius r with the circumradius R",
+   "dropping the factor 2 in $K = \\frac{1}{2} r (a+b+c)$"
+  ],
+  "test": {
+   "vars": {
+    "m": "2..12",
+    "n": "1..11"
+   },
+   "given": "n < m",
+   "claim": "Fraction((m*m-n*n)*2*m*n, 2)/Fraction((m*m-n*n)+2*m*n+(m*m+n*n), 2) == Fraction((m*m-n*n)+2*m*n-(m*m+n*n), 2)"
+  }
+ },
+ {
+  "id": "geo-circumradius",
+  "topic": "geometry",
+  "title": "Sides, area and circumradius",
+  "says": "For a triangle with sides $a, b, c$, area $K$ and circumradius $R$, $R = \\frac{abc}{4K}$. For a right triangle, $R$ is half the hypotenuse.",
+  "when": "It holds for every triangle; the half-hypotenuse shortcut needs a right angle, and K must be the area of the same triangle.",
+  "slips": [
+   "using $2K$ in place of $4K$",
+   "using half the longest side when the triangle is not right-angled",
+   "confusing R with the inradius r",
+   "forgetting that the product $abc$ uses all three sides"
+  ],
+  "test": {
+   "vars": {
+    "m": "2..12",
+    "n": "1..11"
+   },
+   "given": "n < m",
+   "claim": "Fraction((m*m-n*n)*(2*m*n)*(m*m+n*n), 4*Fraction((m*m-n*n)*2*m*n, 2)) == Fraction(m*m+n*n, 2)"
+  }
+ },
+ {
+  "id": "geo-tangents",
+  "topic": "geometry",
+  "title": "Tangents from one point",
+  "says": "The two tangents from an external point P to a circle with centre O and radius $r$ have equal length, and the length is $PT = \\sqrt{PO^2 - r^2}$, where T is the point of contact.",
+  "when": "P must be outside the circle; the formula comes from the right angle between the radius OT and the tangent PT.",
+  "slips": [
+   "using $PO^2 + r^2$ under the root",
+   "taking the tangent length as $PO - r$",
+   "forgetting the right angle at the point of contact",
+   "trying it for a point inside the circle"
+  ],
+  "test": {
+   "vars": {
+    "m": "2..12",
+    "n": "1..11"
+   },
+   "given": "n < m",
+   "claim": "(m*m+n*n - Fraction((m*m-n*n)**2, m*m+n*n))**2 + Fraction((m*m-n*n)*2*m*n, m*m+n*n)**2 == (2*m*n)**2 and (m*m+n*n)**2 - (m*m-n*n)**2 == (2*m*n)**2"
+  }
+ },
+ {
+  "id": "geo-power-point",
+  "topic": "geometry",
+  "title": "Two chords through one point",
+  "says": "If chords AB and CD of a circle meet at a point P inside it, then $PA \\cdot PB = PC \\cdot PD$. Each side is the product of the two parts of one chord.",
+  "when": "P must be the point where the two chords cross, and each product uses the two parts of the same chord.",
+  "slips": [
+   "multiplying a part of one chord by a part of the other",
+   "adding the parts instead of multiplying",
+   "using whole chord lengths instead of the parts",
+   "using it unchanged for secants from an outside point"
+  ],
+  "test": {
+   "vars": {
+    "m": "2..12",
+    "n": "1..11"
+   },
+   "given": "n < m",
+   "claim": "(m*m-n*n)**2 + (2*m*n)**2 == (m*m+n*n)**2 and ((m*m+n*n)-(m*m-n*n))*((m*m+n*n)+(m*m-n*n)) == (2*m*n)*(2*m*n)"
+  }
+ },
+ {
+  "id": "geo-cyclic",
+  "topic": "geometry",
+  "title": "Opposite angles of a cyclic quadrilateral",
+  "says": "In a cyclic quadrilateral ABCD, opposite angles add up to $180^\\circ$, so $\\angle A + \\angle C = 180^\\circ$ and $\\angle B + \\angle D = 180^\\circ$. An exterior angle equals the interior opposite angle.",
+  "when": "All four vertices must lie on one circle; it says nothing about adjacent angles.",
+  "slips": [
+   "adding adjacent angles to get 180",
+   "using 360 for a pair of opposite angles",
+   "applying it to a quadrilateral that is not cyclic",
+   "mixing up the exterior angle with the adjacent interior angle"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..110",
+    "b": "1..110",
+    "c": "1..110"
+   },
+   "given": "",
+   "claim": "Fraction(b+c, 2) + Fraction(a + (360-a-b-c), 2) == 180 and Fraction(a+b, 2) + Fraction(c + (360-a-b-c), 2) == 180"
+  }
+ },
+ {
+  "id": "geo-polygon",
+  "topic": "geometry",
+  "title": "Angles of a regular polygon",
+  "says": "A regular polygon with $n$ sides has each exterior angle $\\frac{360^\\circ}{n}$ and each interior angle $180^\\circ - \\frac{360^\\circ}{n} = \\frac{(n-2)\\cdot 180^\\circ}{n}$. The interior angles add up to $(n-2)\\cdot 180^\\circ$.",
+  "when": "The equal-angle formulas need a regular polygon; the sum $(n-2)\\cdot 180^\\circ$ holds for any convex polygon.",
+  "slips": [
+   "using $n \\cdot 180^\\circ$ for the angle sum",
+   "dividing 360 by $n-2$",
+   "giving the exterior angle when asked for the interior",
+   "using the equal-angle formula on an irregular polygon"
+  ],
+  "test": {
+   "vars": {
+    "n": "3..60"
+   },
+   "given": "",
+   "claim": "Fraction(180*(n-2), n) + Fraction(360, n) == 180 and n*Fraction(360, n) == 360 and n*(n-3)/2 == comb(n, 2) - n"
+  }
+ },
+ {
+  "id": "geo-triangle-sides",
+  "topic": "geometry",
+  "title": "When three lengths make a triangle",
+  "says": "Positive lengths $a, b, c$ form a triangle exactly when each is less than the sum of the other two, that is $a < b + c$, $b < a + c$ and $c < a + b$. It is enough to check that the longest is less than the sum of the other two.",
+  "when": "The inequality must be strict; if the longest equals the sum of the others the triangle is flat and has no area.",
+  "slips": [
+   "allowing equality, which gives a degenerate triangle",
+   "checking only one pair of sides",
+   "checking that the sum of the two shortest is less, not greater",
+   "forgetting that the lengths must be positive"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..20",
+    "b": "1..20",
+    "c": "1..20"
+   },
+   "given": "",
+   "claim": "((a+b>c) and (b+c>a) and (a+c>b)) == ((a+b+c)*(-a+b+c)*(a-b+c)*(a+b-c) > 0)"
+  }
+ },
+ {
+  "id": "men-solids",
+  "topic": "mensuration",
+  "title": "Volumes of cylinder, cone and sphere",
+  "says": "With radius $r$ and height $h$: a cylinder has volume $\\pi r^2 h$, a cone has volume $\\frac{1}{3}\\pi r^2 h$, and a sphere has volume $\\frac{4}{3}\\pi r^3$. A cone, sphere and cylinder of radius $r$ and height $2r$ are in the ratio $1 : 2 : 3$.",
+  "when": "The height of a cone or cylinder is the perpendicular height, not the slant height.",
+  "slips": [
+   "using the slant height in place of $h$",
+   "leaving out the $\\frac{1}{3}$ for the cone",
+   "using $r^2$ in the sphere formula instead of $r^3$",
+   "using the diameter where the radius is needed"
+  ],
+  "test": {
+   "vars": {
+    "r": "1..30",
+    "h": "1..30"
+   },
+   "given": "",
+   "claim": "3*(Fraction(1, 3)*r*r*h) == r*r*h and Fraction(4, 3)*r**3 == 2*(Fraction(1, 3)*r*r*(2*r)) and 3*(Fraction(4, 3)*r**3) == 2*(r*r*(2*r))"
+  }
+ },
+ {
+  "id": "men-scale",
+  "topic": "mensuration",
+  "title": "Scaling a shape",
+  "says": "If every length of a solid is multiplied by $k$, every area is multiplied by $k^2$ and the volume by $k^3$.",
+  "when": "Every length must be scaled by the same factor; changing only one dimension does not follow this rule.",
+  "slips": [
+   "multiplying area or volume by $k$ only",
+   "scaling the dimensions by different factors and still using $k^2$",
+   "treating a 10% rise in length as a 10% rise in area",
+   "using $k^3$ for surface area"
+  ],
+  "test": {
+   "vars": {
+    "l": "1..20",
+    "w": "1..20",
+    "h": "1..20",
+    "k": "1..9"
+   },
+   "given": "",
+   "claim": "2*((k*l)*(k*w) + (k*w)*(k*h) + (k*h)*(k*l)) == k**2*(2*(l*w + w*h + h*l)) and (k*l)*(k*w)*(k*h) == k**3*(l*w*h)"
+  }
+ },
+ {
+  "id": "men-recast",
+  "topic": "mensuration",
+  "title": "Melting one solid into others",
+  "says": "When a solid is melted and recast, the total volume stays the same, so the number of small solids is the big volume divided by the small volume. A sphere of radius $kr$ melts into $k^3$ spheres of radius $r$.",
+  "when": "Use it only when no material is lost; compare volumes, never surface areas.",
+  "slips": [
+   "equating surface areas instead of volumes",
+   "using $k^2$ in place of $k^3$ for the count",
+   "mixing diameter and radius",
+   "forgetting that the volume formulas differ for different solids"
+  ],
+  "test": {
+   "vars": {
+    "k": "2..9",
+    "r": "1..9"
+   },
+   "given": "",
+   "claim": "(Fraction(4, 3)*(k*r)**3)/(Fraction(4, 3)*r**3) == k**3 and Fraction(4, 3)*r**3 == Fraction(1, 3)*r*r*(4*r)"
+  }
+ },
+ {
+  "id": "crd-area",
+  "topic": "coordinate-geometry",
+  "title": "Area from corner points",
+  "says": "A triangle with corners $(x_1,y_1)$, $(x_2,y_2)$, $(x_3,y_3)$ has area $\\frac12\\left|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\\right|$. For a polygon, list the corners in order round the boundary and use the same cross-product sum.",
+  "when": "Use it when the corners are given as coordinates, and take the absolute value at the end, since the signed sum is negative when the corners run clockwise.",
+  "slips": [
+   "forgetting the absolute value",
+   "forgetting the factor $\\frac12$",
+   "listing polygon corners out of boundary order",
+   "mixing up an x with a y in the pairs"
+  ],
+  "test": {
+   "vars": {
+    "x1": "0..20",
+    "y1": "0..20",
+    "x2": "0..20",
+    "y2": "0..20",
+    "x3": "0..20",
+    "y3": "0..20"
+   },
+   "given": "",
+   "claim": "16*(Fraction(abs(x1*(y2-y3)+x2*(y3-y1)+x3*(y1-y2)),2))**2 == 4*((x1-x2)**2+(y1-y2)**2)*((x2-x3)**2+(y2-y3)**2) - (((x1-x2)**2+(y1-y2)**2)+((x2-x3)**2+(y2-y3)**2)-((x1-x3)**2+(y1-y3)**2))**2"
+  }
+ },
+ {
+  "id": "crd-distance-line",
+  "topic": "coordinate-geometry",
+  "title": "Distance from a point to a line",
+  "says": "The shortest distance from the point $(x_0,y_0)$ to the line $ax+by+c=0$ is $\\frac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}}$, where $a,b,c$ are the line's coefficients and $a,b$ are not both 0.",
+  "when": "The line must first be written with everything on one side as $ax+by+c=0$, because the sign and size of $c$ depend on that form.",
+  "slips": [
+   "leaving the line as $y=mx+k$ and using $k$ as $c$",
+   "dropping the absolute value",
+   "forgetting the square root in the denominator",
+   "using $a+b$ instead of $a^2+b^2$ under the root"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..6",
+    "b": "1..6",
+    "c": "1..20",
+    "x0": "1..20",
+    "y0": "1..20"
+   },
+   "given": "a*a+b*b > 0",
+   "claim": "min(((-a*t+s*b)**2 + (-b*t-s*a)**2) for t in [Fraction(a*x0+b*y0+c, a*a+b*b)] for s in range(-3,4)) == Fraction((a*x0+b*y0+c)**2, a*a+b*b)"
+  }
+ },
+ {
+  "id": "crd-lattice",
+  "topic": "coordinate-geometry",
+  "title": "Whole-number points on a segment",
+  "says": "The segment from $(x_1,y_1)$ to $(x_2,y_2)$, where all four are integers, passes through $\\gcd(|x_2-x_1|,|y_2-y_1|)+1$ whole-number points, counting both end points.",
+  "when": "It counts both ends, so subtract 2 if the question asks only for points strictly between them, and note that $\\gcd(0,m)=m$ for a horizontal or vertical segment.",
+  "slips": [
+   "forgetting the $+1$ for the end points",
+   "using the gcd of the coordinates instead of the differences",
+   "forgetting to subtract 2 for interior points only",
+   "using differences without taking the absolute value"
+  ],
+  "test": {
+   "vars": {
+    "x1": "0..20",
+    "y1": "0..20",
+    "x2": "0..20",
+    "y2": "0..20"
+   },
+   "given": "x1 != x2",
+   "claim": "sum(1 for x in range(min(x1,x2), max(x1,x2)+1) if ((x-x1)*(y2-y1)) % (x2-x1) == 0) == gcd(abs(x2-x1), abs(y2-y1)) + 1"
+  }
+ },
+ {
+  "id": "cnt-repeats",
+  "topic": "probability-combinatorics",
+  "title": "Arrangements with repeated letters",
+  "says": "The number of distinct arrangements of $n$ items in which one kind appears $p$ times, another $q$ times, another $r$ times and so on is $\\frac{n!}{p!\\,q!\\,r!\\cdots}$, where $p+q+r+\\cdots=n$.",
+  "when": "Divide by the factorial of each repeat count, and leave out kinds that appear only once since $1!=1$.",
+  "slips": [
+   "dividing by $p\\cdot q\\cdot r$ instead of $p!\\,q!\\,r!$",
+   "using the number of distinct letters instead of the total $n$ in $n!$",
+   "dividing by a repeat count for a letter that is not repeated and miscounting it",
+   "forgetting a repeated letter"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..3",
+    "b": "1..3",
+    "c": "1..3"
+   },
+   "given": "a+b+c <= 7",
+   "claim": "len(set(permutations('A'*a+'B'*b+'C'*c))) == Fraction(factorial(a+b+c), factorial(a)*factorial(b)*factorial(c))"
+  }
+ },
+ {
+  "id": "cnt-circle",
+  "topic": "probability-combinatorics",
+  "title": "Seating round a table",
+  "says": "$n$ different people can sit round a circular table in $(n-1)!$ ways when only their order relative to each other matters, so a turn of the whole table gives the same arrangement.",
+  "when": "It holds only when rotations count as the same and the seats are not numbered or marked; if seats are distinct the answer is $n!$, and if clockwise and anticlockwise are also the same, halve it for $n\\ge3$.",
+  "slips": [
+   "using $n!$ when rotations are the same",
+   "using $(n-1)!$ when the seats are labelled",
+   "forgetting to halve for a necklace that can be flipped",
+   "fixing one person and then also multiplying by $n$"
+  ],
+  "test": {
+   "vars": {
+    "n": "2..6"
+   },
+   "given": "",
+   "claim": "len(set(min(p[i:]+p[:i] for i in range(n)) for p in permutations(range(n)))) == factorial(n-1)"
+  }
+ },
+ {
+  "id": "cnt-share",
+  "topic": "probability-combinatorics",
+  "title": "Sharing identical things",
+  "says": "The number of ways to share $n$ identical items among $r$ different people, where a person may get none, is $\\binom{n+r-1}{r-1}$. If each person must get at least one, it is $\\binom{n-1}{r-1}$.",
+  "when": "The items must be identical and the people distinct; if the items are different, each item chooses a person independently and the count is $r^n$.",
+  "slips": [
+   "using $\\binom{n+r-1}{r}$ instead of $\\binom{n+r-1}{r-1}$",
+   "using the 'none allowed' formula when each must get at least one",
+   "treating identical items as different",
+   "forgetting that a limit on one person needs a separate case count"
+  ],
+  "test": {
+   "vars": {
+    "n": "1..8",
+    "r": "1..4"
+   },
+   "given": "",
+   "claim": "sum(1 for t in product(range(n+1), repeat=r) if sum(t) == n) == comb(n+r-1, r-1)"
+  }
+ },
+ {
+  "id": "cnt-none",
+  "topic": "probability-combinatorics",
+  "title": "Counting by taking away the opposite",
+  "says": "The number of cases with a property equals the total number of cases minus the number of cases without it. For example, the $n$-digit numbers with at least one digit 0 number $9\\cdot10^{n-1}-9^n$.",
+  "when": "Use it when the property says 'at least one' and the opposite is easy to count, and make sure the total and the opposite are counted over the same set of cases.",
+  "slips": [
+   "counting the total with leading zeros but the opposite without",
+   "subtracting the wrong opposite, such as 'all have it' for 'at least one'",
+   "forgetting the first digit cannot be 0",
+   "counting cases with more than one match several times"
+  ],
+  "test": {
+   "vars": {
+    "n": "1..4"
+   },
+   "given": "",
+   "claim": "sum(1 for m in range(10**(n-1), 10**n) if 0 in [int(d) for d in digits(m)]) == 9*10**(n-1) - 9**n"
+  }
+ },
+ {
+  "id": "cnt-gaps",
+  "topic": "probability-combinatorics",
+  "title": "Keeping some apart",
+  "says": "To seat $k$ people in a row so that no two of them are next to each other, among $n$ other people, first arrange the $n$ others in $n!$ ways, then put the $k$ people into $k$ different gaps out of the $n+1$ gaps, giving $n!\\cdot P(n+1,k)$ ways, where $P(m,k)=\\frac{m!}{(m-k)!}$.",
+  "when": "It applies when the $k$ people are different and the others are different; if the $k$ are identical, use $\\binom{n+1}{k}$ in place of $P(n+1,k)$.",
+  "slips": [
+   "using $n$ gaps instead of $n+1$",
+   "using $\\binom{n+1}{k}$ when the people are different",
+   "forgetting to arrange the $n$ others first",
+   "taking total minus together without the correct 'together' count"
+  ],
+  "test": {
+   "vars": {
+    "n": "1..4",
+    "k": "1..3"
+   },
+   "given": "n+k <= 7",
+   "claim": "sum(1 for p in permutations(range(n+k)) if all(not (p[i] < k and p[i+1] < k) for i in range(n+k-1))) == factorial(n)*perm(n+1, k)"
+  }
+ },
+ {
+  "id": "prob-equal",
+  "topic": "probability-combinatorics",
+  "title": "Favourable over total",
+  "says": "If every outcome is equally likely, the probability of an event is $\\frac{\\text{number of favourable outcomes}}{\\text{total number of outcomes}}$. Choosing 2 of the $n$ numbers $1,\\dots,n$ and getting both even has probability $\\frac{\\lfloor n/2\\rfloor}{n}\\cdot\\frac{\\lfloor n/2\\rfloor-1}{n-1}$, which equals the count of even pairs over $\\binom n2$.",
+  "when": "It holds only when the outcomes are equally likely, and the favourable and total counts must treat order the same way.",
+  "slips": [
+   "counting favourable cases with order and total cases without",
+   "using outcomes that are not equally likely, such as the sum of two dice",
+   "not replacing after a draw when the draw is without replacement",
+   "adding probabilities of overlapping events"
+  ],
+  "test": {
+   "vars": {
+    "n": "2..30"
+   },
+   "given": "",
+   "claim": "Fraction(sum(1 for c in combinations(range(1,n+1),2) if all(x % 2 == 0 for x in c)), comb(n,2)) == Fraction(n//2, n)*Fraction(n//2-1, n-1)"
+  }
+ },
+ {
+  "id": "prob-at-least",
+  "topic": "probability-combinatorics",
+  "title": "At least one",
+  "says": "The probability of at least one success is $1$ minus the probability of no success. For $k$ independent trials, each with $s$ equally likely outcomes of which one is a success, it is $1-\\left(\\frac{s-1}{s}\\right)^k$.",
+  "when": "The trials must be independent with the same chance each time; if draws are made without replacement, multiply the changing fractions instead.",
+  "slips": [
+   "adding the single-trial probabilities",
+   "using $1-\\frac{1}{s}$ without raising it to the power $k$",
+   "using the formula for draws without replacement",
+   "computing the chance of exactly one instead of at least one"
+  ],
+  "test": {
+   "vars": {
+    "s": "2..6",
+    "k": "1..4"
+   },
+   "given": "",
+   "claim": "Fraction(sum(1 for t in product(range(s), repeat=k) if 0 in t), s**k) == 1 - Fraction(s-1, s)**k"
+  }
+ },
+ {
+  "id": "set-two",
+  "topic": "venn-diagrams",
+  "title": "Two overlapping sets",
+  "says": "For two sets, $n(A\\cup B)=n(A)+n(B)-n(A\\cap B)$, where $n(X)$ is the number of items in set $X$. The count of items in neither set is the total minus $n(A\\cup B)$.",
+  "when": "Use it whenever the groups can overlap; if nobody is in both, the overlap term is 0.",
+  "slips": [
+   "adding n(A) and n(B) and forgetting to subtract the overlap",
+   "treating 'only A' as n(A) instead of n(A) minus the overlap",
+   "forgetting the 'neither' group when a total is given",
+   "subtracting the overlap twice"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..30",
+    "b": "1..30",
+    "k": "0..30"
+   },
+   "given": "k<=min(a,b)",
+   "claim": "len(set(range(a)) | set(range(a-k, a-k+b))) == a+b-k"
+  }
+ },
+ {
+  "id": "set-three",
+  "topic": "venn-diagrams",
+  "title": "Three overlapping sets",
+  "says": "For three sets, $n(A\\cup B\\cup C)=n(A)+n(B)+n(C)-n(A\\cap B)-n(B\\cap C)-n(A\\cap C)+n(A\\cap B\\cap C)$, where $n(X)$ is the number of items in $X$.",
+  "when": "Use it when every pairwise overlap is known in full, meaning the count of items in both, including those in all three.",
+  "slips": [
+   "leaving out the triple overlap at the end",
+   "using 'only A and B' counts where the formula needs 'A and B' counts, which include the middle region",
+   "subtracting the triple overlap instead of adding it",
+   "adding the pairwise overlaps instead of subtracting them"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..12",
+    "b": "1..12",
+    "c": "1..12",
+    "s": "0..10",
+    "t": "0..10"
+   },
+   "given": "",
+   "claim": "len(set(range(a)) | set(range(s, s+b)) | set(range(t, t+c))) == a+b+c - len(set(range(a)) & set(range(s, s+b))) - len(set(range(a)) & set(range(t, t+c))) - len(set(range(s, s+b)) & set(range(t, t+c))) + len(set(range(a)) & set(range(s, s+b)) & set(range(t, t+c)))"
+  }
+ },
+ {
+  "id": "set-least-overlap",
+  "topic": "venn-diagrams",
+  "title": "Smallest possible overlap",
+  "says": "If sets of sizes $a$ and $b$ sit inside a total of $n$ items, the smallest possible overlap is $\\max(0,\\,a+b-n)$ and the largest is $\\min(a,b)$.",
+  "when": "Use it when only the set sizes and the total are given; for the least overlap, push the two sets to cover as much of the total as they can.",
+  "slips": [
+   "giving a+b-n even when it is negative, instead of 0",
+   "using the larger set minus the smaller for the least overlap",
+   "mixing up least overlap with greatest overlap",
+   "forgetting that items outside both sets are allowed only if a+b is below n"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..30",
+    "b": "1..30",
+    "n": "1..30"
+   },
+   "given": "a<=n and b<=n",
+   "claim": "min(k for k in range(0, min(a,b)+1) if a+b-k <= n) == max(0, a+b-n)"
+  }
+ },
+ {
+  "id": "set-exactly",
+  "topic": "venn-diagrams",
+  "title": "Exactly one, exactly two, all three",
+  "says": "Let $e_1$, $e_2$, $e_3$ be the numbers of people in exactly one, exactly two and all three of three sets. Then $n(A)+n(B)+n(C)=e_1+2e_2+3e_3$, and the sum of the three pairwise overlaps $n(A\\cap B)+n(B\\cap C)+n(A\\cap C)=e_2+3e_3$.",
+  "when": "Use it when a problem says 'exactly' a number of sets; each pairwise overlap includes the people in all three.",
+  "slips": [
+   "counting 'A and B' as only those in A and B but not C",
+   "giving weight 1 instead of 3 to the all-three group in the sum of set sizes",
+   "giving weight 2 instead of 3 to the all-three group in the pairwise sum",
+   "mixing 'at least two' with 'exactly two'"
+  ],
+  "test": {
+   "vars": {
+    "ao": "0..6",
+    "bo": "0..6",
+    "co": "0..6",
+    "ab": "0..6",
+    "ac": "0..6",
+    "bc": "0..6",
+    "t": "0..6"
+   },
+   "given": "",
+   "claim": "(ao+ab+ac+t)+(bo+ab+bc+t)+(co+ac+bc+t) == (ao+bo+co)+2*(ab+ac+bc)+3*t and (ab+t)+(ac+t)+(bc+t) == (ab+ac+bc)+3*t"
+  }
+ },
+ {
+  "id": "lr-must-could",
+  "topic": "logic",
+  "title": "Must, could and cannot be true",
+  "says": "'Must be true' means true in every valid arrangement. 'Could be true' means true in at least one valid arrangement. 'Cannot be true' means true in none. So 'must be false' is the same as 'cannot be true', and the one wrong option in a 'could be true' question is the one that cannot be true.",
+  "when": "Read the exact wording before choosing; one valid arrangement that breaks a statement is enough to show it is not a 'must'.",
+  "slips": [
+   "picking an option that is true in one arrangement for a 'must be true' question",
+   "treating 'not must be true' as 'cannot be true'",
+   "stopping at the first arrangement that works when asked for 'must'",
+   "answering the opposite question in a 'except' wording"
+  ],
+  "test": null
+ },
+ {
+  "id": "lr-most-tied",
+  "topic": "logic",
+  "title": "Start from the most restricted item",
+  "says": "Place first the item or person that appears in the most conditions, or has the fewest allowed positions, then fill in the others around it.",
+  "when": "Use it at the start of an arrangement puzzle; re-check the list of conditions after each placement because new restrictions appear.",
+  "slips": [
+   "starting with the first clue in the text instead of the tightest one",
+   "ignoring negative clues such as 'not next to' until the end",
+   "not rechecking earlier clues after a new placement",
+   "guessing a placement where only a case split is safe"
+  ],
+  "test": null
+ },
+ {
+  "id": "lr-cases",
+  "topic": "logic",
+  "title": "Splitting into cases",
+  "says": "When a clue leaves a small number of options, take each option as a separate case, follow its consequences, and discard the case as soon as it breaks a condition. The answer is what holds across all cases that survive.",
+  "when": "Use it when no single placement is forced; the cases must cover every option with no gap.",
+  "slips": [
+   "leaving out a possible option so the cases do not cover everything",
+   "keeping a case after a clue already contradicts it",
+   "using a fact found in one case in another case",
+   "taking an answer from one surviving case when two survive"
+  ],
+  "test": null
+ },
+ {
+  "id": "di-row-column",
+  "topic": "logic",
+  "title": "Filling a table from totals",
+  "says": "In a table, each row adds to its row total and each column adds to its column total, and the row totals and column totals both add to the grand total. A missing cell is found by subtracting the known cells from its row or column total.",
+  "when": "Use it when a cell is the only unknown in a row or column; start there and carry values across.",
+  "slips": [
+   "subtracting from the wrong total, row for column",
+   "not checking that rows and columns give the same grand total",
+   "treating percentages of different bases as if they add",
+   "filling a cell from a total that has other unknowns in it"
+  ],
+  "test": {
+   "vars": {
+    "a": "0..15",
+    "R1": "5..30",
+    "R2": "5..30",
+    "C1": "1..30"
+   },
+   "given": "a<=R1 and a<=C1 and C1-a<=R2",
+   "claim": "(R1-a)>=0 and (C1-a)>=0 and (R2-(C1-a))>=0 and (R1-a)+(R2-(C1-a)) == R1+R2-C1"
+  }
+ },
+ {
+  "id": "lr-matches",
+  "topic": "logic",
+  "title": "Number of matches in a tournament",
+  "says": "With $n$ teams, a knockout needs $n-1$ matches because each match removes exactly one team. A single league where every pair meets once has $\\frac{n(n-1)}{2}$ matches, and one where every pair meets twice has $n(n-1)$.",
+  "when": "Use the knockout count for any number of teams, byes included; use the league count when every pair meets the same number of times.",
+  "slips": [
+   "counting knockout rounds and adding up matches when n-1 is enough",
+   "forgetting to halve n(n-1) for a single league",
+   "using n(n-1)/2 for a double league",
+   "assuming a knockout needs n to be a power of 2"
+  ],
+  "test": {
+   "vars": {
+    "n": "2..30",
+    "k": "1..8"
+   },
+   "given": "",
+   "claim": "len(list(combinations(range(n), 2))) == n*(n-1)//2 and sum(2**(k-i) for i in range(1, k+1)) == 2**k - 1"
+  }
+ },
+ {
+  "id": "lr-truth-lie",
+  "topic": "logic",
+  "title": "Truth tellers and liars",
+  "says": "Assume one person tells the truth, so their statement is true and the others' statements are tested against it; a liar's statement must be false. Keep a case only if every statement is consistent with its speaker. For example, if person $i$ of $n$ people says 'exactly $i$ of us lie', exactly $n-1$ lie, for $n\\ge2$.",
+  "when": "Use it when each person is either always truthful or always lying; a liar's statement is false, which is not the same as the opposite of what is said.",
+  "slips": [
+   "treating a liar's statement as the opposite claim instead of simply false",
+   "checking only the speaker and not the other statements",
+   "stopping at the first consistent case without checking for another",
+   "assuming that at least one person must tell the truth"
+  ],
+  "test": {
+   "vars": {
+    "n": "2..30"
+   },
+   "given": "",
+   "claim": "[L for L in range(n+1) if sum(1 for i in range(1, n+1) if i == L) == n-L] == [n-1]"
+  }
+ },
+ {
+  "id": "lr-flow",
+  "topic": "logic",
+  "title": "Flow into and out of a junction",
+  "says": "At every junction, the total flow in equals the total flow out. For a network, the total entering equals the total leaving.",
+  "when": "Use it when no flow is stored or lost at a junction; write one equation per junction and solve for the unknown branches.",
+  "slips": [
+   "counting a branch as both in and out at the same junction",
+   "ignoring the direction of a branch",
+   "forgetting that a flow cannot be negative",
+   "using the flow into the network at the wrong junction"
+  ],
+  "test": {
+   "vars": {
+    "a": "1..20",
+    "b": "1..20",
+    "c": "1..20",
+    "d": "1..20",
+    "e": "1..20"
+   },
+   "given": "c<=a+b and e<=a+b-c+d",
+   "claim": "a+b+d == c+e+((a+b-c)+d-e)"
+  }
+ },
+ {
+  "id": "rc-inference",
+  "topic": "reading",
+  "title": "Inference question",
+  "says": "An inference question asks for the option that must be true if the passage is true. The answer is supported by specific lines and adds no new claim beyond them.",
+  "when": "Use it when the stem says 'infer', 'imply' or 'conclude', and accept only what the text forces, not what is merely likely or true in the real world.",
+  "slips": [
+   "choosing an option that is true in life but not in the passage",
+   "picking a likely guess instead of a forced result",
+   "using outside knowledge to fill a gap",
+   "ignoring a qualifier like 'some' or 'often' in the lines"
+  ],
+  "test": null
+ },
+ {
+  "id": "rc-main-idea",
+  "topic": "reading",
+  "title": "Main idea",
+  "says": "The main idea is the single claim that the whole passage serves, so every paragraph supports or develops it. It is wider than any one example and narrower than the general topic.",
+  "when": "Use it for 'central theme' or 'best title' questions, and check the option against the whole passage, not only the opening or closing paragraph.",
+  "slips": [
+   "choosing a detail from one paragraph",
+   "choosing an option too broad to say anything",
+   "picking the first paragraph's idea when the author later turns against it",
+   "choosing a view the author only reports and does not hold"
+  ],
+  "test": null
+ },
+ {
+  "id": "rc-purpose",
+  "topic": "reading",
+  "title": "Author's purpose for a detail",
+  "says": "A purpose question asks what job a mention does in the argument, such as giving an example, offering a contrast, conceding a point or backing a claim. The answer is found from the claim the detail sits beside.",
+  "when": "Use it when the stem asks 'why does the author mention X', and read the sentences before and after X before choosing.",
+  "slips": [
+   "restating what the detail says instead of what it does",
+   "linking the detail to the main idea when it supports a nearby point",
+   "missing a concession signalled by 'although' or 'admittedly'",
+   "choosing a function the passage never needs"
+  ],
+  "test": null
+ },
+ {
+  "id": "rc-tone",
+  "topic": "reading",
+  "title": "Author's tone",
+  "says": "Tone is the author's attitude to the subject, shown by word choice, such as approving, critical, neutral or ironic. It belongs to the author, not to the people the passage describes.",
+  "when": "Use it when the stem asks for tone or attitude, and note that academic passages are usually measured, so extreme tones like 'scathing' or 'euphoric' rarely fit.",
+  "slips": [
+   "giving the tone of a quoted person as the author's",
+   "choosing an extreme word for a mild passage",
+   "calling a balanced passage 'neutral' when it clearly favours one side",
+   "judging tone from one loaded word"
+  ],
+  "test": null
+ },
+ {
+  "id": "rc-too-strong",
+  "topic": "reading",
+  "title": "Too-strong options",
+  "says": "An option is too strong when it uses absolute words such as 'always', 'only', 'all', 'never' or 'proves' where the passage is hedged with 'may', 'some' or 'suggests'. Such an option goes beyond the passage and is usually wrong.",
+  "when": "Use it to remove options, but keep a strong option when the passage itself is just as absolute.",
+  "slips": [
+   "rejecting every strong word even when the passage uses it too",
+   "accepting 'proves' where the text says 'suggests'",
+   "missing a quiet overstatement such as 'the main reason' for 'a reason'",
+   "not comparing the option's degree with the passage's degree"
+  ],
+  "test": null
+ },
+ {
+  "id": "rc-weaken",
+  "topic": "reading",
+  "title": "Weakening an argument",
+  "says": "To weaken an argument, pick the option that attacks the link between its evidence and its conclusion, for instance by showing another cause, a flaw in the data or a case where the link fails. It need not disprove the conclusion.",
+  "when": "Use it when the stem asks what weakens, and first name the conclusion and the assumption that joins it to the evidence.",
+  "slips": [
+   "choosing an option that only restates the opposite view",
+   "attacking a point that is not the conclusion",
+   "choosing an option that strengthens it",
+   "wanting a full refutation when a dent is enough"
+  ],
+  "test": null
+ },
+ {
+  "id": "va-jumble-links",
+  "topic": "reading",
+  "title": "Para jumble links",
+  "says": "In a para jumble, order sentences by their links: an opener introduces a topic with no back reference, a pronoun or 'this' needs an earlier noun, and a connector such as 'however' or 'thus' needs a prior idea. Pairs joined this way are fixed first, then placed.",
+  "when": "Use it when sorting sentences, and remember that a pronoun must come after the noun it names, and the first sentence must stand alone.",
+  "slips": [
+   "placing a sentence with 'he' or 'this' first",
+   "ignoring a connector such as 'however' that needs a prior point",
+   "linking sentences by shared topic words alone",
+   "fixing the order before checking the pairs fit the whole"
+  ],
+  "test": null
+ },
+ {
+  "id": "va-odd-one",
+  "topic": "reading",
+  "title": "Odd sentence out",
+  "says": "The odd sentence is the one whose subject or direction differs from the theme shared by the others, even if it uses similar words. Find the shared theme first, then drop the sentence that does not serve it.",
+  "when": "Use it when one of the sentences does not fit, and check that the remaining ones still make a connected order.",
+  "slips": [
+   "choosing a sentence only because it uses different words",
+   "choosing a sentence on a similar topic that shifts the focus",
+   "not finding the theme before choosing",
+   "removing a sentence that is the needed opener or link"
+  ],
+  "test": null
+ },
+ {
+  "id": "va-summary",
+  "topic": "reading",
+  "title": "Good summary",
+  "says": "A good summary keeps the main claim and the key support in fewer words and in the author's meaning. It drops examples, repeated points, minor detail and personal opinion.",
+  "when": "Use it when picking or writing a summary, and the result must not add anything or change the stress of the original.",
+  "slips": [
+   "keeping a striking example in place of the main point",
+   "adding the summariser's own view",
+   "copying phrases from the passage that cover only one part",
+   "leaving out a conclusion the author draws"
+  ],
+  "test": null
+ }
+]

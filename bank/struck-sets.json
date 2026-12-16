@@ -1,0 +1,1435 @@
+[
+ {
+  "brief": "dilr-03",
+  "attempt": 1,
+  "set": {
+   "id": "dilr-03",
+   "section": "DILR",
+   "topic": "lr-games-and-tournaments",
+   "skill": "a small league where everyone plays everyone once, points for win, draw and loss are given, and the final table is only partly known",
+   "lod": 3,
+   "title": "Five-Team League with a Missing Table",
+   "setup": "Five teams A, B, C, D and E played a league. Every team played every other team exactly once, so there were 10 matches. A win earned 3 points, a draw 1 point and a loss 0 points. The full results were not published, but the following is known about the final table.",
+   "world": {
+    "vars": {
+     "AB": "-1..1",
+     "AC": "-1..1",
+     "AD": "-1..1",
+     "AE": "-1..1",
+     "BC": "-1..1",
+     "BD": "-1..1",
+     "BE": "-1..1",
+     "CD": "-1..1",
+     "CE": "-1..1",
+     "DE": "-1..1"
+    },
+    "labels": {
+     "AB": "A vs B: 1 if A won, 0 if drawn, -1 if B won",
+     "AC": "A vs C: 1 if A won, 0 if drawn, -1 if C won",
+     "AD": "A vs D: 1 if A won, 0 if drawn, -1 if D won",
+     "AE": "A vs E: 1 if A won, 0 if drawn, -1 if E won",
+     "BC": "B vs C: 1 if B won, 0 if drawn, -1 if C won",
+     "BD": "B vs D: 1 if B won, 0 if drawn, -1 if D won",
+     "BE": "B vs E: 1 if B won, 0 if drawn, -1 if E won",
+     "CD": "C vs D: 1 if C won, 0 if drawn, -1 if D won",
+     "CE": "C vs E: 1 if C won, 0 if drawn, -1 if E won",
+     "DE": "D vs E: 1 if D won, 0 if drawn, -1 if E won"
+    },
+    "different": [],
+    "derive": [
+     [
+      "pA",
+      "3*sum([AB==1,AC==1,AD==1,AE==1]) + sum([AB==0,AC==0,AD==0,AE==0])"
+     ],
+     [
+      "pB",
+      "3*sum([AB==-1,BC==1,BD==1,BE==1]) + sum([AB==0,BC==0,BD==0,BE==0])"
+     ],
+     [
+      "pC",
+      "3*sum([AC==-1,BC==-1,CD==1,CE==1]) + sum([AC==0,BC==0,CD==0,CE==0])"
+     ],
+     [
+      "pD",
+      "3*sum([AD==-1,BD==-1,CD==-1,DE==1]) + sum([AD==0,BD==0,CD==0,DE==0])"
+     ],
+     [
+      "pE",
+      "3*sum([AE==-1,BE==-1,CE==-1,DE==-1]) + sum([AE==0,BE==0,CE==0,DE==0])"
+     ],
+     [
+      "lossA",
+      "sum([AB==-1,AC==-1,AD==-1,AE==-1])"
+     ],
+     [
+      "lossE",
+      "sum([AE==1,BE==1,CE==1,DE==1])"
+     ],
+     [
+      "draws",
+      "sum([AB==0,AC==0,AD==0,AE==0,BC==0,BD==0,BE==0,CD==0,CE==0,DE==0])"
+     ]
+    ],
+    "rules": [
+     {
+      "text": "All five teams finished with different points totals.",
+      "expr": "len(set([pA,pB,pC,pD,pE]))==5"
+     },
+     {
+      "text": "The five points totals add up to 27.",
+      "expr": "pA+pB+pC+pD+pE==27"
+     },
+     {
+      "text": "A did not lose any match.",
+      "expr": "lossA==0"
+     },
+     {
+      "text": "C finished with exactly 1 point.",
+      "expr": "pC==1"
+     },
+     {
+      "text": "E finished with exactly 5 points and lost exactly one match.",
+      "expr": "pE==5 and lossE==1"
+     },
+     {
+      "text": "D beat E.",
+      "expr": "DE==1"
+     },
+     {
+      "text": "B beat D.",
+      "expr": "BD==1"
+     }
+    ]
+   },
+   "solution": {
+    "steps": [
+     {
+      "say": "A decided match gives out 3 points and a drawn match gives out 2. So 10 matches give 30 points minus one for each draw, and a total of 27 means exactly 3 matches were drawn.",
+      "claim": "draws==3",
+      "uses": [
+       2
+      ]
+     },
+     {
+      "say": "The only way to get exactly 1 point from four matches is one draw and three losses, so C drew once and lost the other three matches.",
+      "claim": "sum([AC==0,BC==0,CD==0,CE==0])==1 and sum([AC==-1,BC==-1,CD==-1,CE==-1])==3",
+      "uses": [
+       4
+      ]
+     },
+     {
+      "say": "E lost one match and got 5 points from the other three. The only way is 3+1+1, so E won once and drew twice. E's loss was to D.",
+      "claim": "sum([AE==0,BE==0,CE==0,DE==0])==2 and sum([AE==-1,BE==-1,CE==-1])==1",
+      "uses": [
+       5,
+       6
+      ]
+     },
+     {
+      "say": "E's win cannot be against A, because A never lost. So E beat B or C, and drew with the other two of A, B and C. Either way, E drew with A.",
+      "claim": "AE==0 and (BE==-1 or CE==-1)",
+      "uses": [
+       3,
+       5,
+       6
+      ]
+     },
+     {
+      "say": "Case 1: E beat C. Then E drew with A and B, and C's one draw was with A or D. If C had drawn with B, B would have 0 + 1 + 1 + 3 = 5 points (lost to the unbeaten A, drew with E and C, beat D). That equals E's 5, which clue 1 rules out.",
+      "claim": "CE!=-1 or (BE==0 and AB==1 and (AC==0 or CD==0))",
+      "uses": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "say": "Case 2: E beat B. Then E drew with A and C, so C lost all its other matches. The third draw cannot involve C or E. It cannot be B vs D either, because B beat D. So the third draw is A vs B or A vs D.",
+      "claim": "BE!=-1 or (CE==0 and (AB==0 or AD==0))",
+      "uses": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "say": "Every other match was decided, and A won all of its decided matches. That leaves four arrangements. Draw A-C: A 8, B 7, D 6. Draw C-D: A 10, B 7, D 4. Draw A-B: A 8, B 7, D 6. Draw A-D: A 8, D 7, B 6. In all four, E has 5 and C has 1.",
+      "claim": "(pA,pB,pD) in [(8,7,6),(10,7,4),(8,6,7)]",
+      "uses": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     }
+    ]
+   },
+   "questions": [
+    {
+     "id": "dilr-03-1",
+     "lod": 3,
+     "stem": "What is the largest number of points A could have finished with?",
+     "ask": {
+      "kind": "max",
+      "expr": "pA"
+     },
+     "format": "tita",
+     "answer": 10,
+     "solution": {
+      "steps": [
+       {
+        "say": "A drew with E, so A has at most 3 + 3 + 3 + 1 = 10 points.",
+        "claim": "pA<=10",
+        "uses": [
+         3,
+         5,
+         6
+        ]
+       },
+       {
+        "say": "In the arrangement where C drew with D, A beat B, C and D, so A reaches 10. The answer is 10.",
+        "claim": "pA in (8,10)",
+        "uses": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ]
+       }
+      ]
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "The solver listed every arrangement that fits (4) and gets 10 each time.",
+       "risk": 0.0,
+       "evidence": {
+        "worlds": 4,
+        "kind": "max"
+       }
+      },
+      {
+       "box": "reader",
+       "status": "blank",
+       "note": "Nobody has read this one yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "The answer is 10 in all of the 4 arrangements.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "blank",
+       "note": "Typed answer, so there are no options.",
+       "risk": 0.0
+      },
+      {
+       "box": "working",
+       "status": "fail",
+       "note": "The claim in opening step 2 does not follow from the clues it quotes.",
+       "risk": 1.0,
+       "evidence": {
+        "step": 2,
+        "case": {
+         "AB": -1,
+         "AC": 0,
+         "AD": -1,
+         "AE": -1,
+         "BC": 1,
+         "BD": -1,
+         "BE": 0,
+         "CD": -1,
+         "CE": -1,
+         "DE": 0
+        },
+        "claim": "sum([AC==0,BC==0,CD==0,CE==0])==1 and sum([AC==-1,BC==-1,CD==-1,CE==-1])==3"
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "blank",
+       "note": "Nobody has rated it yet.",
+       "risk": 0.0
+      }
+     ],
+     "verdict": "struck",
+     "risk": 1.0,
+     "because": [
+      "working"
+     ]
+    },
+    {
+     "id": "dilr-03-2",
+     "lod": 3,
+     "stem": "Which of the following must be true?",
+     "ask": {
+      "kind": "must"
+     },
+     "format": "mcq",
+     "options": [
+      {
+       "text": "B drew with E.",
+       "expr": "BE==0"
+      },
+      {
+       "text": "D finished third.",
+       "expr": "sum([pA>pD,pB>pD,pC>pD,pE>pD])==2"
+      },
+      {
+       "text": "E beat C.",
+       "expr": "CE==-1"
+      },
+      {
+       "text": "A drew with E.",
+       "expr": "AE==0"
+      }
+     ],
+     "key": "D",
+     "solution": {
+      "steps": [
+       {
+        "say": "E won only once and could not beat the unbeaten A. A draw is the only other result E could have against A, so A drew with E in every arrangement.",
+        "claim": "AE==0",
+        "uses": [
+         3,
+         5,
+         6
+        ]
+       },
+       {
+        "say": "E might have beaten B instead of C. B drew with E only when E beat C. D is fourth when C drew with D and second when A drew with D. So the only statement that must be true is that A drew with E.",
+        "claim": "AE==0",
+        "uses": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ]
+       }
+      ]
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "The solver listed every arrangement that fits (4). D is right in the way the question asks.",
+       "risk": 0.0,
+       "evidence": {
+        "worlds": 4,
+        "kind": "must"
+       }
+      },
+      {
+       "box": "reader",
+       "status": "blank",
+       "note": "Nobody has read this one yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "Only option D works across 4 arrangements.",
+       "risk": 0.0,
+       "evidence": {
+        "right": [
+         "D"
+        ]
+       }
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "For each wrong option there is an arrangement on file that breaks it.",
+       "risk": 0.0,
+       "evidence": {
+        "cases": {
+         "A": {
+          "A vs B: 1 if A won, 0 if drawn, -1 if B won": 0,
+          "A vs C: 1 if A won, 0 if drawn, -1 if C won": 1,
+          "A vs D: 1 if A won, 0 if drawn, -1 if D won": 1,
+          "A vs E: 1 if A won, 0 if drawn, -1 if E won": 0,
+          "B vs C: 1 if B won, 0 if drawn, -1 if C won": 1,
+          "B vs D: 1 if B won, 0 if drawn, -1 if D won": 1,
+          "B vs E: 1 if B won, 0 if drawn, -1 if E won": -1,
+          "C vs D: 1 if C won, 0 if drawn, -1 if D won": -1,
+          "C vs E: 1 if C won, 0 if drawn, -1 if E won": 0,
+          "D vs E: 1 if D won, 0 if drawn, -1 if E won": 1
+         },
+         "B": {
+          "A vs B: 1 if A won, 0 if drawn, -1 if B won": 1,
+          "A vs C: 1 if A won, 0 if drawn, -1 if C won": 1,
+          "A vs D: 1 if A won, 0 if drawn, -1 if D won": 1,
+          "A vs E: 1 if A won, 0 if drawn, -1 if E won": 0,
+          "B vs C: 1 if B won, 0 if drawn, -1 if C won": 1,
+          "B vs D: 1 if B won, 0 if drawn, -1 if D won": 1,
+          "B vs E: 1 if B won, 0 if drawn, -1 if E won": 0,
+          "C vs D: 1 if C won, 0 if drawn, -1 if D won": 0,
+          "C vs E: 1 if C won, 0 if drawn, -1 if E won": -1,
+          "D vs E: 1 if D won, 0 if drawn, -1 if E won": 1
+         },
+         "C": {
+          "A vs B: 1 if A won, 0 if drawn, -1 if B won": 0,
+          "A vs C: 1 if A won, 0 if drawn, -1 if C won": 1,
+          "A vs D: 1 if A won, 0 if drawn, -1 if D won": 1,
+          "A vs E: 1 if A won, 0 if drawn, -1 if E won": 0,
+          "B vs C: 1 if B won, 0 if drawn, -1 if C won": 1,
+          "B vs D: 1 if B won, 0 if drawn, -1 if D won": 1,
+          "B vs E: 1 if B won, 0 if drawn, -1 if E won": -1,
+          "C vs D: 1 if C won, 0 if drawn, -1 if D won": -1,
+          "C vs E: 1 if C won, 0 if drawn, -1 if E won": 0,
+          "D vs E: 1 if D won, 0 if drawn, -1 if E won": 1
+         }
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "fail",
+       "note": "The claim in opening step 2 does not follow from the clues it quotes.",
+       "risk": 1.0,
+       "evidence": {
+        "step": 2,
+        "case": {
+         "AB": -1,
+         "AC": 0,
+         "AD": -1,
+         "AE": -1,
+         "BC": 1,
+         "BD": -1,
+         "BE": 0,
+         "CD": -1,
+         "CE": -1,
+         "DE": 0
+        },
+        "claim": "sum([AC==0,BC==0,CD==0,CE==0])==1 and sum([AC==-1,BC==-1,CD==-1,CE==-1])==3"
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "blank",
+       "note": "Nobody has rated it yet.",
+       "risk": 0.0
+      }
+     ],
+     "verdict": "struck",
+     "risk": 1.0,
+     "because": [
+      "working"
+     ]
+    },
+    {
+     "id": "dilr-03-3",
+     "lod": 3,
+     "stem": "If B finished with 6 points, against which team was C's drawn match?",
+     "ask": {
+      "kind": "value",
+      "expr": "'A' if AC==0 else ('B' if BC==0 else ('D' if CD==0 else 'E'))",
+      "given": "pB==6"
+     },
+     "format": "mcq",
+     "options": [
+      {
+       "text": "D",
+       "expr": "'D'"
+      },
+      {
+       "text": "E",
+       "expr": "'E'"
+      },
+      {
+       "text": "A",
+       "expr": "'A'"
+      },
+      {
+       "text": "B",
+       "expr": "'B'"
+      }
+     ],
+     "key": "B",
+     "solution": {
+      "steps": [
+       {
+        "say": "Among the four arrangements, B has 6 points only when E beat B and A drew with D. B then lost to A and E and beat C and D.",
+        "claim": "BE==-1 and AD==0",
+        "uses": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ]
+       },
+       {
+        "say": "When E beat B, E's two draws were with A and C. So C's draw was against E.",
+        "claim": "CE==0",
+        "uses": [
+         3,
+         4,
+         5,
+         6
+        ]
+       }
+      ]
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "The solver listed every arrangement that fits (1). B is right in it.",
+       "risk": 0.0,
+       "evidence": {
+        "worlds": 1,
+        "kind": "value"
+       }
+      },
+      {
+       "box": "reader",
+       "status": "blank",
+       "note": "Nobody has read this one yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "Only option B works across 1 arrangement.",
+       "risk": 0.0,
+       "evidence": {
+        "right": [
+         "B"
+        ]
+       }
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each wrong option is ruled out by the 1 arrangement.",
+       "risk": 0.0,
+       "evidence": {
+        "cases": {}
+       }
+      },
+      {
+       "box": "working",
+       "status": "fail",
+       "note": "The claim in opening step 2 does not follow from the clues it quotes.",
+       "risk": 1.0,
+       "evidence": {
+        "step": 2,
+        "case": {
+         "AB": -1,
+         "AC": 0,
+         "AD": -1,
+         "AE": -1,
+         "BC": 1,
+         "BD": -1,
+         "BE": 0,
+         "CD": -1,
+         "CE": -1,
+         "DE": 0
+        },
+        "claim": "sum([AC==0,BC==0,CD==0,CE==0])==1 and sum([AC==-1,BC==-1,CD==-1,CE==-1])==3"
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "blank",
+       "note": "Nobody has rated it yet.",
+       "risk": 0.0
+      }
+     ],
+     "verdict": "struck",
+     "risk": 1.0,
+     "because": [
+      "working"
+     ]
+    },
+    {
+     "id": "dilr-03-4",
+     "lod": 3,
+     "stem": "How many different points totals could D have finished with?",
+     "ask": {
+      "kind": "count",
+      "expr": "pD"
+     },
+     "format": "tita",
+     "answer": 3,
+     "solution": {
+      "steps": [
+       {
+        "say": "From the four arrangements, D has 6 points when the third draw is A-C or A-B, 4 when it is C-D, and 7 when it is A-D.",
+        "claim": "pD in (4,6,7)",
+        "uses": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ]
+       },
+       {
+        "say": "All three totals can happen, so D could have finished with 3 different totals.",
+        "claim": "pD in (4,6,7)",
+        "uses": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ]
+       }
+      ]
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "The solver listed every arrangement that fits (4) and gets 3 each time.",
+       "risk": 0.0,
+       "evidence": {
+        "worlds": 4,
+        "kind": "count"
+       }
+      },
+      {
+       "box": "reader",
+       "status": "blank",
+       "note": "Nobody has read this one yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "The answer is 3 in all of the 4 arrangements.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "blank",
+       "note": "Typed answer, so there are no options.",
+       "risk": 0.0
+      },
+      {
+       "box": "working",
+       "status": "fail",
+       "note": "The claim in opening step 2 does not follow from the clues it quotes.",
+       "risk": 1.0,
+       "evidence": {
+        "step": 2,
+        "case": {
+         "AB": -1,
+         "AC": 0,
+         "AD": -1,
+         "AE": -1,
+         "BC": 1,
+         "BD": -1,
+         "BE": 0,
+         "CD": -1,
+         "CE": -1,
+         "DE": 0
+        },
+        "claim": "sum([AC==0,BC==0,CD==0,CE==0])==1 and sum([AC==-1,BC==-1,CD==-1,CE==-1])==3"
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "blank",
+       "note": "Nobody has rated it yet.",
+       "risk": 0.0
+      }
+     ],
+     "verdict": "struck",
+     "risk": 1.0,
+     "because": [
+      "working"
+     ]
+    }
+   ],
+   "cards": [
+    "lr-matches"
+   ],
+   "arrangements": 4
+  }
+ },
+ {
+  "brief": "dilr-03",
+  "attempt": 2,
+  "set": {
+   "id": "dilr-03",
+   "section": "DILR",
+   "topic": "lr-games-and-tournaments",
+   "skill": "a small league where everyone plays everyone once, points for win, draw and loss are given, and the final table is only partly known",
+   "lod": 3,
+   "title": "Five-Team League with a Missing Table",
+   "setup": "Five teams A, B, C, D and E played a league. Every team played every other team exactly once, so there were 10 matches. A win earned 3 points, a draw 1 point and a loss 0 points. The full results were not published, but the following is known about the final table.",
+   "world": {
+    "vars": {
+     "AB": "-1..1",
+     "AC": "-1..1",
+     "AD": "-1..1",
+     "AE": "-1..1",
+     "BC": "-1..1",
+     "BD": "-1..1",
+     "BE": "-1..1",
+     "CD": "-1..1",
+     "CE": "-1..1",
+     "DE": "-1..1"
+    },
+    "labels": {
+     "AB": "A vs B: 1 if A won, 0 if drawn, -1 if B won",
+     "AC": "A vs C: 1 if A won, 0 if drawn, -1 if C won",
+     "AD": "A vs D: 1 if A won, 0 if drawn, -1 if D won",
+     "AE": "A vs E: 1 if A won, 0 if drawn, -1 if E won",
+     "BC": "B vs C: 1 if B won, 0 if drawn, -1 if C won",
+     "BD": "B vs D: 1 if B won, 0 if drawn, -1 if D won",
+     "BE": "B vs E: 1 if B won, 0 if drawn, -1 if E won",
+     "CD": "C vs D: 1 if C won, 0 if drawn, -1 if D won",
+     "CE": "C vs E: 1 if C won, 0 if drawn, -1 if E won",
+     "DE": "D vs E: 1 if D won, 0 if drawn, -1 if E won"
+    },
+    "different": [],
+    "derive": [
+     [
+      "pA",
+      "3*sum([AB==1,AC==1,AD==1,AE==1]) + sum([AB==0,AC==0,AD==0,AE==0])"
+     ],
+     [
+      "pB",
+      "3*sum([AB==-1,BC==1,BD==1,BE==1]) + sum([AB==0,BC==0,BD==0,BE==0])"
+     ],
+     [
+      "pC",
+      "3*sum([AC==-1,BC==-1,CD==1,CE==1]) + sum([AC==0,BC==0,CD==0,CE==0])"
+     ],
+     [
+      "pD",
+      "3*sum([AD==-1,BD==-1,CD==-1,DE==1]) + sum([AD==0,BD==0,CD==0,DE==0])"
+     ],
+     [
+      "pE",
+      "3*sum([AE==-1,BE==-1,CE==-1,DE==-1]) + sum([AE==0,BE==0,CE==0,DE==0])"
+     ],
+     [
+      "lossA",
+      "sum([AB==-1,AC==-1,AD==-1,AE==-1])"
+     ],
+     [
+      "lossE",
+      "sum([AE==1,BE==1,CE==1,DE==1])"
+     ],
+     [
+      "draws",
+      "sum([AB==0,AC==0,AD==0,AE==0,BC==0,BD==0,BE==0,CD==0,CE==0,DE==0])"
+     ]
+    ],
+    "rules": [
+     {
+      "text": "All five teams finished with different points totals.",
+      "expr": "len(set([pA,pB,pC,pD,pE]))==5"
+     },
+     {
+      "text": "The five points totals add up to 27.",
+      "expr": "pA+pB+pC+pD+pE==27"
+     },
+     {
+      "text": "A did not lose any match.",
+      "expr": "lossA==0"
+     },
+     {
+      "text": "C finished with exactly 1 point.",
+      "expr": "pC==1"
+     },
+     {
+      "text": "E finished with exactly 5 points and lost exactly one match.",
+      "expr": "pE==5 and lossE==1"
+     },
+     {
+      "text": "D beat E.",
+      "expr": "DE==1"
+     },
+     {
+      "text": "B beat D.",
+      "expr": "BD==1"
+     }
+    ]
+   },
+   "solution": {
+    "steps": [
+     {
+      "say": "A decided match gives out 3 points and a drawn match gives out 2. So 10 matches give 30 points minus one for each draw, and a total of 27 means exactly 3 matches were drawn.",
+      "claim": "draws==3",
+      "uses": [
+       2
+      ]
+     },
+     {
+      "say": "The only way to get exactly 1 point from four matches is one draw and three losses, so C drew once and lost the other three matches.",
+      "claim": "sum([AC==0,BC==0,CD==0,CE==0])==1 and sum([AC==1,BC==1,CD==-1,CE==-1])==3",
+      "uses": [
+       4
+      ]
+     },
+     {
+      "say": "E lost one match and got 5 points from the other three. The only way is 3+1+1, so E won once and drew twice. E's loss was to D.",
+      "claim": "sum([AE==0,BE==0,CE==0,DE==0])==2 and sum([AE==-1,BE==-1,CE==-1])==1",
+      "uses": [
+       5,
+       6
+      ]
+     },
+     {
+      "say": "E's win cannot be against A, because A never lost. So E beat B or C, and drew with the other two of A, B and C. Either way, E drew with A.",
+      "claim": "AE==0 and (BE==-1 or CE==-1)",
+      "uses": [
+       3,
+       5,
+       6
+      ]
+     },
+     {
+      "say": "Case 1: E beat C. Then E drew with A and B, and C's one draw was with A, B or D. With three draws in all, A vs B was decided, so A beat B. If C had drawn with B, B would have 0 + 1 + 1 + 3 = 5 points (lost to A, drew with E and C, beat D). That equals E's 5, which clue 1 rules out. So C drew with A or D.",
+      "claim": "CE!=-1 or (BE==0 and AB==1 and (AC==0 or CD==0))",
+      "uses": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "say": "Case 2: E beat B. Then E drew with A and C, so C lost all its other matches. The third draw cannot involve C or E. It cannot be B vs D either, because B beat D. So the third draw is A vs B or A vs D.",
+      "claim": "BE!=-1 or (CE==0 and (AB==0 or AD==0))",
+      "uses": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "say": "Every other match was decided, and A won all of its decided matches. That leaves four arrangements. Draw A-C: A 8, B 7, D 6. Draw C-D: A 10, B 7, D 4. Draw A-B: A 8, B 7, D 6. Draw A-D: A 8, D 7, B 6. In all four, E has 5 and C has 1.",
+      "claim": "(pA,pB,pD) in [(8,7,6),(10,7,4),(8,6,7)]",
+      "uses": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     }
+    ]
+   },
+   "questions": [
+    {
+     "id": "dilr-03-1",
+     "lod": 3,
+     "stem": "What is the largest number of points A could have finished with?",
+     "ask": {
+      "kind": "max",
+      "expr": "pA"
+     },
+     "format": "tita",
+     "answer": 10,
+     "solution": {
+      "steps": [
+       {
+        "say": "A drew with E, so A has at most 3 + 3 + 3 + 1 = 10 points.",
+        "claim": "pA<=10",
+        "uses": [
+         3,
+         5,
+         6
+        ]
+       },
+       {
+        "say": "In the arrangement where C drew with D, A beat B, C and D, so A reaches 10. The answer is 10.",
+        "claim": "pA in (8,10)",
+        "uses": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ]
+       }
+      ]
+     },
+     "evidence": {
+      "readers": [],
+      "level": {}
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "The solver listed every arrangement that fits (4) and gets 10 each time.",
+       "risk": 0.0,
+       "evidence": {
+        "worlds": 4,
+        "kind": "max"
+       }
+      },
+      {
+       "box": "reader",
+       "status": "blank",
+       "note": "Nobody has read this one yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "The answer is 10 in all of the 4 arrangements.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "blank",
+       "note": "Typed answer, so there are no options.",
+       "risk": 0.0
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "9 deductions, each one forced by the clues it quotes.",
+       "risk": 0.0,
+       "evidence": {
+        "tested": 9
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "blank",
+       "note": "Nobody has rated it yet.",
+       "risk": 0.0
+      }
+     ],
+     "verdict": "waits",
+     "risk": 0,
+     "because": [
+      "reader"
+     ]
+    },
+    {
+     "id": "dilr-03-2",
+     "lod": 3,
+     "stem": "Which of the following must be true?",
+     "ask": {
+      "kind": "must"
+     },
+     "format": "mcq",
+     "options": [
+      {
+       "text": "D finished third.",
+       "expr": "sum([pA>pD,pB>pD,pC>pD,pE>pD])==2"
+      },
+      {
+       "text": "E beat C.",
+       "expr": "CE==-1"
+      },
+      {
+       "text": "B drew with E.",
+       "expr": "BE==0"
+      },
+      {
+       "text": "A drew with E.",
+       "expr": "AE==0"
+      }
+     ],
+     "key": "D",
+     "solution": {
+      "steps": [
+       {
+        "say": "E won only once and could not beat A, who never lost. The only other result E could have against A is a draw, so A drew with E in every arrangement.",
+        "claim": "AE==0",
+        "uses": [
+         3,
+         5,
+         6
+        ]
+       },
+       {
+        "say": "E might have beaten B instead of C. B drew with E only when E beat C. D is fourth when C drew with D and second when A drew with D. So the only statement that must be true is that A drew with E.",
+        "claim": "AE==0",
+        "uses": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ]
+       }
+      ]
+     },
+     "evidence": {
+      "readers": [],
+      "level": {}
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "The solver listed every arrangement that fits (4). D is right in the way the question asks.",
+       "risk": 0.0,
+       "evidence": {
+        "worlds": 4,
+        "kind": "must"
+       }
+      },
+      {
+       "box": "reader",
+       "status": "blank",
+       "note": "Nobody has read this one yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "Only option D works across 4 arrangements.",
+       "risk": 0.0,
+       "evidence": {
+        "right": [
+         "D"
+        ]
+       }
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "For each wrong option there is an arrangement on file that breaks it.",
+       "risk": 0.0,
+       "evidence": {
+        "cases": {
+         "A": {
+          "A vs B: 1 if A won, 0 if drawn, -1 if B won": 1,
+          "A vs C: 1 if A won, 0 if drawn, -1 if C won": 1,
+          "A vs D: 1 if A won, 0 if drawn, -1 if D won": 1,
+          "A vs E: 1 if A won, 0 if drawn, -1 if E won": 0,
+          "B vs C: 1 if B won, 0 if drawn, -1 if C won": 1,
+          "B vs D: 1 if B won, 0 if drawn, -1 if D won": 1,
+          "B vs E: 1 if B won, 0 if drawn, -1 if E won": 0,
+          "C vs D: 1 if C won, 0 if drawn, -1 if D won": 0,
+          "C vs E: 1 if C won, 0 if drawn, -1 if E won": -1,
+          "D vs E: 1 if D won, 0 if drawn, -1 if E won": 1
+         },
+         "B": {
+          "A vs B: 1 if A won, 0 if drawn, -1 if B won": 0,
+          "A vs C: 1 if A won, 0 if drawn, -1 if C won": 1,
+          "A vs D: 1 if A won, 0 if drawn, -1 if D won": 1,
+          "A vs E: 1 if A won, 0 if drawn, -1 if E won": 0,
+          "B vs C: 1 if B won, 0 if drawn, -1 if C won": 1,
+          "B vs D: 1 if B won, 0 if drawn, -1 if D won": 1,
+          "B vs E: 1 if B won, 0 if drawn, -1 if E won": -1,
+          "C vs D: 1 if C won, 0 if drawn, -1 if D won": -1,
+          "C vs E: 1 if C won, 0 if drawn, -1 if E won": 0,
+          "D vs E: 1 if D won, 0 if drawn, -1 if E won": 1
+         },
+         "C": {
+          "A vs B: 1 if A won, 0 if drawn, -1 if B won": 0,
+          "A vs C: 1 if A won, 0 if drawn, -1 if C won": 1,
+          "A vs D: 1 if A won, 0 if drawn, -1 if D won": 1,
+          "A vs E: 1 if A won, 0 if drawn, -1 if E won": 0,
+          "B vs C: 1 if B won, 0 if drawn, -1 if C won": 1,
+          "B vs D: 1 if B won, 0 if drawn, -1 if D won": 1,
+          "B vs E: 1 if B won, 0 if drawn, -1 if E won": -1,
+          "C vs D: 1 if C won, 0 if drawn, -1 if D won": -1,
+          "C vs E: 1 if C won, 0 if drawn, -1 if E won": 0,
+          "D vs E: 1 if D won, 0 if drawn, -1 if E won": 1
+         }
+        }
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "9 deductions, each one forced by the clues it quotes.",
+       "risk": 0.0,
+       "evidence": {
+        "tested": 9
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "blank",
+       "note": "Nobody has rated it yet.",
+       "risk": 0.0
+      }
+     ],
+     "verdict": "waits",
+     "risk": 0,
+     "because": [
+      "reader"
+     ]
+    },
+    {
+     "id": "dilr-03-3",
+     "lod": 3,
+     "stem": "If B finished with 6 points, against which team was C's drawn match?",
+     "ask": {
+      "kind": "value",
+      "expr": "'A' if AC==0 else ('B' if BC==0 else ('D' if CD==0 else 'E'))",
+      "given": "pB==6"
+     },
+     "format": "mcq",
+     "options": [
+      {
+       "text": "B",
+       "expr": "'B'"
+      },
+      {
+       "text": "E",
+       "expr": "'E'"
+      },
+      {
+       "text": "D",
+       "expr": "'D'"
+      },
+      {
+       "text": "A",
+       "expr": "'A'"
+      }
+     ],
+     "key": "B",
+     "solution": {
+      "steps": [
+       {
+        "say": "Among the four arrangements, B has 6 points only when E beat B and A drew with D. B then lost to A and E and beat C and D.",
+        "claim": "BE==-1 and AD==0",
+        "uses": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ]
+       },
+       {
+        "say": "When E beat B, E's two draws were with A and C. So C's draw was against E.",
+        "claim": "CE==0",
+        "uses": [
+         3,
+         4,
+         5,
+         6
+        ]
+       }
+      ]
+     },
+     "evidence": {
+      "readers": [],
+      "level": {}
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "The solver listed every arrangement that fits (1). B is right in it.",
+       "risk": 0.0,
+       "evidence": {
+        "worlds": 1,
+        "kind": "value"
+       }
+      },
+      {
+       "box": "reader",
+       "status": "blank",
+       "note": "Nobody has read this one yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "Only option B works across 1 arrangement.",
+       "risk": 0.0,
+       "evidence": {
+        "right": [
+         "B"
+        ]
+       }
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "pass",
+       "note": "Each wrong option is ruled out by the 1 arrangement.",
+       "risk": 0.0,
+       "evidence": {
+        "cases": {}
+       }
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "9 deductions, each one forced by the clues it quotes.",
+       "risk": 0.0,
+       "evidence": {
+        "tested": 9
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "blank",
+       "note": "Nobody has rated it yet.",
+       "risk": 0.0
+      }
+     ],
+     "verdict": "waits",
+     "risk": 0,
+     "because": [
+      "reader"
+     ]
+    },
+    {
+     "id": "dilr-03-4",
+     "lod": 3,
+     "stem": "How many different points totals could D have finished with?",
+     "ask": {
+      "kind": "count",
+      "expr": "pD"
+     },
+     "format": "tita",
+     "answer": 3,
+     "solution": {
+      "steps": [
+       {
+        "say": "From the four arrangements, D has 6 points when the third draw is A-C or A-B, 4 when it is C-D, and 7 when it is A-D.",
+        "claim": "pD in (4,6,7)",
+        "uses": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ]
+       },
+       {
+        "say": "All three totals can happen, so D could have finished with 3 different totals.",
+        "claim": "pD in (4,6,7)",
+        "uses": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ]
+       }
+      ]
+     },
+     "evidence": {
+      "readers": [],
+      "level": {}
+     },
+     "marks": [
+      {
+       "box": "key",
+       "status": "pass",
+       "note": "The solver listed every arrangement that fits (4) and gets 3 each time.",
+       "risk": 0.0,
+       "evidence": {
+        "worlds": 4,
+        "kind": "count"
+       }
+      },
+      {
+       "box": "reader",
+       "status": "blank",
+       "note": "Nobody has read this one yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "single",
+       "status": "pass",
+       "note": "The answer is 3 in all of the 4 arrangements.",
+       "risk": 0.0
+      },
+      {
+       "box": "wording",
+       "status": "pass",
+       "note": "No phrase here has a second reading we know of.",
+       "risk": 0.0
+      },
+      {
+       "box": "options",
+       "status": "blank",
+       "note": "Typed answer, so there are no options.",
+       "risk": 0.0
+      },
+      {
+       "box": "working",
+       "status": "pass",
+       "note": "9 deductions, each one forced by the clues it quotes.",
+       "risk": 0.0,
+       "evidence": {
+        "tested": 9
+       }
+      },
+      {
+       "box": "repeat",
+       "status": "blank",
+       "note": "There is nothing to compare it with yet.",
+       "risk": 0.0
+      },
+      {
+       "box": "level",
+       "status": "blank",
+       "note": "Nobody has rated it yet.",
+       "risk": 0.0
+      }
+     ],
+     "verdict": "waits",
+     "risk": 0,
+     "because": [
+      "reader"
+     ]
+    }
+   ],
+   "cards": [
+    "Each decided match gives out 3 points and each draw gives out 2, so the total points fix the number of draws: 30 minus the total.",
+    "With 3-1-0 scoring, a small total often has only one way to be made: 1 point means one draw and no wins, and 5 points with one loss means one win and two draws.",
+    "A team that never lost cannot be anyone's win, so it is the first match to rule out when another team's single win has to be placed.",
+    "Split on the one open choice (whom E beat), list each branch fully, then let the different-totals clue remove the branches that clash."
+   ],
+   "arrangements": 4,
+   "translation": {
+    "model": "claude-sonnet-5-5",
+    "doubts": [],
+    "rules": [
+     "len(set([sum(3*(r==1)+(r==0) for r in [AB,AC,AD,AE]), sum(3*(r==1)+(r==0) for r in [-AB,BC,BD,BE]), sum(3*(r==1)+(r==0) for r in [-AC,-BC,CD,CE]), sum(3*(r==1)+(r==0) for r in [-AD,-BD,-CD,DE]), sum(3*(r==1)+(r==0) for r in [-AE,-BE,-CE,-DE])]))==5",
+     "sum(3*(r==1)+(r==0) for r in [AB,AC,AD,AE]) + sum(3*(r==1)+(r==0) for r in [-AB,BC,BD,BE]) + sum(3*(r==1)+(r==0) for r in [-AC,-BC,CD,CE]) + sum(3*(r==1)+(r==0) for r in [-AD,-BD,-CD,DE]) + sum(3*(r==1)+(r==0) for r in [-AE,-BE,-CE,-DE]) == 27",
+     "min(AB,AC,AD,AE)>=0",
+     "sum(3*(r==1)+(r==0) for r in [-AC,-BC,CD,CE])==1",
+     "sum(3*(r==1)+(r==0) for r in [-AE,-BE,-CE,-DE])==5 and sum(x==1 for x in [AE,BE,CE,DE])==1",
+     "DE==1",
+     "BD==1"
+    ],
+    "same": true,
+    "ours": 4,
+    "theirs": 4
+   }
+  }
+ }
+]

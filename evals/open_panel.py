@@ -1,0 +1,81 @@
+"""Open-weights models sit the paper.
+
+They run on a free GitHub runner through Ollama, so anyone can repeat this without a key. They come from other labs than the
+models that wrote and checked the questions, and nothing they say feeds back into the bank. Two uses:
+
+  examiner   the strongest one that fits answers every question once. Does it get the key?
+  students   weaker ones sit it too. A question that fewer of them solve is a harder question.
+
+    python evals/open_panel.py --model qwen3.5:9b --shard 1/10 --out panel.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import time
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+from common import exam_items, read, sheet
+
+from stet import exact
+
+ASK = {
+    "mcq": "\n\nWork it out, then finish with one line in exactly this form:\nANSWER: <letter>",
+    "tita": "\n\nWork it out, then finish with one line in exactly this form:\nANSWER: <number>",
+}
+
+
+def ollama(model: str, prompt: str, seed: int, think: bool, limit: int, host: str) -> dict[str, Any]:
+    body = {"model": model, "stream": False, "think": think, "messages": [{"role": "user", "content": prompt}], "options": {"temperature": 0.6, "seed": seed, "num_predict": limit, "num_ctx": 8192}}
+    req = urllib.request.Request(f"{host}/api/chat", json.dumps(body).encode(), {"content-type": "application/json"})
+    with urllib.request.urlopen(req, timeout=3600) as r:
+        return json.loads(r.read())
+
+
+def verdict(text: str, item: dict[str, Any]) -> tuple[str, bool]:
+    found = re.findall(r"ANSWER:\s*\**\s*([^\n*]+)", text)
+    got = found[-1].strip().strip(".*$ ") if found else ""
+    if item["options"]:
+        m = re.match(r"\(?([A-E])\b", got)
+        return (m[1] if m else got[:12]), bool(m and m[1] == item["key"])
+    v = exact.read_value(got)
+    return got[:24], v is not None and exact.same(v, exact.read_value(str(item["key"])))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--shard", default="1/1")
+    ap.add_argument("--times", type=int, default=1)
+    ap.add_argument("--think", action="store_true")
+    ap.add_argument("--limit", type=int, default=6000)
+    ap.add_argument("--items", default="", help="a JSON file of items instead of the bank")
+    ap.add_argument("--minutes", type=float, default=320)
+    ap.add_argument("--host", default="http://localhost:11434")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    k, n = map(int, a.shard.split("/"))
+    items = read(Path(a.items)) if a.items else exam_items()
+    mine = [x for i, x in enumerate(items) if i % n == k - 1]
+    rows, start = [], time.time()
+    for item in mine:
+        for t in range(a.times):
+            if time.time() - start > a.minutes * 60:
+                break
+            began = time.time()
+            try:
+                d = ollama(a.model, sheet(item) + ASK["mcq" if item["options"] else "tita"], 100 + t, a.think, a.limit, a.host)
+                got, ok = verdict(d["message"]["content"], item)
+                rows.append({"id": item["id"], "model": a.model, "try": t, "answer": got, "right": ok, "tokens": d.get("eval_count", 0), "s": round(time.time() - began, 1), "stopped": d.get("done_reason")})
+            except Exception as e:  # noqa: BLE001 - one lost answer should not lose the shard
+                rows.append({"id": item["id"], "model": a.model, "try": t, "answer": "", "right": False, "error": f"{type(e).__name__}: {e}"[:160]})
+            print(rows[-1], flush=True)
+            Path(a.out).write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
