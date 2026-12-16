@@ -80,7 +80,7 @@ def _sibling(text: str, seed: int, tries: int, strict: bool) -> dict[str, Any] |
 
 def ask(topic: str, skill: str, lod: int, fmt: str, cards: str = "") -> str:
     """The exact prompt and answer shape the desk uses, for a model called from the browser."""
-    text = render("write_maths.md", topic=topic, skill=skill, lod=lod, format="multiple choice, four options" if fmt == "mcq" else "typed answer, a whole number", levels=prompt("levels.md"), cards=cards or "(nothing)", avoid="(nothing yet)", example=prompt("example_maths.json"))
+    text = render("write_maths.md", topic=topic, skill=skill, lod=lod, format="multiple choice, four options" if fmt == "mcq" else "typed answer, a whole number", levels=prompt("levels.md"), hard=prompt("level_three.md") if lod == 3 else "", cards=cards or "(nothing)", avoid="(nothing yet)", example=prompt("example_maths.json"))
     return json.dumps({"system": prompt("system_write.md"), "prompt": text, "schema": MATHS})
 
 
