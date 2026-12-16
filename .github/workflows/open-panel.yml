@@ -5,7 +5,7 @@ on:
     inputs:
       models:
         description: "JSON list of {model, shards, times, think, limit}"
-        default: '[{"model":"qwen3.5:9b","shards":12,"times":1,"think":true,"limit":6000},{"model":"gemma4:e4b","shards":4,"times":1,"think":false,"limit":2500},{"model":"qwen3.5:2b","shards":2,"times":3,"think":false,"limit":1800}]'
+        default: '[{"model":"qwen3.5:9b","shards":13,"times":1,"think":true,"limit":14000},{"model":"gemma4:e4b","shards":4,"times":1,"think":false,"limit":6000},{"model":"qwen3.5:2b","shards":2,"times":3,"think":false,"limit":2500}]'
       items:
         description: "items file (empty: the bank)"
         default: ""
@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 18
+      max-parallel: 19
       matrix:
         cell: ${{ fromJson(needs.plan.outputs.cells) }}
     steps:
@@ -56,8 +56,9 @@ jobs:
           LIMIT: ${{ matrix.cell.limit }}
           FLAG: ${{ matrix.cell.flag }}
           ITEMS: ${{ inputs.items }}
+          TAG: ${{ inputs.tag }}
           SLUG: ${{ matrix.cell.slug }}
-        run: python evals/open_panel.py --model "$MODEL" --shard "$SHARD" --times "$TIMES" --limit "$LIMIT" $FLAG --items "$ITEMS" --out "panel-$SLUG.json"
+        run: python evals/open_panel.py --model "$MODEL" --shard "$SHARD" --times "$TIMES" --limit "$LIMIT" $FLAG --items "$ITEMS" --tag "$TAG" --out "panel-$SLUG.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

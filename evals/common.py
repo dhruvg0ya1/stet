@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import random
@@ -51,6 +52,11 @@ def _paras(s: dict[str, Any]) -> list[str]:
 
 def sheet(item: dict[str, Any]) -> str:
     return item["text"] + "\n" + "\n".join(f"{LABELS[i]}. {o}" for i, o in enumerate(item["options"]))
+
+
+def stamp(item: dict[str, Any]) -> str:
+    """Changes when the question does, so an answer to an old wording is never counted for a new one."""
+    return hashlib.sha1((item.get("ask") or sheet(item)).encode() + str(item["key"]).encode()).hexdigest()[:10]
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:

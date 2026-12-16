@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-from common import ROOT, exam_items, read, sheet
+from common import RESULTS, ROOT, exam_items, read, sheet, stamp
 
 from stet import exact
 
@@ -30,7 +30,7 @@ ASK = {
 
 
 def ollama(model: str, prompt: str, seed: int, think: bool, limit: int, host: str) -> dict[str, Any]:
-    body = {"model": model, "stream": False, "think": think, "messages": [{"role": "user", "content": prompt}], "options": {"temperature": 0.6, "seed": seed, "num_predict": limit, "num_ctx": 8192}}
+    body = {"model": model, "stream": False, "think": think, "messages": [{"role": "user", "content": prompt}], "options": {"temperature": 0.6, "seed": seed, "num_predict": limit, "num_ctx": limit + 3000}}
     req = urllib.request.Request(f"{host}/api/chat", json.dumps(body).encode(), {"content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=3600) as r:
         return json.loads(r.read())
@@ -56,13 +56,17 @@ def main() -> None:
     ap.add_argument("--think", action="store_true")
     ap.add_argument("--limit", type=int, default=6000)
     ap.add_argument("--items", default="", help="a JSON file of items instead of the bank")
+    ap.add_argument("--tag", default="", help="leave out what this results file already answers")
     ap.add_argument("--minutes", type=float, default=320)
     ap.add_argument("--host", default="http://localhost:11434")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     k, n = map(int, a.shard.split("/"))
     items = read(ROOT / a.items) if a.items else exam_items()
-    mine = [x for i, x in enumerate(items) if i % n == k - 1]
+    known = {(r["id"], r["try"], r.get("q")) for r in read(RESULTS / f"open-panel-{a.tag}.json") if r["model"] == a.model and r["limit"] == a.limit} if a.tag else set()
+    todo = [x for x in items if any((x["id"], t, stamp(x)) not in known for t in range(a.times))]
+    mine = [x for i, x in enumerate(todo) if i % n == k - 1]
+    print(len(todo), "to do,", len(mine), "here", flush=True)
     rows, start = [], time.time()
     for item in mine:
         for t in range(a.times):
@@ -72,9 +76,9 @@ def main() -> None:
             try:
                 d = ollama(a.model, item.get("ask") or sheet(item) + ASK["mcq" if item["options"] else "tita"], 100 + t, a.think, a.limit, a.host)
                 got, ok = verdict(d["message"]["content"], item)
-                rows.append({"id": item["id"], "model": a.model, "try": t, "answer": got, "right": ok, "tokens": d.get("eval_count", 0), "s": round(time.time() - began, 1), "stopped": d.get("done_reason")})
+                rows.append({"id": item["id"], "q": stamp(item), "limit": a.limit, "model": a.model, "try": t, "answer": got, "right": ok, "tokens": d.get("eval_count", 0), "s": round(time.time() - began, 1), "stopped": d.get("done_reason")})
             except Exception as e:  # noqa: BLE001 - one lost answer should not lose the shard
-                rows.append({"id": item["id"], "model": a.model, "try": t, "answer": "", "right": False, "error": f"{type(e).__name__}: {e}"[:160]})
+                rows.append({"id": item["id"], "q": stamp(item), "limit": a.limit, "model": a.model, "try": t, "answer": "", "right": False, "error": f"{type(e).__name__}: {e}"[:160]})
             print(rows[-1], flush=True)
             Path(a.out).write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
 

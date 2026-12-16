@@ -9,7 +9,7 @@ import statistics
 from collections import defaultdict
 from typing import Any
 
-from common import BANK, RESULTS, exam_items, kappa, read, save, share, spearman
+from common import BANK, RESULTS, exam_items, kappa, read, save, share, spearman, stamp
 
 NAMES = {"qwen3.5:9b": "Qwen 3.5 9B, thinking", "gemma4:e4b": "Gemma 4 E4B", "qwen3.5:2b": "Qwen 3.5 2B", "gemma4:12b": "Gemma 4 12B"}
 RUPEES = 95  # to the dollar, December 2026
@@ -78,8 +78,9 @@ def cost(bank: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def main() -> None:
-    panel, bank = read(RESULTS / "open-panel-bank.json"), every()
-    items = exam_items()
+    bank, items = every(), exam_items()
+    now = {x["id"]: stamp(x) for x in items}
+    panel = [r for r in read(RESULTS / "open-panel-bank.json") if now.get(r["id"]) == r.get("q")]
     out = {"questions": len(bank), "asked_of_panel": len(items), "verdicts": {v: sum(q["verdict"] == v for q in bank) for v in ("stands", "waits", "struck")}, "cost": cost(bank), "level": level(panel, bank)}
     if panel:
         out["accuracy"] = accuracy(panel, bank)

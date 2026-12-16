@@ -2,9 +2,9 @@
  "questions": 85,
  "asked_of_panel": 79,
  "verdicts": {
-  "stands": 73,
+  "stands": 74,
   "waits": 11,
-  "struck": 1
+  "struck": 0
  },
  "cost": {
   "qa_usd": 0.0832,
@@ -42,7 +42,7 @@
   },
   "lower_n": 29,
   "higher_n": 6,
-  "kappa": 0.3116,
+  "kappa": 0.3172,
   "table": [
    [
     5,
@@ -50,13 +50,13 @@
     0
    ],
    [
-    7,
+    8,
     34,
     5
    ],
    [
     5,
-    17,
+    16,
     11
    ]
   ],

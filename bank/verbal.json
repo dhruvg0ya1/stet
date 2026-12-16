@@ -8,10 +8,10 @@
   "lod": 2,
   "stem": "The four sentences below, when properly ordered, make a coherent paragraph. Type the four numbers in the right order.",
   "sentences": [
-   "More strident authors list the names and addresses of eyewitnesses.",
-   "But that there was wariness of spurious news is evidenced, if anything, by the lengths to which their writers went to assert their credibility.",
-   "It is difficult to know how much credence a contemporary reader placed in these reports.",
-   "To prove his account of a miraculous rain shower of wheat, the author William Averell lists, among others, a clothier \"Master William Geffreyes dwelling in Ipswich\" and \"John Bull, servant to Justice Germaye\"."
+   "But other pamphleteers employ historical analogy or theological argumentation to assert that the lightning, hail, or winds they report are more than just bad weather.",
+   "Jones argues for the providential nature of the flood in Gods Warning by underscoring its preternatural quality: how animals that would usually fight like cats and dogs did not \"express their natural envy\".",
+   "Not all prodigies, however, were immediately accepted as true signs from on high.",
+   "The author of A True Report, for example, pairs his description with an account of a flood that happened in 1570, \"that comparing the one with the other, God's justice and mercy may both be seen\"."
   ],
   "answer": "3214",
   "source": {
@@ -25,13 +25,13 @@
    "idea": "Find the sentence that needs nothing before it. Then follow the words that point backwards.",
    "steps": [
     {
-     "say": "1 to 2: “But” turns from what readers believed to what the writers did, and “their writers” means the writers of “these reports” in sentence 1. Sentence 2 cannot open the paragraph because it begins with “But”."
+     "say": "The first sentence sets the problem: prodigies were not simply believed. The second shows one writer, Jones, answering that problem by arguing that his flood really was a sign. Jones's argument only makes sense once we know a case had to be made."
     },
     {
-     "say": "2 to 3: Sentence 2 says writers went to great lengths to prove they could be trusted. Sentence 3 gives the strongest of those lengths, and “more strident” only makes sense once those efforts have been mentioned."
+     "say": "“But other pamphleteers” needs a pamphleteer already named, and only Jones has been named. The word “other” also sets their methods against his: they use history or theology, while he points to the strange behaviour of the animals."
     },
     {
-     "say": "3 to 4: This is a general claim followed by its example. Averell's list of named people with their homes and masters is exactly the “names and addresses of eyewitnesses” from sentence 3."
+     "say": "“For example” points back to a general claim. Comparing the flood with one in 1570 is an example of the “historical analogy” in the third sentence. It is not an example of Jones's point about the animals, so it must come last."
     }
    ],
    "remember": "A pronoun, “this” or “such” never comes before the thing it points at."
@@ -43,32 +43,28 @@
      "answer": "3214",
      "agrees": true,
      "level": 1,
-     "seconds": 60,
-     "rival": "3241",
-     "rival_why": "A reader could place sentence 4 before sentence 1, treating Averell's list as the example that prompts the generalization \"More strident authors list the names and addresses of eyewitnesses.\" The order 3214 is still better, because \"More strident\" presupposes a prior mention of authors who list names, and \"To prove his account\" then works as a concrete example of that practice."
+     "seconds": 60
     },
     {
      "model": "claude-sonnet-5-5",
-     "answer": "3214",
-     "agrees": true,
-     "level": 1,
+     "answer": "3142",
+     "agrees": false,
+     "level": 2,
      "seconds": 60
     },
     {
      "model": "claude-haiku-5-5",
-     "answer": "3412",
-     "agrees": false,
+     "answer": "3214",
+     "agrees": true,
      "level": 1,
-     "seconds": 60,
-     "rival": "3142",
-     "rival_why": "Sentence 1 can be read as a general claim that introduces the idea of witness lists before the Averell example in sentence 4. \"More strident\" is a comparative with no explicit antecedent, so a reader could defend placing it first. Sentence 2 still has to close the paragraph, because \"their writers\" refers back to the authors who list witnesses."
+     "seconds": 60
     }
    ],
    "level": {
     "rated": 1,
     "ratings": [
      1,
-     1,
+     2,
      1
     ]
    }
@@ -86,7 +82,7 @@
    {
     "box": "reader",
     "status": "query",
-    "note": "2 of 3 readers agree with the key. The other answer was 3412.",
+    "note": "2 of 3 readers agree with the key. The other answer was 3142.",
     "risk": 0.35,
     "evidence": {
      "readers": [
@@ -95,40 +91,30 @@
        "answer": "3214",
        "agrees": true,
        "level": 1,
-       "seconds": 60,
-       "rival": "3241",
-       "rival_why": "A reader could place sentence 4 before sentence 1, treating Averell's list as the example that prompts the generalization \"More strident authors list the names and addresses of eyewitnesses.\" The order 3214 is still better, because \"More strident\" presupposes a prior mention of authors who list names, and \"To prove his account\" then works as a concrete example of that practice."
+       "seconds": 60
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "3214",
-       "agrees": true,
-       "level": 1,
+       "answer": "3142",
+       "agrees": false,
+       "level": 2,
        "seconds": 60
       },
       {
        "model": "claude-haiku-5-5",
-       "answer": "3412",
-       "agrees": false,
+       "answer": "3214",
+       "agrees": true,
        "level": 1,
-       "seconds": 60,
-       "rival": "3142",
-       "rival_why": "Sentence 1 can be read as a general claim that introduces the idea of witness lists before the Averell example in sentence 4. \"More strident\" is a comparative with no explicit antecedent, so a reader could defend placing it first. Sentence 2 still has to close the paragraph, because \"their writers\" refers back to the authors who list witnesses."
+       "seconds": 60
       }
      ]
     }
    },
    {
     "box": "single",
-    "status": "query",
-    "note": "A reader would also defend 3142, 3241.",
-    "risk": 0.3,
-    "evidence": {
-     "rivals": [
-      "3142",
-      "3241"
-     ]
-    }
+    "status": "pass",
+    "note": "No reader could defend a second answer.",
+    "risk": 0.0
    },
    {
     "box": "wording",
@@ -150,20 +136,9 @@
    },
    {
     "box": "repeat",
-    "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
-    "risk": 0.0,
-    "evidence": {
-     "nearest": [
-      {
-       "other": "qa-01",
-       "layer": "words",
-       "score": 0.0,
-       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      }
-     ],
-     "compared": 79
-    }
+    "status": "blank",
+    "note": "There is nothing to compare it with yet.",
+    "risk": 0.0
    },
    {
     "box": "level",
@@ -174,20 +149,19 @@
      "rated": 1,
      "ratings": [
       1,
-      1,
+      2,
       1
      ]
     }
    }
   ],
   "verdict": "waits",
-  "risk": 0.6,
+  "risk": 0.428,
   "because": [
    "reader",
-   "single",
    "level"
   ],
-  "attempts": 1,
+  "attempts": 3,
   "made": {
    "version": "2026-12-17",
    "writer": "claude-opus-5-5",
@@ -196,7 +170,9 @@
     "claude-sonnet-5-5",
     "claude-haiku-5-5"
    ],
-   "tape": "3a298789b9762203a6b048e2"
+   "usd": 0.1725,
+   "s": 97.4,
+   "tape": "90f992c04c86d3afde61c667"
   }
  },
  {
@@ -205,14 +181,14 @@
   "topic": "odd-one-out",
   "kind": "odd",
   "format": "tita",
-  "lod": 3,
+  "lod": 2,
   "stem": "Four of the five sentences below can be put together to make a coherent paragraph. Type the number of the sentence that does not belong.",
   "sentences": [
-   "But there was also a millenarian culture of moral crisis, tensions between Catholics and Protestants, Roundheads and Cavaliers, Puritans and everyone, that left the public searching for omens.",
-   "The pamphlets were immensely popular, questions about their veracity notwithstanding.",
-   "Overall, the sixteenth and seventeenth centuries witnessed an \"early modern vogue for the preternatural\", to quote historian of science Lorraine Daston, a passion for anything whiffing of oddities, the occult, witchcraft, or exotic news from beyond the horizon.",
-   "This fascination was partly academic: unusual natural phenomena of all sorts stood out in the prevailing scientific paradigm of Francis Bacon as providing a better window into the natural world than simply observing its smooth, quotidian ticking over.",
-   "While prodigious events were acknowledged as natural, they were still thought of as induced by human immorality."
+   "In a case of seventeenth-century spin, Charles' supporters tried to frame the storm as celebratory.",
+   "The church and state, as those primarily responsible for upholding a moral society, faced roundabout critique in claims that God was signalling displeasure.",
+   "But the politics of weather could be particularly pointed when they correlated with specific events, as when a violent thunderstorm shook London immediately after the coronation of Charles II.",
+   "Breaking an extended period of consistently pleasant weather, the storm's timing was striking enough for the diarist Samuel Pepys, otherwise a sceptic of omens, to admit that it was \"strange\".",
+   "Unusual natural phenomena of all sorts stood out in the prevailing scientific paradigm of Francis Bacon as providing a better window into the natural world than simply observing its smooth, quotidian ticking over."
   ],
   "answer": "5",
   "source": {
@@ -226,7 +202,7 @@
    "idea": "Work out the job four of the sentences do together. The fifth has the same subject and a different job.",
    "steps": [
     {
-     "say": "The four sentences explain why the pamphlets sold so well. They state that the pamphlets were popular, place this inside a wider taste for the strange, and then give two reasons for that taste: scholarly interest and a fear of moral crisis that made people look for omens. The odd sentence uses the same words (prodigious, natural, immorality), but it is about what people thought caused these events. It says nothing about why readers wanted the pamphlets, so it adds nothing to the paragraph's reasoning."
+     "say": "The four sentences are about the politics of weather. Reading a storm as God's displeasure was an indirect attack on those who ruled. The attack could be sharp, as with the storm after Charles II's coronation: even Pepys, who doubted omens, called its timing strange, and Charles's supporters tried to spin it. The fifth sentence also deals with unusual natural events, but it is about why scholars of Bacon's school valued them as a way to understand nature. It says nothing about rulers, omens or spin."
     }
    ],
    "remember": "Shared words do not make a paragraph. A shared point does."
@@ -235,36 +211,32 @@
    "readers": [
     {
      "model": "claude-haiku-5-5",
-     "answer": "2",
-     "agrees": false,
-     "level": 2,
-     "seconds": 75,
-     "rival": "5",
-     "rival_why": "Sentence 5 opens with \"prodigious events\" and no earlier sentence introduces them, so it also lacks a clear antecedent. A reader could argue it is the outlier. Sentence 2 is still the better choice: \"the pamphlets\" can be read as the pamphlets about prodigies, which fit after sentence 5, but nothing in the other four sentences introduces pamphlets at all."
+     "answer": "5",
+     "agrees": true,
+     "level": 1,
+     "seconds": 60
     },
     {
      "model": "claude-sonnet-5-5",
-     "answer": "2",
-     "agrees": false,
+     "answer": "5",
+     "agrees": true,
      "level": 2,
      "seconds": 90,
-     "rival": "5",
-     "rival_why": "Sentence 5 could be cut, since 3, 4 and 1 already form a flow and 2 could end the paragraph. But 5 links the scientific view in 4 to the moral crisis in 1, and 2 refers to \"the pamphlets\" with no earlier mention."
+     "rival": "2",
+     "rival_why": "Sentence 5 could open the paragraph, with sentence 3's \"But\" contrasting it with the political weather that follows. Without 5 or without 2, a coherent paragraph can still be built, so 2 is a defensible answer too, though 5 is less connected."
     },
     {
      "model": "claude-haiku-5-5",
-     "answer": "2",
-     "agrees": false,
+     "answer": "5",
+     "agrees": true,
      "level": 1,
-     "seconds": 60,
-     "rival": "5",
-     "rival_why": "Sentence 5 also has an unanchored reference (\"prodigious events\") and could be read as off-topic. A careful reader might place it elsewhere, but it can follow sentence 4 and lead into sentence 1, so sentence 2 is the stronger choice for the intruder."
+     "seconds": 60
     }
    ],
    "level": {
-    "rated": 2,
+    "rated": 1,
     "ratings": [
-     2,
+     1,
      2,
      1
     ]
@@ -282,49 +254,46 @@
    },
    {
     "box": "reader",
-    "status": "fail",
-    "note": "Only 0 of 3 readers got the key. They answered 2.",
-    "risk": 1.0,
+    "status": "pass",
+    "note": "Three readers who saw only the question got the same answer.",
+    "risk": 0.0,
     "evidence": {
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "2",
-       "agrees": false,
-       "level": 2,
-       "seconds": 75,
-       "rival": "5",
-       "rival_why": "Sentence 5 opens with \"prodigious events\" and no earlier sentence introduces them, so it also lacks a clear antecedent. A reader could argue it is the outlier. Sentence 2 is still the better choice: \"the pamphlets\" can be read as the pamphlets about prodigies, which fit after sentence 5, but nothing in the other four sentences introduces pamphlets at all."
+       "answer": "5",
+       "agrees": true,
+       "level": 1,
+       "seconds": 60
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "2",
-       "agrees": false,
+       "answer": "5",
+       "agrees": true,
        "level": 2,
        "seconds": 90,
-       "rival": "5",
-       "rival_why": "Sentence 5 could be cut, since 3, 4 and 1 already form a flow and 2 could end the paragraph. But 5 links the scientific view in 4 to the moral crisis in 1, and 2 refers to \"the pamphlets\" with no earlier mention."
+       "rival": "2",
+       "rival_why": "Sentence 5 could open the paragraph, with sentence 3's \"But\" contrasting it with the political weather that follows. Without 5 or without 2, a coherent paragraph can still be built, so 2 is a defensible answer too, though 5 is less connected."
       },
       {
        "model": "claude-haiku-5-5",
-       "answer": "2",
-       "agrees": false,
+       "answer": "5",
+       "agrees": true,
        "level": 1,
-       "seconds": 60,
-       "rival": "5",
-       "rival_why": "Sentence 5 also has an unanchored reference (\"prodigious events\") and could be read as off-topic. A careful reader might place it elsewhere, but it can follow sentence 4 and lead into sentence 1, so sentence 2 is the stronger choice for the intruder."
+       "seconds": 60
       }
-     ]
+     ],
+     "closed_book": null
     }
    },
    {
     "box": "single",
     "status": "query",
-    "note": "A reader would also defend 5.",
+    "note": "A reader would also defend 2.",
     "risk": 0.15,
     "evidence": {
      "rivals": [
-      "5"
+      "2"
      ]
     }
    },
@@ -348,42 +317,32 @@
    },
    {
     "box": "repeat",
-    "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
-    "risk": 0.0,
-    "evidence": {
-     "nearest": [
-      {
-       "other": "qa-01",
-       "layer": "words",
-       "score": 0.0,
-       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      }
-     ],
-     "compared": 79
-    }
+    "status": "blank",
+    "note": "There is nothing to compare it with yet.",
+    "risk": 0.0
    },
    {
     "box": "level",
     "status": "query",
-    "note": "Asked for level 3, but it reads easier: 2.",
+    "note": "Asked for level 2, but it reads easier: 1.",
     "risk": 0.12,
     "evidence": {
-     "rated": 2,
+     "rated": 1,
      "ratings": [
-      2,
+      1,
       2,
       1
      ]
     }
    }
   ],
-  "verdict": "struck",
-  "risk": 1.0,
+  "verdict": "stands",
+  "risk": 0.252,
   "because": [
-   "reader"
+   "single",
+   "level"
   ],
-  "attempts": 1,
+  "attempts": 2,
   "made": {
    "version": "2026-12-17",
    "writer": "claude-opus-5-5",
@@ -392,7 +351,9 @@
     "claude-sonnet-5-5",
     "claude-haiku-5-5"
    ],
-   "tape": "3a298789b9762203a6b048e2"
+   "usd": 0.1725,
+   "s": 97.4,
+   "tape": "90f992c04c86d3afde61c667"
   }
  },
  {
@@ -403,23 +364,23 @@
   "format": "mcq",
   "lod": 3,
   "stem": "Choose the sentence that best captures the essence of the passage.",
-  "paragraph": "The church and state, as those primarily responsible for upholding a moral society, faced roundabout critique in claims that God was signalling displeasure. But the politics of weather could be particularly pointed when they correlated with specific events, as when a violent thunderstorm shook London immediately after the coronation of Charles II. In a case of seventeenth-century spin, Charles' supporters tried to frame the storm as celebratory. Prodigious storms seem to have been more likely to confirm existing biases than lead to groundswells in public sentiment or piety.",
+  "paragraph": "The weight of morality in England was more immediate after the Reformation: clerical and saintly intermediaries between Creator and creation had been removed, innate sinfulness emphasised, and God positioned as a strict schoolmaster meting out punishment and reward. While prodigious events were acknowledged as natural, therefore, they were still thought of as induced by human immorality. Human waywardness required God to intervene, to exercise \"special\" providence to steer humankind along the path of \"general\" providence, the predetermined course set in stone at creation. Natural phenomena were often interpreted as signs of divine intervention in seventeenth-century print, particularly when preternatural in effect and prodigious in scale.",
   "options": [
    {
-    "text": "Reading bad weather as God's displeasure indirectly criticised church and state, and when a storm followed Charles II's coronation, his supporters tried to present it as a celebration.",
-    "why": "Lost. Every detail is accurate, but it leaves out the passage's conclusion that storms confirmed existing biases rather than changing minds, and that conclusion is the main point."
+    "text": "Because the Reformation left people facing a stern God directly, prodigies were read as His intervention to change the course He had set for sinful humans at creation.",
+    "why": "This twists the purpose of special providence. In the passage, God steps in to bring people back onto the course fixed at creation, not to change that course."
    },
    {
-    "text": "Reading bad weather as God's displeasure indirectly criticised church and state, and a storm after Charles II's coronation shows such signs could turn public feeling sharply against a ruler.",
-    "why": "Twisted. The passage says storms rarely caused “groundswells in public sentiment” and mostly confirmed what people already thought. This option says the opposite."
+    "text": "Because the Reformation left people facing a stern God directly, prodigies were no longer seen as natural at all but as miracles sent to punish sinful humans for their wrongs.",
+    "why": "This twists the passage. It says prodigies were accepted as natural events but were still believed to be caused by human sin. This option says people stopped seeing them as natural."
    },
    {
-    "text": "Reading bad weather as God's displeasure indirectly criticised church and state, but a storm after Charles II's coronation shows such signs could be spun and mostly confirmed existing views.",
+    "text": "Because the Reformation left people facing a stern God directly, natural prodigies, especially strange and vast ones, were read as His intervention to steer sinful humans back onto their set course.",
     "why": "Keeps the claim, the reason for it and the turn, and adds nothing."
    },
    {
-    "text": "Reading bad weather as God's displeasure indirectly criticised church and state, which therefore censored storm reports, though such signs mostly confirmed what people already believed.",
-    "why": "Added. The passage never says church or state censored or suppressed any reports. It says only that Charles' supporters tried to present the storm in a better light."
+    "text": "Because the Reformation left people facing a stern God directly, every natural event, however ordinary, was read in print as His intervention to punish sinful humans.",
+    "why": "This adds a claim the passage does not make. The passage says natural events were often read as signs, mainly the strange and large ones, not every ordinary event. It also leaves out the point that God steps in to set people back on course."
    }
   ],
   "key": "C",
@@ -441,35 +402,29 @@
      "model": "claude-haiku-5-5",
      "answer": "C",
      "agrees": true,
-     "level": 2,
-     "seconds": 90,
-     "rival": "A",
-     "rival_why": "A is a defensible reading because it accurately reports the two concrete points: weather as indirect criticism of church and state, and Charles's supporters spinning the storm as celebratory. It omits the passage's closing conclusion that such storms mostly confirmed existing biases rather than shifting opinion, which C includes."
+     "level": 1,
+     "seconds": 60
     },
     {
      "model": "claude-sonnet-5-5",
      "answer": "C",
      "agrees": true,
-     "level": 1,
-     "seconds": 60,
-     "rival": "A",
-     "rival_why": "A is accurate on the details, since it covers the indirect critique and the supporters' spin. It leaves out the passage's conclusion that storms mostly confirmed existing biases and rarely shifted public opinion. C includes that conclusion, so C is the better choice."
+     "level": 2,
+     "seconds": 90
     },
     {
      "model": "claude-haiku-5-5",
      "answer": "C",
      "agrees": true,
      "level": 2,
-     "seconds": 100,
-     "rival": "A",
-     "rival_why": "A is defensible if the reader treats the Charles II storm as the passage's main point. It accurately reports the church-and-state critique and the spin, but it leaves out the passage's closing claim that such storms mostly confirmed existing views rather than changing public feeling. C keeps both the spin and the confirmation finding, so it captures the essence better."
+     "seconds": 90
     }
    ],
    "level": {
     "rated": 2,
     "ratings": [
-     2,
      1,
+     2,
      2
     ]
    }
@@ -495,28 +450,22 @@
        "model": "claude-haiku-5-5",
        "answer": "C",
        "agrees": true,
-       "level": 2,
-       "seconds": 90,
-       "rival": "A",
-       "rival_why": "A is a defensible reading because it accurately reports the two concrete points: weather as indirect criticism of church and state, and Charles's supporters spinning the storm as celebratory. It omits the passage's closing conclusion that such storms mostly confirmed existing biases rather than shifting opinion, which C includes."
+       "level": 1,
+       "seconds": 60
       },
       {
        "model": "claude-sonnet-5-5",
        "answer": "C",
        "agrees": true,
-       "level": 1,
-       "seconds": 60,
-       "rival": "A",
-       "rival_why": "A is accurate on the details, since it covers the indirect critique and the supporters' spin. It leaves out the passage's conclusion that storms mostly confirmed existing biases and rarely shifted public opinion. C includes that conclusion, so C is the better choice."
+       "level": 2,
+       "seconds": 90
       },
       {
        "model": "claude-haiku-5-5",
        "answer": "C",
        "agrees": true,
        "level": 2,
-       "seconds": 100,
-       "rival": "A",
-       "rival_why": "A is defensible if the reader treats the Charles II storm as the passage's main point. It accurately reports the church-and-state critique and the spin, but it leaves out the passage's closing claim that such storms mostly confirmed existing views rather than changing public feeling. C keeps both the spin and the confirmation finding, so it captures the essence better."
+       "seconds": 90
       }
      ],
      "closed_book": null
@@ -524,14 +473,9 @@
    },
    {
     "box": "single",
-    "status": "query",
-    "note": "A reader would also defend A.",
-    "risk": 0.15,
-    "evidence": {
-     "rivals": [
-      "A"
-     ]
-    }
+    "status": "pass",
+    "note": "No reader could defend a second answer.",
+    "risk": 0.0
    },
    {
     "box": "wording",
@@ -553,20 +497,9 @@
    },
    {
     "box": "repeat",
-    "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
-    "risk": 0.0,
-    "evidence": {
-     "nearest": [
-      {
-       "other": "qa-01",
-       "layer": "words",
-       "score": 0.0,
-       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      }
-     ],
-     "compared": 79
-    }
+    "status": "blank",
+    "note": "There is nothing to compare it with yet.",
+    "risk": 0.0
    },
    {
     "box": "level",
@@ -576,20 +509,19 @@
     "evidence": {
      "rated": 2,
      "ratings": [
-      2,
       1,
+      2,
       2
      ]
     }
    }
   ],
   "verdict": "stands",
-  "risk": 0.252,
+  "risk": 0.12,
   "because": [
-   "single",
    "level"
   ],
-  "attempts": 1,
+  "attempts": 2,
   "made": {
    "version": "2026-12-17",
    "writer": "claude-opus-5-5",
@@ -598,7 +530,9 @@
     "claude-sonnet-5-5",
     "claude-haiku-5-5"
    ],
-   "tape": "3a298789b9762203a6b048e2"
+   "usd": 0.1725,
+   "s": 97.4,
+   "tape": "90f992c04c86d3afde61c667"
   }
  },
  {
@@ -652,16 +586,14 @@
      "answer": "1342",
      "agrees": true,
      "level": 1,
-     "seconds": 45,
-     "rival": "3142",
-     "rival_why": "Opening with the 1833 withdrawal and then explaining the earlier Ottoman restrictions is possible, but sentence 1 reads more naturally as the opening background, with 3 as the change after it."
+     "seconds": 60
     },
     {
      "model": "claude-haiku-5-5",
      "answer": "1342",
      "agrees": true,
      "level": 1,
-     "seconds": 60
+     "seconds": 45
     }
    ],
    "level": {
@@ -702,16 +634,14 @@
        "answer": "1342",
        "agrees": true,
        "level": 1,
-       "seconds": 45,
-       "rival": "3142",
-       "rival_why": "Opening with the 1833 withdrawal and then explaining the earlier Ottoman restrictions is possible, but sentence 1 reads more naturally as the opening background, with 3 as the change after it."
+       "seconds": 60
       },
       {
        "model": "claude-haiku-5-5",
        "answer": "1342",
        "agrees": true,
        "level": 1,
-       "seconds": 60
+       "seconds": 45
       }
      ],
      "closed_book": null
@@ -719,14 +649,9 @@
    },
    {
     "box": "single",
-    "status": "query",
-    "note": "A reader would also defend 3142.",
-    "risk": 0.15,
-    "evidence": {
-     "rivals": [
-      "3142"
-     ]
-    }
+    "status": "pass",
+    "note": "No reader could defend a second answer.",
+    "risk": 0.0
    },
    {
     "box": "wording",
@@ -748,20 +673,9 @@
    },
    {
     "box": "repeat",
-    "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
-    "risk": 0.0,
-    "evidence": {
-     "nearest": [
-      {
-       "other": "qa-01",
-       "layer": "words",
-       "score": 0.0,
-       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      }
-     ],
-     "compared": 79
-    }
+    "status": "blank",
+    "note": "There is nothing to compare it with yet.",
+    "risk": 0.0
    },
    {
     "box": "level",
@@ -779,9 +693,8 @@
    }
   ],
   "verdict": "stands",
-  "risk": 0.252,
+  "risk": 0.12,
   "because": [
-   "single",
    "level"
   ],
   "attempts": 1,
@@ -842,9 +755,7 @@
      "answer": "5",
      "agrees": true,
      "level": 1,
-     "seconds": 60,
-     "rival": "1",
-     "rival_why": "Sentence 1 could be argued as the odd one out only if the paragraph were about satirical criticism, but it sets up the \"little theory\" contrast that 2 and 3 follow. Sentence 5 is about late-18th-century architecture parlante, which has no link to the Athens thread, so it fits much less well."
+     "seconds": 45
     },
     {
      "model": "claude-haiku-5-5",
@@ -892,9 +803,7 @@
        "answer": "5",
        "agrees": true,
        "level": 1,
-       "seconds": 60,
-       "rival": "1",
-       "rival_why": "Sentence 1 could be argued as the odd one out only if the paragraph were about satirical criticism, but it sets up the \"little theory\" contrast that 2 and 3 follow. Sentence 5 is about late-18th-century architecture parlante, which has no link to the Athens thread, so it fits much less well."
+       "seconds": 45
       },
       {
        "model": "claude-haiku-5-5",
@@ -909,14 +818,9 @@
    },
    {
     "box": "single",
-    "status": "query",
-    "note": "A reader would also defend 1.",
-    "risk": 0.15,
-    "evidence": {
-     "rivals": [
-      "1"
-     ]
-    }
+    "status": "pass",
+    "note": "No reader could defend a second answer.",
+    "risk": 0.0
    },
    {
     "box": "wording",
@@ -938,20 +842,9 @@
    },
    {
     "box": "repeat",
-    "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
-    "risk": 0.0,
-    "evidence": {
-     "nearest": [
-      {
-       "other": "qa-01",
-       "layer": "words",
-       "score": 0.0,
-       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      }
-     ],
-     "compared": 79
-    }
+    "status": "blank",
+    "note": "There is nothing to compare it with yet.",
+    "risk": 0.0
    },
    {
     "box": "level",
@@ -969,9 +862,8 @@
    }
   ],
   "verdict": "waits",
-  "risk": 0.448,
+  "risk": 0.35,
   "because": [
-   "single",
    "level"
   ],
   "attempts": 1,
@@ -1033,27 +925,21 @@
      "answer": "A",
      "agrees": true,
      "level": 1,
-     "seconds": 60,
-     "rival": "B",
-     "rival_why": "B is a true statement from the passage and a careful reader could pick it as the core point, since the passage's main thread is churches being left in disrepair or pulled down. But B omits the law, the reuse of materials, and the survival figures, so it captures only part of the passage's essence. A covers all of these."
+     "seconds": 60
     },
     {
      "model": "claude-sonnet-5-5",
      "answer": "A",
      "agrees": true,
      "level": 1,
-     "seconds": 45,
-     "rival": "B",
-     "rival_why": "B is accurate but omits the ostensible preservation law and the sharp decline in surviving churches shown by the surveys, so it is less complete than A."
+     "seconds": 60
     },
     {
      "model": "claude-haiku-5-5",
      "answer": "A",
      "agrees": true,
      "level": 1,
-     "seconds": 60,
-     "rival": "B",
-     "rival_why": "B is accurate to the passage, but it covers only one strand, the disrepair and demolition. A is the essence because it also includes the law ordering preservation, the reuse of materials, and the survival of very few churches, which is the passage's overall point."
+     "seconds": 60
     }
    ],
    "level": {
@@ -1087,27 +973,21 @@
        "answer": "A",
        "agrees": true,
        "level": 1,
-       "seconds": 60,
-       "rival": "B",
-       "rival_why": "B is a true statement from the passage and a careful reader could pick it as the core point, since the passage's main thread is churches being left in disrepair or pulled down. But B omits the law, the reuse of materials, and the survival figures, so it captures only part of the passage's essence. A covers all of these."
+       "seconds": 60
       },
       {
        "model": "claude-sonnet-5-5",
        "answer": "A",
        "agrees": true,
        "level": 1,
-       "seconds": 45,
-       "rival": "B",
-       "rival_why": "B is accurate but omits the ostensible preservation law and the sharp decline in surviving churches shown by the surveys, so it is less complete than A."
+       "seconds": 60
       },
       {
        "model": "claude-haiku-5-5",
        "answer": "A",
        "agrees": true,
        "level": 1,
-       "seconds": 60,
-       "rival": "B",
-       "rival_why": "B is accurate to the passage, but it covers only one strand, the disrepair and demolition. A is the essence because it also includes the law ordering preservation, the reuse of materials, and the survival of very few churches, which is the passage's overall point."
+       "seconds": 60
       }
      ],
      "closed_book": null
@@ -1115,14 +995,9 @@
    },
    {
     "box": "single",
-    "status": "query",
-    "note": "A reader would also defend B.",
-    "risk": 0.15,
-    "evidence": {
-     "rivals": [
-      "B"
-     ]
-    }
+    "status": "pass",
+    "note": "No reader could defend a second answer.",
+    "risk": 0.0
    },
    {
     "box": "wording",
@@ -1144,20 +1019,9 @@
    },
    {
     "box": "repeat",
-    "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
-    "risk": 0.0,
-    "evidence": {
-     "nearest": [
-      {
-       "other": "qa-01",
-       "layer": "words",
-       "score": 0.0,
-       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      }
-     ],
-     "compared": 79
-    }
+    "status": "blank",
+    "note": "There is nothing to compare it with yet.",
+    "risk": 0.0
    },
    {
     "box": "level",
@@ -1175,9 +1039,8 @@
    }
   ],
   "verdict": "stands",
-  "risk": 0.252,
+  "risk": 0.12,
   "because": [
-   "single",
    "level"
   ],
   "attempts": 1,

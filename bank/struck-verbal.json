@@ -1,0 +1,661 @@
+[
+ {
+  "brief": "va-01-1",
+  "question": {
+   "id": "va-01-1",
+   "section": "VARC",
+   "topic": "para-jumbles",
+   "kind": "jumble",
+   "format": "tita",
+   "lod": 2,
+   "stem": "The four sentences below, when properly ordered, make a coherent paragraph. Type the four numbers in the right order.",
+   "sentences": [
+    "More strident authors list the names and addresses of eyewitnesses.",
+    "But that there was wariness of spurious news is evidenced, if anything, by the lengths to which their writers went to assert their credibility.",
+    "It is difficult to know how much credence a contemporary reader placed in these reports.",
+    "To prove his account of a miraculous rain shower of wheat, the author William Averell lists, among others, a clothier \"Master William Geffreyes dwelling in Ipswich\" and \"John Bull, servant to Justice Germaye\"."
+   ],
+   "answer": "3214",
+   "source": {
+    "title": "Wonderful Weather: Floods and Foreboding in 17th-Century Britain",
+    "author": "Erik Crnkovich",
+    "publication": "The Public Domain Review",
+    "url": "https://publicdomainreview.org/essay/wonderful-weather/",
+    "licence": "CC BY-SA 4.0"
+   },
+   "solution": {
+    "idea": "Find the sentence that needs nothing before it. Then follow the words that point backwards.",
+    "steps": [
+     {
+      "say": "1 to 2: “But” turns from what readers believed to what the writers did, and “their writers” means the writers of “these reports” in sentence 1. Sentence 2 cannot open the paragraph because it begins with “But”."
+     },
+     {
+      "say": "2 to 3: Sentence 2 says writers went to great lengths to prove they could be trusted. Sentence 3 gives the strongest of those lengths, and “more strident” only makes sense once those efforts have been mentioned."
+     },
+     {
+      "say": "3 to 4: This is a general claim followed by its example. Averell's list of named people with their homes and masters is exactly the “names and addresses of eyewitnesses” from sentence 3."
+     }
+    ],
+    "remember": "A pronoun, “this” or “such” never comes before the thing it points at."
+   },
+   "evidence": {
+    "readers": [
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "3412",
+      "agrees": false,
+      "level": 1,
+      "seconds": 60
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "answer": "3214",
+      "agrees": true,
+      "level": 1,
+      "seconds": 60
+     },
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "3412",
+      "agrees": false,
+      "level": 1,
+      "seconds": 60
+     }
+    ],
+    "level": {
+     "rated": 1,
+     "ratings": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "This is the order the author wrote them in.",
+    "risk": 0.0,
+    "evidence": {
+     "reference": "source order"
+    }
+   },
+   {
+    "box": "reader",
+    "status": "fail",
+    "note": "Only 1 of 3 readers got the key. They answered 3412.",
+    "risk": 1.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "3412",
+       "agrees": false,
+       "level": 1,
+       "seconds": 60
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "3214",
+       "agrees": true,
+       "level": 1,
+       "seconds": 60
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "3412",
+       "agrees": false,
+       "level": 1,
+       "seconds": 60
+      }
+     ]
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "No reader could defend a second answer.",
+    "risk": 0.0
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "None of the phrases that usually cause trouble are here.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "blank",
+    "note": "Typed answer, so there are no options.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "3 joins, each with the word that fixes it.",
+    "risk": 0.0
+   },
+   {
+    "box": "repeat",
+    "status": "blank",
+    "note": "There is nothing to compare it with yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 2, but it reads easier: 1.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 1,
+     "ratings": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "reader"
+  ]
+ },
+ {
+  "brief": "va-01-2",
+  "question": {
+   "id": "va-01-2",
+   "section": "VARC",
+   "topic": "odd-one-out",
+   "kind": "odd",
+   "format": "tita",
+   "lod": 3,
+   "stem": "Four of the five sentences below can be put together to make a coherent paragraph. Type the number of the sentence that does not belong.",
+   "sentences": [
+    "But there was also a millenarian culture of moral crisis, tensions between Catholics and Protestants, Roundheads and Cavaliers, Puritans and everyone, that left the public searching for omens.",
+    "The pamphlets were immensely popular, questions about their veracity notwithstanding.",
+    "Overall, the sixteenth and seventeenth centuries witnessed an \"early modern vogue for the preternatural\", to quote historian of science Lorraine Daston, a passion for anything whiffing of oddities, the occult, witchcraft, or exotic news from beyond the horizon.",
+    "This fascination was partly academic: unusual natural phenomena of all sorts stood out in the prevailing scientific paradigm of Francis Bacon as providing a better window into the natural world than simply observing its smooth, quotidian ticking over.",
+    "While prodigious events were acknowledged as natural, they were still thought of as induced by human immorality."
+   ],
+   "answer": "5",
+   "source": {
+    "title": "Wonderful Weather: Floods and Foreboding in 17th-Century Britain",
+    "author": "Erik Crnkovich",
+    "publication": "The Public Domain Review",
+    "url": "https://publicdomainreview.org/essay/wonderful-weather/",
+    "licence": "CC BY-SA 4.0"
+   },
+   "solution": {
+    "idea": "Work out the job four of the sentences do together. The fifth has the same subject and a different job.",
+    "steps": [
+     {
+      "say": "The four sentences explain why the pamphlets sold so well. They state that the pamphlets were popular, place this inside a wider taste for the strange, and then give two reasons for that taste: scholarly interest and a fear of moral crisis that made people look for omens. The odd sentence uses the same words (prodigious, natural, immorality), but it is about what people thought caused these events. It says nothing about why readers wanted the pamphlets, so it adds nothing to the paragraph's reasoning."
+     }
+    ],
+    "remember": "Shared words do not make a paragraph. A shared point does."
+   },
+   "evidence": {
+    "readers": [
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "2",
+      "agrees": false,
+      "level": 1,
+      "seconds": 60
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "answer": "2",
+      "agrees": false,
+      "level": 2,
+      "seconds": 90
+     },
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "2",
+      "agrees": false,
+      "level": 1,
+      "seconds": 30
+     }
+    ],
+    "level": {
+     "rated": 1,
+     "ratings": [
+      1,
+      2,
+      1
+     ]
+    }
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "The other four follow one another in the author's text.",
+    "risk": 0.0,
+    "evidence": {
+     "reference": "source paragraph"
+    }
+   },
+   {
+    "box": "reader",
+    "status": "fail",
+    "note": "Only 0 of 3 readers got the key. They answered 2.",
+    "risk": 1.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "2",
+       "agrees": false,
+       "level": 1,
+       "seconds": 60
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "2",
+       "agrees": false,
+       "level": 2,
+       "seconds": 90
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "2",
+       "agrees": false,
+       "level": 1,
+       "seconds": 30
+      }
+     ]
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "No reader could defend a second answer.",
+    "risk": 0.0
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "None of the phrases that usually cause trouble are here.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "blank",
+    "note": "Typed answer, so there are no options.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "The reason names what the four do together.",
+    "risk": 0.0
+   },
+   {
+    "box": "repeat",
+    "status": "blank",
+    "note": "There is nothing to compare it with yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 3, but it reads easier: 1.",
+    "risk": 0.35,
+    "evidence": {
+     "rated": 1,
+     "ratings": [
+      1,
+      2,
+      1
+     ]
+    }
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "reader"
+  ]
+ },
+ {
+  "brief": "va-01-3",
+  "question": {
+   "id": "va-01-3",
+   "section": "VARC",
+   "topic": "para-summary",
+   "kind": "summary",
+   "format": "mcq",
+   "lod": 3,
+   "stem": "Choose the sentence that best captures the essence of the passage.",
+   "paragraph": "The church and state, as those primarily responsible for upholding a moral society, faced roundabout critique in claims that God was signalling displeasure. But the politics of weather could be particularly pointed when they correlated with specific events, as when a violent thunderstorm shook London immediately after the coronation of Charles II. In a case of seventeenth-century spin, Charles' supporters tried to frame the storm as celebratory. Prodigious storms seem to have been more likely to confirm existing biases than lead to groundswells in public sentiment or piety.",
+   "options": [
+    {
+     "text": "Reading bad weather as God's displeasure indirectly criticised church and state, and when a storm followed Charles II's coronation, his supporters tried to present it as a celebration.",
+     "why": "Lost. Every detail is accurate, but it leaves out the passage's conclusion that storms confirmed existing biases rather than changing minds, and that conclusion is the main point."
+    },
+    {
+     "text": "Reading bad weather as God's displeasure indirectly criticised church and state, and a storm after Charles II's coronation shows such signs could turn public feeling sharply against a ruler.",
+     "why": "Twisted. The passage says storms rarely caused “groundswells in public sentiment” and mostly confirmed what people already thought. This option says the opposite."
+    },
+    {
+     "text": "Reading bad weather as God's displeasure indirectly criticised church and state, but a storm after Charles II's coronation shows such signs could be spun and mostly confirmed existing views.",
+     "why": "Keeps the claim, the reason for it and the turn, and adds nothing."
+    },
+    {
+     "text": "Reading bad weather as God's displeasure indirectly criticised church and state, which therefore censored storm reports, though such signs mostly confirmed what people already believed.",
+     "why": "Added. The passage never says church or state censored or suppressed any reports. It says only that Charles' supporters tried to present the storm in a better light."
+    }
+   ],
+   "key": "C",
+   "source": {
+    "title": "Wonderful Weather: Floods and Foreboding in 17th-Century Britain",
+    "author": "Erik Crnkovich",
+    "publication": "The Public Domain Review",
+    "url": "https://publicdomainreview.org/essay/wonderful-weather/",
+    "licence": "CC BY-SA 4.0"
+   },
+   "solution": {
+    "idea": "Put the paragraph into one sentence of your own before you look at the options.",
+    "steps": [],
+    "remember": "A summary that adds a reason the author never gave is wrong, even if the reason is true."
+   },
+   "evidence": {
+    "readers": [
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "C",
+      "agrees": true,
+      "level": 1,
+      "seconds": 60
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "answer": "C",
+      "agrees": true,
+      "level": 1,
+      "seconds": 45
+     },
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "C",
+      "agrees": true,
+      "level": 1,
+      "seconds": 60
+     }
+    ],
+    "level": {
+     "rated": 1,
+     "ratings": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "Checked against the author's paragraph, printed in full above the options.",
+    "risk": 0.0,
+    "evidence": {
+     "reference": "paragraph"
+    }
+   },
+   {
+    "box": "reader",
+    "status": "pass",
+    "note": "Three readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "C",
+       "agrees": true,
+       "level": 1,
+       "seconds": 60
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "C",
+       "agrees": true,
+       "level": 1,
+       "seconds": 45
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "C",
+       "agrees": true,
+       "level": 1,
+       "seconds": 60
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "No reader could defend a second answer.",
+    "risk": 0.0
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "None of the phrases that usually cause trouble are here.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each wrong option says what it lost, added or twisted.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "Each wrong option says what it lost, added or twisted.",
+    "risk": 0.0
+   },
+   {
+    "box": "repeat",
+    "status": "blank",
+    "note": "There is nothing to compare it with yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 3, but it reads easier: 1.",
+    "risk": 0.35,
+    "evidence": {
+     "rated": 1,
+     "ratings": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ],
+  "verdict": "waits",
+  "risk": 0.35,
+  "because": [
+   "level"
+  ]
+ },
+ {
+  "brief": "va-01-1",
+  "question": {
+   "id": "va-01-1",
+   "section": "VARC",
+   "topic": "para-jumbles",
+   "kind": "jumble",
+   "format": "tita",
+   "lod": 2,
+   "stem": "The four sentences below, when properly ordered, make a coherent paragraph. Type the four numbers in the right order.",
+   "sentences": [
+    "More strident authors list the names and addresses of eyewitnesses.",
+    "Some are, granted, no more than lip service: the author of the \"tragi-comical\" accounts simply says they include \"none but those that are true\".",
+    "That there was wariness of spurious news is evidenced, if anything, by the lengths to which the pamphlets' writers went to assert their credibility.",
+    "To prove his account of a miraculous rain shower of wheat, the author William Averell lists, among others, a clothier \"Master William Geffreyes dwelling in Ipswich\" and \"John Bull, servant to Justice Germaye\"."
+   ],
+   "answer": "3214",
+   "source": {
+    "title": "Wonderful Weather: Floods and Foreboding in 17th-Century Britain",
+    "author": "Erik Crnkovich",
+    "publication": "The Public Domain Review",
+    "url": "https://publicdomainreview.org/essay/wonderful-weather/",
+    "licence": "CC BY-SA 4.0"
+   },
+   "solution": {
+    "idea": "Find the sentence that needs nothing before it. Then follow the words that point backwards.",
+    "steps": [
+     {
+      "say": "“Some are” needs a group to be some of. Sentence 1 supplies it: the writers' efforts to assert their credibility. “Granted” then admits that some of those efforts were weak, which only makes sense after the general claim."
+     },
+     {
+      "say": "“More strident” is a comparison, so a weaker kind of author must come before it. That is the lip-service author of sentence 2. Put the lip-service sentence last and “more strident” has nothing to be compared with."
+     },
+     {
+      "say": "Averell naming a clothier and a servant is an example of the claim in sentence 3 that authors list eyewitnesses. The claim has to come before its example."
+     }
+    ],
+    "remember": "A pronoun, “this” or “such” never comes before the thing it points at."
+   },
+   "evidence": {
+    "readers": [
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "3412",
+      "agrees": false,
+      "level": 1,
+      "seconds": 45
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "answer": "3214",
+      "agrees": true,
+      "level": 1,
+      "seconds": 60
+     },
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "3412",
+      "agrees": false,
+      "level": 1,
+      "seconds": 60
+     }
+    ],
+    "level": {
+     "rated": 1,
+     "ratings": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "This is the order the author wrote them in.",
+    "risk": 0.0,
+    "evidence": {
+     "reference": "source order"
+    }
+   },
+   {
+    "box": "reader",
+    "status": "fail",
+    "note": "Only 1 of 3 readers got the key. They answered 3412.",
+    "risk": 1.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "3412",
+       "agrees": false,
+       "level": 1,
+       "seconds": 45
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "3214",
+       "agrees": true,
+       "level": 1,
+       "seconds": 60
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "3412",
+       "agrees": false,
+       "level": 1,
+       "seconds": 60
+      }
+     ]
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "No reader could defend a second answer.",
+    "risk": 0.0
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "None of the phrases that usually cause trouble are here.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "blank",
+    "note": "Typed answer, so there are no options.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "3 joins, each with the word that fixes it.",
+    "risk": 0.0
+   },
+   {
+    "box": "repeat",
+    "status": "blank",
+    "note": "There is nothing to compare it with yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 2, but it reads easier: 1.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 1,
+     "ratings": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "reader"
+  ]
+ }
+]
