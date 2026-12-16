@@ -17,6 +17,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import story
+
 ROOT = Path(__file__).resolve().parents[1]
 SRC, DOCS, RES, BANK = ROOT / "docs" / "src", ROOT / "docs", ROOT / "evals" / "results", ROOT / "bank"
 PAGES = ["ARCHITECTURE", "RUBRIC", "REVIEW", "ERRORS", "LIMITS"]
@@ -52,7 +54,7 @@ def tokens() -> dict[str, Any]:
     v, fa = s["verdicts"], f["faults"]
     c = r["clones"]["retold"]
     t: dict[str, Any] = {
-        "q.total": nq + nd + nv, "q.qa": nq, "q.dilr": nd, "q.sets": words(len(dilr)), "q.varc": nv, "v.stands": v["stands"], "v.waits": v["waits"], "v.struck": words(v["struck"]),
+        "q.total": nq + nd + nv, "q.qa": nq, "q.dilr": nd, "q.sets": words(len(dilr)), "q.varc": nv, "v.stands": v["stands"], "v.waits": v["waits"], "v.struck": words(v["struck"]), "tally": story.tally(v),
         "f.k": f["all"]["k"], "f.n": f["all"]["n"], "f.pct": pct(f["all"]["share"]), "f.lo": pct(f["all"]["low"]), "f.hi": pct(f["all"]["high"]),
         "f.loosened.k": fa["loosened"]["k"], "f.loosened.n": fa["loosened"]["n"], "f.loosened.miss": words(fa["loosened"]["n"] - fa["loosened"]["k"]).capitalize(),
         "f.table": table(["What was done", "Stopped", "Range", "Box that objected most"], [[x["name"], f"{x['k']} of {x['n']}", rng(x), next(iter(x["boxes"]), "-")] for x in fa.values()]),
@@ -258,7 +260,7 @@ SUMMARY = """A language model can draft a CAT question in half a minute. The tro
 
 Stet drafts questions for Quant, logic sets and reading, and then tries hard to break each one. The writer has to hand over evidence with every question: a program that finds the answer by another road, the mistake behind each wrong option, the clues behind each deduction, the lines behind each reading answer. Code tests that evidence. Two other models read the question without the key. What cannot be proved is struck, or goes to a teacher with the doubt written down.
 
-The bank holds {q_total} questions. {v_stands} stand, {v_waits} wait for a person, and {v_struck} was struck and kept. To find out what the checks miss, {f_n} faults were planted in questions that had passed. {f_k} were stopped. The weakest spot is a missing condition, where {f_loosened_k} of {f_loosened_n} were noticed."""
+The bank holds {q_total} questions. {tally} To find out what the checks miss, {f_n} faults were planted in questions that had passed. {f_k} were stopped. The weakest spot is a missing condition, where {f_loosened_k} of {f_loosened_n} were noticed."""
 
 
 def main() -> None:

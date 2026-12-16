@@ -119,6 +119,19 @@ def walk(w: Walk) -> None:
     w.click(p.get_by_role("radio", name="Option A"), 0.5)
     w.click(p.get_by_role("button", name="Mark it"), 3.4)
     w.still()
+    w.open("/mock/")
+    w.say("Sit a short paper. Every wrong option was made by running a mistake, so the red pen can name yours.", 1.2)
+    w.click(p.get_by_role("button", name="Start the clock"), 0.9)
+    for k in range(6):
+        options = p.get_by_role("radio")
+        if options.count():
+            w.click(options.nth((k * 2 + 1) % 4), 0.35)
+        else:
+            p.locator("input[type=text]").press_sequentially("7", delay=60)
+        if k < 5:
+            w.click(p.get_by_role("button", name="Save and next"), 0.3)
+    w.click(p.get_by_role("button", name="Hand it in", exact=True), 4.6)
+    w.still()
     w.open("/results/")
     w.say("To learn what gets past the checks, I planted faults in questions that had passed.", 1.0)
     w.top("#faults")

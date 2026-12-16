@@ -14,7 +14,7 @@ I built this as the screening assignment for AI Engineer, Retrieval and Evaluati
 
 ## What is in the bank
 
-{{q.total}} questions: {{q.qa}} Quant, {{q.dilr}} on {{q.sets}} logic sets, {{q.varc}} verbal and reading. {{v.stands}} stand, {{v.waits}} wait for a person and {{v.struck}} was struck and kept as a warning. Each one carries its options, key, working, proof, eight marks, the model that wrote it and what it cost.
+{{q.total}} questions: {{q.qa}} Quant, {{q.dilr}} on {{q.sets}} logic sets, {{q.varc}} verbal and reading. {{tally}} Each one carries its options, key, working, proof, eight marks, the model that wrote it and what it cost.
 
 ## How it does
 
@@ -33,7 +33,7 @@ The last two rows deserve a second look. Models find nearly everything easy, so 
 
 ## Try it
 
-On the site you can spoil a question and watch it get caught, take a clue out of a logic set, or run the Python checks in your own browser. On your machine:
+On the site you can spoil a question and watch it get caught, take a clue out of a logic set, sit a six-question paper that tells you which mistakes you made, or run the Python checks in your own browser. On your machine:
 
 ```bash
 git clone https://github.com/dhruvg0ya1/stet && cd stet

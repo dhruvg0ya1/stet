@@ -24,6 +24,13 @@ def words(n: int) -> str:
     return SMALL[n] if 0 <= n < len(SMALL) else str(n)
 
 
+def tally(v: dict[str, int]) -> str:
+    """How the bank divides, as a sentence that stays right when the numbers move."""
+    stands, waits, struck = v.get("stands", 0), v.get("waits", 0), v.get("struck", 0)
+    out = f"{stands} stand and {waits} wait for a person" if not struck else f"{stands} stand, {waits} wait for a person and {words(struck)} {'was' if struck == 1 else 'were'} struck and kept as a warning"
+    return out + "."
+
+
 def level(s: dict[str, Any]) -> dict[str, Any]:
     v = s["level"]
     out = {

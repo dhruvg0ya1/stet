@@ -22,7 +22,7 @@ from statistics import median
 from typing import Any
 
 from stet import exact
-from stet.checks import BOXES, Mark, check_maths, check_puzzle, check_reading, verdict
+from stet.checks import BOXES, Mark, check_maths, check_puzzle, check_reading, check_verbal, verdict
 from stet.clones import Bank
 from stet.llm import Model, ModelError, plain
 from stet.puzzle import Puzzle, worth
@@ -701,3 +701,38 @@ def read_verbal(q: Question, readers: list[Model], spend: Callable[[Any], None])
         rows.append(row)
     levels = [r["level"] for r in rows]
     q["evidence"] = {"readers": rows, "level": settle(levels)}
+
+
+def write_verbal(prefix: str, source: dict[str, Any], writer: Model, readers: list[Model], letter: str, tries: int = 3) -> tuple[list[Draft], list[Draft], dict[str, float]]:
+    """A jumble, an odd sentence and a summary from one extract. Each kind keeps its best attempt; the rest are returned as struck."""
+    o = Outcome(Brief(prefix, "verbal", source["title"], 2))
+    text = "\n\n".join(source["paragraphs"])
+    base = ask = render("write_verbal.md", extract=text)
+    best: dict[str, Draft] = {}
+    struck: list[Draft] = []
+    rank = {"stands": 2, "waits": 1, "struck": 0}
+    for k in range(tries):
+        r = writer.ask(ask, VERBAL, prompt("system_write.md"))
+        o.spend(r)
+        notes = []
+        for q in assemble_verbal(prefix, source, r.data, letter):
+            kind = q["kind"]
+            if kind in best and best[kind].verdict["verdict"] == "stands":
+                continue
+            read_verbal(q, readers, o.spend)
+            marks = check_verbal(q, text)
+            d = Draft(q, marks, verdict(marks), r.key)
+            old = best.get(kind)
+            if old is None or (rank[d.verdict["verdict"]], -d.verdict["risk"]) > (rank[old.verdict["verdict"]], -old.verdict["risk"]):
+                best[kind] = d
+                struck += [old] if old else []
+            else:
+                struck.append(d)
+            if d.verdict["verdict"] != "stands":
+                got = ", ".join(x["answer"] for x in q["evidence"]["readers"])
+                rivals = " ".join(x["rival_why"] for x in q["evidence"]["readers"] if x.get("rival_why"))
+                notes.append(f'"{kind}", printed as:\n{verbal_text(q)}\nYour key was {q.get("key") or q["answer"]}. Three blind readers answered {got}. {rivals}\n{complaints(marks)}')
+        if not notes or k == tries - 1:
+            break
+        ask = base + "\n\nYOU HAVE TRIED BEFORE, AND THESE CAME BACK\n" + "\n\n".join(notes) + "\n\nSend all three again. Leave the ones not listed here as they were. For a listed one, take different material from the extract and make every link forced: a name before the word that points back to it, a claim before its example, a cause before its result. If a sentence could open the paragraph as well as another, the jumble is not ready."
+    return [best[k] for k in ("jumble", "odd", "summary")], struck, o.usage

@@ -24,6 +24,7 @@ export const viewport: Viewport = { themeColor: "#f8dde4" };
 
 const NAV = [
   ["/bank", "The bank"],
+  ["/mock", "Sit a paper"],
   ["/bench", "Try it live"],
   ["/results", "Results"],
   ["/desk", "Sign-off desk"],
@@ -50,7 +51,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <footer className="wrap mt-28 pb-12">
           <div className="grid gap-x-16 gap-y-8 border-t-[1.5px] border-rule pt-7 md:grid-cols-[1.4fr_1fr_1fr]">
             <p className="max-w-[34em]">
-              Built by <a href="https://github.com/dhruvg0ya1">Dhruv Goyal</a> in December 2026 as the screening assignment for AI Engineer, Retrieval and Evaluation, at AthenaPrep. It is my own work and not an AthenaPrep product.
+              Built by <a href="https://github.com/dhruvg0ya1">Dhruv Goyal</a> in December 2026 as the screening assignment for AI Engineer, Retrieval and Evaluation, at AthenaPrep. It is not an AthenaPrep product.
             </p>
             <ul className="grid content-start gap-1">
               <li><a href={REPO}>Code and question bank on GitHub</a></li>
