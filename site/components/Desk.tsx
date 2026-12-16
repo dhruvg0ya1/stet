@@ -51,7 +51,7 @@ export function Desk({ jobs }: { jobs: Job[] }) {
             {job.extra && <p className="printed mb-4 text-soft">{job.extra}</p>}
             <p className="blue q-text" dangerouslySetInnerHTML={{ __html: job.stem }} />
             <ul className="mt-4 grid gap-1.5">
-              {job.options.map((o) => <li key={o.label} className="grid min-h-10 grid-cols-[34px_1fr] items-center gap-4"><Bubble>{o.label}</Bubble><span className="blue relative justify-self-start text-[1.15rem] leading-snug"><span dangerouslySetInnerHTML={{ __html: o.html }} />{o.label === job.key && <Loop />}</span></li>)}
+              {job.options.map((o) => <li key={o.label} className="grid min-h-10 grid-cols-[34px_1fr] items-center gap-4"><span className="relative"><Bubble>{o.label}</Bubble>{o.label === job.key && <Loop tight />}</span><span className="blue text-[1.15rem] leading-snug" dangerouslySetInnerHTML={{ __html: o.html }} /></li>)}
             </ul>
             {!job.options.length && <p className="blue relative mt-4 inline-block text-[1.3rem]">{job.key}<Loop /></p>}
           </div>

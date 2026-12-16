@@ -150,9 +150,20 @@
    },
    {
     "box": "repeat",
-    "status": "blank",
-    "note": "There is nothing to compare it with yet.",
-    "risk": 0.0
+    "status": "pass",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 79
+    }
    },
    {
     "box": "level",
@@ -336,9 +347,20 @@
    },
    {
     "box": "repeat",
-    "status": "blank",
-    "note": "There is nothing to compare it with yet.",
-    "risk": 0.0
+    "status": "pass",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 79
+    }
    },
    {
     "box": "level",
@@ -511,18 +533,9 @@
    },
    {
     "box": "wording",
-    "status": "query",
-    "note": "“est captures the essence of the passage.”: The stem ends without asking anything.",
-    "risk": 0.3,
-    "evidence": {
-     "notes": [
-      {
-       "code": "no-question",
-       "phrase": "est captures the essence of the passage.",
-       "why": "The stem ends without asking anything."
-      }
-     ]
-    }
+    "status": "pass",
+    "note": "No phrase here has a second reading we know of.",
+    "risk": 0.0
    },
    {
     "box": "options",
@@ -538,9 +551,20 @@
    },
    {
     "box": "repeat",
-    "status": "blank",
-    "note": "There is nothing to compare it with yet.",
-    "risk": 0.0
+    "status": "pass",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 79
+    }
    },
    {
     "box": "level",
@@ -557,11 +581,10 @@
     }
    }
   ],
-  "verdict": "waits",
-  "risk": 0.476,
+  "verdict": "stands",
+  "risk": 0.252,
   "because": [
    "single",
-   "wording",
    "level"
   ],
   "attempts": 1,
@@ -722,9 +745,20 @@
    },
    {
     "box": "repeat",
-    "status": "blank",
-    "note": "There is nothing to compare it with yet.",
-    "risk": 0.0
+    "status": "pass",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 79
+    }
    },
    {
     "box": "level",
@@ -900,9 +934,20 @@
    },
    {
     "box": "repeat",
-    "status": "blank",
-    "note": "There is nothing to compare it with yet.",
-    "risk": 0.0
+    "status": "pass",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 79
+    }
    },
    {
     "box": "level",
@@ -1076,18 +1121,9 @@
    },
    {
     "box": "wording",
-    "status": "query",
-    "note": "“est captures the essence of the passage.”: The stem ends without asking anything.",
-    "risk": 0.3,
-    "evidence": {
-     "notes": [
-      {
-       "code": "no-question",
-       "phrase": "est captures the essence of the passage.",
-       "why": "The stem ends without asking anything."
-      }
-     ]
-    }
+    "status": "pass",
+    "note": "No phrase here has a second reading we know of.",
+    "risk": 0.0
    },
    {
     "box": "options",
@@ -1103,9 +1139,20 @@
    },
    {
     "box": "repeat",
-    "status": "blank",
-    "note": "There is nothing to compare it with yet.",
-    "risk": 0.0
+    "status": "pass",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 79
+    }
    },
    {
     "box": "level",
@@ -1122,11 +1169,10 @@
     }
    }
   ],
-  "verdict": "waits",
-  "risk": 0.476,
+  "verdict": "stands",
+  "risk": 0.252,
   "because": [
    "single",
-   "wording",
    "level"
   ],
   "attempts": 1,

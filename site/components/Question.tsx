@@ -32,10 +32,12 @@ export function Question({ item, html, boxes, set, passage }: Props) {
   const answered = item.format === "mcq" ? choice : sent;
   const right = item.format === "mcq" ? choice === item.key : norm(sent) === norm(item.key);
   const wide = !set && !passage;
+  const long = item.options.some((o) => o.text.length > 34);
+  const circled = (l: string) => l === item.key && (shown || Boolean(answered));
   const keyLines = item.options.find((o) => o.label === item.key)?.lines ?? [];
 
   return (
-    <div className={`${ink === "red" ? "" : "noink"} grid items-start gap-5 ${wide ? "" : "xl:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)]"}`}>
+    <div className={`${ink === "red" ? "" : "noink"} grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)]`}>
       {passage && (
         <article className="sheet px-5 py-7 sm:px-9 xl:sticky xl:top-5 xl:max-h-[calc(100vh-40px)] xl:overflow-y-auto">
           <div className="printed grid gap-4 text-[1.1rem] leading-[1.62]">
@@ -61,7 +63,8 @@ export function Question({ item, html, boxes, set, passage }: Props) {
           </ol>
         </article>
       )}
-      <div className="sheet min-w-0">
+      <div className={`min-w-0 ${wide ? "contents" : "sheet"}`}>
+       <div className={wide ? "sheet min-w-0 xl:sticky xl:top-5" : ""}>
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 border-b-[1.5px] border-rule px-5 py-3 sm:px-9">
           <span className="label">{item.topicName}, level {item.lod}</span>
           <span className="label">{item.format === "mcq" ? "+3 if right, -1 if wrong" : "Typed answer: +3 if right, no penalty"}</span>
@@ -75,11 +78,11 @@ export function Question({ item, html, boxes, set, passage }: Props) {
               {item.options.map((o, i) => {
                 const body = (
                   <>
-                    <Bubble on={ink === "black" && choice === o.label}>{o.label}</Bubble>
+                    <span className="relative"><Bubble on={ink === "black" && choice === o.label}>{o.label}</Bubble>{long && circled(o.label) && <span className={ink === "blue" ? "[&_svg]:text-blue" : ""}><Loop draw tight /></span>}</span>
                     <span className="min-w-0 text-left">
                       <span className="blue relative inline-block text-[1.2rem] leading-snug">
                         <H html={html.options[i]} />
-                        {((shown && o.label === item.key) || (ink === "black" && answered && o.label === item.key)) && <span className={ink === "blue" ? "[&_svg]:text-blue" : ""}><Loop draw /></span>}
+                        {!long && circled(o.label) && <span className={ink === "blue" ? "[&_svg]:text-blue" : ""}><Loop draw /></span>}
                       </span>
                       {ink === "red" && (o.slip || o.why || o.case) && (
                         <span className="hand red mt-0.5 block text-[1.04rem]">
@@ -114,7 +117,9 @@ export function Question({ item, html, boxes, set, passage }: Props) {
           )}
           {ink === "black" && <Feedback item={item} html={html} answered={answered} right={right} more={() => press("blue")} />}
         </div>
-        <div className="border-t-[1.5px] border-rule bg-[#fffafb] px-5 py-5 sm:px-9"><Pen single on={[ink]} press={press} label="Whose ink to show" names={{ black: "Try it", blue: "Working", red: "Marks", green: "Sign" }} /></div>
+       </div>
+       <div className={wide ? "sheet min-w-0" : ""}>
+        <div className={`${wide ? "" : "border-t-[1.5px]"} border-rule bg-[#fffafb] px-5 py-5 sm:px-9`}><Pen single on={[ink]} press={press} label="Whose ink to show" names={{ black: "Try it", blue: "Working", red: "Marks", green: "Sign" }} /></div>
         {ink === "blue" && <Working item={item} html={html} set={set} light={setLit} />}
         {ink === "red" && <Marks item={item} html={html} boxes={boxes} />}
         {ink === "green" && (
@@ -124,6 +129,8 @@ export function Question({ item, html, boxes, set, passage }: Props) {
             <Sign id={item.id} />
           </div>
         )}
+        {ink === "black" && wide && <p className="border-t-[1.5px] border-rule px-5 py-7 text-[1.1rem] sm:px-9">Darken a circle on the question and the red pen will answer. If you pick a wrong option it can tell you which mistake leads there, because each wrong option was made by running that mistake.</p>}
+       </div>
       </div>
     </div>
   );

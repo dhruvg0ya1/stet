@@ -237,9 +237,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "qa-01",
+         "layer": "words",
+         "score": 0.0,
+         "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+        }
+       ],
+       "compared": 79
+      }
      },
      {
       "box": "level",
@@ -402,7 +413,7 @@
      {
       "box": "reader",
       "status": "query",
-      "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+      "note": "Both readers agree, but 5 of 5 also got it without seeing the passage.",
       "risk": 0.2,
       "evidence": {
        "readers": [
@@ -467,9 +478,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 79 questions. The closest scores 0.02.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "rc-03-2",
+         "layer": "words",
+         "score": 0.0196,
+         "text": "Which of the following can be inferred from the passage?"
+        }
+       ],
+       "compared": 79
+      }
      },
      {
       "box": "level",
@@ -688,9 +710,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "qa-01",
+         "layer": "words",
+         "score": 0.0,
+         "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+        }
+       ],
+       "compared": 79
+      }
      },
      {
       "box": "level",
@@ -840,7 +873,7 @@
      {
       "box": "reader",
       "status": "query",
-      "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+      "note": "Both readers agree, but 5 of 5 also got it without seeing the passage.",
       "risk": 0.2,
       "evidence": {
        "readers": [
@@ -905,9 +938,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "qa-01",
+         "layer": "words",
+         "score": 0.0,
+         "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+        }
+       ],
+       "compared": 79
+      }
      },
      {
       "box": "level",
@@ -1130,7 +1174,7 @@
      {
       "box": "reader",
       "status": "query",
-      "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+      "note": "Both readers agree, but 5 of 5 also got it without seeing the passage.",
       "risk": 0.2,
       "evidence": {
        "readers": [
@@ -1195,9 +1239,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 79 questions. The closest scores 0.01.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "rc-03-1",
+         "layer": "words",
+         "score": 0.0135,
+         "text": "Which of the following best states the central claim of the passage?"
+        }
+       ],
+       "compared": 79
+      }
      },
      {
       "box": "level",
@@ -1352,7 +1407,7 @@
      {
       "box": "reader",
       "status": "query",
-      "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+      "note": "Both readers agree, but 5 of 5 also got it without seeing the passage.",
       "risk": 0.2,
       "evidence": {
        "readers": [
@@ -1417,9 +1472,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 79 questions. The closest scores 0.02.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "rc-01-2",
+         "layer": "words",
+         "score": 0.019,
+         "text": "Which of the following can be inferred from the passage?"
+        }
+       ],
+       "compared": 79
+      }
      },
      {
       "box": "level",
@@ -1575,7 +1641,7 @@
      {
       "box": "reader",
       "status": "query",
-      "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+      "note": "Both readers agree, but 5 of 5 also got it without seeing the passage.",
       "risk": 0.2,
       "evidence": {
        "readers": [
@@ -1640,9 +1706,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "qa-01",
+         "layer": "words",
+         "score": 0.0,
+         "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+        }
+       ],
+       "compared": 79
+      }
      },
      {
       "box": "level",
@@ -1775,7 +1852,7 @@
      {
       "box": "reader",
       "status": "query",
-      "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+      "note": "Both readers agree, but 5 of 5 also got it without seeing the passage.",
       "risk": 0.2,
       "evidence": {
        "readers": [
@@ -1840,9 +1917,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 79 questions. The closest scores 0.02.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "rc-03-4",
+         "layer": "words",
+         "score": 0.0185,
+         "text": "The passage presents each of the following as part of the history of Haeckel's embryos EXCEPT"
+        }
+       ],
+       "compared": 79
+      }
      },
      {
       "box": "level",
@@ -2059,7 +2147,7 @@
      {
       "box": "reader",
       "status": "query",
-      "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+      "note": "Both readers agree, but 5 of 5 also got it without seeing the passage.",
       "risk": 0.2,
       "evidence": {
        "readers": [
@@ -2124,9 +2212,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 79 questions. The closest scores 0.01.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "rc-02-1",
+         "layer": "words",
+         "score": 0.0135,
+         "text": "Which of the following best states the central concern of the passage?"
+        }
+       ],
+       "compared": 79
+      }
      },
      {
       "box": "level",
@@ -2271,7 +2370,7 @@
      {
       "box": "reader",
       "status": "query",
-      "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+      "note": "Both readers agree, but 5 of 5 also got it without seeing the passage.",
       "risk": 0.2,
       "evidence": {
        "readers": [
@@ -2336,9 +2435,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 79 questions. The closest scores 0.02.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "rc-01-2",
+         "layer": "words",
+         "score": 0.0196,
+         "text": "Which of the following can be inferred from the passage?"
+        }
+       ],
+       "compared": 79
+      }
      },
      {
       "box": "level",
@@ -2487,7 +2597,7 @@
      {
       "box": "reader",
       "status": "query",
-      "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+      "note": "Both readers agree, but 5 of 5 also got it without seeing the passage.",
       "risk": 0.2,
       "evidence": {
        "readers": [
@@ -2524,18 +2634,9 @@
      },
      {
       "box": "wording",
-      "status": "query",
-      "note": "“lope in five minutes\" mainly in order to”: The stem ends without asking anything.",
-      "risk": 0.3,
-      "evidence": {
-       "notes": [
-        {
-         "code": "no-question",
-         "phrase": "lope in five minutes\" mainly in order to",
-         "why": "The stem ends without asking anything."
-        }
-       ]
-      }
+      "status": "pass",
+      "note": "No phrase here has a second reading we know of.",
+      "risk": 0.0
      },
      {
       "box": "options",
@@ -2561,9 +2662,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "qa-01",
+         "layer": "words",
+         "score": 0.0,
+         "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+        }
+       ],
+       "compared": 79
+      }
      },
      {
       "box": "level",
@@ -2580,10 +2692,9 @@
      }
     ],
     "verdict": "waits",
-    "risk": 0.636,
+    "risk": 0.48,
     "because": [
      "reader",
-     "wording",
      "level"
     ]
    },
@@ -2697,7 +2808,7 @@
      {
       "box": "reader",
       "status": "query",
-      "note": "All 2 readers agree, but 5 of 5 also got it without seeing the passage.",
+      "note": "Both readers agree, but 5 of 5 also got it without seeing the passage.",
       "risk": 0.2,
       "evidence": {
        "readers": [
@@ -2734,18 +2845,9 @@
      },
      {
       "box": "wording",
-      "status": "query",
-      "note": "“ the history of Haeckel's embryos EXCEPT”: The stem ends without asking anything.",
-      "risk": 0.3,
-      "evidence": {
-       "notes": [
-        {
-         "code": "no-question",
-         "phrase": " the history of Haeckel's embryos EXCEPT",
-         "why": "The stem ends without asking anything."
-        }
-       ]
-      }
+      "status": "pass",
+      "note": "No phrase here has a second reading we know of.",
+      "risk": 0.0
      },
      {
       "box": "options",
@@ -2771,9 +2873,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 79 questions. The closest scores 0.02.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "rc-02-4",
+         "layer": "words",
+         "score": 0.0185,
+         "text": "The passage presents each of the following as part of the background from which guides to 'the art of making debts' emerged EXCEPT:"
+        }
+       ],
+       "compared": 79
+      }
      },
      {
       "box": "level",
@@ -2790,10 +2903,9 @@
      }
     ],
     "verdict": "waits",
-    "risk": 0.636,
+    "risk": 0.48,
     "because": [
      "reader",
-     "wording",
      "level"
     ]
    }

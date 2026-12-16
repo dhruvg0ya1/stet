@@ -1,0 +1,31 @@
+name: site
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "bank/**", "src/**", "evals/results/**", "shelf/**", "scripts/build_site_data.py", ".github/workflows/pages.yml"]
+  workflow_run:
+    workflows: ["open panel"]
+    types: [completed]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: site/package-lock.json }
+      - run: pip install -q -e . sympy && python scripts/pack_engine.py && PYTHONPATH=scripts:evals python scripts/build_site_data.py
+      - run: npm ci --no-audit --no-fund && npm run build
+        working-directory: site
+        env: { SITE_BASE: /stet, NEXT_TELEMETRY_DISABLED: "1" }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site/out }
+      - id: d
+        uses: actions/deploy-pages@v4

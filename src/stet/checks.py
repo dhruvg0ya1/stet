@@ -386,7 +386,7 @@ def reader_mark(q: Question) -> Mark:
     closed = (q.get("evidence") or {}).get("closed_book")
     if len(agree) == len(rs):
         if closed and closed.get("right", 0) >= 4:
-            return query("reader", f"All {len(rs)} readers agree, but {closed['right']} of {closed['of']} also got it without seeing the passage.", 0.2, readers=rs, closed_book=closed)
+            return query("reader", f"{'Both' if len(rs) == 2 else f'All {len(rs)}'} readers agree, but {closed['right']} of {closed['of']} also got it without seeing the passage.", 0.2, readers=rs, closed_book=closed)
         extra = f" Without the passage, {closed['right']} of {closed['of']} got it." if closed else ""
         return passed("reader", f"{_count(len(rs))} who saw only the question got the same answer.{extra}", readers=rs, closed_book=closed)
     others = sorted({str(r["answer"]) for r in rs if not r.get("agrees")})

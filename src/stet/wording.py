@@ -67,8 +67,6 @@ def _common(stem: str) -> list[Note]:
             if code == "doubled-word" and m[1].lower() in ("that", "had", "is"):
                 continue
             notes.append(Note(code, m[0], why))
-    if not re.search(r"\?|:\s*$|\b(is|are|equals?|be|find|enter|type)\b[^.]*[.:_]*\s*$", stem.strip(), re.I):
-        notes.append(Note("no-question", stem[-40:], "The stem ends without asking anything."))
     if "[[" in stem or "]]" in stem:
         notes.append(Note("unfilled", "[[", "A blank was never filled in."))
     return notes

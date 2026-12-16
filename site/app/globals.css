@@ -92,7 +92,7 @@
 
   /* the eight boxes */
   .boxes { display: grid; grid-template-columns: repeat(8, 1fr); border: 1.5px solid var(--color-rule); }
-  .boxes > * { border-left: 1.5px solid var(--color-rule); text-align: center; min-width: 0; }
+  .boxes > * { border-left: 1.5px solid var(--color-rule); text-align: center; min-width: 0; display: grid; grid-template-rows: 1fr 46px; }
   .boxes > *:first-child { border-left: 0; }
   .boxes .nm { display: block; padding: 6px 3px 5px; border-bottom: 1.5px solid var(--color-rule); color: var(--color-label); font-size: 0.82rem; font-weight: 600; line-height: 1.1; min-height: 2.9em; display: grid; place-items: center; }
   .boxes .mk { height: 46px; display: grid; place-items: center; color: var(--color-red); }

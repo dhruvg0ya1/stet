@@ -23,9 +23,9 @@ export const Darken = () => (
 );
 
 /** A loose loop round the keyed option, or a line through something. Stretches to the box it sits in. */
-export function Loop({ draw = false, delay = 0 }: { draw?: boolean; delay?: number }) {
+export function Loop({ draw = false, delay = 0, tight = false }: { draw?: boolean; delay?: number; tight?: boolean }) {
   return (
-    <svg viewBox="0 0 100 40" preserveAspectRatio="none" className={`pointer-events-none absolute -inset-x-3 -inset-y-1.5 h-[calc(100%+12px)] w-[calc(100%+24px)] text-red ${draw ? "draw" : ""}`} style={{ ["--d" as string]: `${delay}ms` }} aria-hidden="true">
+    <svg viewBox="0 0 100 40" preserveAspectRatio="none" className={`pointer-events-none absolute text-red ${tight ? "-inset-2 size-[calc(100%+16px)]" : "-inset-x-3 -inset-y-1.5 h-[calc(100%+12px)] w-[calc(100%+24px)]"} ${draw ? "draw" : ""}`} style={{ ["--d" as string]: `${delay}ms` }} aria-hidden="true">
       <path className="stroke" pathLength={1} d="M58 3 C30 0 4 6 3 20 C2 35 34 39 58 37 C84 35 98 28 97 18 C96 6 70 2 44 5" />
     </svg>
   );

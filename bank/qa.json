@@ -187,9 +187,20 @@
    },
    {
     "box": "repeat",
-    "status": "blank",
-    "note": "There is nothing to compare it with yet.",
-    "risk": 0.0
+    "status": "pass",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-02",
+       "layer": "words",
+       "score": 0.0,
+       "text": "In a school, 44% of the students are girls. Exactly 25% of the girls and exactly 35% of the boys are in the choir. Every one of these counts is a whole number of students. What is the smallest possible number of students in the school?"
+      }
+     ],
+     "compared": 79
+    }
    },
    {
     "box": "level",
@@ -434,9 +445,20 @@
    },
    {
     "box": "repeat",
-    "status": "blank",
-    "note": "There is nothing to compare it with yet.",
-    "risk": 0.0
+    "status": "pass",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 79
+    }
    },
    {
     "box": "level",
@@ -667,9 +689,20 @@
    },
    {
     "box": "repeat",
-    "status": "blank",
-    "note": "There is nothing to compare it with yet.",
-    "risk": 0.0
+    "status": "pass",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 79
+    }
    },
    {
     "box": "level",
@@ -905,9 +938,20 @@
    },
    {
     "box": "repeat",
-    "status": "blank",
-    "note": "There is nothing to compare it with yet.",
-    "risk": 0.0
+    "status": "pass",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 79
+    }
    },
    {
     "box": "level",
@@ -1160,18 +1204,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 1 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 1
+     "compared": 79
     }
    },
    {
@@ -1408,18 +1452,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 3 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 3
+     "compared": 79
     }
    },
    {
@@ -1667,18 +1711,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 4 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 4
+     "compared": 79
     }
    },
    {
@@ -1895,18 +1939,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 4 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 4
+     "compared": 79
     }
    },
    {
@@ -2136,18 +2180,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 5 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 5
+     "compared": 79
     }
    },
    {
@@ -2371,18 +2415,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 6 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 6
+     "compared": 79
     }
    },
    {
@@ -2652,18 +2696,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 7 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.03.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-25",
        "layer": "words",
-       "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "score": 0.0286,
+       "text": "Positive real numbers $x$, $y$, $z$ satisfy $2x + 3y + z = 36$. What is the greatest possible value of $x\\,y^2 z^3$?"
       }
      ],
-     "compared": 7
+     "compared": 79
     }
    },
    {
@@ -2907,18 +2951,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 8 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.02.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-14",
        "layer": "words",
-       "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "score": 0.0152,
+       "text": "Amit and Bina together hold some coins, and the total never changes. At first Amit and Bina have coins in the ratio 4:5. Amit gives Bina some coins, and the ratio becomes 3:4. Bina then gives Amit some coins, and the ratio becomes 5:6. Amit's first gift was more than 15 coins. What is the least possible total number of coins?"
       }
      ],
-     "compared": 8
+     "compared": 79
     }
    },
    {
@@ -3191,18 +3235,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 9 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.02.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-13",
        "layer": "words",
-       "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "score": 0.0152,
+       "text": "The monthly incomes of Anil and Bina are in the ratio 5:7, and their monthly expenditures are in the ratio 3:2. Anil's monthly saving is exactly equal to Bina's monthly expenditure. Bina saves Rs 10000 a month. What is Anil's monthly income?"
       }
      ],
-     "compared": 9
+     "compared": 79
     }
    },
    {
@@ -3424,18 +3468,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 10 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.02.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-17",
        "layer": "words",
-       "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "score": 0.0164,
+       "text": "15 workers, all equally fast, can finish a job in 30 days. A contractor starts the same job with 8 workers on day 1. At the start of each later day, 2 more workers join, and nobody leaves. All workers work the full day. How many days does the job take?"
       }
      ],
-     "compared": 10
+     "compared": 79
     }
    },
    {
@@ -3689,7 +3733,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 12 questions. The closest scores 0.02.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.02.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -3700,7 +3744,7 @@
        "text": "A can finish a job alone in 12 days and B can finish it alone in 24 days. They start the job together, but B leaves after 4 days and A completes the rest alone. In how many days in all is the job finished, counting from the day they started?"
       }
      ],
-     "compared": 12
+     "compared": 79
     }
    },
    {
@@ -3943,18 +3987,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 13 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 13
+     "compared": 79
     }
    },
    {
@@ -4194,18 +4238,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 14 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 14
+     "compared": 79
     }
    },
    {
@@ -4419,18 +4463,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 15 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 15
+     "compared": 79
     }
    },
    {
@@ -4680,18 +4724,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 16 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 16
+     "compared": 79
     }
    },
    {
@@ -4911,18 +4955,9 @@
    },
    {
     "box": "wording",
-    "status": "query",
-    "note": "“0”: This number is typed into the sentence, so the proof does not know about it.",
-    "risk": 0.08,
-    "evidence": {
-     "notes": [
-      {
-       "code": "loose-number",
-       "phrase": "0",
-       "why": "This number is typed into the sentence, so the proof does not know about it."
-      }
-     ]
-    }
+    "status": "pass",
+    "note": "No phrase here has a second reading we know of.",
+    "risk": 0.0
    },
    {
     "box": "options",
@@ -4950,18 +4985,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 17 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 17
+     "compared": 79
     }
    },
    {
@@ -4979,10 +5014,8 @@
    }
   ],
   "verdict": "stands",
-  "risk": 0.08,
-  "because": [
-   "wording"
-  ],
+  "risk": 0,
+  "because": [],
   "attempts": 1,
   "made": {
    "version": "2026-12-17",
@@ -5174,23 +5207,9 @@
    },
    {
     "box": "wording",
-    "status": "query",
-    "note": "“0”: This number is typed into the sentence, so the proof does not know about it. (1 more)",
-    "risk": 0.16,
-    "evidence": {
-     "notes": [
-      {
-       "code": "loose-number",
-       "phrase": "0",
-       "why": "This number is typed into the sentence, so the proof does not know about it."
-      },
-      {
-       "code": "loose-number",
-       "phrase": "0",
-       "why": "This number is typed into the sentence, so the proof does not know about it."
-      }
-     ]
-    }
+    "status": "pass",
+    "note": "No phrase here has a second reading we know of.",
+    "risk": 0.0
    },
    {
     "box": "options",
@@ -5218,18 +5237,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 18 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 18
+     "compared": 79
     }
    },
    {
@@ -5247,9 +5266,8 @@
    }
   ],
   "verdict": "stands",
-  "risk": 0.261,
+  "risk": 0.12,
   "because": [
-   "wording",
    "level"
   ],
   "attempts": 1,
@@ -5466,18 +5484,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 19 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.09.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-25",
        "layer": "words",
-       "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "score": 0.0909,
+       "text": "Positive real numbers $x$, $y$, $z$ satisfy $2x + 3y + z = 36$. What is the greatest possible value of $x\\,y^2 z^3$?"
       }
      ],
-     "compared": 19
+     "compared": 79
     }
    },
    {
@@ -5735,18 +5753,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 20 questions. The closest scores 0.03.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.21.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-12",
+       "other": "qa-27",
        "layer": "words",
-       "score": 0.0286,
-       "text": "Three acid solutions of strength 20%, 35% and 60% are mixed to get exactly 90 litres of a 40% solution. Each solution is used in a whole number of litres, and at least 1 litre of each is used. In how many different ways can the mixture be made?"
+       "score": 0.2105,
+       "text": "Positive numbers $a$, $b$, $c$ satisfy $2^a = 3^b = 1944^c$. It is known that $\\dfrac{1}{c} = \\dfrac{m}{a} + \\dfrac{n}{b}$ for some whole numbers $m$ and $n$. What is the value of $2m+n$?"
       }
      ],
-     "compared": 20
+     "compared": 79
     }
    },
    {
@@ -5996,18 +6014,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 21 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 21
+     "compared": 79
     }
    },
    {
@@ -6236,18 +6254,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 22 questions. The closest scores 0.07.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.21.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-24",
+       "other": "qa-25",
        "layer": "words",
-       "score": 0.0714,
-       "text": "How many integers $x$ satisfy $|x-3|+|x+4|\\le 11$?"
+       "score": 0.2105,
+       "text": "Positive real numbers $x$, $y$, $z$ satisfy $2x + 3y + z = 36$. What is the greatest possible value of $x\\,y^2 z^3$?"
       }
      ],
-     "compared": 22
+     "compared": 79
     }
    },
    {
@@ -6488,18 +6506,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 23 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 23
+     "compared": 79
     }
    },
    {
@@ -6739,18 +6757,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 23 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 23
+     "compared": 79
     }
    },
    {
@@ -6981,7 +6999,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 24 questions. The closest scores 0.05.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.05.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -6992,7 +7010,7 @@
        "text": "Positive real numbers $x$, $y$, $z$ satisfy $2x + 3y + z = 36$. What is the greatest possible value of $x\\,y^2 z^3$?"
       }
      ],
-     "compared": 24
+     "compared": 79
     }
    },
    {
@@ -7255,18 +7273,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 25 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.04.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-35",
        "layer": "words",
-       "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "score": 0.037,
+       "text": "A three-digit number is exactly 297 more than the number formed by writing its digits in reverse order. The sum of its digits is 15, and the number is divisible by 11. Find the number."
       }
      ],
-     "compared": 25
+     "compared": 79
     }
    },
    {
@@ -7494,18 +7512,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 26 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 26
+     "compared": 79
     }
    },
    {
@@ -7692,23 +7710,9 @@
    },
    {
     "box": "wording",
-    "status": "query",
-    "note": "“3”: This number is typed into the sentence, so the proof does not know about it. (1 more)",
-    "risk": 0.16,
-    "evidence": {
-     "notes": [
-      {
-       "code": "loose-number",
-       "phrase": "3",
-       "why": "This number is typed into the sentence, so the proof does not know about it."
-      },
-      {
-       "code": "loose-number",
-       "phrase": "5",
-       "why": "This number is typed into the sentence, so the proof does not know about it."
-      }
-     ]
-    }
+    "status": "pass",
+    "note": "No phrase here has a second reading we know of.",
+    "risk": 0.0
    },
    {
     "box": "options",
@@ -7729,18 +7733,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 27 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 27
+     "compared": 79
     }
    },
    {
@@ -7758,9 +7762,8 @@
    }
   ],
   "verdict": "stands",
-  "risk": 0.261,
+  "risk": 0.12,
   "because": [
-   "wording",
    "level"
   ],
   "attempts": 1,
@@ -7955,18 +7958,9 @@
    },
    {
     "box": "wording",
-    "status": "query",
-    "note": "“11”: This number is typed into the sentence, so the proof does not know about it.",
-    "risk": 0.08,
-    "evidence": {
-     "notes": [
-      {
-       "code": "loose-number",
-       "phrase": "11",
-       "why": "This number is typed into the sentence, so the proof does not know about it."
-      }
-     ]
-    }
+    "status": "pass",
+    "note": "No phrase here has a second reading we know of.",
+    "risk": 0.0
    },
    {
     "box": "options",
@@ -7987,18 +7981,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 28 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.04.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-32",
        "layer": "words",
-       "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "score": 0.037,
+       "text": "A number uses each of the digits from 0 to 9 exactly once. What is the largest such number that is divisible by 11?"
       }
      ],
-     "compared": 28
+     "compared": 79
     }
    },
    {
@@ -8016,10 +8010,8 @@
    }
   ],
   "verdict": "stands",
-  "risk": 0.08,
-  "because": [
-   "wording"
-  ],
+  "risk": 0,
+  "because": [],
   "attempts": 1,
   "made": {
    "version": "2026-12-17",
@@ -8230,18 +8222,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 29 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 29
+     "compared": 79
     }
    },
    {
@@ -8498,18 +8490,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 30 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.02.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-40",
        "layer": "words",
-       "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "score": 0.0238,
+       "text": "A closed hollow cone of base radius 12 cm and height 24 cm stands on its base. It holds water up to a height of 12 cm above the base. All this water is poured into an empty cylinder of base radius 6 cm, standing upright. What is the height of water in the cylinder?"
       }
      ],
-     "compared": 30
+     "compared": 79
     }
    },
    {
@@ -8744,18 +8736,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 31 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 31
+     "compared": 79
     }
    },
    {
@@ -8969,18 +8961,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 32 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 32
+     "compared": 79
     }
    },
    {
@@ -9230,7 +9222,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 33 questions. The closest scores 0.02.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.02.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -9241,7 +9233,7 @@
        "text": "A right-angled triangle has an incircle of radius 2 cm and a circumcircle of radius 5 cm. What is the length of its shorter leg, in cm?"
       }
      ],
-     "compared": 33
+     "compared": 79
     }
    },
    {
@@ -9468,18 +9460,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 34 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 34
+     "compared": 79
     }
    },
    {
@@ -9739,7 +9731,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 35 questions. The closest scores 0.04.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.04.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -9750,7 +9742,7 @@
        "text": "A number uses each of the digits from 0 to 9 exactly once. What is the largest such number that is divisible by 11?"
       }
      ],
-     "compared": 35
+     "compared": 79
     }
    },
    {
@@ -9977,18 +9969,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 36 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 36
+     "compared": 79
     }
    },
    {
@@ -10224,18 +10216,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 37 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.01.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "dilr-03-2",
        "layer": "words",
-       "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "score": 0.0137,
+       "text": "Which of the following must be true?"
       }
      ],
-     "compared": 37
+     "compared": 79
     }
    },
    {
@@ -10471,18 +10463,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 38 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 38
+     "compared": 79
     }
    },
    {
@@ -10717,18 +10709,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 39 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 39
+     "compared": 79
     }
    },
    {

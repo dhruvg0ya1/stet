@@ -258,6 +258,14 @@ def main() -> None:
         "shelf": [{"id": c.id, "topic": c.topic, "title": c.title, "says": c.says, "when": c.when, "slips": c.slips, "tested": bool(c.test)} for c in cards.values()],
     }  # fmt: skip
     (OUT / "site.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    number = {x["id"]: x["n"] for x in items}
+    keep = ("id", "section", "topic", "skill", "lod", "format", "stem", "params", "let", "answer", "unit", "options", "key", "slips", "proof", "proof_note", "solution")
+    maths = [t for t in TOPICS if any(q["topic"] == t for q in qa)]
+    bench = {
+        "questions": [{**{k: q[k] for k in keep if k in q}, "n": number[q["id"]], "name": f"{TOPICS[q['topic']]}, level {level(q, q['lod'])}", "plain": fill(q["stem"], values(q))} for q in qa],
+        "topics": [(t, TOPICS[t]) for t in maths], "cards": {t: "\n".join(c.brief() for c in cards.values() if c.topic == t) for t in maths},
+    }  # fmt: skip
+    (OUT / "bench.json").write_text(json.dumps(bench, ensure_ascii=False), encoding="utf-8")
     (OUT / "results.json").write_text(json.dumps(results, ensure_ascii=False), encoding="utf-8")
     print({k: len(v) if isinstance(v, list) else v for k, v in data["counts"].items()}, "tampers", [(t["id"], t["verdict"]) for t in data["hero"]["tampers"]], "struck", len(struck), f"{(OUT / 'site.json').stat().st_size // 1024} KB")
 

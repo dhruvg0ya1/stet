@@ -12,7 +12,7 @@ export function Clues({ set, setup, questions }: { set: LogicSet; setup?: string
   const count = t.n < 0 ? "More than 600" : t.n;
   return (
     <div className="sheet grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-      <div className="px-5 py-7 sm:px-9">
+      <div className="min-w-0 px-5 py-7 sm:px-9">
         {setup && <p className="blue mb-5 max-w-[36em] text-[1.14rem] leading-[1.5]" dangerouslySetInnerHTML={{ __html: setup }} />}
         <ol className="grid gap-1">
           {set.clues.map((c, i) => {
@@ -29,7 +29,7 @@ export function Clues({ set, setup, questions }: { set: LogicSet; setup?: string
         </ol>
         {mask !== all && <button type="button" className="mt-4 min-h-11 font-semibold underline decoration-rule underline-offset-4" onClick={() => setMask(all)}>Put every clue back</button>}
       </div>
-      <div className="border-t-[1.5px] border-rule px-5 py-7 sm:px-9 lg:border-l-[1.5px] lg:border-t-0" aria-live="polite">
+      <div className="min-w-0 border-t-[1.5px] border-rule px-5 py-7 sm:px-9 lg:border-l-[1.5px] lg:border-t-0" aria-live="polite">
         <p className="hand red text-[1.75rem] font-bold leading-tight">{count} {t.n === 1 ? "arrangement fits" : "arrangements fit"}</p>
         <p className="hand red mb-4 mt-1 text-[1.12rem]">
           {t.open.length === 0 ? "All the questions are still settled." : t.open.length === questions.length ? "None of the questions has a single answer any more." : `Q${t.open.join(", Q")} no longer ${t.open.length === 1 ? "has" : "have"} a single answer.`}

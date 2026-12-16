@@ -65,7 +65,7 @@ export default function Home() {
 
       <section id="twins" data-mark="Repeats" className="wrap mt-24 md:mt-32">
         <h2 className="max-w-[14em]">Same question, new clothes</h2>
-        <p className="lead mb-9 mt-4">These two share {Math.round(site.twins.overlap * 100)}% of their phrases, so a text search sees two questions. Stet gives both the same numbers. When two questions always give the same answer, a student has already done the second one.</p>
+        <p className="lead mb-9 mt-4">{site.twins.overlap < 0.01 ? "These two do not share a single phrase" : `These two share ${Math.round(site.twins.overlap * 100)}% of their phrases`}, so a text search sees two questions. Stet gives both the same numbers. When two questions always give the same answer, a student has already done the second one.</p>
         <Twins twins={site.twins} />
       </section>
 
@@ -79,7 +79,7 @@ export default function Home() {
       <section id="faults" data-mark="Planted faults" className="wrap mt-24 md:mt-32">
         <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div>
-            <h2>We broke {f.planted} questions on purpose</h2>
+            <h2>We planted {f.planted} faults</h2>
             <p className="lead mt-5">A checker that passes good questions has proved nothing. So each question that stood was spoiled in a known way and marked again. {f.all.k} of the {f.planted} were stopped.</p>
             <p className="mt-4 max-w-[36em]">{full.length} kinds of fault never got through: wrong keys, two right options, a number edited later, a false line in the working. The rest are on the right, with what slipped past.</p>
             <p className="mt-6"><Link className="btn" href="/results">Read the full results</Link></p>
