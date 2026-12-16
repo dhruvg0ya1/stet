@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dhruvg0ya1/stet/schema/question.schema.json",
+  "title": "A Quant question",
+  "description": "Numbers live in params and are referred to by name in double brackets everywhere else.",
+  "type": "object",
+  "required": ["id", "section", "topic", "lod", "format", "stem", "params", "let", "answer", "proof", "solution"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "section": { "const": "QA" },
+    "topic": { "type": "string" },
+    "skill": { "type": "string", "description": "What the brief asked it to test" },
+    "lod": { "type": "integer", "minimum": 1, "maximum": 3, "description": "Level asked for" },
+    "format": { "enum": ["mcq", "tita"] },
+    "stem": { "type": "string", "minLength": 20 },
+    "params": { "type": "object", "minProperties": 1, "additionalProperties": { "type": ["integer", "string"] } },
+    "let": { "type": "array", "items": { "type": "array", "prefixItems": [{ "type": "string" }, { "type": "string" }], "minItems": 2, "maxItems": 2 }, "description": "What the solution derives, in order" },
+    "answer": { "type": ["string", "integer"], "description": "The final expression" },
+    "unit": { "type": "string" },
+    "options": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": { "type": "object", "required": ["text", "expr"], "properties": { "text": { "type": "string" }, "expr": { "type": "string" }, "slip": { "type": "string", "description": "Completes: you get this if you ..." } } }
+    },
+    "key": { "enum": ["A", "B", "C", "D"] },
+    "slips": { "type": "array", "items": { "type": "object", "required": ["text", "expr", "slip"] }, "description": "Usual wrong answers to a typed question" },
+    "proof": { "type": "string", "pattern": "def answer\\(" },
+    "proof_note": { "type": "string" },
+    "solution": {
+      "type": "object", "required": ["idea", "steps"],
+      "properties": {
+        "idea": { "type": "string" },
+        "steps": { "type": "array", "minItems": 2, "items": { "type": "object", "required": ["say"], "properties": { "say": { "type": "string" }, "tex": { "type": "string" }, "where": { "type": "object", "description": "The value behind each letter in tex" } } } },
+        "shortcut": { "type": "string" },
+        "remember": { "type": "string" }
+      }
+    },
+    "cards": { "type": "array", "items": { "type": "string" } },
+    "evidence": { "type": "object", "properties": { "readers": { "type": "array" }, "level": { "type": "object" } } },
+    "marks": { "type": "array", "minItems": 8, "maxItems": 8, "items": { "type": "object", "required": ["box", "status", "note"], "properties": { "box": { "enum": ["key", "reader", "single", "wording", "options", "working", "repeat", "level"] }, "status": { "enum": ["pass", "query", "fail", "blank"] }, "note": { "type": "string" }, "risk": { "type": "number" }, "evidence": { "type": "object" } } } },
+    "verdict": { "enum": ["stands", "waits", "struck"] },
+    "risk": { "type": "number", "minimum": 0, "maximum": 1 },
+    "attempts": { "type": "integer", "minimum": 1 },
+    "made": { "type": "object", "description": "Which models, which prompts, how many tokens, what it cost" }
+  },
+  "allOf": [
+    { "if": { "properties": { "format": { "const": "mcq" } } }, "then": { "required": ["options", "key"] } },
+    { "if": { "properties": { "format": { "const": "tita" } } }, "then": { "not": { "required": ["options"] } } }
+  ]
+}

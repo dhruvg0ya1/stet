@@ -1,0 +1,107 @@
+{
+ "questions": 85,
+ "asked_of_panel": 79,
+ "verdicts": {
+  "stands": 71,
+  "waits": 13,
+  "struck": 1
+ },
+ "cost": {
+  "qa_usd": 0.0832,
+  "qa_rupees": 7.9,
+  "qa_median_s": 40,
+  "first_try": {
+   "k": 38,
+   "n": 43,
+   "share": 0.8837,
+   "low": 0.7552,
+   "high": 0.9493
+  },
+  "set_usd": 0.0819,
+  "set_rupees": 7.8,
+  "reading_usd": 0.183,
+  "reading_rupees": 17.4,
+  "tokens_out": 6393,
+  "rate": 95
+ },
+ "level": {
+  "n": 85,
+  "same": {
+   "k": 35,
+   "n": 85,
+   "share": 0.4118,
+   "low": 0.3132,
+   "high": 0.518
+  },
+  "within_one": {
+   "k": 77,
+   "n": 85,
+   "share": 0.9059,
+   "low": 0.8251,
+   "high": 0.9515
+  },
+  "lower_n": 49,
+  "higher_n": 1,
+  "kappa": 0.2631,
+  "table": [
+   [
+    6,
+    0,
+    0
+   ],
+   [
+    22,
+    23,
+    1
+   ],
+   [
+    8,
+    19,
+    6
+   ]
+  ],
+  "solved_by_asked": {
+   "1": {
+    "share": null,
+    "n": 0
+   },
+   "2": {
+    "share": null,
+    "n": 0
+   },
+   "3": {
+    "share": null,
+    "n": 0
+   }
+  },
+  "solved_by_rated": {
+   "1": {
+    "share": null,
+    "n": 0
+   },
+   "2": {
+    "share": null,
+    "n": 0
+   },
+   "3": {
+    "share": null,
+    "n": 0
+   }
+  },
+  "rho_asked": null,
+  "rho_rated": null,
+  "panel_n": 0
+ },
+ "keys": {
+  "A": 16,
+  "B": 15,
+  "C": 14,
+  "D": 13
+ },
+ "closed_book": {
+  "n": 12,
+  "right": 53,
+  "of": 60,
+  "always": 10
+ }
+}

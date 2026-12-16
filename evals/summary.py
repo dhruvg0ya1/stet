@@ -1,0 +1,96 @@
+"""Pulls the separate results together: accuracy, level and cost. Asks no model anything.
+
+python evals/summary.py
+"""
+
+from __future__ import annotations
+
+import statistics
+from collections import defaultdict
+from typing import Any
+
+from common import BANK, RESULTS, exam_items, kappa, read, save, share, spearman
+
+NAMES = {"qwen3.5:9b": "Qwen 3.5 9B, thinking", "gemma4:e4b": "Gemma 4 E4B", "qwen3.5:2b": "Qwen 3.5 2B", "gemma4:12b": "Gemma 4 12B"}
+RUPEES = 95  # to the dollar, December 2026
+
+
+def every() -> list[dict[str, Any]]:
+    """All questions, flat, with the level that was asked for."""
+    out = [{**q, "asked": q["lod"], "section": "QA"} for q in read(BANK / "qa.json")]
+    for s in [*read(BANK / "dilr.json"), *read(BANK / "varc.json")]:
+        out += [{**q, "asked": q["lod"], "section": s["section"]} for q in s["questions"]]
+    return out + [{**q, "asked": q["lod"]} for q in read(BANK / "verbal.json")]
+
+
+def accuracy(panel: list[dict[str, Any]], bank: list[dict[str, Any]]) -> dict[str, Any]:
+    keep = {q["id"]: q for q in bank if q["verdict"] != "struck"}
+    models = []
+    for m in NAMES:
+        rows = [r for r in panel if r["model"] == m and r["id"] in keep and not r.get("error")]
+        if not rows:
+            continue
+        by: dict[str, list[bool]] = defaultdict(list)
+        for r in rows:
+            by[keep[r["id"]]["section"]].append(bool(r["right"]))
+            by["all"].append(bool(r["right"]))
+        models.append({"id": m, "name": NAMES[m], **{k: share(sum(v), len(v)) for k, v in by.items()}})
+    best = models[0]["id"] if models else None
+    doubts = sorted(r["id"] for r in panel if r["model"] == best and r["id"] in keep and not r["right"] and r.get("stopped") != "length" and r["answer"])
+    cut_off = sorted(r["id"] for r in panel if r["model"] == best and r["id"] in keep and not r["right"] and (r.get("stopped") == "length" or not r["answer"]))
+    return {"models": models, "best": best, "doubts": doubts, "cut_off": cut_off}
+
+
+def level(panel: list[dict[str, Any]], bank: list[dict[str, Any]]) -> dict[str, Any]:
+    """How the asked level, the readers' ratings and the weaker models' success line up."""
+    rows = [q for q in bank if (q.get("evidence") or {}).get("level", {}).get("rated")]
+    asked, rated = [q["asked"] for q in rows], [q["evidence"]["level"]["rated"] for q in rows]
+    table = [[sum(a == x and r == y for a, r in zip(asked, rated, strict=True)) for y in (1, 2, 3)] for x in (1, 2, 3)]
+    weak: dict[str, list[bool]] = defaultdict(list)
+    for r in panel:
+        if r["model"] in ("qwen3.5:2b", "gemma4:e4b") and not r.get("error"):
+            weak[r["id"]].append(bool(r["right"]))
+    both = [q for q in rows if len(weak.get(q["id"], [])) >= 3]
+    solved = {q["id"]: sum(weak[q["id"]]) / len(weak[q["id"]]) for q in both}
+    by_asked = {x: [solved[q["id"]] for q in both if q["asked"] == x] for x in (1, 2, 3)}
+    by_rated = {x: [solved[q["id"]] for q in both if q["evidence"]["level"]["rated"] == x] for x in (1, 2, 3)}
+    mean = lambda v: round(statistics.mean(v), 3) if v else None  # noqa: E731
+    return {
+        "n": len(rows), "same": share(sum(a == r for a, r in zip(asked, rated, strict=True)), len(rows)), "within_one": share(sum(abs(a - r) <= 1 for a, r in zip(asked, rated, strict=True)), len(rows)),
+        "lower_n": sum(r < a for a, r in zip(asked, rated, strict=True)), "higher_n": sum(r > a for a, r in zip(asked, rated, strict=True)), "kappa": kappa(asked, rated), "table": table,
+        "solved_by_asked": {x: {"share": mean(v), "n": len(v)} for x, v in by_asked.items()}, "solved_by_rated": {x: {"share": mean(v), "n": len(v)} for x, v in by_rated.items()},
+        "rho_asked": spearman([-solved[q["id"]] for q in both], [q["asked"] for q in both]) if len(both) > 5 else None,
+        "rho_rated": spearman([-solved[q["id"]] for q in both], [q["evidence"]["level"]["rated"] for q in both]) if len(both) > 5 else None, "panel_n": len(both),
+    }  # fmt: skip
+
+
+def cost(bank: list[dict[str, Any]]) -> dict[str, Any]:
+    qa = read(BANK / "qa.json")
+    sets, texts = read(BANK / "dilr.json"), read(BANK / "varc.json")
+    usd = [q["made"]["usd"] for q in qa]
+    secs = [q["made"]["s"] for q in qa]
+    per_set = sum(s["made"]["usd"] for s in sets) / max(1, sum(len(s["questions"]) for s in sets))
+    per_rc = sum(s["made"]["usd"] for s in texts) / max(1, sum(len(s["questions"]) for s in texts))
+    return {
+        "qa_usd": round(statistics.mean(usd), 4), "qa_rupees": round(statistics.mean(usd) * RUPEES, 1), "qa_median_s": round(statistics.median(secs)), "first_try": share(sum(q["attempts"] == 1 for q in qa), len(qa)),
+        "set_usd": round(per_set, 4), "set_rupees": round(per_set * RUPEES, 1), "reading_usd": round(per_rc, 4), "reading_rupees": round(per_rc * RUPEES, 1), "tokens_out": round(statistics.mean(q["made"]["out"] for q in qa)), "rate": RUPEES,
+    }  # fmt: skip
+
+
+def main() -> None:
+    panel, bank = read(RESULTS / "open-panel-bank.json"), every()
+    items = exam_items()
+    out = {"questions": len(bank), "asked_of_panel": len(items), "verdicts": {v: sum(q["verdict"] == v for q in bank) for v in ("stands", "waits", "struck")}, "cost": cost(bank), "level": level(panel, bank)}
+    if panel:
+        out["accuracy"] = accuracy(panel, bank)
+    keys = [q["key"] for q in bank if q.get("key")]
+    out["keys"] = {x: keys.count(x) for x in "ABCD"}
+    closed = [q["evidence"]["closed_book"] for q in bank if (q.get("evidence") or {}).get("closed_book")]
+    out["closed_book"] = {"n": len(closed), "right": sum(c["right"] for c in closed), "of": sum(c["of"] for c in closed), "always": sum(c["right"] == c["of"] for c in closed)}
+    save(RESULTS / "summary.json", out)
+    for k, v in out.items():
+        print(k, v)
+
+
+if __name__ == "__main__":
+    main()
