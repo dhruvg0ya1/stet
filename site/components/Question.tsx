@@ -214,8 +214,8 @@ function Working({ item, html, set, light }: { item: Item; html: Html; set?: Log
 function Marks({ item, html, boxes }: { item: Item; html: Html; boxes: Box[] }) {
   return (
     <div className="border-t-[1.5px] border-rule">
-      <div className="grid md:grid-cols-[minmax(0,1fr)_180px]">
-        <div className="scroll-x"><div className="min-w-[560px]"><Boxes boxes={boxes} marks={item.marks} draw /></div></div>
+      <div className="grid md:grid-cols-[minmax(0,1fr)_138px]">
+        <div className="scroll-x"><div className="min-w-[488px] [&_.nm]:text-[0.78rem]"><Boxes boxes={boxes} marks={item.marks} draw /></div></div>
         <div className="grid min-h-[80px] place-items-center border-t-[1.5px] border-rule md:border-l-[1.5px] md:border-t-0"><Verdict word={item.verdict} delay={800} /></div>
       </div>
       <dl className="grid px-5 py-6 sm:px-9">
