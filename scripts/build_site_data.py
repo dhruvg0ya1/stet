@@ -226,6 +226,11 @@ def tampers(q: dict[str, Any], bank: Bank, altered: dict[str, Any], loose: dict[
     return out
 
 
+def numbered(text: str, number: dict[str, int]) -> str:
+    """Notes name a question by its id. The site calls it by its number."""
+    return re.sub(r"\b(This is|Close to|like|to) ((?:qa|dilr|rc|va)-\d+(?:-\d)?)\b", lambda m: f"{m[1]} question {number[m[2]]}" if m[2] in number else m[0], text)
+
+
 def main() -> None:
     import sys
 
@@ -241,6 +246,7 @@ def main() -> None:
     items = [*ritems, *sitems, *qa_items(qa, cards)]
     for n, x in enumerate(items, 1):
         x["n"] = n
+    number = {x["id"]: x["n"] for x in items}
     altered = {r["id"]: r for r in read(ROOT / "evals/results/altered.json")}
     loose = {r["id"]: r for r in read(ROOT / "evals/results/faults-rows.json") if r["fault"] == "loosened"}
     hero = next(q for q in qa if q["id"] == "qa-19")
@@ -270,8 +276,7 @@ def main() -> None:
         "counts": {"questions": len(items), "verdicts": Counter(x["verdict"] for x in items), "sections": Counter(x["section"] for x in items), "cards": len(cards), "tested": sum(1 for c in cards.values() if c.test)},
         "shelf": [{"id": c.id, "topic": c.topic, "title": c.title, "says": c.says, "when": c.when, "slips": c.slips, "tested": bool(c.test)} for c in cards.values()],
     }  # fmt: skip
-    (OUT / "site.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-    number = {x["id"]: x["n"] for x in items}
+    (OUT / "site.json").write_text(numbered(json.dumps(data, ensure_ascii=False), number), encoding="utf-8")
     keep = ("id", "section", "topic", "skill", "lod", "format", "stem", "params", "let", "answer", "unit", "options", "key", "slips", "proof", "proof_note", "solution")
     maths = [t for t in TOPICS if any(q["topic"] == t for q in qa)]
     bench = {

@@ -218,7 +218,7 @@ function Marks({ item, html, boxes }: { item: Item; html: Html; boxes: Box[] }) 
       <div className="flex flex-wrap items-center gap-x-9 gap-y-2 border-b border-form-deep px-5 py-5 sm:px-9">
         <Verdict word={item.verdict} delay={800} />
         <p className="max-w-[24em] flex-1 basis-[15em] text-[1.02rem] leading-snug text-soft">
-          {item.verdict === "struck" ? "One failed mark is enough to strike a question." : item.verdict === "waits" ? `The doubts add up to a risk of ${item.risk.toFixed(2)}. Above 0.30 a person has to look.` : `The doubts add up to a risk of ${item.risk.toFixed(2)}. Up to 0.30 is allowed to stand.`}
+          {item.verdict === "struck" ? "One failed mark is enough to strike a question." : item.risk === 0 ? "Nothing was in doubt. The risk is 0.00." : item.verdict === "waits" ? `The doubts add up to a risk of ${item.risk.toFixed(2)}. Above 0.30 a person has to look.` : `The doubts add up to a risk of ${item.risk.toFixed(2)}. Up to 0.30 is allowed to stand.`}
         </p>
       </div>
       <dl className="grid px-5 py-6 sm:px-9">

@@ -1,0 +1,24 @@
+name: demo
+on:
+  workflow_dispatch:
+    inputs:
+      keep: { description: "Commit the recording to the repository", type: boolean, default: false }
+permissions: { contents: write, actions: write }
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q playwright && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg xvfb > /dev/null
+      - run: xvfb-run -s "-screen 0 1280x800x24" python scripts/demo.py https://dhruvg0ya1.github.io/stet out/demo.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: demo, path: out, retention-days: 3 }
+      - if: inputs.keep
+        run: |
+          mkdir -p docs/img && mv out/demo.mp4 site/public/demo.mp4 && mv out/demo.gif docs/img/demo.gif
+          git config user.name "Dhruv Goyal" && git config user.email "dhruvg096@gmail.com"
+          git add site/public/demo.mp4 docs/img/demo.gif && git commit -qm "Record the demo" && git pull -q --rebase && git push
+          gh workflow run site
+        env: { GH_TOKEN: "${{ github.token }}" }

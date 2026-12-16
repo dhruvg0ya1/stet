@@ -67,7 +67,7 @@ export function Hero({ item, boxes, tampers, optionHtml }: Props) {
             </p>
           )}
           {t && red && (
-            <div className="mt-4 grid gap-1.5" aria-live="polite" key={t.id}>
+            <div className="mt-4 grid gap-1.5" aria-live="polite" key={`notes-${t.id}`}>
               {loud.slice(0, 3).map((m, i) => (
                 <p key={m.box} className="hand red write text-[1.22rem]" style={{ ["--d" as string]: `${350 + i * 380}ms` }}>{m.note}</p>
               ))}
