@@ -3,7 +3,7 @@
 Three layers, because each one misses what the next one catches:
 
   words      shared three-word runs, with the numbers masked. Catches a copy with light edits.
-  meaning    embedding distance, with the numbers masked. Catches a paraphrase.
+  meaning    embedding distance on the printed text. Catches a paraphrase.
   behaviour  give both questions the same numbers. If they always return the same answer they are the same question,
              whatever the story is about. Catches a trains question rewritten as a question about pipes.
 """
@@ -25,7 +25,7 @@ from stet.question import Question, fill, params, values
 from stet.sandbox import evaluate
 
 WORDS_LIMIT = 0.55
-MEANING_LIMIT = 0.93
+MEANING_LIMIT = 0.795  # one new question in twenty has an innocent neighbour closer than this (evals/retrieval.py)
 _STOP = set(["a", "an", "the", "of", "to", "in", "on", "at", "is", "are", "was", "were", "be", "and", "or", "for", "with", "by", "from", "that", "this", "which", "what", "how", "many", "much", "if", "then", "than", "as", "it", "its", "their", "his", "her", "he", "she", "they", "each"])
 
 

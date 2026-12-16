@@ -1,0 +1,1172 @@
+[
+ {
+  "card": "pct-one-base",
+  "kind": "doubt",
+  "text": "If one batch has 20% passing and a bigger batch has 50% passing, can I just average the two numbers to get the overall pass rate when I mix them?"
+ },
+ {
+  "card": "pct-one-base",
+  "kind": "problem",
+  "text": "In a class of 30 students, 20% passed a test; in another class of 70 students, 50% passed. What percent of all 100 students passed?"
+ },
+ {
+  "card": "pct-change",
+  "kind": "doubt",
+  "text": "Why does going from 40 up to 60 count as a different percent than going from 60 back down to 40, even though it's the same two numbers?"
+ },
+ {
+  "card": "pct-change",
+  "kind": "problem",
+  "text": "A stock level rises from 40 units to 60 units. What percent is the rise, and what percent is the fall if the level later drops from 60 back to 40?"
+ },
+ {
+  "card": "pct-successive",
+  "kind": "doubt",
+  "text": "If something goes up 20% and then down 10%, do the numbers just add and subtract to a 10% net change or is there a catch?"
+ },
+ {
+  "card": "pct-successive",
+  "kind": "problem",
+  "text": "A quantity is increased by 20% and then the new value is decreased by 10%. What is the net percentage change from the original value?"
+ },
+ {
+  "card": "pct-reverse",
+  "kind": "doubt",
+  "text": "After I bump a number up by some percent, how do I work out the percent I need to knock off to get back to where I started?"
+ },
+ {
+  "card": "pct-reverse",
+  "kind": "problem",
+  "text": "A number is increased by 25% and becomes 150. By what percent must 150 be decreased to return to the original number?"
+ },
+ {
+  "card": "pct-expenditure",
+  "kind": "doubt",
+  "text": "If the price of something gets pricier by a certain percent, how much less do I have to buy so my total spending stays the same?"
+ },
+ {
+  "card": "pct-expenditure",
+  "kind": "problem",
+  "text": "The price of sugar rises by 25%. By what percent must the quantity bought fall so that the total money spent on sugar stays unchanged?"
+ },
+ {
+  "card": "pct-whole-count",
+  "kind": "doubt",
+  "text": "What's the smallest headcount where a given percent of people still comes out to a whole number of people and not a fraction?"
+ },
+ {
+  "card": "pct-whole-count",
+  "kind": "problem",
+  "text": "Exactly 35% of a group of N students are girls, and N is less than 100. What is the smallest possible value of N?"
+ },
+ {
+  "card": "pl-basics",
+  "kind": "doubt",
+  "text": "When a shopkeeper says he made some percent, is that percent measured against what he paid for the item or against what he sold it for?"
+ },
+ {
+  "card": "pl-basics",
+  "kind": "problem",
+  "text": "A man buys a bicycle for Rs 800 and sells it for Rs 1000. What is his gain percent?"
+ },
+ {
+  "card": "pl-markup-discount",
+  "kind": "doubt",
+  "text": "If a shop marks things up over cost and then gives a discount off the tag price, how do I figure out what the shopkeeper actually makes?"
+ },
+ {
+  "card": "pl-markup-discount",
+  "kind": "problem",
+  "text": "A trader marks an item 40% above its cost price and then gives a 10% discount on the marked price. What is his profit percent?"
+ },
+ {
+  "card": "pl-same-sp",
+  "kind": "doubt",
+  "text": "If I sell two things for the same price, one making 20% and the other losing 20%, do I come out even overall or not?"
+ },
+ {
+  "card": "pl-same-sp",
+  "kind": "problem",
+  "text": "Two watches are each sold for Rs 900; one is sold at a 20% gain and the other at a 20% loss. What is the overall gain or loss percent on the total cost of both watches?"
+ },
+ {
+  "card": "pl-false-weight",
+  "kind": "doubt",
+  "text": "If a seller cheats on weight but charges the full price per kilo, how do I work out how much extra he's really making?"
+ },
+ {
+  "card": "pl-false-weight",
+  "kind": "problem",
+  "text": "A shopkeeper sells at cost price per gram but gives only 800 grams while charging for 1000 grams. What is his gain percent?"
+ },
+ {
+  "card": "pl-cost-equals-sale",
+  "kind": "doubt",
+  "text": "If the money I paid for a dozen of something equals what I'd get selling just ten of them, what's my percent gain or loss?"
+ },
+ {
+  "card": "pl-cost-equals-sale",
+  "kind": "problem",
+  "text": "The cost price of 12 pens equals the selling price of 10 pens. Find the profit percent."
+ },
+ {
+  "card": "pl-free-goods",
+  "kind": "doubt",
+  "text": "When a store runs a deal like buy some and get a couple extra free, what percent off am I really getting compared to the full price of everything I take home?"
+ },
+ {
+  "card": "pl-free-goods",
+  "kind": "problem",
+  "text": "A shop offers buy 4 get 1 free. What is the effective percent discount on the full price of all the items a customer receives?"
+ },
+ {
+  "card": "ci-growth",
+  "kind": "doubt",
+  "text": "If I put money in the bank and the interest keeps getting added to the pile each year, how much will it be after a couple of years?"
+ },
+ {
+  "card": "ci-growth",
+  "kind": "problem",
+  "text": "Rs 5000 is invested at 10% per annum, with interest compounded yearly, for 2 years. Find the final amount."
+ },
+ {
+  "card": "ci-si-two",
+  "kind": "doubt",
+  "text": "What's the gap between the interest from a bank that adds interest onto interest and plain interest over two years, and how do I get the original sum from that gap?"
+ },
+ {
+  "card": "ci-si-two",
+  "kind": "problem",
+  "text": "The difference between compound interest and simple interest on a sum at 5% per annum for 2 years is Rs 25. Find the sum."
+ },
+ {
+  "card": "ci-si-three",
+  "kind": "doubt",
+  "text": "Over three years at ten percent, how much extra do I get from interest-on-interest compared to plain interest on my starting amount, and how would I reverse that to find the starting amount?"
+ },
+ {
+  "card": "ci-si-three",
+  "kind": "problem",
+  "text": "The difference between compound interest and simple interest on a sum at 10% per annum for 3 years is Rs 62. Find the principal."
+ },
+ {
+  "card": "ci-year-ratio",
+  "kind": "doubt",
+  "text": "if a bank adds interest once a year on my money, does the interest I get each year grow by a fixed multiple?"
+ },
+ {
+  "card": "ci-year-ratio",
+  "kind": "problem",
+  "text": "A sum is invested at 10% per annum, compounded annually. The interest earned in the 3rd year is Rs 363. Find the interest earned in the 4th year."
+ },
+ {
+  "card": "ci-instalments",
+  "kind": "doubt",
+  "text": "how do I work out how much a loan is worth today when I'm paying back the same amount at the end of every year?"
+ },
+ {
+  "card": "ci-instalments",
+  "kind": "problem",
+  "text": "A loan is repaid by three equal yearly payments made at the end of each year, at 10% per annum compounded yearly. If each payment is Rs 1210, find the loan amount."
+ },
+ {
+  "card": "avg-weighted",
+  "kind": "doubt",
+  "text": "if I combine two classes with different average marks into one list, what's the new overall average?"
+ },
+ {
+  "card": "avg-weighted",
+  "kind": "problem",
+  "text": "The average weight of 25 boys is 40 kg and the average weight of 15 girls is 35 kg. Find the average weight of all 40 students together."
+ },
+ {
+  "card": "avg-swap",
+  "kind": "doubt",
+  "text": "when one number in a set gets swapped out for a bigger one, how much does the overall average move?"
+ },
+ {
+  "card": "avg-swap",
+  "kind": "problem",
+  "text": "The average of 12 numbers is 30. If the number 18 is swapped out for 42, by how much does the average change?"
+ },
+ {
+  "card": "avg-alligation",
+  "kind": "doubt",
+  "text": "how many kg of cheap rice and costly rice should I mix so the price per kg lands in the middle?"
+ },
+ {
+  "card": "avg-alligation",
+  "kind": "problem",
+  "text": "Rice at Rs 40 per kg and rice at Rs 60 per kg are mixed to get a blend costing Rs 46 per kg. In what ratio should they be mixed?"
+ },
+ {
+  "card": "mix-replace",
+  "kind": "doubt",
+  "text": "if I keep scooping out some pure liquid from a container and topping it up with water, how much pure stuff is left after a few rounds?"
+ },
+ {
+  "card": "mix-replace",
+  "kind": "problem",
+  "text": "A vessel contains 64 litres of pure acid. 16 litres are drawn out and the vessel is topped up with water, and this is done twice. How many litres of pure acid remain?"
+ },
+ {
+  "card": "ratio-parts",
+  "kind": "doubt",
+  "text": "how do I share a sum of money between two friends in a 3 to 5 kind of split?"
+ },
+ {
+  "card": "ratio-parts",
+  "kind": "problem",
+  "text": "Rs 2400 is divided between Ravi and Meena in the ratio 3:5. How much does Meena get?"
+ },
+ {
+  "card": "ratio-shift",
+  "kind": "doubt",
+  "text": "if I add the same number to top and bottom of a ratio that's less than 1, does the ratio go up toward 1?"
+ },
+ {
+  "card": "ratio-shift",
+  "kind": "problem",
+  "text": "The ratio 7:11 has the same positive integer x added to both terms. What is the smallest value of x for which the new ratio exceeds 3:4?"
+ },
+ {
+  "card": "ratio-chain",
+  "kind": "doubt",
+  "text": "if I know A:B and B:C separately but B's numbers don't match, how do I get A:B:C in one go?"
+ },
+ {
+  "card": "ratio-chain",
+  "kind": "problem",
+  "text": "The ratio of A to B is 2:3 and the ratio of B to C is 4:5. Find A:B:C in its simplest form."
+ },
+ {
+  "card": "ratio-capital",
+  "kind": "doubt",
+  "text": "two partners put in different amounts for different lengths of time, how is the business profit split between them?"
+ },
+ {
+  "card": "ratio-capital",
+  "kind": "problem",
+  "text": "Anil invests Rs 5000 for 8 months and Bina invests Rs 8000 for 6 months in a business. If the total profit is Rs 5500, what is Bina's share?"
+ },
+ {
+  "card": "work-rate",
+  "kind": "doubt",
+  "text": "if someone can finish a whole job in a certain number of days, how much of it do they get done in a few days?"
+ },
+ {
+  "card": "work-rate",
+  "kind": "problem",
+  "text": "Ramesh can complete a piece of work in 24 days. How many days will he need to complete 5/6 of the same work?"
+ },
+ {
+  "card": "work-together",
+  "kind": "doubt",
+  "text": "if one guy does a job in 10 days and another does it in 15, how long do they take when they work side by side?"
+ },
+ {
+  "card": "work-together",
+  "kind": "problem",
+  "text": "Worker P can finish a job alone in 12 days and worker Q alone in 4 days. How many days will they take working together?"
+ },
+ {
+  "card": "work-man-days",
+  "kind": "doubt",
+  "text": "if more workers put in fewer hours a day, does the job still take the same total effort, and how do I compare two setups?"
+ },
+ {
+  "card": "work-man-days",
+  "kind": "problem",
+  "text": "12 men working 8 hours a day finish a road in 15 days. How many men working 10 hours a day would finish a road twice as long in 12 days?"
+ },
+ {
+  "card": "work-leak",
+  "kind": "doubt",
+  "text": "a tank gets water from a pipe but also has a drain at the bottom, so how long does it take to fill up?"
+ },
+ {
+  "card": "work-leak",
+  "kind": "problem",
+  "text": "A pipe can fill an empty tank in 6 hours, while a drain can empty the full tank in 12 hours. If both are opened when the tank is empty, how many hours will it take to fill?"
+ },
+ {
+  "card": "work-turns",
+  "kind": "doubt",
+  "text": "if two people take turns on a task, one day each, how many days until it's finished?"
+ },
+ {
+  "card": "work-turns",
+  "kind": "problem",
+  "text": "A can finish a task alone in 6 days and B alone in 9 days. They work on alternate days, starting with A. In how many days will the task be completed?"
+ },
+ {
+  "card": "tsd-average",
+  "kind": "doubt",
+  "text": "Why does my answer come out wrong when I just add two speeds and halve them, for a trip where the car covers equal stretches at two different speeds?"
+ },
+ {
+  "card": "tsd-average",
+  "kind": "problem",
+  "text": "A cyclist covers the first 30 km at 15 km/h and the next 30 km at 10 km/h. What is the cyclist's average speed over the whole 60 km?"
+ },
+ {
+  "card": "tsd-meet-root",
+  "kind": "doubt",
+  "text": "Two people set off from opposite ends of a road, and after they pass each other, each still has some walking left to reach the other's start; how do I work out their speeds from those leftover times?"
+ },
+ {
+  "card": "tsd-meet-root",
+  "kind": "problem",
+  "text": "Two cars start at the same time from towns P and Q and drive toward each other. After they cross, the car from P needs 4 hours to reach Q and the car from Q needs 9 hours to reach P. How many hours after the start do they cross?"
+ },
+ {
+  "card": "tsd-relative",
+  "kind": "doubt",
+  "text": "If one thing is chasing another on the same road, how do I figure out how long it takes to close the gap, and does it change if they're coming at each other instead?"
+ },
+ {
+  "card": "tsd-relative",
+  "kind": "problem",
+  "text": "Sam is 200 m behind Ravi on a straight road. Sam runs at 9 m/s and Ravi runs at 5 m/s in the same direction. How many seconds does Sam take to catch up with Ravi?"
+ },
+ {
+  "card": "tsd-train-length",
+  "kind": "doubt",
+  "text": "How long does a train take to completely clear a platform, and do I need to add the platform's length into the calculation along with the train's own length?"
+ },
+ {
+  "card": "tsd-train-length",
+  "kind": "problem",
+  "text": "A 120 m long train travelling at 72 km/h crosses a platform in 25 seconds. What is the length of the platform in metres?"
+ },
+ {
+  "card": "tsd-stream",
+  "kind": "doubt",
+  "text": "A rowing boat takes different amounts of time going with the river and going back against it, so how do I find how fast the boat would move in still water and how fast the current is?"
+ },
+ {
+  "card": "tsd-stream",
+  "kind": "problem",
+  "text": "A boat takes 3 hours to travel 36 km downstream and 6 hours to travel the same 36 km upstream. What is the speed of the boat in still water, in km/h?"
+ },
+ {
+  "card": "tsd-circle",
+  "kind": "doubt",
+  "text": "If two people keep running laps around a round track, how soon do they end up side by side again, and is the answer different when they go the same way versus opposite ways?"
+ },
+ {
+  "card": "tsd-circle",
+  "kind": "problem",
+  "text": "A circular track is 400 m long. Two athletes start together at the same point and run in the same direction at 7 m/s and 5 m/s. After how many seconds are they next side by side at any point on the track?"
+ },
+ {
+  "card": "tsd-escalator",
+  "kind": "doubt",
+  "text": "When I walk up a moving escalator, why do I count a different number of steps than the number I actually stepped on, and how do I find the number that would be there if it were stopped?"
+ },
+ {
+  "card": "tsd-escalator",
+  "kind": "problem",
+  "text": "A man walks up an escalator that is moving upward at 1 step per second, taking 20 steps while walking at 2 steps per second. How many steps are visible on the escalator when it is not moving?"
+ },
+ {
+  "card": "eq-whole-solutions",
+  "kind": "doubt",
+  "text": "How do I list all the whole-number pairs that fit a equation like 6x plus 9y equals some number, and can it happen that there are no such pairs at all?"
+ },
+ {
+  "card": "eq-whole-solutions",
+  "kind": "problem",
+  "text": "Find the number of pairs of non-negative integers (x, y) that satisfy 6x + 9y = 60."
+ },
+ {
+  "card": "eq-system",
+  "kind": "doubt",
+  "text": "For two straight-line equations with x and y, is there a quick way to tell whether they cross once, never meet, or are really the same line, without solving them fully?"
+ },
+ {
+  "card": "eq-system",
+  "kind": "problem",
+  "text": "For what value of k does the system 2x + 3y = 7 and 4x + ky = 14 have infinitely many solutions?"
+ },
+ {
+  "card": "quad-vieta",
+  "kind": "doubt",
+  "text": "If I know the two solutions of a quadratic, can I get things like their squares added together without actually finding the solutions, just from the coefficients?"
+ },
+ {
+  "card": "quad-vieta",
+  "kind": "problem",
+  "text": "If p and q are the roots of 3x² + 12x − 5 = 0, find the value of p² + q²."
+ },
+ {
+  "card": "quad-discriminant",
+  "kind": "doubt",
+  "text": "How can I tell whether a quadratic equation has real solutions, and how many, just by looking at its numbers and without solving it?"
+ },
+ {
+  "card": "quad-discriminant",
+  "kind": "problem",
+  "text": "Find all real values of k for which the equation x² + 4x + k = 0 has two distinct real solutions."
+ },
+ {
+  "card": "quad-vertex",
+  "kind": "doubt",
+  "text": "Does a quadratic expression have a lowest or highest value, and how can I find that value directly without drawing a graph?"
+ },
+ {
+  "card": "quad-vertex",
+  "kind": "problem",
+  "text": "Find the maximum value of f(x) = 12x − 3x² + 5."
+ },
+ {
+  "card": "quad-whole-roots",
+  "kind": "doubt",
+  "text": "For a quadratic with a plain x squared term, how can I quickly check whether its solutions come out as whole numbers before I actually solve it?"
+ },
+ {
+  "card": "quad-whole-roots",
+  "kind": "problem",
+  "text": "Find all integer values of k with 0 ≤ k ≤ 20 for which both solutions of x² − 9x + k = 0 are whole numbers."
+ },
+ {
+  "card": "quad-common-root",
+  "kind": "doubt",
+  "text": "If two different quadratic equations are both satisfied by the same number, how do I find that shared number without fully solving each equation?"
+ },
+ {
+  "card": "quad-common-root",
+  "kind": "problem",
+  "text": "Find the value of x that satisfies both 2x² − 3x − 5 = 0 and 3x² − 4x − 7 = 0."
+ },
+ {
+  "card": "ineq-am-gm",
+  "kind": "doubt",
+  "text": "If two positive numbers are required to multiply to a fixed value, what is the smallest their sum can possibly be?"
+ },
+ {
+  "card": "ineq-am-gm",
+  "kind": "problem",
+  "text": "Two positive numbers have a product of 64. What is the least possible value of their sum?"
+ },
+ {
+  "card": "ineq-modulus-sum",
+  "kind": "doubt",
+  "text": "If I have to walk from a point to two other spots on a number line and back, is there a best place to stand so the total distance is smallest?"
+ },
+ {
+  "card": "ineq-modulus-sum",
+  "kind": "problem",
+  "text": "Find the minimum value of |x − 3| + |x + 5| as x ranges over all real numbers. Give the value and say which x give it."
+ },
+ {
+  "card": "ineq-signs",
+  "kind": "doubt",
+  "text": "When several brackets are multiplied together, is there a quick way to tell whether the whole thing comes out positive or negative without expanding?"
+ },
+ {
+  "card": "ineq-signs",
+  "kind": "problem",
+  "text": "For which real values of x is (x − 1)(x − 4)(x − 7) negative?"
+ },
+ {
+  "card": "ineq-flip",
+  "kind": "doubt",
+  "text": "When I divide both sides of an inequality by a negative number, do I have to change the direction of the sign somehow?"
+ },
+ {
+  "card": "ineq-flip",
+  "kind": "problem",
+  "text": "Solve 8 − 2x ≥ 4 for real x."
+ },
+ {
+  "card": "log-rules",
+  "kind": "doubt",
+  "text": "Can a logarithm of a multiplied and divided expression be split up into separate logs, and what happens to powers inside it?"
+ },
+ {
+  "card": "log-rules",
+  "kind": "problem",
+  "text": "Express log₃(27x²/y) in terms of log₃x, log₃y and a constant, for x, y > 0."
+ },
+ {
+  "card": "log-base",
+  "kind": "doubt",
+  "text": "Is there a way to swap the base of a logarithm, say from base 2 to base 7, when I only know one of them?"
+ },
+ {
+  "card": "log-base",
+  "kind": "problem",
+  "text": "Given that log₂7 = k, find log₇2 and log₄₉2 in terms of k."
+ },
+ {
+  "card": "log-domain",
+  "kind": "doubt",
+  "text": "Why can't a logarithm ever be taken of a negative number, and what restrictions apply to the base as well?"
+ },
+ {
+  "card": "log-domain",
+  "kind": "problem",
+  "text": "Find all real x for which log_(x−2)(x² − 5x + 6) is defined."
+ },
+ {
+  "card": "idx-same-base",
+  "kind": "doubt",
+  "text": "If two powers with the same base are equal to each other, what can I conclude about their exponents?"
+ },
+ {
+  "card": "idx-same-base",
+  "kind": "problem",
+  "text": "Solve 4^(x+1) = 8^(x−1) for real x."
+ },
+ {
+  "card": "surd-conjugate",
+  "kind": "doubt",
+  "text": "How do I get rid of a square root sitting in the bottom of a fraction, like 1 over root 7 plus root 5?"
+ },
+ {
+  "card": "surd-conjugate",
+  "kind": "problem",
+  "text": "Write 1/(√7 + √5) in the form (√p − √q)/r where p, q, r are positive integers. Give p, q and r."
+ },
+ {
+  "card": "surd-nested",
+  "kind": "doubt",
+  "text": "How can I simplify a square root that has another square root hidden inside it together with a plain number?"
+ },
+ {
+  "card": "surd-nested",
+  "kind": "problem",
+  "text": "Simplify √(9 + 4√5) into the form a + √b with a, b positive integers."
+ },
+ {
+  "card": "ap-sum",
+  "kind": "doubt",
+  "text": "How do I quickly add up a long list of numbers that each go up by the same fixed step every time?"
+ },
+ {
+  "card": "ap-sum",
+  "kind": "problem",
+  "text": "A sequence starts at 3 and increases by 4 at each step. Find the sum of its first 20 terms."
+ },
+ {
+  "card": "ap-middle",
+  "kind": "doubt",
+  "text": "If seven numbers are spaced out evenly, is there a shortcut to find the one in the middle given their total?"
+ },
+ {
+  "card": "ap-middle",
+  "kind": "problem",
+  "text": "Seven numbers are spaced out evenly in order and their total is 91. What is the fourth number?"
+ },
+ {
+  "card": "gp-sum",
+  "kind": "doubt",
+  "text": "How do I add up a list where every term is the previous one times some fixed number, like 1, 2, 4, 8 and so on?"
+ },
+ {
+  "card": "gp-sum",
+  "kind": "problem",
+  "text": "Find the sum of the first 6 terms of the sequence 2, 6, 18, 54, ..."
+ },
+ {
+  "card": "gp-forever",
+  "kind": "doubt",
+  "text": "If I keep adding smaller and smaller pieces forever, does the total ever settle down to a finite number?"
+ },
+ {
+  "card": "gp-forever",
+  "kind": "problem",
+  "text": "A sequence starts at 12 and each term is one third of the term before it. Find the total of all its terms added together, going on forever."
+ },
+ {
+  "card": "ap-shared",
+  "kind": "doubt",
+  "text": "If I list two different families of evenly spaced numbers, which numbers appear in both lists and how often?"
+ },
+ {
+  "card": "ap-shared",
+  "kind": "problem",
+  "text": "Sequence A is 2, 7, 12, 17, ... and sequence B is 3, 9, 15, 21, ... How many numbers between 1 and 200 inclusive appear in both sequences?"
+ },
+ {
+  "card": "series-telescope",
+  "kind": "doubt",
+  "text": "When I add up a bunch of fractions like 1/(1·2) + 1/(2·3) + 1/(3·4) and so on, why does most of it seem to disappear?"
+ },
+ {
+  "card": "series-telescope",
+  "kind": "problem",
+  "text": "Find the value of 1/(1·2) + 1/(2·3) + 1/(3·4) + ... + 1/(10·11)."
+ },
+ {
+  "card": "series-powers",
+  "kind": "doubt",
+  "text": "is there a quick formula for adding up all the cubes from 1 up to some big number so I don't have to add them one by one?"
+ },
+ {
+  "card": "series-powers",
+  "kind": "problem",
+  "text": "Find the sum of the cubes of the integers from 1 to 12, and also the sum of their squares."
+ },
+ {
+  "card": "fn-additive",
+  "kind": "doubt",
+  "text": "if a function turns adding the inputs into multiplying the outputs, what does the function have to look like?"
+ },
+ {
+  "card": "fn-additive",
+  "kind": "problem",
+  "text": "A function f, not identically zero, satisfies f(x + y) = f(x)f(y) for all real x and y, and f(3) = 8. Find f(5)."
+ },
+ {
+  "card": "fn-cycle",
+  "kind": "doubt",
+  "text": "if I keep feeding a function's output back into it and after a few tries I land back where I started, how do I figure out the result after a huge number of tries?"
+ },
+ {
+  "card": "fn-cycle",
+  "kind": "problem",
+  "text": "Let g(x) = (x + 1)/(1 - x). Find the value of g applied 100 times to x = 3."
+ },
+ {
+  "card": "fn-symmetry",
+  "kind": "doubt",
+  "text": "if a function's values match up when I reflect the input around a certain point, how can I use that to find values and where the graph is balanced?"
+ },
+ {
+  "card": "fn-symmetry",
+  "kind": "problem",
+  "text": "A function h satisfies h(4 - x) = -h(x) for all real x, and h(1) = 5. Find h(3) and the coordinates of the centre about which the graph is balanced."
+ },
+ {
+  "card": "num-cycle",
+  "kind": "doubt",
+  "text": "what's the last digit of a number like 7 raised to a really big power, is there a shortcut since the last digits keep looping?"
+ },
+ {
+  "card": "num-cycle",
+  "kind": "problem",
+  "text": "What is the units digit of 7^2026 + 3^2026?"
+ },
+ {
+  "card": "num-two-remainders",
+  "kind": "doubt",
+  "text": "I need a number that falls short by the same amount when divided by two different numbers, what's the smallest one that works?"
+ },
+ {
+  "card": "num-two-remainders",
+  "kind": "problem",
+  "text": "A positive integer leaves remainder 4 when divided by 9 and remainder 7 when divided by 12. Find the least such positive integer."
+ },
+ {
+  "card": "num-divisor-count",
+  "kind": "doubt",
+  "text": "how many factors does 1800 have? I keep missing some when I list them out."
+ },
+ {
+  "card": "num-divisor-count",
+  "kind": "problem",
+  "text": "How many positive divisors does 1800 have?"
+ },
+ {
+  "card": "num-trailing-zeros",
+  "kind": "doubt",
+  "text": "how many zeros end up stuck at the right side when I multiply every whole number from 1 up to some big number together?"
+ },
+ {
+  "card": "num-trailing-zeros",
+  "kind": "problem",
+  "text": "In the product 1 × 2 × 3 × ... × 250, how many zeros appear at the right end of the number?"
+ },
+ {
+  "card": "num-nine-eleven",
+  "kind": "doubt",
+  "text": "is there a quick trick to find what a big number leaves when divided by 9 or 11 without doing long division?"
+ },
+ {
+  "card": "num-nine-eleven",
+  "kind": "problem",
+  "text": "Find the remainder when 98765432 is divided by 9, and the remainder when it is divided by 11."
+ },
+ {
+  "card": "num-hcf-lcm",
+  "kind": "doubt",
+  "text": "if I know the product of two numbers and their greatest common divisor, can I find their least common multiple from that?"
+ },
+ {
+  "card": "num-hcf-lcm",
+  "kind": "problem",
+  "text": "The product of two positive integers is 1200 and their greatest common divisor is 10. Find their least common multiple."
+ },
+ {
+  "card": "num-digit-form",
+  "kind": "doubt",
+  "text": "when I reverse the digits of a three digit number and subtract, why does the answer always come out as a multiple of 99?"
+ },
+ {
+  "card": "num-digit-form",
+  "kind": "problem",
+  "text": "A three digit number has digits a, b, c (hundreds, tens, units) with a - c = 4. The number formed by reversing its digits is subtracted from the original number. Find the difference."
+ },
+ {
+  "card": "num-square-diff",
+  "kind": "doubt",
+  "text": "which whole numbers can be written as one square minus another square, and is there a quick way to tell which ones are impossible?"
+ },
+ {
+  "card": "num-square-diff",
+  "kind": "problem",
+  "text": "Can 2026 be written as x^2 - y^2 for whole numbers x and y? What about 2025?"
+ },
+ {
+  "card": "geo-cevian-area",
+  "kind": "doubt",
+  "text": "if I draw a line from the top corner of a triangle to a point on the base, how do the areas of the two smaller triangles compare?"
+ },
+ {
+  "card": "geo-cevian-area",
+  "kind": "problem",
+  "text": "In triangle ABC, point D lies on BC with BD = 4 and DC = 6. If the area of triangle ABD is 20, find the area of triangle ADC."
+ },
+ {
+  "card": "geo-similar-area",
+  "kind": "doubt",
+  "text": "if I scale a triangle so every side is twice as long, how much bigger does its area get, and does the perimeter change the same way?"
+ },
+ {
+  "card": "geo-similar-area",
+  "kind": "problem",
+  "text": "Two similar triangles have corresponding sides in the ratio 2:3. The smaller triangle has area 24 cm². Find the area of the larger triangle."
+ },
+ {
+  "card": "geo-bisector",
+  "kind": "doubt",
+  "text": "where does the line that splits an angle of a triangle hit the opposite side, and can I work out the two pieces from the other two sides?"
+ },
+ {
+  "card": "geo-bisector",
+  "kind": "problem",
+  "text": "In triangle ABC, AB = 6, AC = 10 and BC = 8. The bisector of angle A meets BC at D. Find the lengths BD and DC."
+ },
+ {
+  "card": "geo-median",
+  "kind": "doubt",
+  "text": "is there a shortcut for the length of the line from a corner to the middle of the opposite side when I only know the three side lengths?"
+ },
+ {
+  "card": "geo-median",
+  "kind": "problem",
+  "text": "In triangle ABC, AB = 7, AC = 9 and BC = 10. Find the length of the segment joining A to the midpoint of BC."
+ },
+ {
+  "card": "geo-altitude-right",
+  "kind": "doubt",
+  "text": "in a right triangle, if I drop a perpendicular from the right-angle corner onto the long slanted side, how do the pieces it cuts off relate to the sides?"
+ },
+ {
+  "card": "geo-altitude-right",
+  "kind": "problem",
+  "text": "In a right triangle with the right angle at A, the perpendicular from A to the longest side cuts that side into pieces of length 4 and 9. Find the length of this perpendicular."
+ },
+ {
+  "card": "geo-inradius",
+  "kind": "doubt",
+  "text": "how do I find the radius of the biggest circle that fits inside a triangle and touches all three sides, using the area?"
+ },
+ {
+  "card": "geo-inradius",
+  "kind": "problem",
+  "text": "A right triangle has legs 6 and 8 and hypotenuse 10. Find the radius of the circle that sits inside the triangle and touches all three of its sides."
+ },
+ {
+  "card": "geo-circumradius",
+  "kind": "doubt",
+  "text": "given the three sides and the area of a triangle, how do I get the radius of the circle that goes through all three corners?"
+ },
+ {
+  "card": "geo-circumradius",
+  "kind": "problem",
+  "text": "A triangle has sides 13, 14 and 15 and area 84. Find the radius of the circle passing through all three vertices."
+ },
+ {
+  "card": "geo-tangents",
+  "kind": "doubt",
+  "text": "from a point outside a circle, how long is the straight piece to where a line from that point just touches the circle?"
+ },
+ {
+  "card": "geo-tangents",
+  "kind": "problem",
+  "text": "A point P is 13 cm from the centre of a circle of radius 5 cm. Find the length from P to the point where a line from P just grazes the circle."
+ },
+ {
+  "card": "geo-power-point",
+  "kind": "doubt",
+  "text": "if two straight lines with ends on a circle cross each other inside it, is there a relation between the bits on either side of the crossing point?"
+ },
+ {
+  "card": "geo-power-point",
+  "kind": "problem",
+  "text": "Inside a circle, two segments with endpoints on the circle cross at P. One is split by P into parts 3 and 8, and the other into parts 4 and x. Find x."
+ },
+ {
+  "card": "geo-cyclic",
+  "kind": "doubt",
+  "text": "if all four corners of a quadrilateral sit on one circle, what can I say about pairs of opposite angles?"
+ },
+ {
+  "card": "geo-cyclic",
+  "kind": "problem",
+  "text": "Four vertices of a quadrilateral ABCD lie on one circle. Angle B measures 82° and angle D measures x°. Find x."
+ },
+ {
+  "card": "geo-polygon",
+  "kind": "doubt",
+  "text": "how big is each inside corner of a shape with equal sides and equal angles if I know how many sides it has?"
+ },
+ {
+  "card": "geo-polygon",
+  "kind": "problem",
+  "text": "Each interior angle of a shape with equal sides and equal angles measures 150°. How many sides does it have?"
+ },
+ {
+  "card": "geo-triangle-sides",
+  "kind": "doubt",
+  "text": "how can I tell whether three given lengths can actually be joined up to make a triangle?"
+ },
+ {
+  "card": "geo-triangle-sides",
+  "kind": "problem",
+  "text": "For how many positive integers x do the lengths 4, 9 and x form the sides of a triangle?"
+ },
+ {
+  "card": "men-solids",
+  "kind": "doubt",
+  "text": "if a cone, a ball and a can all have the same radius and the height is twice the radius, how do their amounts of space compare?"
+ },
+ {
+  "card": "men-solids",
+  "kind": "problem",
+  "text": "A cone, a sphere and a cylinder all have radius r, and the cone and cylinder have height 2r. Find the ratio of their volumes in the order cone : sphere : cylinder."
+ },
+ {
+  "card": "men-scale",
+  "kind": "doubt",
+  "text": "if I make every measurement of a solid k times bigger, how much more does it hold?"
+ },
+ {
+  "card": "men-scale",
+  "kind": "problem",
+  "text": "A model tank is built with every length equal to one quarter of the real tank's length. If the real tank holds 6400 litres, how many litres does the model hold?"
+ },
+ {
+  "card": "men-recast",
+  "kind": "doubt",
+  "text": "if I take a big ball of metal and reshape it into small balls, how many small ones can I make from it?"
+ },
+ {
+  "card": "men-recast",
+  "kind": "problem",
+  "text": "A ball of radius 6 cm is reshaped into small balls of radius 2 cm, with no metal lost. How many small balls are obtained?"
+ },
+ {
+  "card": "crd-area",
+  "kind": "doubt",
+  "text": "is there a formula for the area of a shape when I only know the coordinates of its corners?"
+ },
+ {
+  "card": "crd-area",
+  "kind": "problem",
+  "text": "Find the area of the triangle with vertices (1, 2), (4, 6) and (7, 1)."
+ },
+ {
+  "card": "crd-distance-line",
+  "kind": "doubt",
+  "text": "how far is a dot from a straight line drawn on a coordinate grid, measured straight across?"
+ },
+ {
+  "card": "crd-distance-line",
+  "kind": "problem",
+  "text": "Find the shortest distance from the point (2, -1) to the line 3x + 4y - 5 = 0."
+ },
+ {
+  "card": "crd-lattice",
+  "kind": "doubt",
+  "text": "how many points with whole-number coordinates lie on a line segment between two grid points, counting the ends too?"
+ },
+ {
+  "card": "crd-lattice",
+  "kind": "problem",
+  "text": "How many points with integer coordinates lie on the segment joining (2, 3) and (14, 9), including both endpoints?"
+ },
+ {
+  "card": "cnt-repeats",
+  "kind": "doubt",
+  "text": "If a word has some letters showing up several times, how do I figure out how many different orderings of its letters exist without listing them all?"
+ },
+ {
+  "card": "cnt-repeats",
+  "kind": "problem",
+  "text": "A bag holds 4 red, 3 blue and 2 green balls. In how many different orders can all 9 balls be laid out in a line?"
+ },
+ {
+  "card": "cnt-circle",
+  "kind": "doubt",
+  "text": "When people sit around a round dinner table, does spinning the whole group by one seat count as a new setup or the same one?"
+ },
+ {
+  "card": "cnt-circle",
+  "kind": "problem",
+  "text": "6 friends sit at a round table, and two seatings that are rotations of each other count as one. How many seatings are there?"
+ },
+ {
+  "card": "cnt-share",
+  "kind": "doubt",
+  "text": "How many ways are there to hand out a pile of candies that all look alike to a few kids, when some kids might walk away with nothing?"
+ },
+ {
+  "card": "cnt-share",
+  "kind": "problem",
+  "text": "10 chocolates that look exactly alike are given to 4 children, and a child may receive none. In how many ways can this be done?"
+ },
+ {
+  "card": "cnt-none",
+  "kind": "doubt",
+  "text": "Is there a quick way to count codes that contain some letter somewhere, without going through every single code one by one?"
+ },
+ {
+  "card": "cnt-none",
+  "kind": "problem",
+  "text": "How many 3-letter codes made from the 26 letters of the alphabet contain the letter Q somewhere?"
+ },
+ {
+  "card": "cnt-gaps",
+  "kind": "doubt",
+  "text": "When lining up a group of people, how do I count the ways to place some of them so none of them end up side by side?"
+ },
+ {
+  "card": "cnt-gaps",
+  "kind": "problem",
+  "text": "In how many ways can 3 girls and 4 boys stand in a line so that no two girls stand side by side?"
+ },
+ {
+  "card": "prob-equal",
+  "kind": "doubt",
+  "text": "If I pick two numbers from 1 to 10 at random, what are the chances both of them turn out to be even?"
+ },
+ {
+  "card": "prob-equal",
+  "kind": "problem",
+  "text": "Two different numbers are picked at random from 1 to 10. What is the probability that both are even?"
+ },
+ {
+  "card": "prob-at-least",
+  "kind": "doubt",
+  "text": "If I roll a die four times, what's the chance a six shows up somewhere across those rolls?"
+ },
+ {
+  "card": "prob-at-least",
+  "kind": "problem",
+  "text": "A fair die is rolled 4 times. What is the probability that a 6 shows up somewhere among the 4 rolls?"
+ },
+ {
+  "card": "set-two",
+  "kind": "doubt",
+  "text": "In a class where some kids play cricket, some play football, and some play both, how do I find the number who play neither?"
+ },
+ {
+  "card": "set-two",
+  "kind": "problem",
+  "text": "In a group of 50 students, 30 play cricket and 25 play football, and 12 play both. How many play neither sport?"
+ },
+ {
+  "card": "set-three",
+  "kind": "doubt",
+  "text": "When three groups overlap, with some people in two of them and a few in all three, how do I get the total number of people who belong to at least one group?"
+ },
+ {
+  "card": "set-three",
+  "kind": "problem",
+  "text": "Among 100 people, 40 like tea, 35 like coffee, and 30 like juice. 15 like tea and coffee, 10 like coffee and juice, 12 like tea and juice, and 5 like all three. How many like at least one of the drinks?"
+ },
+ {
+  "card": "set-least-overlap",
+  "kind": "doubt",
+  "text": "Given how big two groups are and the total number of people, what is the fewest people that could possibly be in both groups?"
+ },
+ {
+  "card": "set-least-overlap",
+  "kind": "problem",
+  "text": "A class of 30 students has 22 who take Hindi and 19 who take French. What is the smallest possible number of students who take both languages?"
+ },
+ {
+  "card": "set-exactly",
+  "kind": "doubt",
+  "text": "If I know the sizes of three clubs and how many people are in just two of them or in all three, how can I work out how many are in only one club?"
+ },
+ {
+  "card": "set-exactly",
+  "kind": "problem",
+  "text": "Three clubs have 20, 25 and 30 members. 8 people belong to just two of the clubs and 4 people belong to all three. How many people belong to only one club?"
+ },
+ {
+  "card": "lr-must-could",
+  "kind": "doubt",
+  "text": "In logic puzzles with a list of statements, how do I spot the one statement that just can't possibly happen under the given clues?"
+ },
+ {
+  "card": "lr-must-could",
+  "kind": "problem",
+  "text": "Five runners finish a race with no ties, and runner Q finishes directly behind runner P. Which of these could still hold: Q finishes 1st, P finishes 2nd, or S finishes 5th?"
+ },
+ {
+  "card": "lr-most-tied",
+  "kind": "doubt",
+  "text": "When placing a group of people into seats that each have rules, which person should I put down first so I don't get stuck later?"
+ },
+ {
+  "card": "lr-most-tied",
+  "kind": "problem",
+  "text": "Five people sit in seats 1 to 5 in a row. Ben must sit in seat 1, Ana must sit in seat 2 or 3, and Cy must sit in seat 4 or 5, with no other restrictions. In how many valid seatings is this possible?"
+ },
+ {
+  "card": "lr-cases",
+  "kind": "doubt",
+  "text": "In a puzzle where the clues leave only a few possibilities, should I test each possibility separately and drop the ones that break a clue?"
+ },
+ {
+  "card": "lr-cases",
+  "kind": "problem",
+  "text": "Three people P, Q and R each get exactly one of the prizes X, Y and Z. P cannot get X, R cannot get X, and Q cannot get Y. How many valid ways are there to hand out the prizes?"
+ },
+ {
+  "card": "di-row-column",
+  "kind": "doubt",
+  "text": "In a grid of numbers where some boxes are blank but the totals across and down are given, how do I find a blank box's value?"
+ },
+ {
+  "card": "di-row-column",
+  "kind": "problem",
+  "text": "A 2 by 2 table has a grand total of 95. Row 1 sums to 45 with entries 20 and x, and column 1 sums to 50 with entries 20 and 30. What is x?"
+ },
+ {
+  "card": "lr-matches",
+  "kind": "doubt",
+  "text": "if everybody in a group plays everybody else, or we keep kicking out losers until one is left, how many games end up being played in total?"
+ },
+ {
+  "card": "lr-matches",
+  "kind": "problem",
+  "text": "Twelve squads in a sports league each face every other squad exactly twice over the season. How many fixtures are on the schedule?"
+ },
+ {
+  "card": "lr-truth-lie",
+  "kind": "doubt",
+  "text": "some people in the puzzle always fib and some always tell the truth, and I can't work out who is who from their claims without it getting messy."
+ },
+ {
+  "card": "lr-truth-lie",
+  "kind": "problem",
+  "text": "Three people make these claims: A says 'B is a liar,' B says 'C is a liar,' and C says 'A and B are both liars.' Assuming truth-tellers always speak truthfully and liars always lie, who tells the truth and who lies?"
+ },
+ {
+  "card": "lr-flow",
+  "kind": "doubt",
+  "text": "at a point where several pipes meet, I'm never sure how to figure out the leftover amount when I know what's coming in and what's going out."
+ },
+ {
+  "card": "lr-flow",
+  "kind": "problem",
+  "text": "At a point where three pipes meet, 14 litres per minute enter through the first pipe and 9 litres per minute leave through the second. The third pipe carries away the remainder. How many litres per minute leave through the third pipe?"
+ },
+ {
+  "card": "rc-inference",
+  "kind": "doubt",
+  "text": "for these reading passages, which answer choice is actually safe to pick when I have to stick strictly to what the text says and nothing more?"
+ },
+ {
+  "card": "rc-inference",
+  "kind": "problem",
+  "text": "A passage states: 'Of the 40 graduates surveyed, 28 found jobs within a year.' Which of the following is certain to be true based on the passage? (a) All 40 graduates found jobs within a year. (b) More than half of the graduates surveyed found jobs within a year."
+ },
+ {
+  "card": "rc-main-idea",
+  "kind": "doubt",
+  "text": "when a whole reading passage feels like a bunch of separate examples, what's the one big point the writer is really getting at?"
+ },
+ {
+  "card": "rc-main-idea",
+  "kind": "problem",
+  "text": "A four-paragraph passage describes a bakery's bread in paragraph 1, its pastries in paragraph 2, its cakes in paragraph 3, and argues in paragraph 4 that small bakeries keep neighbourhoods distinctive. Which statement best captures the central point of the entire passage?"
+ },
+ {
+  "card": "rc-purpose",
+  "kind": "doubt",
+  "text": "why would the writer bring up that random survey or side example in the middle of the argument, and what is it doing there?"
+ },
+ {
+  "card": "rc-purpose",
+  "kind": "problem",
+  "text": "In a passage arguing that remote work raises productivity, the author mentions that 3 out of 10 surveyed firms reported no change. Why does the author include this detail?"
+ },
+ {
+  "card": "rc-tone",
+  "kind": "doubt",
+  "text": "is the writer of this article happy about the policy, annoyed by it, or just reporting it flatly, and how can I tell from the wording?"
+ },
+ {
+  "card": "rc-tone",
+  "kind": "problem",
+  "text": "A writer describes a 40-year-old tax rule as 'a monument to forgetting' and notes it still costs the government 3 million dollars a year to administer. What is the author's attitude toward the rule?"
+ },
+ {
+  "card": "rc-too-strong",
+  "kind": "doubt",
+  "text": "why do answer options that sound so definite and total keep getting marked wrong even when they seem to follow from the reading?"
+ },
+ {
+  "card": "rc-too-strong",
+  "kind": "problem",
+  "text": "A passage says: 'Some of the 50 trial participants may have improved.' Which option goes beyond what the passage supports? (a) Some of the participants may have improved. (b) All 50 participants improved."
+ },
+ {
+  "card": "rc-weaken",
+  "kind": "doubt",
+  "text": "what kind of answer choice would make an argument look shaky, even if it doesn't prove the opposite of what the argument claims?"
+ },
+ {
+  "card": "rc-weaken",
+  "kind": "problem",
+  "text": "A study finds that students who use planners score 15 points higher on exams, and the author concludes that planners raise scores. Which choice most damages this reasoning: students who buy planners already had higher grades before the study began?"
+ },
+ {
+  "card": "va-jumble-links",
+  "kind": "doubt",
+  "text": "when I'm given a bunch of shuffled sentences to rearrange, I can never tell which one has to come first or which one only makes sense after another."
+ },
+ {
+  "card": "va-jumble-links",
+  "kind": "problem",
+  "text": "Three shuffled sentences are: A 'This change cut average wait times by 30 percent.' B 'In 2015 the city replaced its bus timers.' C 'However, the outer districts saw little benefit.' Which order makes the paragraph read correctly?"
+ },
+ {
+  "card": "va-odd-one",
+  "kind": "doubt",
+  "text": "in a set of sentences that all seem to be about one thing, how do I spot the one that's off topic even if it uses similar words?"
+ },
+ {
+  "card": "va-odd-one",
+  "kind": "problem",
+  "text": "Four sentences describe how a coastal town restores its mangrove forests, while the fifth describes a 12-kilometre highway built inland in 1998. Which sentence does not fit with the others?"
+ },
+ {
+  "card": "va-summary",
+  "kind": "doubt",
+  "text": "how do I shorten a long paragraph into a couple of sentences without dropping the main point or the reason behind it?"
+ },
+ {
+  "card": "va-summary",
+  "kind": "problem",
+  "text": "A 120-word paragraph argues that cities should add bike lanes, citing 3 safety studies and one shopkeeper's anecdote. Which 25-word version best keeps the main claim and the key support while dropping the anecdote?"
+ }
+]

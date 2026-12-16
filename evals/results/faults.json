@@ -11,8 +11,8 @@
    "boxes": {
     "key": 0.848,
     "working": 0.418,
-    "options": 0.354,
     "single": 0.354,
+    "options": 0.354,
     "reader": 0.152
    }
   },
@@ -25,8 +25,8 @@
    "low": 0.8794,
    "high": 1.0,
    "boxes": {
-    "single": 1.0,
-    "key": 1.0
+    "key": 1.0,
+    "single": 1.0
    }
   },
   "two-right": {
@@ -89,9 +89,9 @@
    "low": 0.8794,
    "high": 1.0,
    "boxes": {
-    "options": 1.0,
-    "single": 1.0,
     "key": 1.0,
+    "single": 1.0,
+    "options": 1.0,
     "working": 0.786
    }
   },
@@ -111,25 +111,25 @@
   "reworded": {
    "name": "Same question, reworded",
    "ought": "repeat",
-   "k": 35,
+   "k": 42,
    "n": 43,
-   "share": 0.814,
-   "low": 0.6738,
-   "high": 0.9026,
+   "share": 0.9767,
+   "low": 0.8794,
+   "high": 0.9959,
    "boxes": {
-    "repeat": 0.814
+    "repeat": 0.977
    }
   },
   "retold": {
    "name": "Same question, new story and new numbers",
    "ought": "repeat",
-   "k": 23,
+   "k": 24,
    "n": 28,
-   "share": 0.8214,
-   "low": 0.6441,
-   "high": 0.9212,
+   "share": 0.8571,
+   "low": 0.6851,
+   "high": 0.943,
    "boxes": {
-    "repeat": 0.821
+    "repeat": 0.857
    }
   },
   "wrong-level": {
@@ -209,11 +209,11 @@
   }
  },
  "all": {
-  "k": 588,
+  "k": 596,
   "n": 614,
-  "share": 0.9577,
-  "low": 0.9387,
-  "high": 0.9709
+  "share": 0.9707,
+  "low": 0.9541,
+  "high": 0.9814
  },
  "planted": 614
 }

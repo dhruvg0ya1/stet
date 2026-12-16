@@ -217,7 +217,8 @@ def plant(live: bool) -> None:
 
 def run(live: bool) -> None:
     bank_rows = [q for q in read(BANK / "qa.json")]
-    bank = Bank([Bank.entry(q) for q in bank_rows])
+    cv = read(RESULTS / "clone-vectors.json") or {}
+    bank = Bank([Bank.entry(q, (cv.get("bank_raw") or {}).get(q["id"])) for q in bank_rows])
     rows: list[dict[str, Any]] = []
 
     def note(fault: str, qid: str, section: str, box: str, marks: list[Any], before: list[Any]) -> None:
@@ -239,13 +240,13 @@ def run(live: bool) -> None:
         twin = {x["name"]: x["value"] for x in alt["retold"]["values"]}
         a = copy.deepcopy(q)
         a["id"], a["stem"] = q["id"] + "-reworded", alt["reworded"]
-        e = Entry(a["id"], alt["reworded"], shingles(alt["reworded"]), Bank.entry(q).behaviour)
+        e = Entry(a["id"], alt["reworded"], shingles(alt["reworded"]), Bank.entry(q).behaviour, (cv.get("reworded_raw") or {}).get(q["id"]))
         from stet.checks import repeat_mark
 
         note("reworded", q["id"], "QA", "repeat", [repeat_mark(e, bank)], [])
         a = copy.deepcopy(q)
         if set(twin) == set(q["params"]):
-            e = Entry(q["id"] + "-retold", alt["retold"]["stem"], shingles(alt["retold"]["stem"]), Bank.entry(q).behaviour)
+            e = Entry(q["id"] + "-retold", alt["retold"]["stem"], shingles(alt["retold"]["stem"]), Bank.entry(q).behaviour, (cv.get("retold_raw") or {}).get(q["id"]))
             note("retold", q["id"], "QA", "repeat", [repeat_mark(e, bank)], [])
         b = copy.deepcopy(q)
         b["stem"] = alt["loosened"]["stem"]

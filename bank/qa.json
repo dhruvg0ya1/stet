@@ -188,7 +188,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.69.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -197,6 +197,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "In a school, 44% of the students are girls. Exactly 25% of the girls and exactly 35% of the boys are in the choir. Every one of these counts is a whole number of students. What is the smallest possible number of students in the school?"
+      },
+      {
+       "other": "qa-07",
+       "layer": "meaning",
+       "score": 0.6944,
+       "text": "A trader buys 200 kg of rice at Rs 40 per kg. 20% of it gets spoilt and is sold at Rs 10 per kg. At what price per kg, in rupees, must he sell the rest so that his overall profit on the whole purchase is 25% of the total cost?"
       }
      ],
      "compared": 79
@@ -446,7 +452,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.73.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -455,6 +461,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-46",
+       "layer": "meaning",
+       "score": 0.73,
+       "text": "Each of 80 students joined at least one of three clubs: Quiz, Drama and Music. The club memberships add up to 120. The number of students in exactly two clubs is 2 times the number in all three clubs. How many students are in exactly one club?"
       }
      ],
      "compared": 79
@@ -690,7 +702,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.64.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -699,6 +711,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-43",
+       "layer": "meaning",
+       "score": 0.6358,
+       "text": "A club has 9 members, including Asha and Bimal, who refuse to serve on the same committee. In how many ways can a committee of 4 members be chosen from the club so that Asha and Bimal are not both on it?"
       }
      ],
      "compared": 79
@@ -939,7 +957,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.64.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -948,6 +966,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-02",
+       "layer": "meaning",
+       "score": 0.64,
+       "text": "In a school, 44% of the students are girls. Exactly 25% of the girls and exactly 35% of the boys are in the choir. Every one of these counts is a whole number of students. What is the smallest possible number of students in the school?"
       }
      ],
      "compared": 79
@@ -1203,9 +1227,9 @@
    },
    {
     "box": "repeat",
-    "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
-    "risk": 0.0,
+    "status": "query",
+    "note": "This reads a lot like qa-07. Their meaning is 80% alike.",
+    "risk": 0.35,
     "evidence": {
      "nearest": [
       {
@@ -1213,6 +1237,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-07",
+       "layer": "meaning",
+       "score": 0.8036,
+       "text": "A trader buys 200 kg of rice at Rs 40 per kg. 20% of it gets spoilt and is sold at Rs 10 per kg. At what price per kg, in rupees, must he sell the rest so that his overall profit on the whole purchase is 25% of the total cost?"
       }
      ],
      "compared": 79
@@ -1232,9 +1262,11 @@
     }
    }
   ],
-  "verdict": "stands",
-  "risk": 0,
-  "because": [],
+  "verdict": "waits",
+  "risk": 0.35,
+  "because": [
+   "repeat"
+  ],
   "attempts": 1,
   "made": {
    "version": "2026-12-17",
@@ -1451,9 +1483,9 @@
    },
    {
     "box": "repeat",
-    "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
-    "risk": 0.0,
+    "status": "query",
+    "note": "This reads a lot like qa-05. Their meaning is 80% alike.",
+    "risk": 0.35,
     "evidence": {
      "nearest": [
       {
@@ -1461,6 +1493,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-05",
+       "layer": "meaning",
+       "score": 0.8036,
+       "text": "A shopkeeper sells two watches at the same selling price. On one he gains 20% and on the other he loses 10%. Overall he makes a profit of Rs 100. What is the selling price of each watch, in rupees?"
       }
      ],
      "compared": 79
@@ -1480,9 +1518,10 @@
     }
    }
   ],
-  "verdict": "stands",
-  "risk": 0.12,
+  "verdict": "waits",
+  "risk": 0.428,
   "because": [
+   "repeat",
    "level"
   ],
   "attempts": 1,
@@ -1711,7 +1750,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.76.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -1720,6 +1759,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-09",
+       "layer": "meaning",
+       "score": 0.756,
+       "text": "Meena borrows Rs 31000 at 10% per year, compounded yearly. She clears the loan in two payments, one at the end of the first year and one at the end of the second year. The second payment is 2 times the first. How much, in rupees, is the second payment?"
       }
      ],
      "compared": 79
@@ -1939,7 +1984,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.76.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -1948,6 +1993,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-08",
+       "layer": "meaning",
+       "score": 0.756,
+       "text": "A sum is invested at a fixed rate of compound interest, compounded yearly. Compound interest exceeds simple interest by Rs 500 over two years and by Rs 1600 over three years. What is the rate of interest per annum?"
       }
      ],
      "compared": 79
@@ -2180,7 +2231,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.69.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -2189,6 +2240,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-46",
+       "layer": "meaning",
+       "score": 0.6941,
+       "text": "Each of 80 students joined at least one of three clubs: Quiz, Drama and Music. The club memberships add up to 120. The number of students in exactly two clubs is 2 times the number in all three clubs. How many students are in exactly one club?"
       }
      ],
      "compared": 79
@@ -2415,7 +2472,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.73.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -2424,6 +2481,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-12",
+       "layer": "meaning",
+       "score": 0.7308,
+       "text": "Three acid solutions of strength 20%, 35% and 60% are mixed to get exactly 90 litres of a 40% solution. Each solution is used in a whole number of litres, and at least 1 litre of each is used. In how many different ways can the mixture be made?"
       }
      ],
      "compared": 79
@@ -2696,7 +2759,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.03.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.73.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -2705,6 +2768,12 @@
        "layer": "words",
        "score": 0.0286,
        "text": "Positive real numbers $x$, $y$, $z$ satisfy $2x + 3y + z = 36$. What is the greatest possible value of $x\\,y^2 z^3$?"
+      },
+      {
+       "other": "qa-11",
+       "layer": "meaning",
+       "score": 0.7308,
+       "text": "A vessel holds 80 litres of pure milk. 20 litres are drawn off and replaced by water. After thorough mixing, 40 litres of the mixture are drawn off and again replaced by water. How many litres of water are in the vessel now?"
       }
      ],
      "compared": 79
@@ -2951,7 +3020,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.02.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.67.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -2959,6 +3028,12 @@
        "other": "qa-14",
        "layer": "words",
        "score": 0.0152,
+       "text": "Amit and Bina together hold some coins, and the total never changes. At first Amit and Bina have coins in the ratio 4:5. Amit gives Bina some coins, and the ratio becomes 3:4. Bina then gives Amit some coins, and the ratio becomes 5:6. Amit's first gift was more than 15 coins. What is the least possible total number of coins?"
+      },
+      {
+       "other": "qa-14",
+       "layer": "meaning",
+       "score": 0.6711,
        "text": "Amit and Bina together hold some coins, and the total never changes. At first Amit and Bina have coins in the ratio 4:5. Amit gives Bina some coins, and the ratio becomes 3:4. Bina then gives Amit some coins, and the ratio becomes 5:6. Amit's first gift was more than 15 coins. What is the least possible total number of coins?"
       }
      ],
@@ -3235,7 +3310,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.02.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.67.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -3243,6 +3318,12 @@
        "other": "qa-13",
        "layer": "words",
        "score": 0.0152,
+       "text": "The monthly incomes of Anil and Bina are in the ratio 5:7, and their monthly expenditures are in the ratio 3:2. Anil's monthly saving is exactly equal to Bina's monthly expenditure. Bina saves Rs 10000 a month. What is Anil's monthly income?"
+      },
+      {
+       "other": "qa-13",
+       "layer": "meaning",
+       "score": 0.6711,
        "text": "The monthly incomes of Anil and Bina are in the ratio 5:7, and their monthly expenditures are in the ratio 3:2. Anil's monthly saving is exactly equal to Bina's monthly expenditure. Bina saves Rs 10000 a month. What is Anil's monthly income?"
       }
      ],
@@ -3468,7 +3549,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.02.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.79.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -3476,6 +3557,12 @@
        "other": "qa-17",
        "layer": "words",
        "score": 0.0164,
+       "text": "15 workers, all equally fast, can finish a job in 30 days. A contractor starts the same job with 8 workers on day 1. At the start of each later day, 2 more workers join, and nobody leaves. All workers work the full day. How many days does the job take?"
+      },
+      {
+       "other": "qa-17",
+       "layer": "meaning",
+       "score": 0.7934,
        "text": "15 workers, all equally fast, can finish a job in 30 days. A contractor starts the same job with 8 workers on day 1. At the start of each later day, 2 more workers join, and nobody leaves. All workers work the full day. How many days does the job take?"
       }
      ],
@@ -3733,7 +3820,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.02.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.79.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -3741,6 +3828,12 @@
        "other": "qa-15",
        "layer": "words",
        "score": 0.0164,
+       "text": "A can finish a job alone in 12 days and B can finish it alone in 24 days. They start the job together, but B leaves after 4 days and A completes the rest alone. In how many days in all is the job finished, counting from the day they started?"
+      },
+      {
+       "other": "qa-15",
+       "layer": "meaning",
+       "score": 0.7934,
        "text": "A can finish a job alone in 12 days and B can finish it alone in 24 days. They start the job together, but B leaves after 4 days and A completes the rest alone. In how many days in all is the job finished, counting from the day they started?"
       }
      ],
@@ -3987,7 +4080,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.66.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -3996,6 +4089,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-19",
+       "layer": "meaning",
+       "score": 0.6595,
+       "text": "A car covers a journey of 240 km. The first half of the distance is covered at 30 km/h. The second half of the distance is covered in two parts of equal time, the first at 40 km/h and the second at 80 km/h. What is the average speed for the whole journey, in km/h?"
       }
      ],
      "compared": 79
@@ -4238,7 +4337,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.68.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -4247,6 +4346,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-20",
+       "layer": "meaning",
+       "score": 0.684,
+       "text": "Two runners start together from the same point on a circular track and run in opposite directions at constant speeds. One takes 40 seconds per lap and the other takes 56 seconds per lap. If they keep running for ever, at how many different points of the track do they meet, counting the starting point?"
       }
      ],
      "compared": 79
@@ -4463,7 +4568,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.68.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -4472,6 +4577,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-19",
+       "layer": "meaning",
+       "score": 0.684,
+       "text": "A car covers a journey of 240 km. The first half of the distance is covered at 30 km/h. The second half of the distance is covered in two parts of equal time, the first at 40 km/h and the second at 80 km/h. What is the average speed for the whole journey, in km/h?"
       }
      ],
      "compared": 79
@@ -4724,7 +4835,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.71.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -4733,6 +4844,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-09",
+       "layer": "meaning",
+       "score": 0.7123,
+       "text": "Meena borrows Rs 31000 at 10% per year, compounded yearly. She clears the loan in two payments, one at the end of the first year and one at the end of the second year. The second payment is 2 times the first. How much, in rupees, is the second payment?"
       }
      ],
      "compared": 79
@@ -4984,9 +5101,9 @@
    },
    {
     "box": "repeat",
-    "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
-    "risk": 0.0,
+    "status": "query",
+    "note": "This reads a lot like qa-23. Their meaning is 82% alike.",
+    "risk": 0.35,
     "evidence": {
      "nearest": [
       {
@@ -4994,6 +5111,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-23",
+       "layer": "meaning",
+       "score": 0.824,
+       "text": "Find the sum of all real values of $k$ for which the equations $x^2+kx+2=0$ and $x^2+2x+k=0$ have a common real root."
       }
      ],
      "compared": 79
@@ -5013,9 +5136,11 @@
     }
    }
   ],
-  "verdict": "stands",
-  "risk": 0,
-  "because": [],
+  "verdict": "waits",
+  "risk": 0.35,
+  "because": [
+   "repeat"
+  ],
   "attempts": 1,
   "made": {
    "version": "2026-12-17",
@@ -5236,9 +5361,9 @@
    },
    {
     "box": "repeat",
-    "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
-    "risk": 0.0,
+    "status": "query",
+    "note": "This reads a lot like qa-22. Their meaning is 82% alike.",
+    "risk": 0.35,
     "evidence": {
      "nearest": [
       {
@@ -5246,6 +5371,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-22",
+       "layer": "meaning",
+       "score": 0.824,
+       "text": "For how many integer values of $k$ are both roots of $x^2 - kx + 2k = 0$ integers?"
       }
      ],
      "compared": 79
@@ -5265,9 +5396,10 @@
     }
    }
   ],
-  "verdict": "stands",
-  "risk": 0.12,
+  "verdict": "waits",
+  "risk": 0.428,
   "because": [
+   "repeat",
    "level"
   ],
   "attempts": 1,
@@ -5484,7 +5616,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.09.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.74.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -5492,6 +5624,12 @@
        "other": "qa-25",
        "layer": "words",
        "score": 0.0909,
+       "text": "Positive real numbers $x$, $y$, $z$ satisfy $2x + 3y + z = 36$. What is the greatest possible value of $x\\,y^2 z^3$?"
+      },
+      {
+       "other": "qa-25",
+       "layer": "meaning",
+       "score": 0.7437,
        "text": "Positive real numbers $x$, $y$, $z$ satisfy $2x + 3y + z = 36$. What is the greatest possible value of $x\\,y^2 z^3$?"
       }
      ],
@@ -5753,7 +5891,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.21.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.78.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -5761,6 +5899,12 @@
        "other": "qa-27",
        "layer": "words",
        "score": 0.2105,
+       "text": "Positive numbers $a$, $b$, $c$ satisfy $2^a = 3^b = 1944^c$. It is known that $\\dfrac{1}{c} = \\dfrac{m}{a} + \\dfrac{n}{b}$ for some whole numbers $m$ and $n$. What is the value of $2m+n$?"
+      },
+      {
+       "other": "qa-27",
+       "layer": "meaning",
+       "score": 0.7848,
        "text": "Positive numbers $a$, $b$, $c$ satisfy $2^a = 3^b = 1944^c$. It is known that $\\dfrac{1}{c} = \\dfrac{m}{a} + \\dfrac{n}{b}$ for some whole numbers $m$ and $n$. What is the value of $2m+n$?"
       }
      ],
@@ -6014,7 +6158,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.75.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -6023,6 +6167,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-25",
+       "layer": "meaning",
+       "score": 0.7488,
+       "text": "Positive real numbers $x$, $y$, $z$ satisfy $2x + 3y + z = 36$. What is the greatest possible value of $x\\,y^2 z^3$?"
       }
      ],
      "compared": 79
@@ -6254,7 +6404,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.21.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.78.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -6262,6 +6412,12 @@
        "other": "qa-25",
        "layer": "words",
        "score": 0.2105,
+       "text": "Positive real numbers $x$, $y$, $z$ satisfy $2x + 3y + z = 36$. What is the greatest possible value of $x\\,y^2 z^3$?"
+      },
+      {
+       "other": "qa-25",
+       "layer": "meaning",
+       "score": 0.7848,
        "text": "Positive real numbers $x$, $y$, $z$ satisfy $2x + 3y + z = 36$. What is the greatest possible value of $x\\,y^2 z^3$?"
       }
      ],
@@ -6506,7 +6662,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.70.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -6515,6 +6671,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-23",
+       "layer": "meaning",
+       "score": 0.6991,
+       "text": "Find the sum of all real values of $k$ for which the equations $x^2+kx+2=0$ and $x^2+2x+k=0$ have a common real root."
       }
      ],
      "compared": 79
@@ -6757,7 +6919,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.77.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -6766,6 +6928,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-31",
+       "layer": "meaning",
+       "score": 0.7745,
+       "text": "A function $f$ is not zero everywhere and satisfies $f(x+y) = f(x)\\,f(y)$ for all real $x$ and $y$. If $f(4) = 16$, what is $f(10)$?"
       }
      ],
      "compared": 79
@@ -6999,7 +7167,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.05.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.77.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -7008,6 +7176,12 @@
        "layer": "words",
        "score": 0.0526,
        "text": "Positive real numbers $x$, $y$, $z$ satisfy $2x + 3y + z = 36$. What is the greatest possible value of $x\\,y^2 z^3$?"
+      },
+      {
+       "other": "qa-30",
+       "layer": "meaning",
+       "score": 0.7745,
+       "text": "A function on positive integers satisfies f(n) = f(n − 1) − f(n − 2) for every n ≥ 3, where f(1) and f(2) are real numbers. The sum f(1) + f(2) + … + f(20) equals 10, and the sum of the first 35 terms equals 4. Find the sum of the first 2026 terms, f(1) + f(2) + … + f(2026)."
       }
      ],
      "compared": 79
@@ -7273,7 +7447,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.04.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.79.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -7282,6 +7456,12 @@
        "layer": "words",
        "score": 0.037,
        "text": "A three-digit number is exactly 297 more than the number formed by writing its digits in reverse order. The sum of its digits is 15, and the number is divisible by 11. Find the number."
+      },
+      {
+       "other": "qa-42",
+       "layer": "meaning",
+       "score": 0.7868,
+       "text": "How many 4-digit numbers divisible by 6 can be formed using the digits 0 to 5, with no digit used more than once in a number? A number cannot begin with 0."
       }
      ],
      "compared": 79
@@ -7512,7 +7692,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.70.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -7521,6 +7701,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-24",
+       "layer": "meaning",
+       "score": 0.6975,
+       "text": "How many integers $x$ satisfy $|x-3|+|x+4|\\le 11$?"
       }
      ],
      "compared": 79
@@ -7733,7 +7919,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.73.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -7742,6 +7928,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-42",
+       "layer": "meaning",
+       "score": 0.7272,
+       "text": "How many 4-digit numbers divisible by 6 can be formed using the digits 0 to 5, with no digit used more than once in a number? A number cannot begin with 0."
       }
      ],
      "compared": 79
@@ -7981,7 +8173,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.04.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.77.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -7989,6 +8181,12 @@
        "other": "qa-32",
        "layer": "words",
        "score": 0.037,
+       "text": "A number uses each of the digits from 0 to 9 exactly once. What is the largest such number that is divisible by 11?"
+      },
+      {
+       "other": "qa-32",
+       "layer": "meaning",
+       "score": 0.7732,
        "text": "A number uses each of the digits from 0 to 9 exactly once. What is the largest such number that is divisible by 11?"
       }
      ],
@@ -8222,7 +8420,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.71.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -8231,6 +8429,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-41",
+       "layer": "meaning",
+       "score": 0.7119,
+       "text": "Find the area, in square units, of the region in the xy-plane given by |3x - 3| + |2y + 4| ≤ 12."
       }
      ],
      "compared": 79
@@ -8490,7 +8694,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.02.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.68.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -8499,6 +8703,12 @@
        "layer": "words",
        "score": 0.0238,
        "text": "A closed hollow cone of base radius 12 cm and height 24 cm stands on its base. It holds water up to a height of 12 cm above the base. All this water is poured into an empty cylinder of base radius 6 cm, standing upright. What is the height of water in the cylinder?"
+      },
+      {
+       "other": "qa-38",
+       "layer": "meaning",
+       "score": 0.6772,
+       "text": "Two circles with centres A and B and radii 9 cm and 4 cm touch each other externally. A common tangent, not the one through the point of contact, touches the circles at P and Q. What is the area, in cm², of the quadrilateral PQBA?"
       }
      ],
      "compared": 79
@@ -8736,7 +8946,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.70.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -8745,6 +8955,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-36",
+       "layer": "meaning",
+       "score": 0.7016,
+       "text": "In triangle ABC, D lies on BC and E lies on AC. The lines AD and BE meet at P. Triangle PBD has area 4 square units, triangle PAB has area 20 square units, and quadrilateral CDPE has area 6 square units. Find the area of triangle ABC in square units."
       }
      ],
      "compared": 79
@@ -8961,7 +9177,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.66.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -8970,6 +9186,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-37",
+       "layer": "meaning",
+       "score": 0.6567,
+       "text": "A right-angled triangle has an incircle of radius 2 cm and a circumcircle of radius 5 cm. What is the length of its shorter leg, in cm?"
       }
      ],
      "compared": 79
@@ -9222,7 +9444,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.02.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.59.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -9230,6 +9452,12 @@
        "other": "qa-37",
        "layer": "words",
        "score": 0.0238,
+       "text": "A right-angled triangle has an incircle of radius 2 cm and a circumcircle of radius 5 cm. What is the length of its shorter leg, in cm?"
+      },
+      {
+       "other": "qa-37",
+       "layer": "meaning",
+       "score": 0.5913,
        "text": "A right-angled triangle has an incircle of radius 2 cm and a circumcircle of radius 5 cm. What is the length of its shorter leg, in cm?"
       }
      ],
@@ -9460,7 +9688,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.71.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -9469,6 +9697,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-36",
+       "layer": "meaning",
+       "score": 0.7119,
+       "text": "In triangle ABC, D lies on BC and E lies on AC. The lines AD and BE meet at P. Triangle PBD has area 4 square units, triangle PAB has area 20 square units, and quadrilateral CDPE has area 6 square units. Find the area of triangle ABC in square units."
       }
      ],
      "compared": 79
@@ -9731,7 +9965,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.04.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.79.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -9739,6 +9973,12 @@
        "other": "qa-32",
        "layer": "words",
        "score": 0.0357,
+       "text": "A number uses each of the digits from 0 to 9 exactly once. What is the largest such number that is divisible by 11?"
+      },
+      {
+       "other": "qa-32",
+       "layer": "meaning",
+       "score": 0.7868,
        "text": "A number uses each of the digits from 0 to 9 exactly once. What is the largest such number that is divisible by 11?"
       }
      ],
@@ -9969,7 +10209,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.69.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -9978,6 +10218,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-46",
+       "layer": "meaning",
+       "score": 0.6893,
+       "text": "Each of 80 students joined at least one of three clubs: Quiz, Drama and Music. The club memberships add up to 120. The number of students in exactly two clubs is 2 times the number in all three clubs. How many students are in exactly one club?"
       }
      ],
      "compared": 79
@@ -10216,7 +10462,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.01.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.63.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -10225,6 +10471,12 @@
        "layer": "words",
        "score": 0.0137,
        "text": "Which of the following must be true?"
+      },
+      {
+       "other": "qa-46",
+       "layer": "meaning",
+       "score": 0.6272,
+       "text": "Each of 80 students joined at least one of three clubs: Quiz, Drama and Music. The club memberships add up to 120. The number of students in exactly two clubs is 2 times the number in all three clubs. How many students are in exactly one club?"
       }
      ],
      "compared": 79
@@ -10463,7 +10715,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.61.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -10472,6 +10724,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-02",
+       "layer": "meaning",
+       "score": 0.6078,
+       "text": "In a school, 44% of the students are girls. Exactly 25% of the girls and exactly 35% of the boys are in the choir. Every one of these counts is a whole number of students. What is the smallest possible number of students in the school?"
       }
      ],
      "compared": 79
@@ -10709,7 +10967,7 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 79 questions. The closest scores 0.73.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -10718,6 +10976,12 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      },
+      {
+       "other": "qa-02",
+       "layer": "meaning",
+       "score": 0.73,
+       "text": "In a school, 44% of the students are girls. Exactly 25% of the girls and exactly 35% of the boys are in the choir. Every one of these counts is a whole number of students. What is the smallest possible number of students in the school?"
       }
      ],
      "compared": 79

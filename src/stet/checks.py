@@ -418,7 +418,8 @@ def repeat_mark(entry: clones.Entry, bank: clones.Bank | None, siblings: set[str
     if hits:
         m = hits[0]
         why = {"behaviour": "Give both the same numbers and they always give the same answer", "words": f"They share {m.score:.0%} of their three-word runs", "meaning": f"Their meaning is {m.score:.0%} alike"}[m.layer]
-        return Mark("repeat", "fail" if m.layer == "behaviour" or m.score > 0.8 and m.layer == "words" else "query", f"This is {m.other} again. {why}.", 1.0 if m.layer == "behaviour" else 0.35, ev)
+        say = f"This reads a lot like {m.other}. {why}." if m.layer == "meaning" else f"This is {m.other} again. {why}."
+        return Mark("repeat", "fail" if m.layer == "behaviour" or m.score > 0.8 and m.layer == "words" else "query", say, 1.0 if m.layer == "behaviour" else 0.35, ev)
     top = max((m.score for m in found if m.layer != "behaviour"), default=0.0)
     return passed("repeat", f"Nothing like it among {len(bank.entries):,} questions. The closest scores {top:.2f}.", **ev)
 

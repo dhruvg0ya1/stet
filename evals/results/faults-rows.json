@@ -3599,11 +3599,13 @@
   "id": "qa-02",
   "section": "QA",
   "ought": "repeat",
-  "boxes": [],
-  "verdict": "stands",
-  "caught": false,
-  "noticed": false,
-  "note": ""
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-02 again. Their meaning is 81% alike."
  },
  {
   "fault": "retold",
@@ -3881,11 +3883,13 @@
   "id": "qa-14",
   "section": "QA",
   "ought": "repeat",
-  "boxes": [],
-  "verdict": "stands",
-  "caught": false,
-  "noticed": false,
-  "note": ""
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-14 again. Their meaning is 93% alike."
  },
  {
   "fault": "retold",
@@ -4007,11 +4011,13 @@
   "id": "qa-22",
   "section": "QA",
   "ought": "repeat",
-  "boxes": [],
-  "verdict": "stands",
-  "caught": false,
-  "noticed": false,
-  "note": ""
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-22 again. Their meaning is 82% alike."
  },
  {
   "fault": "reworded",
@@ -4096,22 +4102,26 @@
   "id": "qa-27",
   "section": "QA",
   "ought": "repeat",
-  "boxes": [],
-  "verdict": "stands",
-  "caught": false,
-  "noticed": false,
-  "note": ""
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-27 again. Their meaning is 89% alike."
  },
  {
   "fault": "retold",
   "id": "qa-27",
   "section": "QA",
   "ought": "repeat",
-  "boxes": [],
-  "verdict": "stands",
-  "caught": false,
-  "noticed": false,
-  "note": ""
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-27 again. Their meaning is 83% alike."
  },
  {
   "fault": "reworded",
@@ -4170,11 +4180,13 @@
   "id": "qa-32",
   "section": "QA",
   "ought": "repeat",
-  "boxes": [],
-  "verdict": "stands",
-  "caught": false,
-  "noticed": false,
-  "note": ""
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-32 again. Their meaning is 81% alike."
  },
  {
   "fault": "retold",
@@ -4257,11 +4269,13 @@
   "id": "qa-37",
   "section": "QA",
   "ought": "repeat",
-  "boxes": [],
-  "verdict": "stands",
-  "caught": false,
-  "noticed": false,
-  "note": ""
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-37 again. Their meaning is 88% alike."
  },
  {
   "fault": "reworded",
@@ -4372,11 +4386,13 @@
   "id": "qa-42",
   "section": "QA",
   "ought": "repeat",
-  "boxes": [],
-  "verdict": "stands",
-  "caught": false,
-  "noticed": false,
-  "note": ""
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-42 again. Their meaning is 83% alike."
  },
  {
   "fault": "retold",
