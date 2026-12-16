@@ -1,4 +1,5 @@
 import pytest
+
 from stet.sandbox import Refused, TooSlow, call, evaluate, params_used
 
 BAD = [

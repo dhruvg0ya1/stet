@@ -1,4 +1,5 @@
 import pytest
+
 from stet.texmath import lines
 
 

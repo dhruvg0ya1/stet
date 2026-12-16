@@ -1,4 +1,5 @@
 import pytest
+
 from stet.shelf import Shelf, load, rrf, try_card
 
 CARDS = load()

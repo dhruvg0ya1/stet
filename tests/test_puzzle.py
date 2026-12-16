@@ -1,6 +1,7 @@
 import itertools
 
 import pytest
+
 from stet.puzzle import Puzzle, follows, judge, worth
 
 
