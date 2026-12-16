@@ -147,7 +147,7 @@
       "of": 5
      },
      "level": {
-      "rated": 1,
+      "rated": 2,
       "ratings": [
        1,
        2
@@ -210,7 +210,7 @@
      {
       "box": "wording",
       "status": "pass",
-      "note": "No phrase here has a second reading we know of.",
+      "note": "None of the phrases that usually cause trouble are here.",
       "risk": 0.0
      },
      {
@@ -254,11 +254,11 @@
      },
      {
       "box": "level",
-      "status": "query",
-      "note": "Asked for level 2, but it reads easier: 1.",
-      "risk": 0.12,
+      "status": "pass",
+      "note": "Asked for level 2. Two readers who were not told split between 1 and 2, and the harder one counts.",
+      "risk": 0.0,
       "evidence": {
-       "rated": 1,
+       "rated": 2,
        "ratings": [
         1,
         2
@@ -267,10 +267,8 @@
      }
     ],
     "verdict": "stands",
-    "risk": 0.12,
-    "because": [
-     "level"
-    ]
+    "risk": 0,
+    "because": []
    },
    {
     "id": "rc-01-2",
@@ -451,7 +449,7 @@
      {
       "box": "wording",
       "status": "pass",
-      "note": "No phrase here has a second reading we know of.",
+      "note": "None of the phrases that usually cause trouble are here.",
       "risk": 0.0
      },
      {
@@ -496,7 +494,7 @@
      {
       "box": "level",
       "status": "pass",
-      "note": "Asked for level 2. Rated 2 by a reader who was not told.",
+      "note": "Asked for level 2, and that is what it was called by readers who were not told.",
       "risk": 0.0,
       "evidence": {
        "rated": 2,
@@ -683,7 +681,7 @@
      {
       "box": "wording",
       "status": "pass",
-      "note": "No phrase here has a second reading we know of.",
+      "note": "None of the phrases that usually cause trouble are here.",
       "risk": 0.0
      },
      {
@@ -911,7 +909,7 @@
      {
       "box": "wording",
       "status": "pass",
-      "note": "No phrase here has a second reading we know of.",
+      "note": "None of the phrases that usually cause trouble are here.",
       "risk": 0.0
      },
      {
@@ -956,7 +954,7 @@
      {
       "box": "level",
       "status": "pass",
-      "note": "Asked for level 2. Rated 2 by a reader who was not told.",
+      "note": "Asked for level 2, and that is what it was called by readers who were not told.",
       "risk": 0.0,
       "evidence": {
        "rated": 2,
@@ -1213,7 +1211,7 @@
      {
       "box": "wording",
       "status": "pass",
-      "note": "No phrase here has a second reading we know of.",
+      "note": "None of the phrases that usually cause trouble are here.",
       "risk": 0.0
      },
      {
@@ -1446,7 +1444,7 @@
      {
       "box": "wording",
       "status": "pass",
-      "note": "No phrase here has a second reading we know of.",
+      "note": "None of the phrases that usually cause trouble are here.",
       "risk": 0.0
      },
      {
@@ -1680,7 +1678,7 @@
      {
       "box": "wording",
       "status": "pass",
-      "note": "No phrase here has a second reading we know of.",
+      "note": "None of the phrases that usually cause trouble are here.",
       "risk": 0.0
      },
      {
@@ -1829,7 +1827,7 @@
       "of": 5
      },
      "level": {
-      "rated": 1,
+      "rated": 2,
       "ratings": [
        2,
        1
@@ -1891,7 +1889,7 @@
      {
       "box": "wording",
       "status": "pass",
-      "note": "No phrase here has a second reading we know of.",
+      "note": "None of the phrases that usually cause trouble are here.",
       "risk": 0.0
      },
      {
@@ -1936,10 +1934,10 @@
      {
       "box": "level",
       "status": "query",
-      "note": "Asked for level 3, but it reads easier: 1.",
-      "risk": 0.35,
+      "note": "Asked for level 3, but it reads easier: 2.",
+      "risk": 0.12,
       "evidence": {
-       "rated": 1,
+       "rated": 2,
        "ratings": [
         2,
         1
@@ -1947,8 +1945,8 @@
       }
      }
     ],
-    "verdict": "waits",
-    "risk": 0.48,
+    "verdict": "stands",
+    "risk": 0.296,
     "because": [
      "reader",
      "level"
@@ -2187,7 +2185,7 @@
      {
       "box": "wording",
       "status": "pass",
-      "note": "No phrase here has a second reading we know of.",
+      "note": "None of the phrases that usually cause trouble are here.",
       "risk": 0.0
      },
      {
@@ -2334,7 +2332,7 @@
       "of": 5
      },
      "level": {
-      "rated": 1,
+      "rated": 2,
       "ratings": [
        2,
        1
@@ -2410,7 +2408,7 @@
      {
       "box": "wording",
       "status": "pass",
-      "note": "No phrase here has a second reading we know of.",
+      "note": "None of the phrases that usually cause trouble are here.",
       "risk": 0.0
      },
      {
@@ -2455,10 +2453,10 @@
      {
       "box": "level",
       "status": "query",
-      "note": "Asked for level 3, but it reads easier: 1.",
-      "risk": 0.35,
+      "note": "Asked for level 3, but it reads easier: 2.",
+      "risk": 0.12,
       "evidence": {
-       "rated": 1,
+       "rated": 2,
        "ratings": [
         2,
         1
@@ -2467,7 +2465,7 @@
      }
     ],
     "verdict": "waits",
-    "risk": 0.558,
+    "risk": 0.402,
     "because": [
      "key",
      "reader",
@@ -2637,7 +2635,7 @@
      {
       "box": "wording",
       "status": "pass",
-      "note": "No phrase here has a second reading we know of.",
+      "note": "None of the phrases that usually cause trouble are here.",
       "risk": 0.0
      },
      {
@@ -2848,7 +2846,7 @@
      {
       "box": "wording",
       "status": "pass",
-      "note": "No phrase here has a second reading we know of.",
+      "note": "None of the phrases that usually cause trouble are here.",
       "risk": 0.0
      },
      {

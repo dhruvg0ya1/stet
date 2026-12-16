@@ -8,6 +8,7 @@ Format: {format}
 
 LEVELS
 {levels}
+{hard}
 
 FROM THE REFERENCE SHELF
 Use what is relevant. Cite the ids you used in "cards".

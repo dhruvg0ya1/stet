@@ -11,7 +11,8 @@ FROM THE REFERENCE SHELF
 
 THE QUESTIONS
 Use {n} different kinds from this list: the central claim of the whole passage ("main"); what can be inferred ("inference"); why the author brings something in ("purpose"); which option would weaken or strengthen a claim made in the passage ("weaken"); all of these EXCEPT ("except"); what a phrase means where it stands ("phrase").
-- Four options each, one right. All four about the same length and equally plain in tone, so that nothing but the passage gives the answer away.
+- For each question write the right option, the right option again in a different wording ("right_again"), and six wrong ones. The student will see four. The wrong ones that stay are those a stranger to the passage finds most convincing.
+- That stranger usually wins, and here is why: the right option is the careful one. It has the "may", the "rather than" and the two balanced halves, while the wrong ones are blunt. So write the wrong ones with the same care. Give at least four of the six the same length, the same hedges and the same shape as the right one, and let each say something a sensible person would believe. If the passage is surprising, let the right option be the surprising one.
 - A reader who knows the subject but has not read the passage should not be able to pick the answer. A reader who has read it carelessly should be tempted.
 - The right option says it in different words from the passage. Wrong options borrow the passage's own words.
 - No two options should be defensible. If a good teacher could argue for a second one, change it.

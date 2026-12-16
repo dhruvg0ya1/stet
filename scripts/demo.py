@@ -1,6 +1,6 @@
 """The short demonstration: a walk through the live site, recorded from a real browser window.
 
-    xvfb-run -s "-screen 0 1280x800x24" python scripts/demo.py https://dhruvg0ya1.github.io/stet out/demo.mp4
+    xvfb-run -s "-screen 0 1360x850x24" python scripts/demo.py https://dhruvg0ya1.github.io/stet out/demo.mp4
 
 Runs on a GitHub runner (.github/workflows/demo.yml). With --stills it takes one picture per caption and records nothing, which is
 the quick way to see if the walk still works after a change to the site.
@@ -16,7 +16,7 @@ from pathlib import Path
 
 from playwright.sync_api import Locator, Page, sync_playwright
 
-W, H = 1280, 800
+W, H = 1360, 850
 OVERLAY = """
 (() => {
   const s = document.createElement('style');
@@ -181,7 +181,7 @@ def main() -> None:
         print(w.n, "stills in", out)
         return
     raw = out.with_suffix(".raw.mkv")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", str(out)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-vf", "scale=1280:800:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", str(out)], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.4", "-t", "19", "-i", str(raw), "-vf", "fps=10,scale=880:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", str(out.with_suffix(".gif"))], check=True)
     raw.unlink()
     print(out, out.stat().st_size // 1024, "KB,", out.with_suffix(".gif").stat().st_size // 1024, "KB gif")

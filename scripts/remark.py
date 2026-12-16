@@ -9,6 +9,7 @@ from build_bank import read, save
 
 from stet.checks import check_maths, check_puzzle, check_reading, check_verbal, verdict
 from stet.clones import Bank, Entry, shingles
+from stet.desk import settle
 
 ROOT = Path(__file__).resolve().parents[1] / "bank"
 
@@ -23,6 +24,11 @@ def main() -> None:
     for s in rc:
         entries += [Entry(q["id"], q["stem"], shingles(" ".join(o["text"] for o in q["options"]) + " " + q["stem"])) for q in s["questions"]]
     bank = Bank(entries)
+
+    for q in [*qa, *[q for s in [*dilr, *rc] for q in s["questions"]], *va]:
+        rated = (q.get("evidence") or {}).get("level") or {}
+        if rated.get("ratings"):
+            q["evidence"]["level"] = {**rated, **settle(rated["ratings"])}
 
     def put(q: dict, marks: list) -> None:
         q.update(marks=[m.dict() for m in marks], **verdict(marks))

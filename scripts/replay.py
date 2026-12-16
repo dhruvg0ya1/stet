@@ -35,7 +35,7 @@ from stet.llm import ModelError, Tape
 
 ROOT = Path(__file__).resolve().parents[1]
 BANK, RUNS = ROOT / "bank", ROOT / "runs"
-LATER = {"marks", "verdict", "risk", "because", "evidence", "cut", "made", "attempts", "translation", "doubts", "arrangements", "clue_worth", "unread"}
+LATER = {"marks", "verdict", "risk", "because", "evidence", "cut", "made", "attempts", "translation", "doubts", "arrangements", "clue_worth", "unread", "kept"}
 
 
 def core(v: Any) -> Any:
@@ -60,7 +60,7 @@ def rebuild(kind: str, item: dict[str, Any], data: dict[str, Any], sources: dict
     if kind == "dilr":
         return assemble_puzzle(Brief(item["id"], item["topic"], item["skill"], item["lod"]), data, "".join(q["key"] for q in item["questions"] if q.get("key")) or "A")
     if kind == "rc":
-        return assemble_reading(Brief(item["id"], item["topic"], item["title"], item["lod"]), sources[item["id"]], item["sentences"], item["paras"], data, "".join(q["key"] for q in item["questions"]))
+        return assemble_reading(Brief(item["id"], item["topic"], item["title"], item["lod"]), sources[item["id"]], item["sentences"], item["paras"], data, "".join(q["key"] for q in item["questions"]), item.get("kept"))
     raise ValueError(kind)
 
 

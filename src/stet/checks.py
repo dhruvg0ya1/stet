@@ -201,6 +201,13 @@ def _letters(step: dict[str, Any], env: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+CLUMSY = re.compile(r"\\d?frac\{(-?\d+)\}\{\1\}|(?<![\d.}])1\s?[a-z](?![a-z])|[+-]\s*-\s*\d|\\d?frac\{\d+\}\{1\}")
+
+
+def _plain(tex: str) -> str:
+    return re.sub(r"\\d?frac\{([^}]*)\}\{([^}]*)\}", r"\1/\2", tex)
+
+
 def maths_working(q: Question) -> Mark:
     steps = (q.get("solution") or {}).get("steps") or []
     if not steps:
@@ -208,9 +215,13 @@ def maths_working(q: Question) -> Mark:
     env = values(q)
     read = unread = 0
     wrong = []
+    clumsy = None
     for n, s in enumerate(steps, 1):
         if not s.get("tex"):
             continue
+        odd = CLUMSY.search(fill(s["tex"], env, tex=True))
+        if odd and not clumsy:
+            clumsy = (n, odd[0])
         for ln in lines(fill(s["tex"], env, tex=True), _letters(s, env)):
             if ln.holds is None:
                 unread += 1
@@ -228,6 +239,8 @@ def maths_working(q: Question) -> Mark:
         return query("working", "No line of the working could be tested.", 0.2, unread=unread)
     if not lands:
         return query("working", f"All {read} tested lines hold, but the last step does not say {answer}.", 0.1, read=read, unread=unread)
+    if clumsy:
+        return query("working", f"Every line holds, but step {clumsy[0]} prints {_plain(clumsy[1])}, which nobody would write by hand.", 0.1, read=read, unread=unread)
     note = f"All {read} printed equations hold when they are worked out as printed." if read > 1 else "The printed equation holds when it is worked out as printed."
     return passed("working", note, read=read, unread=unread)
 
@@ -402,7 +415,7 @@ def _count(n: int) -> str:
 def wording_mark(notes: list[wording.Note]) -> Mark:
     heavy = {"none-of-these", "unfilled", "no-question", "hidden-number"}
     if not notes:
-        return passed("wording", "No phrase here has a second reading we know of.")
+        return passed("wording", "None of the phrases that usually cause trouble are here.")
     risk = min(0.45, sum(0.3 if n.code in heavy else 0.08 for n in notes))
     first = notes[0]
     more = f" ({len(notes) - 1} more)" if len(notes) > 1 else ""
@@ -432,7 +445,8 @@ def level_mark(q: Question) -> Mark:
         return blank("level", "Nobody has rated it yet.")
     gap = abs(rated - asked)
     if gap == 0:
-        return passed("level", f"Asked for level {asked}. Rated {rated} by a reader who was not told.", **lv)
+        split = sorted(set(lv.get("ratings") or []))
+        return passed("level", f"Asked for level {asked}. Two readers who were not told split between {split[0]} and {split[-1]}, and the harder one counts." if len(split) > 1 else f"Asked for level {asked}, and that is what it was called by readers who were not told.", **lv)
     side = "easier" if rated < asked else "harder"
     return query("level", f"Asked for level {asked}, but it reads {side}: {rated}.", 0.12 if gap == 1 else 0.35, **lv)
 

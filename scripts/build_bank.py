@@ -37,6 +37,7 @@ def main() -> None:
     ap.add_argument("--writer", default="claude-cli:claude-sonnet-5-5")
     ap.add_argument("--readers", nargs="*", default=["claude-cli:claude-haiku-5-5", "claude-cli:claude-sonnet-5-5"])
     ap.add_argument("--at-once", type=int, default=4)
+    ap.add_argument("--insist", action="store_true", help="send a question back if it reads easier than the brief asked for")
     a = ap.parse_args()
 
     def tape(spec: str) -> Tape:
@@ -59,7 +60,7 @@ def main() -> None:
         cards = shelf.find(f"{b.topic.replace('-', ' ')} {b.skill}", k=4, topic=b.topic)
         avoid = "\n".join(f"- {q['skill']}" for q in others if q["topic"] == b.topic)
         try:
-            o = write_maths(b, writer, readers, bank, "\n".join(c.brief() for c in cards), avoid, letter=letters.get(b.id))
+            o = write_maths(b, writer, readers, bank, "\n".join(c.brief() for c in cards), avoid, letter=letters.get(b.id), insist=a.insist)
         except Exception:  # noqa: BLE001
             print(b.id, "CRASHED", traceback.format_exc()[-600:], flush=True)
             return

@@ -1,6 +1,7 @@
 @import "tailwindcss" source("../");
 
 @theme {
+  --breakpoint-xl: 75rem; /* 1200px, so a 1280px laptop with a scrollbar still gets two columns */
   --color-form: #f8dde4;
   --color-form-deep: #f2c4d0;
   --color-rule: #d9738f;

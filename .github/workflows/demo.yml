@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q playwright && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg xvfb > /dev/null
-      - run: xvfb-run -s "-screen 0 1280x800x24" python scripts/demo.py https://dhruvg0ya1.github.io/stet out/demo.mp4
+      - run: xvfb-run -s "-screen 0 1360x850x24" python scripts/demo.py https://dhruvg0ya1.github.io/stet out/demo.mp4
       - uses: actions/upload-artifact@v4
         with: { name: demo, path: out, retention-days: 3 }
       - if: inputs.keep

@@ -103,11 +103,28 @@ class Outcome:
 
     @property
     def final(self) -> Draft | None:
-        return self.attempts[-1] if self.attempts else None
+        """The best attempt: one that stands before one that does not, then the one read as hardest, then the latest."""
+        rank = {"stands": 2, "waits": 1, "struck": 0}
+        best = None
+        for d in self.attempts:
+            rated = min(_rated(d.question), self.brief.lod)
+            score = (rank[d.verdict["verdict"]], rated if self.brief.lod == 3 else 0)
+            if best is None or score >= best[0]:
+                best = (score, d)
+        return best[1] if best else None
 
     def spend(self, r: Any) -> None:
         for k, v in (("calls", 1), ("in", r.tokens_in), ("out", r.tokens_out), ("usd", r.cost_usd), ("s", r.seconds)):
             self.usage[k] = round(self.usage[k] + v, 6)
+
+
+def settle(levels: list[int]) -> dict[str, Any]:
+    """One level out of several. A split goes to the harder one, because strong models find everything easy."""
+    return {"rated": int(median(levels) + 0.5), "ratings": levels} if levels else {}
+
+
+def _rated(q: Question) -> int:
+    return ((q.get("evidence") or {}).get("level") or {}).get("rated") or 0
 
 
 def _number(text: str) -> Any:
@@ -202,7 +219,7 @@ def read_by_all(q: Question, readers: list[Model], spend: Callable[[Any], None] 
         except ModelError as e:
             rows.append({"model": m.name, "answer": "", "agrees": False, "error": str(e)[:120]})
     levels = [r["level"] for r in rows if r.get("level")]
-    q["evidence"] = {"readers": rows, "level": {"rated": int(median(levels)), "ratings": levels} if levels else {}}
+    q["evidence"] = {"readers": rows, "level": settle(levels)}
 
 
 def complaints(marks: list[Mark]) -> str:
@@ -211,10 +228,10 @@ def complaints(marks: list[Mark]) -> str:
     return "\n".join(rows) or "- nothing"
 
 
-def write_maths(b: Brief, writer: Model, readers: list[Model], bank: Bank | None = None, cards: str = "", avoid: str = "", tries: int = 3, letter: str | None = None) -> Outcome:
-    """The whole loop for one brief."""
+def write_maths(b: Brief, writer: Model, readers: list[Model], bank: Bank | None = None, cards: str = "", avoid: str = "", tries: int = 3, letter: str | None = None, insist: bool = False) -> Outcome:
+    """The whole loop for one brief. With insist, a question that reads easier than the brief asked for goes back as well."""
     out = Outcome(b)
-    ask = render("write_maths.md", topic=b.topic, skill=b.skill, lod=b.lod, format="multiple choice, four options" if b.format == "mcq" else "typed answer, a whole number", levels=prompt("levels.md"), cards=cards or "(nothing on the shelf for this)", avoid=avoid or "(nothing yet)", example=prompt("example_maths.json"))
+    ask = render("write_maths.md", topic=b.topic, skill=b.skill, lod=b.lod, format="multiple choice, four options" if b.format == "mcq" else "typed answer, a whole number", levels=prompt("levels.md"), hard=prompt("level_three.md") if b.lod == 3 else "", cards=cards or "(nothing on the shelf for this)", avoid=avoid or "(nothing yet)", example=prompt("example_maths.json"))
     for n in range(tries):
         try:
             r = writer.ask(ask, MATHS, prompt("system_write.md"))
@@ -231,10 +248,12 @@ def write_maths(b: Brief, writer: Model, readers: list[Model], bank: Bank | None
             marks = check_maths(q, bank)
         v = verdict(marks)
         out.attempts.append(Draft(q, marks, v, r.key))
-        if v["verdict"] == "stands" or n == tries - 1:
+        easy = insist and 0 < _rated(q) < b.lod
+        rough = any(m.box == "working" and m.status == "query" for m in marks)
+        if (v["verdict"] == "stands" and not easy and not rough) or n == tries - 1:
             break
         draft = {k: q[k] for k in ("stem", "params", "let", "answer", "options", "slips", "proof", "solution") if k in q}
-        ask = render("repair_maths.md", topic=b.topic, skill=b.skill, lod=b.lod, format=b.format, draft=json.dumps(draft, ensure_ascii=False, indent=1), marks=complaints(marks) + _readers_say(q))
+        ask = render("repair_maths.md", topic=b.topic, skill=b.skill, lod=b.lod, format=b.format, draft=json.dumps(draft, ensure_ascii=False, indent=1), marks=complaints(marks) + _readers_say(q) + (f"\n- Too easy. Two readers who were not told the level called it {_rated(q)}.\n\n" + prompt("level_three.md") if easy and b.lod == 3 else ""))
     return out
 
 
@@ -388,7 +407,7 @@ def read_set(item: Question, readers: list[Model], spend: Callable[[Any], None])
                 votes[x["number"] - 1].append({"model": r.model, "answer": got, "agrees": bool(agrees), "level": x["level"], "seconds": x["seconds"]})
     for q, v in zip(item["questions"], votes, strict=True):
         levels = [x["level"] for x in v]
-        q["evidence"] = {"readers": v, "level": {"rated": int(median(levels)), "ratings": levels} if levels else {}}
+        q["evidence"] = {"readers": v, "level": settle(levels)}
     return doubts
 
 
@@ -442,12 +461,13 @@ TRIM = obj({"keep": {"type": "array", "items": INT}, "breaks": {"type": "array",
 OPTION = {"text": S, "stance": S, "lines": {"type": "array", "items": INT}, "why": S}
 READING = obj(
     {
-        "questions": arr({"kind": S, "stem": S, "lod": INT, "right": obj(OPTION), "wrong": arr(OPTION), "idea": S, "steps": {"type": "array", "items": S}, "remember": S}),
+        "questions": arr({"kind": S, "stem": S, "lod": INT, "right": obj(OPTION), "right_again": S, "wrong": arr(OPTION), "idea": S, "steps": {"type": "array", "items": S}, "remember": S}),
         "cards": {"type": "array", "items": S},
     }
 )
 READ_RC = obj({"answers": arr({"number": INT, "answer": S, "rival": S, "rival_why": S, "level": INT, "seconds": INT})})
 GUESS = obj({"answers": arr({"number": INT, "answer": S})})
+ORDER = obj({"answers": arr({"number": INT, "first": S, "second": S, "third": S})})
 ONE = obj({"answer": S})
 
 
@@ -478,15 +498,48 @@ def passage_text(item: Question, numbered: bool = False, without: set[int] = fro
     return "".join(out).strip()
 
 
-def assemble_reading(b: Brief, source: dict[str, Any], sents: list[str], paras: list[int], d: dict[str, Any], letters: str) -> Question:
+def tempting(d: dict[str, Any], guesser: Model, spend: Callable[[Any], None], rounds: int = 3) -> list[dict[str, Any]]:
+    """Which wrong options to keep. A reader who never saw the passage ranks them all, and the three it likes best stay.
+
+    The right option comes in two wordings. The one the guesser likes less is used.
+    """
+    qs = plain(d)["questions"]
+    score = [{"right": [0, 0], "wrong": [0] * len(q["wrong"])} for q in qs]
+    for k in range(rounds * 2):
+        version = k % 2
+        sheet, where = [], []
+        for n, q in enumerate(qs, 1):
+            rows = [("right", version, q["right_again"] if version and q.get("right_again") else q["right"]["text"])] + [("wrong", i, w["text"]) for i, w in enumerate(q["wrong"])]
+            random.Random(f"{k}:{q['stem']}").shuffle(rows)
+            where.append(rows)
+            sheet.append("\n".join([f"Q{n}. {q['stem']}", *[f"   {'ABCDEFGHIJ'[i]}. {r[2]}" for i, r in enumerate(rows)]]))
+        r = guesser.ask(render("closed_book_order.md", questions="\n\n".join(sheet)) + f"\n\n(Sheet {k + 1})", ORDER, "You are guessing from the wording alone.")
+        spend(r)
+        for x in r.data["answers"]:
+            if not 1 <= x["number"] <= len(qs):
+                continue
+            for points, choice in zip((3, 2, 1), (x["first"], x["second"], x["third"]), strict=True):
+                i = "ABCDEFGHIJ".find(choice.strip()[:1].upper() or "?")
+                if 0 <= i < len(where[x["number"] - 1]):
+                    side, j, _ = where[x["number"] - 1][i]
+                    score[x["number"] - 1][side][j] += points
+    out = []
+    for q, s in zip(qs, score, strict=True):
+        best = sorted(range(len(q["wrong"])), key=lambda i: (-s["wrong"][i], i))[:3]
+        out.append({"right": 1 if q.get("right_again") and s["right"][1] < s["right"][0] else 0, "wrong": sorted(best), "score": s})
+    return out
+
+
+def assemble_reading(b: Brief, source: dict[str, Any], sents: list[str], paras: list[int], d: dict[str, Any], letters: str, kept: list[dict[str, Any]] | None = None) -> Question:
     d = plain(d)
     item: Question = {"id": b.id, "section": "VARC", "topic": b.topic, "lod": b.lod, "title": source["title"], "source": {k: source[k] for k in ("title", "author", "publication", "url", "licence")}, "sentences": sents, "paras": paras, "questions": [], "cards": d["cards"]}
     for n, x in enumerate(d["questions"], 1):
         qid = f"{b.id}-{n}"
-        opts = [dict(w) for w in x["wrong"][:3]]
+        pick = kept[n - 1] if kept else {"right": 0, "wrong": [0, 1, 2]}
+        opts = [dict(x["wrong"][i]) for i in pick["wrong"]]
         random.Random(zlib.crc32(qid.encode())).shuffle(opts)
         letter = letters[(n - 1) % len(letters)]
-        opts.insert(LABELS.index(letter), dict(x["right"]))
+        opts.insert(LABELS.index(letter), {**x["right"], **({"text": x["right_again"]} if pick["right"] else {})})
         want = x["right"]["stance"] if x["kind"] == "except" else "supported"
         item["questions"].append(
             {"id": qid, "format": "mcq", "kind": x["kind"], "lod": max(1, min(3, x["lod"])), "stem": x["stem"].strip(), "options": opts, "key": letter, "want": want, "solution": {"idea": x["idea"], "steps": [{"say": _curly(s)} for s in x["steps"]], "remember": x["remember"]}}
@@ -526,9 +579,16 @@ def read_passage(item: Question, readers: list[Model], guesser: Model, spend: Ca
         for x in r.data["answers"]:
             if 1 <= x["number"] <= len(qs) and x["answer"].strip()[:1].upper() == qs[x["number"] - 1]["key"]:
                 hits[x["number"] - 1] += 1
+    other = [0] * len(qs)
+    for k in range(3 if len(readers) > 1 else 0):  # a model that had no part in choosing the options
+        r = readers[-1].ask(render("closed_book.md", questions=sheet) + f"\n\n(Sheet {k + 1})", GUESS, "You are guessing from the wording alone.")
+        spend(r)
+        for x in r.data["answers"]:
+            if 1 <= x["number"] <= len(qs) and x["answer"].strip()[:1].upper() == qs[x["number"] - 1]["key"]:
+                other[x["number"] - 1] += 1
     for n, (q, v) in enumerate(zip(qs, votes, strict=True)):
         levels = [x["level"] for x in v]
-        q["evidence"] = {"readers": v, "closed_book": {"right": hits[n], "of": guesses}, "level": {"rated": int(median(levels)), "ratings": levels} if levels else {}}
+        q["evidence"] = {"readers": v, "closed_book": {"right": hits[n], "of": guesses}, **({"closed_book_other": {"model": readers[-1].name, "right": other[n], "of": 3}} if len(readers) > 1 else {}), "level": settle(levels)}
         if q["kind"] in ("main", "weaken"):
             continue  # the whole passage carries these, so cutting a few lines proves nothing
         lines = set(q["options"][LABELS.index(q["key"])]["lines"])
@@ -553,7 +613,9 @@ def write_reading(b: Brief, source: dict[str, Any], writer: Model, readers: list
         try:
             r = writer.ask(ask, READING, prompt("system_write.md"))
             o.spend(r)
-            item = assemble_reading(b, source, sents, paras, r.data, letters)
+            kept = tempting(r.data, guesser, o.spend)
+            item = assemble_reading(b, source, sents, paras, r.data, letters, kept)
+            item["kept"] = [{"right": x["right"], "wrong": x["wrong"]} for x in kept]
         except (ModelError, KeyError, TypeError, IndexError, ValueError) as e:
             o.problem = f"{type(e).__name__}: {e}"[:300]
             continue
@@ -638,4 +700,4 @@ def read_verbal(q: Question, readers: list[Model], spend: Callable[[Any], None])
             row["rival"], row["rival_why"] = rival, d["rival_why"]
         rows.append(row)
     levels = [r["level"] for r in rows]
-    q["evidence"] = {"readers": rows, "level": {"rated": int(median(levels)), "ratings": levels}}
+    q["evidence"] = {"readers": rows, "level": settle(levels)}
