@@ -38,11 +38,13 @@ class Card:
     when: str
     slips: tuple[str, ...] = ()
     test: dict[str, Any] | None = None
+    also: tuple[str, ...] = ()
 
     @property
     def text(self) -> str:
-        """What gets indexed."""
-        return f"{self.title}. {self.says} {self.when} {' '.join(self.slips)}"
+        """What gets indexed. The other names are there for the student who has forgotten the real one."""
+        names = f"{'; '.join(self.also)}. " if self.also else ""
+        return f"{self.title}. {names}{self.says} {self.when} {' '.join(self.slips)}"
 
     def brief(self) -> str:
         """What the writer is shown."""
@@ -50,7 +52,7 @@ class Card:
 
 
 def load(path: Path = CARDS) -> list[Card]:
-    return [Card(c["id"], c["topic"], c["title"], c["says"], c["when"], tuple(c.get("slips") or ()), c.get("test")) for c in json.loads(Path(path).read_text(encoding="utf-8"))]
+    return [Card(c["id"], c["topic"], c["title"], c["says"], c["when"], tuple(c.get("slips") or ()), c.get("test"), tuple(c.get("also") or ())) for c in json.loads(Path(path).read_text(encoding="utf-8"))]
 
 
 def try_card(card: Card, rounds: int = 200, seed: int = 7) -> dict[str, Any] | None:

@@ -20,7 +20,15 @@
    },
    "given": "",
    "claim": "(Fraction(p,100)*A + Fraction(q,100)*B)/(A+B)*100 == Fraction(p*A+q*B, A+B) and ((Fraction(p*A+q*B, A+B) == Fraction(p+q,2)) == (p==q or A==B))"
-  }
+  },
+  "also": [
+   "weighted average of percentages",
+   "combining percentages of different groups",
+   "mixing percentages of unequal totals",
+   "overall percentage from two groups",
+   "why not just average the percentages",
+   "weighted mean of percents"
+  ]
  },
  {
   "id": "pct-change",
@@ -41,7 +49,15 @@
    },
    "given": "",
    "claim": "a + a*Fraction(100*(b-a),a)/100 == b and (a==b or abs(Fraction(100*(b-a),a)) != abs(Fraction(100*(a-b),b)))"
-  }
+  },
+  "also": [
+   "percent increase or decrease",
+   "change relative to starting value",
+   "original value as base",
+   "rise versus fall percentage differ",
+   "percentage rise from old to new",
+   "percent variation"
+  ]
  },
  {
   "id": "pct-successive",
@@ -62,7 +78,15 @@
    },
    "given": "",
    "claim": "Fraction((100+p)*(100-q),100) - 100 == p - q - Fraction(p*q,100)"
-  }
+  },
+  "also": [
+   "consecutive percentage changes",
+   "two percentage changes one after another",
+   "net effect of increase then decrease",
+   "chained percentage changes",
+   "multiplying percentage multipliers",
+   "successive discounts or hikes"
+  ]
  },
  {
   "id": "pct-reverse",
@@ -83,7 +107,15 @@
    },
    "given": "",
    "claim": "x*(1+Fraction(p,100))*(1-Fraction(100*p,100+p)/100) == x"
-  }
+  },
+  "also": [
+   "percentage needed to get back original",
+   "reversing an increase or decrease",
+   "how much to cut after a rise",
+   "how much to raise after a fall",
+   "restoring the original value",
+   "offsetting a percentage change"
+  ]
  },
  {
   "id": "pct-expenditure",
@@ -105,7 +137,15 @@
    },
    "given": "",
    "claim": "price*Fraction(100+p,100)*q*(1-Fraction(p,100+p)) == price*q"
-  }
+  },
+  "also": [
+   "consumption reduction for constant expenditure",
+   "cut usage when price rises",
+   "price hike, keep bill same",
+   "reduce quantity to keep spending fixed",
+   "price consumption expenditure relation",
+   "household budget price rise"
+  ]
  },
  {
   "id": "pct-whole-count",
@@ -126,7 +166,15 @@
    },
    "given": "",
    "claim": "whole(Fraction(p*N,100)) == (N % (100//gcd(p,100)) == 0)"
-  }
+  },
+  "also": [
+   "percentage giving whole number of people",
+   "smallest group size for integer percentage",
+   "number of people cannot be fraction",
+   "least total for valid percentage",
+   "divisibility condition for percent of people",
+   "possible totals given a percentage"
+  ]
  },
  {
   "id": "pl-basics",
@@ -147,7 +195,15 @@
    },
    "given": "",
    "claim": "cp*(1+Fraction(100*(sp-cp),cp)/100) == sp and (sp <= cp or Fraction(100*(sp-cp),cp) > Fraction(100*(sp-cp),sp))"
-  }
+  },
+  "also": [
+   "profit and loss basic formula",
+   "gain percent on cost price",
+   "loss percent formula",
+   "selling price from cost and profit",
+   "CP SP relation",
+   "percentage gain or loss"
+  ]
  },
  {
   "id": "pl-markup-discount",
@@ -169,7 +225,15 @@
    },
    "given": "",
    "claim": "Fraction(cp*(100+m)*(100-d),10000) - cp == cp*(m - d - Fraction(m*d,100))/100"
-  }
+  },
+  "also": [
+   "marked price over cost then discount",
+   "list price discount and net profit",
+   "markup then rebate",
+   "overall profit after marking up and discounting",
+   "successive markup and discount",
+   "profit when discount on marked price"
+  ]
  },
  {
   "id": "pl-same-sp",
@@ -190,7 +254,15 @@
    },
    "given": "",
    "claim": "100*(sum([Fraction(100*sp,100+x), Fraction(100*sp,100-x)]) - 2*sp)/sum([Fraction(100*sp,100+x), Fraction(100*sp,100-x)]) == Fraction(x*x,100)"
-  }
+  },
+  "also": [
+   "sold two articles at same price",
+   "one gain one loss same percent",
+   "always a loss when gains equal losses",
+   "two items equal selling price",
+   "net loss from equal profit and loss",
+   "cycles sold at same price"
+  ]
  },
  {
   "id": "pl-false-weight",
@@ -211,7 +283,15 @@
    },
    "given": "",
    "claim": "(c - Fraction(w*c,1000))/Fraction(w*c,1000)*100 == Fraction(100*(1000-w), w)"
-  }
+  },
+  "also": [
+   "dishonest shopkeeper using wrong weight",
+   "faulty weights cheating customer",
+   "selling fewer grams than claimed",
+   "fraudulent weight gain",
+   "shopkeeper gives less than a kilogram",
+   "short measure profit"
+  ]
  },
  {
   "id": "pl-cost-equals-sale",
@@ -233,7 +313,15 @@
    },
    "given": "",
    "claim": "(Fraction(x*c,y) - c)/c*100 == Fraction(100*(x-y), y)"
-  }
+  },
+  "also": [
+   "cost of some articles equals selling price of others",
+   "cost price of x equals selling price of y",
+   "dozens bought equal to number sold",
+   "buying and selling counts equated",
+   "profit from item count comparison",
+   "CP of few equals SP of few"
+  ]
  },
  {
   "id": "pl-free-goods",
@@ -255,7 +343,15 @@
    },
    "given": "",
    "claim": "Fraction((x+y)*price - x*price, (x+y)*price)*100 == Fraction(100*y, x+y)"
-  }
+  },
+  "also": [
+   "buy some get some free",
+   "buy two get one free discount",
+   "free items offer as discount",
+   "bonus items equivalent discount",
+   "promotional free units discount percent",
+   "one plus one free offer"
+  ]
  },
  {
   "id": "ci-growth",
@@ -277,7 +373,15 @@
    },
    "given": "",
    "claim": "P*(1+Fraction(r,100))**n - P == sum(P*(1+Fraction(r,100))**k*Fraction(r,100) for k in range(n))"
-  }
+  },
+  "also": [
+   "compound interest formula",
+   "amount after years with interest on interest",
+   "annual compounding",
+   "interest compounded yearly",
+   "principal growing each year",
+   "compound amount"
+  ]
  },
  {
   "id": "ci-si-two",
@@ -298,7 +402,15 @@
    },
    "given": "",
    "claim": "P*(1+Fraction(r,100))**2 - P - Fraction(P*r*2,100) == P*Fraction(r,100)**2"
-  }
+  },
+  "also": [
+   "difference between compound and simple interest two years",
+   "CI minus SI for 2 years",
+   "extra earned by compounding over two years",
+   "interest on interest, second year",
+   "shortcut for two-year CI SI difference",
+   "compound simple interest gap"
+  ]
  },
  {
   "id": "ci-si-three",
@@ -319,7 +431,15 @@
    },
    "given": "",
    "claim": "P*(1+Fraction(r,100))**3 - P - Fraction(P*r*3,100) == P*Fraction(r,100)**2*(3+Fraction(r,100))"
-  }
+  },
+  "also": [
+   "difference between compound and simple interest three years",
+   "CI minus SI for 3 years",
+   "extra from compounding over three years",
+   "three-year CI SI difference shortcut",
+   "interest on interest over three years",
+   "compound simple interest gap"
+  ]
  },
  {
   "id": "ci-year-ratio",
@@ -341,7 +461,14 @@
    },
    "given": "",
    "claim": "(P*(1+Fraction(r,100))**(k+1) - P*(1+Fraction(r,100))**k) / (P*(1+Fraction(r,100))**k - P*(1+Fraction(r,100))**(k-1)) == 1+Fraction(r,100)"
-  }
+  },
+  "also": [
+   "interest grows by same factor yearly",
+   "consecutive years compound interest comparison",
+   "interest on interest difference",
+   "year to year CI difference",
+   "next year's interest from previous one"
+  ]
  },
  {
   "id": "ci-instalments",
@@ -363,7 +490,15 @@
    },
    "given": "",
    "claim": "sum(x/(1+Fraction(r,100))**k for k in range(1,n+1))*(1+Fraction(r,100))**n == sum(x*(1+Fraction(r,100))**(n-k) for k in range(1,n+1))"
-  }
+  },
+  "also": [
+   "loan repaid in equal yearly payments",
+   "equated annual instalments",
+   "present value of annuity",
+   "paying off loan in equal installments",
+   "discounting each instalment back",
+   "loan grown equals instalments grown"
+  ]
  },
  {
   "id": "avg-weighted",
@@ -386,7 +521,14 @@
    },
    "given": "",
    "claim": "Fraction(n1*a1+n2*a2,n1+n2) == Fraction(sum([a1]*n1+[a2]*n2),n1+n2)"
-  }
+  },
+  "also": [
+   "weighted mean of two groups",
+   "merging two classes' averages",
+   "combined mean of two sets",
+   "pooled average",
+   "overall average after mixing groups"
+  ]
  },
  {
   "id": "avg-swap",
@@ -409,7 +551,14 @@
    },
    "given": "S>=x",
    "claim": "Fraction(S-x+y,n) - Fraction(S,n) == Fraction(y-x,n)"
-  }
+  },
+  "also": [
+   "replacing one item changes mean",
+   "student leaves and another joins",
+   "new person replaces old, average shifts",
+   "substitution effect on average",
+   "change in total divided by count"
+  ]
  },
  {
   "id": "avg-alligation",
@@ -431,7 +580,15 @@
    },
    "given": "a<m<b",
    "claim": "Fraction((b-m)*a+(m-a)*b,(b-m)+(m-a)) == m"
-  }
+  },
+  "also": [
+   "alligation rule",
+   "mixture rule cross method",
+   "cheaper and dearer quantities ratio",
+   "cross multiplication mixing method",
+   "mean price mixing ratio",
+   "allegation method"
+  ]
  },
  {
   "id": "mix-replace",
@@ -453,7 +610,15 @@
    },
    "given": "x<V",
    "claim": "all(V*(1-Fraction(x,V))**(k+1) == V*(1-Fraction(x,V))**k - V*(1-Fraction(x,V))**k*Fraction(x,V) for k in range(n))"
-  }
+  },
+  "also": [
+   "milk and water replacement repeatedly",
+   "removing and replacing liquid with water",
+   "vessel replacement formula",
+   "successive dilution of mixture",
+   "pure liquid left after repeated withdrawals",
+   "container drawn and refilled several times"
+  ]
  },
  {
   "id": "ratio-parts",
@@ -475,7 +640,14 @@
    },
    "given": "",
    "claim": "[x for x in range(k*(a+b)+1) if x*b == (k*(a+b)-x)*a] == [a*k]"
-  }
+  },
+  "also": [
+   "dividing amount in given ratio",
+   "sharing money proportionally",
+   "partition into proportional parts",
+   "total divided by sum of ratio terms",
+   "distribute in ratio"
+  ]
  },
  {
   "id": "ratio-shift",
@@ -497,7 +669,14 @@
    },
    "given": "a < b",
    "claim": "Fraction(a,b) < Fraction(a+x,b+x) < 1"
-  }
+  },
+  "also": [
+   "adding same number to numerator and denominator",
+   "ratio moves toward one",
+   "adding equal amount both terms",
+   "fraction gets bigger when adding to both",
+   "proper fraction increase by adding same"
+  ]
  },
  {
   "id": "ratio-chain",
@@ -520,7 +699,15 @@
    },
    "given": "",
    "claim": "Fraction(p*lcm(q,r),q)*(q*r) == lcm(q,r)*(p*r) and Fraction(s*lcm(q,r),r)*(q*r) == lcm(q,r)*(q*s)"
-  }
+  },
+  "also": [
+   "combining ratios with common term",
+   "making middle term equal",
+   "compound ratio of three quantities",
+   "linking a:b and b:c",
+   "continued ratio",
+   "equalising the common quantity"
+  ]
  },
  {
   "id": "ratio-capital",
@@ -544,7 +731,14 @@
    },
    "given": "",
    "claim": "[x for x in range(k*(c1*t1+c2*t2)+1) if x*c2*t2 == (k*(c1*t1+c2*t2)-x)*c1*t1] == [k*c1*t1]"
-  }
+  },
+  "also": [
+   "partnership profit division",
+   "profit sharing by investment and duration",
+   "business partners money times months",
+   "capital multiplied by time ratio",
+   "sleeping partner profit share"
+  ]
  },
  {
   "id": "work-rate",
@@ -564,7 +758,14 @@
    },
    "given": "",
    "claim": "min(m for m in range(1,d+1) if m*Fraction(1,d) >= 1) == d"
-  }
+  },
+  "also": [
+   "one day's work",
+   "fraction of work per day",
+   "unit work rate",
+   "efficiency as reciprocal of days",
+   "part of job done daily"
+  ]
  },
  {
   "id": "work-together",
@@ -585,7 +786,15 @@
    },
    "given": "",
    "claim": "Fraction(a*b,a+b)*(Fraction(1,a)+Fraction(1,b)) == 1 and Fraction(a*b,a+b) < min(a,b)"
-  }
+  },
+  "also": [
+   "two workers combined time",
+   "A and B working together",
+   "joint working days",
+   "pooled efficiency of two people",
+   "product over sum of days",
+   "time taken when both work"
+  ]
  },
  {
   "id": "work-man-days",
@@ -611,7 +820,15 @@
    },
    "given": "",
    "claim": "Fraction(m2*h2,w2)*Fraction(m1*d1*h1*w2,m2*h2*w1) == Fraction(m1*d1*h1,w1)"
-  }
+  },
+  "also": [
+   "men days hours proportion",
+   "chain rule for workers",
+   "more men fewer days",
+   "manpower and time relation",
+   "workers hours per day work equation",
+   "M1D1 equals M2D2"
+  ]
  },
  {
   "id": "work-leak",
@@ -632,7 +849,15 @@
    },
    "given": "a < b",
    "claim": "Fraction(a*b,b-a)*(Fraction(1,a)-Fraction(1,b)) == 1 and Fraction(a*b,b-a) > a"
-  }
+  },
+  "also": [
+   "pipe and leak tank problem",
+   "inlet and outlet pipes",
+   "cistern filling with hole",
+   "tank fills slower due to leak",
+   "net filling rate with outlet",
+   "pipes and cisterns"
+  ]
  },
  {
   "id": "work-turns",
@@ -653,7 +878,15 @@
    },
    "given": "",
    "claim": "next(d for d in range(1,200) if sum(Fraction(1,a) if i%2 else Fraction(1,b) for i in range(1,d+1)) >= 1) == (2*(ceil(1/(Fraction(1,a)+Fraction(1,b)))-1)+1 if 1-(ceil(1/(Fraction(1,a)+Fraction(1,b)))-1)*(Fraction(1,a)+Fraction(1,b)) <= Fraction(1,a) else 2*(ceil(1/(Fraction(1,a)+Fraction(1,b)))-1)+2)"
-  }
+  },
+  "also": [
+   "working alternately day by day",
+   "taking turns on a job",
+   "alternate day work cycle",
+   "A one day, B next day",
+   "two-day cycle then leftover work",
+   "each works in turn"
+  ]
  },
  {
   "id": "tsd-average",
@@ -675,7 +908,14 @@
    },
    "given": "",
    "claim": "Fraction(2*d)/(Fraction(d)/u + Fraction(d)/v) == Fraction(2*u*v, u+v)"
-  }
+  },
+  "also": [
+   "harmonic mean of speeds",
+   "average speed round trip",
+   "going and returning same distance",
+   "average speed not simple average",
+   "total distance over total time"
+  ]
  },
  {
   "id": "tsd-meet-root",
@@ -697,7 +937,14 @@
    },
    "given": "",
    "claim": "all(a*b == t*t and b/a == Fraction(p,q)**2 for a,b in [(Fraction(q*t,p), Fraction(p*t,q))])"
-  }
+  },
+  "also": [
+   "travellers meet then reach destinations",
+   "time after crossing each other",
+   "square root speed ratio trick",
+   "two people walking towards each other",
+   "meeting point time taken afterwards"
+  ]
  },
  {
   "id": "tsd-relative",
@@ -719,7 +966,14 @@
    },
    "given": "u > v",
    "claim": "all(u*t1 == d - v*t1 and u*t2 == d + v*t2 for t1,t2 in [(Fraction(d,u+v), Fraction(d,u-v))])"
-  }
+  },
+  "also": [
+   "relative speed",
+   "closing speed of two bodies",
+   "chasing and catching up",
+   "moving towards or away together",
+   "speeds add or subtract"
+  ]
  },
  {
   "id": "tsd-train-length",
@@ -742,7 +996,15 @@
    },
    "given": "s > r",
    "claim": "all(-M-L+s*t1 == r*t1 and -L+s*t2 == M-r*t2 for t1,t2 in [(Fraction(L+M,s-r), Fraction(L+M,s+r))])"
-  }
+  },
+  "also": [
+   "train crossing a pole",
+   "train crossing a platform",
+   "two trains crossing each other",
+   "time to cross a bridge",
+   "kilometres per hour to metres per second",
+   "length of train problems"
+  ]
  },
  {
   "id": "tsd-stream",
@@ -764,7 +1026,15 @@
    },
    "given": "c < b",
    "claim": "((b+c)+(b-c))/2 == b and ((b+c)-(b-c))/2 == c and Fraction(D,b+c)+Fraction(D,b-c) == Fraction(2*b*D, b*b-c*c)"
-  }
+  },
+  "also": [
+   "boats and streams",
+   "upstream downstream speed",
+   "rowing with and against current",
+   "still water speed of boat",
+   "river current problems",
+   "round trip on a river"
+  ]
  },
  {
   "id": "tsd-circle",
@@ -786,7 +1056,15 @@
    },
    "given": "u > v",
    "claim": "min(Fraction(L*k,u) for k in range(1,u+1) if (Fraction(L*k,u)*v/L).denominator == 1) == Fraction(L, gcd(u,v)) and all(u*t+v*t == L and u*s-v*s == L for t,s in [(Fraction(L,u+v), Fraction(L,u-v))])"
-  }
+  },
+  "also": [
+   "runners on circular track",
+   "circular motion meeting time",
+   "laps and meeting point",
+   "running around a ring",
+   "when runners meet at start",
+   "two athletes same track"
+  ]
  },
  {
   "id": "tsd-escalator",
@@ -808,7 +1086,14 @@
    },
    "given": "w > e",
    "claim": "all(w*t + e*t == Fraction(n*(w+e),w) and w*t - e*t == Fraction(n*(w-e),w) and Fraction(n*(w+e),w)/n == 1 + Fraction(e,w) for t in [Fraction(n,w)])"
-  }
+  },
+  "also": [
+   "counting steps on escalator",
+   "walking up moving staircase",
+   "visible steps of escalator",
+   "moving stairs problem",
+   "walking with or against escalator"
+  ]
  },
  {
   "id": "eq-whole-solutions",
@@ -830,7 +1115,15 @@
    },
    "given": "",
    "claim": "any((c-a*x)%b == 0 for x in range(b)) == (c % gcd(a,b) == 0) and all(all(xs[i+1]-xs[i] == b//gcd(a,b) for i in range(len(xs)-1)) for xs in [[x for x in range(c//a+1) if (c-a*x)%b == 0]])"
-  }
+  },
+  "also": [
+   "linear Diophantine equation",
+   "integer solutions of two-variable equation",
+   "general solution of integer equation",
+   "when integer solutions exist",
+   "buying items with exact total",
+   "non-negative integer solutions"
+  ]
  },
  {
   "id": "eq-system",
@@ -855,7 +1148,15 @@
    },
    "given": "",
    "claim": "(a1*b2 != a2*b1 and all(a1*x+b1*y == c1 and a2*x+b2*y == c2 for x,y in [(Fraction(c1*b2-c2*b1, a1*b2-a2*b1), Fraction(a1*c2-a2*c1, a1*b2-a2*b1))])) or (a1*b2 == a2*b1 and (c1*a2 == c2*a1) == (Fraction(a2,a1)*c1 == c2 and Fraction(a2,a1)*b1 == b2))"
-  }
+  },
+  "also": [
+   "consistent and inconsistent equations",
+   "unique, no or infinite solutions",
+   "simultaneous linear equations conditions",
+   "parallel or coincident lines",
+   "pair of linear equations",
+   "comparing coefficient ratios"
+  ]
  },
  {
   "id": "quad-vieta",
@@ -877,7 +1178,14 @@
    },
    "given": "b*b-4*a*c>=0 and is_square(b*b-4*a*c)",
    "claim": "Fraction(-b+floor(sqrt(b*b-4*a*c)),2*a)+Fraction(-b-floor(sqrt(b*b-4*a*c)),2*a)==Fraction(-b,a) and Fraction(-b+floor(sqrt(b*b-4*a*c)),2*a)*Fraction(-b-floor(sqrt(b*b-4*a*c)),2*a)==Fraction(c,a)"
-  }
+  },
+  "also": [
+   "Vieta's formulas",
+   "relations between roots and coefficients",
+   "sum and product of roots",
+   "roots without solving equation",
+   "symmetric functions of roots"
+  ]
  },
  {
   "id": "quad-discriminant",
@@ -899,7 +1207,14 @@
    },
    "given": "",
    "claim": "(2 if b*b-4*a*c>0 else 1 if b*b-4*a*c==0 else 0) == (0 if c-Fraction(b*b,4*a)>0 else 1 if c-Fraction(b*b,4*a)==0 else 2)"
-  }
+  },
+  "also": [
+   "nature of roots",
+   "b squared minus four a c",
+   "real or imaginary roots",
+   "condition for equal roots",
+   "does quadratic have real solutions"
+  ]
  },
  {
   "id": "quad-vertex",
@@ -921,7 +1236,14 @@
    },
    "given": "a!=0",
    "claim": "a*(Fraction(-b,2*a))**2+b*Fraction(-b,2*a)+c==c-Fraction(b*b,4*a) and all((a*x*x+b*x+c-(c-Fraction(b*b,4*a)))*a>=0 for x in range(-30,31))"
-  }
+  },
+  "also": [
+   "maximum or minimum of parabola",
+   "turning point of quadratic",
+   "vertex of parabola",
+   "completing the square extremum",
+   "greatest or least value of quadratic"
+  ]
  },
  {
   "id": "quad-whole-roots",
@@ -942,7 +1264,14 @@
    },
    "given": "",
    "claim": "(b*b-4*c>=0 and is_square(b*b-4*c)) == any(x*x+b*x+c==0 for x in range(-40,41))"
-  }
+  },
+  "also": [
+   "integer roots of quadratic",
+   "roots are integers condition",
+   "perfect square discriminant",
+   "rational roots of monic quadratic",
+   "factorisable quadratic with integers"
+  ]
  },
  {
   "id": "quad-common-root",
@@ -966,7 +1295,14 @@
    },
    "given": "",
    "claim": "all((c1*a2-c2*a1)**2==(a1*b2-a2*b1)*(b1*c2-b2*c1) for b1,c1,b2,c2 in [(-a1*(r+s),a1*r*s,-a2*(r+t),a2*r*t)])"
-  }
+  },
+  "also": [
+   "one root common to two quadratics",
+   "shared root condition",
+   "eliminating x squared",
+   "two quadratics sharing a solution",
+   "condition for common root"
+  ]
  },
  {
   "id": "ineq-am-gm",
@@ -987,7 +1323,14 @@
    },
    "given": "",
    "claim": "(a+b)**2>=4*a*b and (((a+b)**2==4*a*b)==(a==b))"
-  }
+  },
+  "also": [
+   "arithmetic mean geometric mean inequality",
+   "AM-GM inequality",
+   "minimum sum given product",
+   "mean of positives at least geometric mean",
+   "sum least when numbers equal"
+  ]
  },
  {
   "id": "ineq-modulus-sum",
@@ -1008,7 +1351,14 @@
    },
    "given": "",
    "claim": "min(abs(x-a)+abs(x-b) for x in range(-25,26))==abs(a-b)"
-  }
+  },
+  "also": [
+   "minimum of sum of two absolute values",
+   "sum of distances from two points",
+   "smallest value of two mod terms",
+   "minimum of two modulus expressions added",
+   "distance between the two critical points"
+  ]
  },
  {
   "id": "ineq-signs",
@@ -1031,7 +1381,15 @@
    },
    "given": "x!=a and x!=b and x!=c",
    "claim": "((x-a)*(x-b)*(x-c)<0) == (len([t for t in [a,b,c] if t>x])%2==1)"
-  }
+  },
+  "also": [
+   "wavy curve method",
+   "sign scheme for inequalities",
+   "number line sign chart",
+   "odd number of negative factors",
+   "sign of product of brackets",
+   "critical points sign pattern"
+  ]
  },
  {
   "id": "ineq-flip",
@@ -1053,7 +1411,15 @@
    },
    "given": "a<b",
    "claim": "a*c>b*c and Fraction(a,c)>Fraction(b,c) and a*(-c)<b*(-c)"
-  }
+  },
+  "also": [
+   "inequality reverses on negative multiplication",
+   "flipping the inequality sign",
+   "dividing by negative changes sign",
+   "cross multiplying with unknown sign",
+   "why not multiply by variable",
+   "direction of inequality changes"
+  ]
  },
  {
   "id": "log-rules",
@@ -1075,7 +1441,15 @@
    },
    "given": "",
    "claim": "[k for k in range(0,20) if b**k == b**m * b**n] == [m+n] and [k for k in range(0,60) if b**k == (b**m)**n] == [m*n]"
-  }
+  },
+  "also": [
+   "laws of logarithms",
+   "product rule for logs",
+   "log of a power comes out front",
+   "log of division becomes subtraction",
+   "properties of logarithms",
+   "splitting a log into sum"
+  ]
  },
  {
   "id": "log-base",
@@ -1097,7 +1471,15 @@
    },
    "given": "True",
    "claim": "Fraction(p,r)/Fraction(q,r) == Fraction(p,q) and (2**q)**p == (2**p)**q and Fraction(p,q)*Fraction(q,p) == 1"
-  }
+  },
+  "also": [
+   "base change formula",
+   "switching logarithm base",
+   "converting log to another base",
+   "reciprocal of log with swapped base",
+   "log a to base b inverse",
+   "change of base rule"
+  ]
  },
  {
   "id": "log-domain",
@@ -1117,7 +1499,15 @@
    },
    "given": "",
    "claim": "all(Fraction(b)**k > 0 for k in range(-6,7)) and all(1**k == 1 for k in range(-6,7))"
-  }
+  },
+  "also": [
+   "when is a log defined",
+   "restrictions on log argument",
+   "logarithm of negative number",
+   "allowed base of logarithm",
+   "domain of logarithmic function",
+   "why base cannot be one"
+  ]
  },
  {
   "id": "idx-same-base",
@@ -1139,7 +1529,15 @@
    },
    "given": "a**x == a**y",
    "claim": "x == y"
-  }
+  },
+  "also": [
+   "equating exponents",
+   "exponential equation same base",
+   "powers equal so indices equal",
+   "make bases the same",
+   "laws of indices equation",
+   "comparing powers of same number"
+  ]
  },
  {
   "id": "surd-conjugate",
@@ -1160,7 +1558,15 @@
    },
    "given": "p != q",
    "claim": "Fraction(1, p+q) == Fraction(p-q, p*p-q*q) and (p+q)*(p-q) == p*p - q*q"
-  }
+  },
+  "also": [
+   "removing root from denominator",
+   "multiply by conjugate surd",
+   "rationalising factor",
+   "irrational denominator made rational",
+   "multiply top and bottom by conjugate",
+   "denominator with square roots"
+  ]
  },
  {
   "id": "surd-nested",
@@ -1181,7 +1587,15 @@
    },
    "given": "",
    "claim": "[r for r in range(0,70) if r*r == p*p+q*q+2*p*q] == [p+q] and [r for r in range(0,40) if r*r == p*p+q*q-2*p*q] == [abs(p-q)]"
-  }
+  },
+  "also": [
+   "square root of a square root expression",
+   "denesting radicals",
+   "simplify double radical",
+   "perfect square under root sign",
+   "root of sum with root inside",
+   "sqrt of a plus b root c"
+  ]
  },
  {
   "id": "ap-sum",
@@ -1203,7 +1617,15 @@
    },
    "given": "",
    "claim": "sum(a+i*d for i in range(n)) == Fraction(n,2)*(2*a+(n-1)*d) and sum(a+i*d for i in range(n)) == Fraction(n,2)*(a + a+(n-1)*d)"
-  }
+  },
+  "also": [
+   "arithmetic progression formulas",
+   "sum of arithmetic series",
+   "general term of arithmetic sequence",
+   "first plus last times half n",
+   "sum of n terms of AP",
+   "arithmetic progression nth term"
+  ]
  },
  {
   "id": "ap-middle",
@@ -1225,7 +1647,15 @@
    },
    "given": "",
    "claim": "(lambda t: t[n//2] == Fraction(sum(t),n) and 2*t[n//2] == t[0]+t[-1])([a+i*d for i in range(n)])"
-  }
+  },
+  "also": [
+   "arithmetic mean of three terms",
+   "three numbers in arithmetic progression condition",
+   "centre term equals average",
+   "middle term of odd length sequence",
+   "average of terms in AP",
+   "middle one is mean of neighbours"
+  ]
  },
  {
   "id": "gp-sum",
@@ -1247,7 +1677,15 @@
    },
    "given": "r != 1",
    "claim": "sum(a*r**i for i in range(n)) == Fraction(a*(r**n-1), r-1) and sum(a*r**i for i in range(n)) == Fraction(a*(1-r**n), 1-r)"
-  }
+  },
+  "also": [
+   "geometric series sum",
+   "geometric progression sum of n terms",
+   "sum of finite geometric sequence",
+   "sum with common ratio",
+   "GP series total",
+   "geometric progression sum formula"
+  ]
  },
  {
   "id": "gp-forever",
@@ -1269,7 +1707,15 @@
    },
    "given": "p < q",
    "claim": "(lambda r: all(a/(1-r) - sum(a*r**i for i in range(n)) == (a/(1-r))*r**n for n in range(1,12)) and a/(1-r) > sum(a*r**i for i in range(11)))(Fraction(p,q))"
-  }
+  },
+  "also": [
+   "infinite geometric series",
+   "sum to infinity of GP",
+   "infinite geometric progression sum",
+   "converging geometric series",
+   "sum of never ending ratio series",
+   "remainder after n terms of infinite GP"
+  ]
  },
  {
   "id": "ap-shared",
@@ -1292,7 +1738,15 @@
    },
    "given": "",
    "claim": "(lambda c: all(c[i+1]-c[i] == lcm(d1,d2) for i in range(len(c)-1)) and ((len(c) > 0) == ((a2-a1) % gcd(d1,d2) == 0)))([x for x in range(max(a1,a2), 1000) if (x-a1) % d1 == 0 and (x-a2) % d2 == 0])"
-  }
+  },
+  "also": [
+   "common terms of two arithmetic progressions",
+   "overlap of two sequences",
+   "numbers appearing in both APs",
+   "intersection of two arithmetic sequences",
+   "common terms using LCM of differences",
+   "two progressions sharing values"
+  ]
  },
  {
   "id": "series-telescope",
@@ -1313,7 +1767,15 @@
    },
    "given": "",
    "claim": "sum(Fraction(1,k*(k+d)) for k in range(1,n+1)) == Fraction(1,d)*(sum(Fraction(1,k) for k in range(1,d+1)) - sum(Fraction(1,k) for k in range(n+1,n+d+1))) and sum(Fraction(1,k*(k+1)) for k in range(1,n+1)) == Fraction(n,n+1)"
-  }
+  },
+  "also": [
+   "telescoping series",
+   "method of differences",
+   "partial fractions to cancel terms",
+   "collapsing sum",
+   "consecutive terms cancel out",
+   "splitting fraction into difference"
+  ]
  },
  {
   "id": "series-powers",
@@ -1333,7 +1795,15 @@
    },
    "given": "",
    "claim": "sum(k for k in range(1,n+1)) == n*(n+1)/2 and sum(k*k for k in range(1,n+1)) == n*(n+1)*(2*n+1)/6 and sum(k**3 for k in range(1,n+1)) == (n*(n+1)/2)**2"
-  }
+  },
+  "also": [
+   "sum of first n squares",
+   "sum of first n cubes",
+   "sum of natural numbers formula",
+   "sigma n squared formula",
+   "sum of consecutive squares",
+   "cube sum equals square of sum"
+  ]
  },
  {
   "id": "fn-additive",
@@ -1356,7 +1826,15 @@
    },
    "given": "",
    "claim": "a**(x+y) == a**x * a**y and a**0 == 1 and k*(x+y) == k*x + k*y and k*0 == 0"
-  }
+  },
+  "also": [
+   "Cauchy functional equation",
+   "functional equation with f of x plus y",
+   "exponential functional equation",
+   "f of sum equals product",
+   "f of sum equals sum of f",
+   "linear function from additivity"
+  ]
  },
  {
   "id": "fn-cycle",
@@ -1376,7 +1854,15 @@
    },
    "given": "",
    "claim": "1/(1-1/(1-1/(1-Fraction(x)))) == x"
-  }
+  },
+  "also": [
+   "function applied repeatedly returns to x",
+   "periodic composition of a function",
+   "iterated function cycle",
+   "f of f of f equals x",
+   "function composed with itself repeats",
+   "order of a function"
+  ]
  },
  {
   "id": "fn-symmetry",
@@ -1397,7 +1883,15 @@
    },
    "given": "",
    "claim": "(a-x)*(a-(a-x)) == x*(a-x) and (Fraction(a-x)-Fraction(a,2))**3 == -((x-Fraction(a,2))**3)"
-  }
+  },
+  "also": [
+   "even and odd function about a point",
+   "reflection symmetry of graph",
+   "line of symmetry of a function",
+   "point symmetry of a graph",
+   "graph mirror about vertical line",
+   "function symmetric about a centre"
+  ]
  },
  {
   "id": "num-cycle",
@@ -1418,7 +1912,15 @@
    },
    "given": "",
    "claim": "pow(a,n,10) == pow(a,(n-1)%4+1,10)"
-  }
+  },
+  "also": [
+   "unit digit of a power",
+   "cyclicity of last digit",
+   "unit digit pattern of powers",
+   "last digit repeating pattern",
+   "cyclicity of units digit",
+   "ones digit of exponent"
+  ]
  },
  {
   "id": "num-two-remainders",
@@ -1440,7 +1942,15 @@
    },
    "given": "k < min(a, b)",
    "claim": "min(n for n in range(1, lcm(a,b)+1) if n%a == a-k and n%b == b-k) == lcm(a,b) - k"
-  }
+  },
+  "also": [
+   "remainders differ from divisors by same amount",
+   "least number with given remainders",
+   "number leaving remainder when divided by two numbers",
+   "Chinese remainder simple case",
+   "same gap from divisor remainders",
+   "smallest number leaving remainders"
+  ]
  },
  {
   "id": "num-divisor-count",
@@ -1463,7 +1973,15 @@
    },
    "given": "is_prime(p) and is_prime(q) and p != q",
    "claim": "len(divisors(p**a*q**b)) == (a+1)*(b+1)"
-  }
+  },
+  "also": [
+   "number of factors of a number",
+   "count of factors from prime factorisation",
+   "total divisors formula",
+   "how many factors a number has",
+   "tau function of n",
+   "add one to each power"
+  ]
  },
  {
   "id": "num-trailing-zeros",
@@ -1483,7 +2001,15 @@
    },
    "given": "",
    "claim": "max(k for k in range(0,40) if factorial(n)%10**k == 0) == sum(floor(n/5**k) for k in range(1,8))"
-  }
+  },
+  "also": [
+   "zeros at end of factorial",
+   "trailing zeros in n factorial",
+   "Legendre formula for power of 5",
+   "count of fives in factorial",
+   "highest power of 5 dividing factorial",
+   "how many zeros in factorial"
+  ]
  },
  {
   "id": "num-nine-eleven",
@@ -1503,7 +2029,15 @@
    },
    "given": "",
    "claim": "n%9 == sum((n//10**i)%10 for i in range(8))%9 and n%11 == sum(((n//10**i)%10)*(-1)**i for i in range(8))%11"
-  }
+  },
+  "also": [
+   "divisibility rules for 9 and 11",
+   "casting out nines",
+   "digital root remainder",
+   "alternating sum of digits",
+   "remainder by digit sum",
+   "odd and even place digit difference"
+  ]
  },
  {
   "id": "num-hcf-lcm",
@@ -1524,7 +2058,14 @@
    },
    "given": "",
    "claim": "a*b == gcd(a,b)*min(m for m in range(1,a*b+1) if m%a == 0 and m%b == 0)"
-  }
+  },
+  "also": [
+   "GCD times LCM",
+   "greatest common divisor and least common multiple product",
+   "product of two numbers equals HCF LCM product",
+   "highest common factor lowest common multiple relation",
+   "LCM and HCF product rule"
+  ]
  },
  {
   "id": "num-digit-form",
@@ -1544,7 +2085,15 @@
    },
    "given": "",
    "claim": "n - (100*(n%10) + 10*((n//10)%10) + n//100) == 99*(n//100 - n%10)"
-  }
+  },
+  "also": [
+   "place value expansion of number",
+   "number minus its reverse",
+   "reversing digits difference",
+   "two digit number in terms of digits",
+   "digit swap difference multiple of 9",
+   "hundreds tens units representation"
+  ]
  },
  {
   "id": "num-square-diff",
@@ -1564,7 +2113,14 @@
    },
    "given": "",
    "claim": "any(a*a - b*b == n for a in range(n+1) for b in range(a+1)) == (n%4 != 2)"
-  }
+  },
+  "also": [
+   "a squared minus b squared identity",
+   "numbers expressible as difference of squares",
+   "which numbers are difference of perfect squares",
+   "factorising difference of squares",
+   "not twice an odd number"
+  ]
  },
  {
   "id": "geo-cevian-area",
@@ -1586,7 +2142,15 @@
    },
    "given": "",
    "claim": "(m*h/2)/(n*h/2) == Fraction(m, n) and m*h/2 + n*h/2 == (m+n)*h/2"
-  }
+  },
+  "also": [
+   "area ratio from line to opposite side",
+   "triangle split by line from vertex",
+   "same height triangles area ratio",
+   "areas proportional to bases",
+   "median or cevian splits area",
+   "ratio of areas equals ratio of bases"
+  ]
  },
  {
   "id": "geo-similar-area",
@@ -1609,7 +2173,15 @@
    },
    "given": "a+b>c and b+c>a and a+c>b",
    "claim": "(k*a+k*b+k*c)*(-k*a+k*b+k*c)*(k*a-k*b+k*c)*(k*a+k*b-k*c) == k**4*((a+b+c)*(-a+b+c)*(a-b+c)*(a+b-c))"
-  }
+  },
+  "also": [
+   "area ratio of similar triangles",
+   "ratio of areas is square of sides",
+   "similar figures area scale factor",
+   "square of similarity ratio",
+   "scale factor squared area",
+   "similar triangles perimeter and area"
+  ]
  },
  {
   "id": "geo-bisector",
@@ -1631,7 +2203,15 @@
    },
    "given": "a+b>c and b+c>a and a+c>b",
    "claim": "Fraction(a*c, b+c) + Fraction(a*b, b+c) == a and Fraction(a*c, b+c)/Fraction(a*b, b+c) == Fraction(c, b)"
-  }
+  },
+  "also": [
+   "angle bisector theorem",
+   "internal bisector divides opposite side proportionally",
+   "bisector splits base in ratio of sides",
+   "interior angle bisector theorem",
+   "bisector length segments on base",
+   "bisector ratio equals adjacent sides"
+  ]
  },
  {
   "id": "geo-median",
@@ -1656,7 +2236,14 @@
    },
    "given": "(x2,y2) != (x3,y3)",
    "claim": "4*((x1-(x2+x3)/2)**2 + (y1-(y2+y3)/2)**2) == 2*((x1-x3)**2+(y1-y3)**2) + 2*((x1-x2)**2+(y1-y2)**2) - ((x2-x3)**2+(y2-y3)**2)"
-  }
+  },
+  "also": [
+   "Apollonius theorem",
+   "median length formula",
+   "line from vertex to midpoint",
+   "median of triangle in terms of sides",
+   "Apollonius median theorem"
+  ]
  },
  {
   "id": "geo-altitude-right",
@@ -1677,7 +2264,14 @@
    },
    "given": "n < m",
    "claim": "Fraction((m*m-n*n)**2, m*m+n*n)*Fraction((2*m*n)**2, m*m+n*n) == Fraction((m*m-n*n)*2*m*n, m*m+n*n)**2 and Fraction((m*m-n*n)**2, m*m+n*n) + Fraction((2*m*n)**2, m*m+n*n) == m*m+n*n and Fraction((m*m-n*n)**2, m*m+n*n)*(m*m+n*n) == (m*m-n*n)**2"
-  }
+  },
+  "also": [
+   "perpendicular from right angle to hypotenuse",
+   "geometric mean theorem",
+   "right triangle height on hypotenuse",
+   "similar triangles in right triangle",
+   "altitude-on-hypotenuse theorem"
+  ]
  },
  {
   "id": "geo-inradius",
@@ -1698,7 +2292,14 @@
    },
    "given": "n < m",
    "claim": "Fraction((m*m-n*n)*2*m*n, 2)/Fraction((m*m-n*n)+2*m*n+(m*m+n*n), 2) == Fraction((m*m-n*n)+2*m*n-(m*m+n*n), 2)"
-  }
+  },
+  "also": [
+   "radius of incircle",
+   "inscribed circle radius",
+   "area equals r times s",
+   "radius of circle inside triangle",
+   "incircle radius from area"
+  ]
  },
  {
   "id": "geo-circumradius",
@@ -1719,7 +2320,14 @@
    },
    "given": "n < m",
    "claim": "Fraction((m*m-n*n)*(2*m*n)*(m*m+n*n), 4*Fraction((m*m-n*n)*2*m*n, 2)) == Fraction(m*m+n*n, 2)"
-  }
+  },
+  "also": [
+   "radius of circumcircle",
+   "circumscribed circle radius",
+   "radius of circle through vertices",
+   "product of sides over four area",
+   "circle around triangle radius"
+  ]
  },
  {
   "id": "geo-tangents",
@@ -1740,7 +2348,14 @@
    },
    "given": "n < m",
    "claim": "(m*m+n*n - Fraction((m*m-n*n)**2, m*m+n*n))**2 + Fraction((m*m-n*n)*2*m*n, m*m+n*n)**2 == (2*m*n)**2 and (m*m+n*n)**2 - (m*m-n*n)**2 == (2*m*n)**2"
-  }
+  },
+  "also": [
+   "length of tangent from external point",
+   "tangent length theorem",
+   "two tangents are equal",
+   "tangent from outside point to circle",
+   "tangent segment length formula"
+  ]
  },
  {
   "id": "geo-power-point",
@@ -1761,7 +2376,14 @@
    },
    "given": "n < m",
    "claim": "(m*m-n*n)**2 + (2*m*n)**2 == (m*m+n*n)**2 and ((m*m+n*n)-(m*m-n*n))*((m*m+n*n)+(m*m-n*n)) == (2*m*n)*(2*m*n)"
-  }
+  },
+  "also": [
+   "intersecting chords theorem",
+   "power of a point inside circle",
+   "chords crossing inside circle",
+   "product of chord segments equal",
+   "internal chord intersection rule"
+  ]
  },
  {
   "id": "geo-cyclic",
@@ -1783,7 +2405,14 @@
    },
    "given": "",
    "claim": "Fraction(b+c, 2) + Fraction(a + (360-a-b-c), 2) == 180 and Fraction(a+b, 2) + Fraction(c + (360-a-b-c), 2) == 180"
-  }
+  },
+  "also": [
+   "cyclic quadrilateral angle property",
+   "quadrilateral inscribed in circle",
+   "opposite angles supplementary",
+   "concyclic quadrilateral angles",
+   "four points on a circle angles"
+  ]
  },
  {
   "id": "geo-polygon",
@@ -1803,7 +2432,14 @@
    },
    "given": "",
    "claim": "Fraction(180*(n-2), n) + Fraction(360, n) == 180 and n*Fraction(360, n) == 360 and n*(n-3)/2 == comb(n, 2) - n"
-  }
+  },
+  "also": [
+   "interior angle of regular polygon",
+   "exterior angle of regular polygon",
+   "angle sum of polygon",
+   "equal-sided polygon corner angle",
+   "each angle of n-gon"
+  ]
  },
  {
   "id": "geo-triangle-sides",
@@ -1825,7 +2461,14 @@
    },
    "given": "",
    "claim": "((a+b>c) and (b+c>a) and (a+c>b)) == ((a+b+c)*(-a+b+c)*(a-b+c)*(a+b-c) > 0)"
-  }
+  },
+  "also": [
+   "triangle inequality",
+   "existence of a triangle",
+   "can these sides form triangle",
+   "sum of two sides greater than third",
+   "valid triangle side lengths"
+  ]
  },
  {
   "id": "men-solids",
@@ -1846,7 +2489,14 @@
    },
    "given": "",
    "claim": "3*(Fraction(1, 3)*r*r*h) == r*r*h and Fraction(4, 3)*r**3 == 2*(Fraction(1, 3)*r*r*(2*r)) and 3*(Fraction(4, 3)*r**3) == 2*(r*r*(2*r))"
-  }
+  },
+  "also": [
+   "volume of cone, sphere, cylinder",
+   "mensuration solid volume formulas",
+   "round solids capacity",
+   "cone sphere cylinder ratio",
+   "one third base times height round solid"
+  ]
  },
  {
   "id": "men-scale",
@@ -1869,7 +2519,14 @@
    },
    "given": "",
    "claim": "2*((k*l)*(k*w) + (k*w)*(k*h) + (k*h)*(k*l)) == k**2*(2*(l*w + w*h + h*l)) and (k*l)*(k*w)*(k*h) == k**3*(l*w*h)"
-  }
+  },
+  "also": [
+   "similar solids ratio",
+   "effect of enlarging dimensions",
+   "area and volume scale factor",
+   "enlarging a figure's size",
+   "ratio of areas and volumes of similar figures"
+  ]
  },
  {
   "id": "men-recast",
@@ -1890,7 +2547,14 @@
    },
    "given": "",
    "claim": "(Fraction(4, 3)*(k*r)**3)/(Fraction(4, 3)*r**3) == k**3 and Fraction(4, 3)*r**3 == Fraction(1, 3)*r*r*(4*r)"
-  }
+  },
+  "also": [
+   "melting and recasting solids",
+   "volume conserved when remoulded",
+   "how many small balls from big one",
+   "reshaping metal into other solids",
+   "conservation of volume"
+  ]
  },
  {
   "id": "crd-area",
@@ -1915,7 +2579,15 @@
    },
    "given": "",
    "claim": "16*(Fraction(abs(x1*(y2-y3)+x2*(y3-y1)+x3*(y1-y2)),2))**2 == 4*((x1-x2)**2+(y1-y2)**2)*((x2-x3)**2+(y2-y3)**2) - (((x1-x2)**2+(y1-y2)**2)+((x2-x3)**2+(y2-y3)**2)-((x1-x3)**2+(y1-y3)**2))**2"
-  }
+  },
+  "also": [
+   "shoelace formula",
+   "surveyor's formula",
+   "area of triangle by coordinates",
+   "area of polygon from vertices",
+   "Gauss area formula",
+   "determinant area method"
+  ]
  },
  {
   "id": "crd-distance-line",
@@ -1939,7 +2611,14 @@
    },
    "given": "a*a+b*b > 0",
    "claim": "min(((-a*t+s*b)**2 + (-b*t-s*a)**2) for t in [Fraction(a*x0+b*y0+c, a*a+b*b)] for s in range(-3,4)) == Fraction((a*x0+b*y0+c)**2, a*a+b*b)"
-  }
+  },
+  "also": [
+   "perpendicular distance from point to line",
+   "length of perpendicular to a line",
+   "point-to-line distance formula",
+   "how far point is from line",
+   "shortest distance to straight line"
+  ]
  },
  {
   "id": "crd-lattice",
@@ -1962,7 +2641,14 @@
    },
    "given": "x1 != x2",
    "claim": "sum(1 for x in range(min(x1,x2), max(x1,x2)+1) if ((x-x1)*(y2-y1)) % (x2-x1) == 0) == gcd(abs(x2-x1), abs(y2-y1)) + 1"
-  }
+  },
+  "also": [
+   "lattice points on a line segment",
+   "integer points on a line",
+   "grid points a segment passes through",
+   "gcd of coordinate differences",
+   "points with whole coordinates on segment"
+  ]
  },
  {
   "id": "cnt-repeats",
@@ -1984,7 +2670,14 @@
    },
    "given": "a+b+c <= 7",
    "claim": "len(set(permutations('A'*a+'B'*b+'C'*c))) == Fraction(factorial(a+b+c), factorial(a)*factorial(b)*factorial(c))"
-  }
+  },
+  "also": [
+   "permutations with identical items",
+   "arrangements of letters in a word",
+   "permutations of alike objects",
+   "rearranging word with repeated letters",
+   "divide by factorials of repeats"
+  ]
  },
  {
   "id": "cnt-circle",
@@ -2004,7 +2697,14 @@
    },
    "given": "",
    "claim": "len(set(min(p[i:]+p[:i] for i in range(n)) for p in permutations(range(n)))) == factorial(n-1)"
-  }
+  },
+  "also": [
+   "circular permutations",
+   "round table arrangements",
+   "seating around circular table",
+   "rotations count as same",
+   "fix one person then arrange"
+  ]
  },
  {
   "id": "cnt-share",
@@ -2025,7 +2725,14 @@
    },
    "given": "",
    "claim": "sum(1 for t in product(range(n+1), repeat=r) if sum(t) == n) == comb(n+r-1, r-1)"
-  }
+  },
+  "also": [
+   "distributing identical objects into groups",
+   "stars and bars",
+   "identical balls into distinct boxes",
+   "non-negative integer solutions of equation",
+   "dividing sweets among children"
+  ]
  },
  {
   "id": "cnt-none",
@@ -2045,7 +2752,14 @@
    },
    "given": "",
    "claim": "sum(1 for m in range(10**(n-1), 10**n) if 0 in [int(d) for d in digits(m)]) == 9*10**(n-1) - 9**n"
-  }
+  },
+  "also": [
+   "complementary counting",
+   "total minus unwanted cases",
+   "indirect counting method",
+   "count the opposite instead",
+   "subtract cases without property"
+  ]
  },
  {
   "id": "cnt-gaps",
@@ -2066,7 +2780,14 @@
    },
    "given": "n+k <= 7",
    "claim": "sum(1 for p in permutations(range(n+k)) if all(not (p[i] < k and p[i+1] < k) for i in range(n+k-1))) == factorial(n)*perm(n+1, k)"
-  }
+  },
+  "also": [
+   "no two together arrangements",
+   "people not sitting adjacent",
+   "slot method for separation",
+   "arrange others then insert gaps",
+   "non-adjacent seating in a row"
+  ]
  },
  {
   "id": "prob-equal",
@@ -2086,7 +2807,14 @@
    },
    "given": "",
    "claim": "Fraction(sum(1 for c in combinations(range(1,n+1),2) if all(x % 2 == 0 for x in c)), comb(n,2)) == Fraction(n//2, n)*Fraction(n//2-1, n-1)"
-  }
+  },
+  "also": [
+   "classical definition of probability",
+   "favourable outcomes by total outcomes",
+   "equally likely outcomes probability",
+   "basic probability ratio",
+   "chance of picking even numbers"
+  ]
  },
  {
   "id": "prob-at-least",
@@ -2107,7 +2835,14 @@
    },
    "given": "",
    "claim": "Fraction(sum(1 for t in product(range(s), repeat=k) if 0 in t), s**k) == 1 - Fraction(s-1, s)**k"
-  }
+  },
+  "also": [
+   "complement rule for probability",
+   "one minus probability of none",
+   "probability of at least one success",
+   "at least one head or six",
+   "chance of not failing every time"
+  ]
  },
  {
   "id": "set-two",
@@ -2129,7 +2864,14 @@
    },
    "given": "k<=min(a,b)",
    "claim": "len(set(range(a)) | set(range(a-k, a-k+b))) == a+b-k"
-  }
+  },
+  "also": [
+   "Venn diagram two circles",
+   "union of two sets formula",
+   "inclusion-exclusion for two sets",
+   "either or both counting",
+   "people in neither group"
+  ]
  },
  {
   "id": "set-three",
@@ -2153,7 +2895,14 @@
    },
    "given": "",
    "claim": "len(set(range(a)) | set(range(s, s+b)) | set(range(t, t+c))) == a+b+c - len(set(range(a)) & set(range(s, s+b))) - len(set(range(a)) & set(range(t, t+c))) - len(set(range(s, s+b)) & set(range(t, t+c))) + len(set(range(a)) & set(range(s, s+b)) & set(range(t, t+c)))"
-  }
+  },
+  "also": [
+   "Venn diagram three circles",
+   "inclusion-exclusion for three sets",
+   "union of three sets formula",
+   "three overlapping groups total",
+   "add singles subtract pairs add triple"
+  ]
  },
  {
   "id": "set-least-overlap",
@@ -2175,7 +2924,14 @@
    },
    "given": "a<=n and b<=n",
    "claim": "min(k for k in range(0, min(a,b)+1) if a+b-k <= n) == max(0, a+b-n)"
-  }
+  },
+  "also": [
+   "minimum number in both groups",
+   "maximum and minimum intersection",
+   "least common members of two sets",
+   "greatest possible overlap",
+   "how many at least like both"
+  ]
  },
  {
   "id": "set-exactly",
@@ -2201,7 +2957,14 @@
    },
    "given": "",
    "claim": "(ao+ab+ac+t)+(bo+ab+bc+t)+(co+ac+bc+t) == (ao+bo+co)+2*(ab+ac+bc)+3*t and (ab+t)+(ac+t)+(bc+t) == (ab+ac+bc)+3*t"
-  }
+  },
+  "also": [
+   "only one, only two, all three",
+   "people in exactly two sets",
+   "counting by number of memberships",
+   "sum of set sizes weighted counts",
+   "Venn regions exactly k groups"
+  ]
  },
  {
   "id": "lr-must-could",
@@ -2215,7 +2978,14 @@
    "stopping at the first arrangement that works when asked for 'must'",
    "answering the opposite question in a 'except' wording"
   ],
-  "test": null
+  "test": null,
+  "also": [
+   "definitely true versus possibly true",
+   "necessarily true statements",
+   "logical reasoning option wording",
+   "true in all cases versus some",
+   "except question in arrangements"
+  ]
  },
  {
   "id": "lr-most-tied",
@@ -2229,7 +2999,14 @@
    "not rechecking earlier clues after a new placement",
    "guessing a placement where only a case split is safe"
   ],
-  "test": null
+  "test": null,
+  "also": [
+   "begin with most constrained person",
+   "place the most mentioned item first",
+   "fewest possibilities first",
+   "most restricted variable first",
+   "start with the most clues"
+  ]
  },
  {
   "id": "lr-cases",
@@ -2243,7 +3020,14 @@
    "using a fact found in one case in another case",
    "taking an answer from one surviving case when two survive"
   ],
-  "test": null
+  "test": null,
+  "also": [
+   "casework in arrangements",
+   "try each possibility separately",
+   "branching scenarios in puzzles",
+   "eliminate cases that contradict",
+   "case by case elimination"
+  ]
  },
  {
   "id": "di-row-column",
@@ -2266,7 +3050,14 @@
    },
    "given": "a<=R1 and a<=C1 and C1-a<=R2",
    "claim": "(R1-a)>=0 and (C1-a)>=0 and (R2-(C1-a))>=0 and (R1-a)+(R2-(C1-a)) == R1+R2-C1"
-  }
+  },
+  "also": [
+   "completing a table of data",
+   "missing entries in data table",
+   "row and column totals",
+   "two-way table with blanks",
+   "tabulation data interpretation missing cell"
+  ]
  },
  {
   "id": "lr-matches",
@@ -2287,7 +3078,15 @@
    },
    "given": "",
    "claim": "len(list(combinations(range(n), 2))) == n*(n-1)//2 and sum(2**(k-i) for i in range(1, k+1)) == 2**k - 1"
-  }
+  },
+  "also": [
+   "counting games in a tournament",
+   "knockout versus round robin matches",
+   "round robin fixtures count",
+   "each team plays every other",
+   "total fixtures among teams",
+   "one team eliminated per match"
+  ]
  },
  {
   "id": "lr-truth-lie",
@@ -2307,7 +3106,15 @@
    },
    "given": "",
    "claim": "[L for L in range(n+1) if sum(1 for i in range(1, n+1) if i == L) == n-L] == [n-1]"
-  }
+  },
+  "also": [
+   "knights and knaves",
+   "who is lying puzzle",
+   "honest and dishonest people statements",
+   "liar and truthful person puzzle",
+   "assume one is truthful",
+   "check statements for consistency"
+  ]
  },
  {
   "id": "lr-flow",
@@ -2331,7 +3138,15 @@
    },
    "given": "c<=a+b and e<=a+b-c+d",
    "claim": "a+b+d == c+e+((a+b-c)+d-e)"
-  }
+  },
+  "also": [
+   "Kirchhoff's current law",
+   "network junction conservation",
+   "inflow equals outflow",
+   "traffic flow at intersections",
+   "what goes in comes out",
+   "node balance in networks"
+  ]
  },
  {
   "id": "rc-inference",
@@ -2345,7 +3160,15 @@
    "using outside knowledge to fill a gap",
    "ignoring a qualifier like 'some' or 'often' in the lines"
   ],
-  "test": null
+  "test": null,
+  "also": [
+   "what can be concluded from passage",
+   "must be true from passage",
+   "implied meaning question",
+   "deduction from the passage",
+   "read between the lines question",
+   "logical conclusion from text"
+  ]
  },
  {
   "id": "rc-main-idea",
@@ -2359,7 +3182,15 @@
    "picking the first paragraph's idea when the author later turns against it",
    "choosing a view the author only reports and does not hold"
   ],
-  "test": null
+  "test": null,
+  "also": [
+   "central theme of passage",
+   "central idea question",
+   "gist of the passage",
+   "what passage is mainly about",
+   "thesis of the passage",
+   "overall point of the text"
+  ]
  },
  {
   "id": "rc-purpose",
@@ -2373,7 +3204,15 @@
    "missing a concession signalled by 'although' or 'admittedly'",
    "choosing a function the passage never needs"
   ],
-  "test": null
+  "test": null,
+  "also": [
+   "why author mentions this",
+   "function of a detail",
+   "role of example in passage",
+   "why is this line included",
+   "rhetorical function question",
+   "reason for citing an illustration"
+  ]
  },
  {
   "id": "rc-tone",
@@ -2387,7 +3226,15 @@
    "calling a balanced passage 'neutral' when it clearly favours one side",
    "judging tone from one loaded word"
   ],
-  "test": null
+  "test": null,
+  "also": [
+   "author's attitude",
+   "mood of the writer",
+   "writer's feeling toward subject",
+   "attitude question in passage",
+   "approving or critical stance",
+   "author's viewpoint from word choice"
+  ]
  },
  {
   "id": "rc-too-strong",
@@ -2401,7 +3248,15 @@
    "missing a quiet overstatement such as 'the main reason' for 'a reason'",
    "not comparing the option's degree with the passage's degree"
   ],
-  "test": null
+  "test": null,
+  "also": [
+   "extreme options",
+   "absolute words in choices",
+   "over-generalised answer choices",
+   "options going beyond passage",
+   "words like always and never",
+   "exaggerated answer options"
+  ]
  },
  {
   "id": "rc-weaken",
@@ -2415,7 +3270,15 @@
    "choosing an option that strengthens it",
    "wanting a full refutation when a dent is enough"
   ],
-  "test": null
+  "test": null,
+  "also": [
+   "strengthen and weaken arguments",
+   "undermine the conclusion",
+   "critical reasoning weakener",
+   "attack the assumption",
+   "find flaw in reasoning",
+   "option that damages the argument"
+  ]
  },
  {
   "id": "va-jumble-links",
@@ -2429,7 +3292,15 @@
    "linking sentences by shared topic words alone",
    "fixing the order before checking the pairs fit the whole"
   ],
-  "test": null
+  "test": null,
+  "also": [
+   "sentence rearrangement",
+   "jumbled paragraph ordering",
+   "reordering sentences into paragraph",
+   "paragraph sequencing",
+   "mandatory pairs in jumbled sentences",
+   "arranging scrambled sentences logically"
+  ]
  },
  {
   "id": "va-odd-one",
@@ -2443,7 +3314,15 @@
    "not finding the theme before choosing",
    "removing a sentence that is the needed opener or link"
   ],
-  "test": null
+  "test": null,
+  "also": [
+   "odd man out sentence",
+   "misfit sentence in paragraph",
+   "sentence that does not belong",
+   "irrelevant sentence question",
+   "remove the unrelated sentence",
+   "out-of-place sentence"
+  ]
  },
  {
   "id": "va-summary",
@@ -2457,6 +3336,14 @@
    "copying phrases from the passage that cover only one part",
    "leaving out a conclusion the author draws"
   ],
-  "test": null
+  "test": null,
+  "also": [
+   "precis writing",
+   "condensing a passage",
+   "short version of paragraph",
+   "paragraph summarising question",
+   "capture the gist briefly",
+   "abridged restatement of text"
+  ]
  }
 ]

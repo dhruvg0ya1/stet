@@ -14,6 +14,7 @@ import argparse
 import json
 import math
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -27,7 +28,11 @@ from stet.question import fill, values
 from stet.shelf import Shelf, load
 
 ASKS = obj({"cards": arr({"id": S, "doubt": S, "problem": S})})
+NAMES = obj({"cards": arr({"id": S, "also": {"type": "array", "items": S}})})
 VECTORS = ROOT / "shelf" / "vectors.json"
+# The first set showed what was wrong with the cards. The fresh one was written after they were mended, by another lab's model.
+SETS = (("first", "queries.json", "query-vectors.json"), ("fresh", "queries-fresh.json", "query-vectors-fresh.json"))
+WAYS = ("words", "meaning", "both")
 
 
 def queries(live: bool) -> None:
@@ -47,9 +52,33 @@ def queries(live: bool) -> None:
     print(len(out), "searches for", len({r["card"] for r in out}), "cards")
 
 
+def names(live: bool) -> None:
+    """Other names for every card, written by a model that has seen the cards and none of the searches."""
+    path = ROOT / "shelf" / "cards.json"
+    rows = read(path)
+    model = tape("claude-sonnet-5-5", live)
+    jobs = [rows[i : i + 15] for i in range(0, len(rows), 15)]
+
+    def one(group: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        r = model.ask(render("card_names.md", cards="\n".join(f"[{c['id']}] {c['title']}. {c['says']}" for c in group)), NAMES, "You know how students talk about maths.")
+        return plain(r.data)["cards"]
+
+    with ThreadPoolExecutor(4) as ex:
+        got = {x["id"]: x["also"] for part in ex.map(one, jobs) for x in part}
+    for c in rows:
+        c["also"] = [" ".join(a.split()) for a in got.get(c["id"], []) if a.strip()][:8]
+    save(path, rows)
+    print(sum(bool(c["also"]) for c in rows), "of", len(rows), "cards have other names,", sum(len(c["also"]) for c in rows), "in all")
+
+
 def pack(path: Path, data: Any) -> None:
     """Vectors on one line each, so the files stay small."""
     path.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def bare(cards: list[Any]) -> list[Any]:
+    """The cards as they were before they had other names."""
+    return [replace(c, also=()) for c in cards]
 
 
 def embed() -> None:
@@ -58,9 +87,12 @@ def embed() -> None:
     e = FastEmbed()
     short = lambda vs: [[round(x, 3) for x in v] for v in vs]  # noqa: E731
     cards = load()
-    qs = read(RESULTS / "queries.json")
-    pack(VECTORS, {"model": "BAAI/bge-small-en-v1.5", "cards": dict(zip([c.id for c in cards], short(e.embed([c.text for c in cards])), strict=True))})
-    pack(RESULTS / "query-vectors.json", short(e.embed([ASK + q["text"] for q in qs])))
+    ids = [c.id for c in cards]
+    pack(VECTORS, {"model": "BAAI/bge-small-en-v1.5", "cards": dict(zip(ids, short(e.embed([c.text for c in cards])), strict=True))})
+    pack(RESULTS / "card-vectors-plain.json", dict(zip(ids, short(e.embed([c.text for c in bare(cards)])), strict=True)))
+    for _, asked, vectors in SETS:
+        if qs := read(RESULTS / asked):
+            pack(RESULTS / vectors, short(e.embed([ASK + q["text"] for q in qs])))
     qa = read(BANK / "qa.json")
     masked = dict(zip([q["id"] for q in qa], short(e.embed([mask(q["stem"]) for q in qa])), strict=True))
     alt = [r for r in read(RESULTS / "altered.json") if any(q["id"] == r["id"] for q in qa)]
@@ -85,15 +117,49 @@ def score(ranks: list[int]) -> dict[str, Any]:
     return {"n": n, "at1": top(1), "at3": top(3), "at4": top(4), "at5": top(5), "mrr": round(sum(1 / r for r in ranks if r <= 10) / n, 4), "ndcg5": round(sum(1 / math.log2(r + 1) for r in ranks if r <= 5) / n, 4)}
 
 
-def contenders(qs: list[dict[str, str]], base: list[int]) -> list[dict[str, Any]]:
-    """The bigger models, each with the number of searches where it did better or worse than the one in use."""
-    out = []
+def rated(qs: list[dict[str, str]], ranks: list[int]) -> dict[str, Any]:
+    return {"all": score(ranks), **{k: score([r for r, q in zip(ranks, qs, strict=True) if q["kind"] == k]) for k in ("doubt", "problem")}}
+
+
+def line(name: str, s: dict[str, Any]) -> None:
+    print(f"{name:44} R@1 {s['at1']['share']:.3f}  R@3 {s['at3']['share']:.3f}  R@5 {s['at5']['share']:.3f}  MRR {s['mrr']:.3f}  nDCG@5 {s['ndcg5']:.3f}")
+
+
+def searches() -> dict[str, Any]:
+    """Every way of searching, on both sets of searches, with the cards as they were and as they are."""
+    cards = load()
+    now, then = read(VECTORS)["cards"], read(RESULTS / "card-vectors-plain.json")
+    shelves = {"plain": Shelf(bare(cards), [then[c.id] for c in cards]), "named": Shelf(cards, [now[c.id] for c in cards])}
+    at = {c.id: i for i, c in enumerate(cards)}
+    out: dict[str, Any] = {"cards": len(cards), "names": sum(len(c.also) for c in cards), "sets": {}}
+    best: dict[str, list[int]] = {}
+    for label, asked, vectors in SETS:
+        qs, qv = read(RESULTS / asked), read(RESULTS / vectors)
+        if not qs:
+            continue
+        table: dict[str, Any] = {}
+        for text, shelf in shelves.items():
+            table[text] = {}
+            for how in WAYS:
+                orders = [shelf.order(q["text"], how, v) for q, v in zip(qs, qv, strict=True)]
+                ranks = [o.index(at[q["card"]]) + 1 for o, q in zip(orders, qs, strict=True)]
+                table[text][how] = rated(qs, ranks)
+                line(f"{label}, {text}, {how}", table[text][how]["all"])
+                if (text, how) == ("named", "both"):
+                    best[label] = ranks
+                    table["misses"] = [{"asked": q["text"], "wanted": q["card"], "rank": r, "got": [cards[i].id for i in o[:3]]} for q, r, o in zip(qs, ranks, orders, strict=True) if r > 5]
+        out["sets"][label] = {"n": len(qs), "by": qs[0].get("by", "claude-haiku-5-5"), **table}
+    out["contenders"] = []
     for x in read(RESULTS / "contenders.json"):
-        ranks = [top.index(q["card"]) + 1 if q["card"] in top else 99 for q, top in zip(qs, x["top"], strict=True)]
-        split = {k: score([r for r, q in zip(ranks, qs, strict=True) if q["kind"] == k]) for k in ("doubt", "problem")}
-        out.append({**{k: x[k] for k in ("name", "kind", "model", "ms")}, "all": score(ranks), **split, "better": sum(r < b for r, b in zip(ranks, base, strict=True)), "worse": sum(r > b for r, b in zip(ranks, base, strict=True)), "first_gained": sum(r == 1 < b for r, b in zip(ranks, base, strict=True)), "first_lost": sum(b == 1 < r for r, b in zip(ranks, base, strict=True))})
-        a = out[-1]["all"]
-        print(f"{x['name']:28} R@1 {a['at1']['share']:.2f}  R@3 {a['at3']['share']:.2f}  R@5 {a['at5']['share']:.2f}  MRR {a['mrr']:.2f}  nDCG@5 {a['ndcg5']:.2f}  better {out[-1]['better']} worse {out[-1]['worse']}  {x['ms']} ms")
+        row = {k: x[k] for k in ("name", "kind", "model", "ms")}
+        for label, asked, _ in SETS:
+            if label in x["top"] and label in best:
+                qs = read(RESULTS / asked)
+                ranks = [top.index(q["card"]) + 1 if q["card"] in top else 99 for q, top in zip(qs, x["top"][label], strict=True)]
+                base = [r if r <= 10 else 99 for r in best[label]]
+                row[label] = {**rated(qs, ranks), "better": sum(r < b for r, b in zip(ranks, base, strict=True)), "worse": sum(r > b for r, b in zip(ranks, base, strict=True))}
+                line(f"{label}, {x['name']} ({x['ms']:.0f} ms)", row[label]["all"])
+        out["contenders"].append(row)
     return out
 
 
@@ -103,27 +169,7 @@ def auc(pos: list[float], neg: list[float]) -> float:
 
 
 def run() -> None:
-    cards = load()
-    v = read(VECTORS)["cards"]
-    shelf = Shelf(cards, [v[c.id] for c in cards])
-    at = {c.id: i for i, c in enumerate(cards)}
-    qs, qv = read(RESULTS / "queries.json"), read(RESULTS / "query-vectors.json")
-    table: dict[str, Any] = {}
-    misses, in_use = [], []
-    for how in ("words", "meaning", "both"):
-        ranks: dict[str, list[int]] = {"doubt": [], "problem": []}
-        for q, vec in zip(qs, qv, strict=True):
-            order = shelf.order(q["text"], how, vec)
-            r = order.index(at[q["card"]]) + 1
-            ranks[q["kind"]].append(r)
-            if how == "meaning":
-                in_use.append(r if r <= 10 else 99)
-            if how == "meaning" and r > 5:
-                misses.append({"asked": q["text"], "wanted": q["card"], "rank": r, "got": [cards[i].id for i in order[:3]]})
-        table[how] = {"all": score(ranks["doubt"] + ranks["problem"]), "doubt": score(ranks["doubt"]), "problem": score(ranks["problem"])}
-        a = table[how]["all"]
-        print(f"{how:8} R@1 {a['at1']['share']:.2f}  R@3 {a['at3']['share']:.2f}  R@5 {a['at5']['share']:.2f}  MRR {a['mrr']:.2f}  nDCG@5 {a['ndcg5']:.2f}")
-    bigger = contenders(qs, in_use)
+    found = searches()
     # repeats: for each planted copy, does each layer put the original first, and how well does its score separate copies from strangers?
     qa = [q for q in read(BANK / "qa.json")]
     cv, alt = read(RESULTS / "clone-vectors.json"), {r["id"]: r for r in read(RESULTS / "altered.json")}
@@ -152,12 +198,12 @@ def run() -> None:
         both = sum(hit["meaning_raw"][i] or hit["behaviour"][i] for i in ids)
         clones[kind]["together"] = {"caught": share(both, len(ids))}
         print(f"{kind:9} meaning or behaviour: {both}/{len(ids)}")
-    save(RESULTS / "retrieval.json", {"shelf": table, "contenders": bigger, "cards": len(cards), "misses": misses[:12], "missed": len(misses), "clones": clones})
+    save(RESULTS / "retrieval.json", {**found, "clones": clones})
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["queries", "embed", "run"])
+    ap.add_argument("what", choices=["queries", "names", "embed", "run"])
     ap.add_argument("--live", action="store_true")
     a = ap.parse_args()
-    {"queries": lambda: queries(a.live), "embed": embed, "run": run}[a.what]()
+    {"queries": lambda: queries(a.live), "names": lambda: names(a.live), "embed": embed, "run": run}[a.what]()

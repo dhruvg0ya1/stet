@@ -1,370 +1,775 @@
 {
- "shelf": {
-  "words": {
-   "all": {
-    "n": 234,
-    "at1": {
-     "k": 128,
-     "n": 234,
-     "share": 0.547,
-     "low": 0.483,
-     "high": 0.6095
+ "cards": 117,
+ "names": 653,
+ "sets": {
+  "first": {
+   "n": 234,
+   "by": "claude-haiku-5-5",
+   "plain": {
+    "words": {
+     "all": {
+      "n": 234,
+      "at1": {
+       "k": 128,
+       "n": 234,
+       "share": 0.547,
+       "low": 0.483,
+       "high": 0.6095
+      },
+      "at3": {
+       "k": 170,
+       "n": 234,
+       "share": 0.7265,
+       "low": 0.6661,
+       "high": 0.7796
+      },
+      "at4": {
+       "k": 176,
+       "n": 234,
+       "share": 0.7521,
+       "low": 0.693,
+       "high": 0.8031
+      },
+      "at5": {
+       "k": 184,
+       "n": 234,
+       "share": 0.7863,
+       "low": 0.7294,
+       "high": 0.834
+      },
+      "mrr": 0.6438,
+      "ndcg5": 0.6739
+     },
+     "doubt": {
+      "n": 117,
+      "at1": {
+       "k": 62,
+       "n": 117,
+       "share": 0.5299,
+       "low": 0.44,
+       "high": 0.618
+      },
+      "at3": {
+       "k": 84,
+       "n": 117,
+       "share": 0.7179,
+       "low": 0.6305,
+       "high": 0.7916
+      },
+      "at4": {
+       "k": 87,
+       "n": 117,
+       "share": 0.7436,
+       "low": 0.6576,
+       "high": 0.8141
+      },
+      "at5": {
+       "k": 89,
+       "n": 117,
+       "share": 0.7607,
+       "low": 0.6759,
+       "high": 0.8289
+      },
+      "mrr": 0.6324,
+      "ndcg5": 0.6561
+     },
+     "problem": {
+      "n": 117,
+      "at1": {
+       "k": 66,
+       "n": 117,
+       "share": 0.5641,
+       "low": 0.4736,
+       "high": 0.6505
+      },
+      "at3": {
+       "k": 86,
+       "n": 117,
+       "share": 0.735,
+       "low": 0.6485,
+       "high": 0.8066
+      },
+      "at4": {
+       "k": 89,
+       "n": 117,
+       "share": 0.7607,
+       "low": 0.6759,
+       "high": 0.8289
+      },
+      "at5": {
+       "k": 95,
+       "n": 117,
+       "share": 0.812,
+       "low": 0.7317,
+       "high": 0.8724
+      },
+      "mrr": 0.6552,
+      "ndcg5": 0.6916
+     }
     },
-    "at3": {
-     "k": 170,
-     "n": 234,
-     "share": 0.7265,
-     "low": 0.6661,
-     "high": 0.7796
+    "meaning": {
+     "all": {
+      "n": 234,
+      "at1": {
+       "k": 154,
+       "n": 234,
+       "share": 0.6581,
+       "low": 0.5952,
+       "high": 0.7159
+      },
+      "at3": {
+       "k": 199,
+       "n": 234,
+       "share": 0.8504,
+       "low": 0.7991,
+       "high": 0.8904
+      },
+      "at4": {
+       "k": 203,
+       "n": 234,
+       "share": 0.8675,
+       "low": 0.8181,
+       "high": 0.9051
+      },
+      "at5": {
+       "k": 207,
+       "n": 234,
+       "share": 0.8846,
+       "low": 0.8373,
+       "high": 0.9195
+      },
+      "mrr": 0.7564,
+      "ndcg5": 0.7834
+     },
+     "doubt": {
+      "n": 117,
+      "at1": {
+       "k": 83,
+       "n": 117,
+       "share": 0.7094,
+       "low": 0.6215,
+       "high": 0.784
+      },
+      "at3": {
+       "k": 104,
+       "n": 117,
+       "share": 0.8889,
+       "low": 0.8191,
+       "high": 0.9339
+      },
+      "at4": {
+       "k": 106,
+       "n": 117,
+       "share": 0.906,
+       "low": 0.8395,
+       "high": 0.9467
+      },
+      "at5": {
+       "k": 106,
+       "n": 117,
+       "share": 0.906,
+       "low": 0.8395,
+       "high": 0.9467
+      },
+      "mrr": 0.7995,
+      "ndcg5": 0.8211
+     },
+     "problem": {
+      "n": 117,
+      "at1": {
+       "k": 71,
+       "n": 117,
+       "share": 0.6068,
+       "low": 0.5163,
+       "high": 0.6906
+      },
+      "at3": {
+       "k": 95,
+       "n": 117,
+       "share": 0.812,
+       "low": 0.7317,
+       "high": 0.8724
+      },
+      "at4": {
+       "k": 97,
+       "n": 117,
+       "share": 0.8291,
+       "low": 0.7507,
+       "high": 0.8865
+      },
+      "at5": {
+       "k": 101,
+       "n": 117,
+       "share": 0.8632,
+       "low": 0.7894,
+       "high": 0.914
+      },
+      "mrr": 0.7133,
+      "ndcg5": 0.7457
+     }
     },
-    "at5": {
-     "k": 184,
-     "n": 234,
-     "share": 0.7863,
-     "low": 0.7294,
-     "high": 0.834
-    },
-    "mrr": 0.6511,
-    "ndcg5": 0.6739
+    "both": {
+     "all": {
+      "n": 234,
+      "at1": {
+       "k": 150,
+       "n": 234,
+       "share": 0.641,
+       "low": 0.5777,
+       "high": 0.6998
+      },
+      "at3": {
+       "k": 192,
+       "n": 234,
+       "share": 0.8205,
+       "low": 0.7663,
+       "high": 0.8644
+      },
+      "at4": {
+       "k": 198,
+       "n": 234,
+       "share": 0.8462,
+       "low": 0.7944,
+       "high": 0.8868
+      },
+      "at5": {
+       "k": 204,
+       "n": 234,
+       "share": 0.8718,
+       "low": 0.8229,
+       "high": 0.9087
+      },
+      "mrr": 0.7439,
+      "ndcg5": 0.768
+     },
+     "doubt": {
+      "n": 117,
+      "at1": {
+       "k": 76,
+       "n": 117,
+       "share": 0.6496,
+       "low": 0.5596,
+       "high": 0.73
+      },
+      "at3": {
+       "k": 98,
+       "n": 117,
+       "share": 0.8376,
+       "low": 0.7602,
+       "high": 0.8935
+      },
+      "at4": {
+       "k": 102,
+       "n": 117,
+       "share": 0.8718,
+       "low": 0.7992,
+       "high": 0.9207
+      },
+      "at5": {
+       "k": 106,
+       "n": 117,
+       "share": 0.906,
+       "low": 0.8395,
+       "high": 0.9467
+      },
+      "mrr": 0.7599,
+      "ndcg5": 0.7894
+     },
+     "problem": {
+      "n": 117,
+      "at1": {
+       "k": 74,
+       "n": 117,
+       "share": 0.6325,
+       "low": 0.5422,
+       "high": 0.7143
+      },
+      "at3": {
+       "k": 94,
+       "n": 117,
+       "share": 0.8034,
+       "low": 0.7223,
+       "high": 0.8653
+      },
+      "at4": {
+       "k": 96,
+       "n": 117,
+       "share": 0.8205,
+       "low": 0.7411,
+       "high": 0.8795
+      },
+      "at5": {
+       "k": 98,
+       "n": 117,
+       "share": 0.8376,
+       "low": 0.7602,
+       "high": 0.8935
+      },
+      "mrr": 0.728,
+      "ndcg5": 0.7465
+     }
+    }
    },
-   "doubt": {
-    "n": 117,
-    "at1": {
-     "k": 62,
-     "n": 117,
-     "share": 0.5299,
-     "low": 0.44,
-     "high": 0.618
+   "named": {
+    "words": {
+     "all": {
+      "n": 234,
+      "at1": {
+       "k": 154,
+       "n": 234,
+       "share": 0.6581,
+       "low": 0.5952,
+       "high": 0.7159
+      },
+      "at3": {
+       "k": 191,
+       "n": 234,
+       "share": 0.8162,
+       "low": 0.7616,
+       "high": 0.8606
+      },
+      "at4": {
+       "k": 199,
+       "n": 234,
+       "share": 0.8504,
+       "low": 0.7991,
+       "high": 0.8904
+      },
+      "at5": {
+       "k": 200,
+       "n": 234,
+       "share": 0.8547,
+       "low": 0.8038,
+       "high": 0.8941
+      },
+      "mrr": 0.7473,
+      "ndcg5": 0.7698
+     },
+     "doubt": {
+      "n": 117,
+      "at1": {
+       "k": 79,
+       "n": 117,
+       "share": 0.6752,
+       "low": 0.586,
+       "high": 0.7533
+      },
+      "at3": {
+       "k": 95,
+       "n": 117,
+       "share": 0.812,
+       "low": 0.7317,
+       "high": 0.8724
+      },
+      "at4": {
+       "k": 101,
+       "n": 117,
+       "share": 0.8632,
+       "low": 0.7894,
+       "high": 0.914
+      },
+      "at5": {
+       "k": 102,
+       "n": 117,
+       "share": 0.8718,
+       "low": 0.7992,
+       "high": 0.9207
+      },
+      "mrr": 0.7637,
+      "ndcg5": 0.7846
+     },
+     "problem": {
+      "n": 117,
+      "at1": {
+       "k": 75,
+       "n": 117,
+       "share": 0.641,
+       "low": 0.5509,
+       "high": 0.7222
+      },
+      "at3": {
+       "k": 96,
+       "n": 117,
+       "share": 0.8205,
+       "low": 0.7411,
+       "high": 0.8795
+      },
+      "at4": {
+       "k": 98,
+       "n": 117,
+       "share": 0.8376,
+       "low": 0.7602,
+       "high": 0.8935
+      },
+      "at5": {
+       "k": 98,
+       "n": 117,
+       "share": 0.8376,
+       "low": 0.7602,
+       "high": 0.8935
+      },
+      "mrr": 0.7309,
+      "ndcg5": 0.7549
+     }
     },
-    "at3": {
-     "k": 84,
-     "n": 117,
-     "share": 0.7179,
-     "low": 0.6305,
-     "high": 0.7916
+    "meaning": {
+     "all": {
+      "n": 234,
+      "at1": {
+       "k": 166,
+       "n": 234,
+       "share": 0.7094,
+       "low": 0.6482,
+       "high": 0.7638
+      },
+      "at3": {
+       "k": 209,
+       "n": 234,
+       "share": 0.8932,
+       "low": 0.847,
+       "high": 0.9266
+      },
+      "at4": {
+       "k": 215,
+       "n": 234,
+       "share": 0.9188,
+       "low": 0.8767,
+       "high": 0.9474
+      },
+      "at5": {
+       "k": 216,
+       "n": 234,
+       "share": 0.9231,
+       "low": 0.8817,
+       "high": 0.9508
+      },
+      "mrr": 0.8025,
+      "ndcg5": 0.8296
+     },
+     "doubt": {
+      "n": 117,
+      "at1": {
+       "k": 90,
+       "n": 117,
+       "share": 0.7692,
+       "low": 0.6851,
+       "high": 0.8363
+      },
+      "at3": {
+       "k": 108,
+       "n": 117,
+       "share": 0.9231,
+       "low": 0.8602,
+       "high": 0.959
+      },
+      "at4": {
+       "k": 110,
+       "n": 117,
+       "share": 0.9402,
+       "low": 0.8816,
+       "high": 0.9707
+      },
+      "at5": {
+       "k": 110,
+       "n": 117,
+       "share": 0.9402,
+       "low": 0.8816,
+       "high": 0.9707
+      },
+      "mrr": 0.8478,
+      "ndcg5": 0.8681
+     },
+     "problem": {
+      "n": 117,
+      "at1": {
+       "k": 76,
+       "n": 117,
+       "share": 0.6496,
+       "low": 0.5596,
+       "high": 0.73
+      },
+      "at3": {
+       "k": 101,
+       "n": 117,
+       "share": 0.8632,
+       "low": 0.7894,
+       "high": 0.914
+      },
+      "at4": {
+       "k": 105,
+       "n": 117,
+       "share": 0.8974,
+       "low": 0.8293,
+       "high": 0.9404
+      },
+      "at5": {
+       "k": 106,
+       "n": 117,
+       "share": 0.906,
+       "low": 0.8395,
+       "high": 0.9467
+      },
+      "mrr": 0.7572,
+      "ndcg5": 0.7912
+     }
     },
-    "at5": {
-     "k": 89,
-     "n": 117,
-     "share": 0.7607,
-     "low": 0.6759,
-     "high": 0.8289
-    },
-    "mrr": 0.6396,
-    "ndcg5": 0.6561
+    "both": {
+     "all": {
+      "n": 234,
+      "at1": {
+       "k": 168,
+       "n": 234,
+       "share": 0.7179,
+       "low": 0.6571,
+       "high": 0.7717
+      },
+      "at3": {
+       "k": 210,
+       "n": 234,
+       "share": 0.8974,
+       "low": 0.8519,
+       "high": 0.9301
+      },
+      "at4": {
+       "k": 215,
+       "n": 234,
+       "share": 0.9188,
+       "low": 0.8767,
+       "high": 0.9474
+      },
+      "at5": {
+       "k": 219,
+       "n": 234,
+       "share": 0.9359,
+       "low": 0.8969,
+       "high": 0.9608
+      },
+      "mrr": 0.8118,
+      "ndcg5": 0.8397
+     },
+     "doubt": {
+      "n": 117,
+      "at1": {
+       "k": 89,
+       "n": 117,
+       "share": 0.7607,
+       "low": 0.6759,
+       "high": 0.8289
+      },
+      "at3": {
+       "k": 110,
+       "n": 117,
+       "share": 0.9402,
+       "low": 0.8816,
+       "high": 0.9707
+      },
+      "at4": {
+       "k": 113,
+       "n": 117,
+       "share": 0.9658,
+       "low": 0.9154,
+       "high": 0.9866
+      },
+      "at5": {
+       "k": 114,
+       "n": 117,
+       "share": 0.9744,
+       "low": 0.9273,
+       "high": 0.9912
+      },
+      "mrr": 0.8478,
+      "ndcg5": 0.8782
+     },
+     "problem": {
+      "n": 117,
+      "at1": {
+       "k": 79,
+       "n": 117,
+       "share": 0.6752,
+       "low": 0.586,
+       "high": 0.7533
+      },
+      "at3": {
+       "k": 100,
+       "n": 117,
+       "share": 0.8547,
+       "low": 0.7796,
+       "high": 0.9073
+      },
+      "at4": {
+       "k": 102,
+       "n": 117,
+       "share": 0.8718,
+       "low": 0.7992,
+       "high": 0.9207
+      },
+      "at5": {
+       "k": 105,
+       "n": 117,
+       "share": 0.8974,
+       "low": 0.8293,
+       "high": 0.9404
+      },
+      "mrr": 0.7758,
+      "ndcg5": 0.8013
+     }
+    }
    },
-   "problem": {
-    "n": 117,
-    "at1": {
-     "k": 66,
-     "n": 117,
-     "share": 0.5641,
-     "low": 0.4736,
-     "high": 0.6505
+   "misses": [
+    {
+     "asked": "If I know the two solutions of a quadratic, can I get things like their squares added together without actually finding the solutions, just from the coefficients?",
+     "wanted": "quad-vieta",
+     "rank": 7,
+     "got": [
+      "quad-common-root",
+      "eq-system",
+      "eq-whole-solutions"
+     ]
     },
-    "at3": {
-     "k": 86,
-     "n": 117,
-     "share": 0.735,
-     "low": 0.6485,
-     "high": 0.8066
+    {
+     "asked": "If p and q are the roots of 3x² + 12x − 5 = 0, find the value of p² + q².",
+     "wanted": "quad-vieta",
+     "rank": 7,
+     "got": [
+      "quad-common-root",
+      "ratio-chain",
+      "num-divisor-count"
+     ]
     },
-    "at5": {
-     "k": 95,
-     "n": 117,
-     "share": 0.812,
-     "low": 0.7317,
-     "high": 0.8724
+    {
+     "asked": "Solve 8 − 2x ≥ 4 for real x.",
+     "wanted": "ineq-flip",
+     "rank": 11,
+     "got": [
+      "quad-common-root",
+      "quad-discriminant",
+      "ineq-modulus-sum"
+     ]
     },
-    "mrr": 0.6625,
-    "ndcg5": 0.6916
-   }
-  },
-  "meaning": {
-   "all": {
-    "n": 234,
-    "at1": {
-     "k": 154,
-     "n": 234,
-     "share": 0.6581,
-     "low": 0.5952,
-     "high": 0.7159
+    {
+     "asked": "Solve 4^(x+1) = 8^(x−1) for real x.",
+     "wanted": "idx-same-base",
+     "rank": 6,
+     "got": [
+      "quad-common-root",
+      "quad-discriminant",
+      "fn-additive"
+     ]
     },
-    "at3": {
-     "k": 199,
-     "n": 234,
-     "share": 0.8504,
-     "low": 0.7991,
-     "high": 0.8904
+    {
+     "asked": "Write 1/(√7 + √5) in the form (√p − √q)/r where p, q, r are positive integers. Give p, q and r.",
+     "wanted": "surd-conjugate",
+     "rank": 13,
+     "got": [
+      "num-divisor-count",
+      "geo-inradius",
+      "ineq-flip"
+     ]
     },
-    "at5": {
-     "k": 207,
-     "n": 234,
-     "share": 0.8846,
-     "low": 0.8373,
-     "high": 0.9195
+    {
+     "asked": "How do I quickly add up a long list of numbers that each go up by the same fixed step every time?",
+     "wanted": "ap-sum",
+     "rank": 10,
+     "got": [
+      "tsd-escalator",
+      "fn-cycle",
+      "tsd-stream"
+     ]
     },
-    "mrr": 0.7597,
-    "ndcg5": 0.7834
-   },
-   "doubt": {
-    "n": 117,
-    "at1": {
-     "k": 83,
-     "n": 117,
-     "share": 0.7094,
-     "low": 0.6215,
-     "high": 0.784
+    {
+     "asked": "Seven numbers are spaced out evenly in order and their total is 91. What is the fourth number?",
+     "wanted": "ap-middle",
+     "rank": 8,
+     "got": [
+      "num-nine-eleven",
+      "cnt-repeats",
+      "cnt-circle"
+     ]
     },
-    "at3": {
-     "k": 104,
-     "n": 117,
-     "share": 0.8889,
-     "low": 0.8191,
-     "high": 0.9339
+    {
+     "asked": "How do I add up a list where every term is the previous one times some fixed number, like 1, 2, 4, 8 and so on?",
+     "wanted": "gp-sum",
+     "rank": 12,
+     "got": [
+      "ap-sum",
+      "ap-shared",
+      "ci-year-ratio"
+     ]
     },
-    "at5": {
-     "k": 106,
-     "n": 117,
-     "share": 0.906,
-     "low": 0.8395,
-     "high": 0.9467
+    {
+     "asked": "Find the value of 1/(1·2) + 1/(2·3) + 1/(3·4) + ... + 1/(10·11).",
+     "wanted": "series-telescope",
+     "rank": 60,
+     "got": [
+      "ratio-parts",
+      "ineq-modulus-sum",
+      "num-digit-form"
+     ]
     },
-    "mrr": 0.8021,
-    "ndcg5": 0.8211
-   },
-   "problem": {
-    "n": 117,
-    "at1": {
-     "k": 71,
-     "n": 117,
-     "share": 0.6068,
-     "low": 0.5163,
-     "high": 0.6906
+    {
+     "asked": "Can 2026 be written as x^2 - y^2 for whole numbers x and y? What about 2025?",
+     "wanted": "num-square-diff",
+     "rank": 6,
+     "got": [
+      "fn-additive",
+      "log-rules",
+      "surd-nested"
+     ]
     },
-    "at3": {
-     "k": 95,
-     "n": 117,
-     "share": 0.812,
-     "low": 0.7317,
-     "high": 0.8724
+    {
+     "asked": "A bag holds 4 red, 3 blue and 2 green balls. In how many different orders can all 9 balls be laid out in a line?",
+     "wanted": "cnt-repeats",
+     "rank": 9,
+     "got": [
+      "cnt-share",
+      "eq-system",
+      "cnt-circle"
+     ]
     },
-    "at5": {
-     "k": 101,
-     "n": 117,
-     "share": 0.8632,
-     "low": 0.7894,
-     "high": 0.914
+    {
+     "asked": "How many 3-letter codes made from the 26 letters of the alphabet contain the letter Q somewhere?",
+     "wanted": "cnt-none",
+     "rank": 101,
+     "got": [
+      "cnt-repeats",
+      "num-divisor-count",
+      "num-digit-form"
+     ]
     },
-    "mrr": 0.7172,
-    "ndcg5": 0.7457
-   }
-  },
-  "both": {
-   "all": {
-    "n": 234,
-    "at1": {
-     "k": 150,
-     "n": 234,
-     "share": 0.641,
-     "low": 0.5777,
-     "high": 0.6998
+    {
+     "asked": "Five runners finish a race with no ties, and runner Q finishes directly behind runner P. Which of these could still hold: Q finishes 1st, P finishes 2nd, or S finishes 5th?",
+     "wanted": "lr-must-could",
+     "rank": 40,
+     "got": [
+      "tsd-circle",
+      "pct-successive",
+      "pct-one-base"
+     ]
     },
-    "at3": {
-     "k": 192,
-     "n": 234,
-     "share": 0.8205,
-     "low": 0.7663,
-     "high": 0.8644
+    {
+     "asked": "Five people sit in seats 1 to 5 in a row. Ben must sit in seat 1, Ana must sit in seat 2 or 3, and Cy must sit in seat 4 or 5, with no other restrictions. In how many valid seatings is this possible?",
+     "wanted": "lr-most-tied",
+     "rank": 8,
+     "got": [
+      "cnt-circle",
+      "cnt-gaps",
+      "set-least-overlap"
+     ]
     },
-    "at5": {
-     "k": 204,
-     "n": 234,
-     "share": 0.8718,
-     "low": 0.8229,
-     "high": 0.9087
-    },
-    "mrr": 0.7462,
-    "ndcg5": 0.768
-   },
-   "doubt": {
-    "n": 117,
-    "at1": {
-     "k": 76,
-     "n": 117,
-     "share": 0.6496,
-     "low": 0.5596,
-     "high": 0.73
-    },
-    "at3": {
-     "k": 98,
-     "n": 117,
-     "share": 0.8376,
-     "low": 0.7602,
-     "high": 0.8935
-    },
-    "at5": {
-     "k": 106,
-     "n": 117,
-     "share": 0.906,
-     "low": 0.8395,
-     "high": 0.9467
-    },
-    "mrr": 0.7609,
-    "ndcg5": 0.7894
-   },
-   "problem": {
-    "n": 117,
-    "at1": {
-     "k": 74,
-     "n": 117,
-     "share": 0.6325,
-     "low": 0.5422,
-     "high": 0.7143
-    },
-    "at3": {
-     "k": 94,
-     "n": 117,
-     "share": 0.8034,
-     "low": 0.7223,
-     "high": 0.8653
-    },
-    "at5": {
-     "k": 98,
-     "n": 117,
-     "share": 0.8376,
-     "low": 0.7602,
-     "high": 0.8935
-    },
-    "mrr": 0.7314,
-    "ndcg5": 0.7465
-   }
+    {
+     "asked": "Three people P, Q and R each get exactly one of the prizes X, Y and Z. P cannot get X, R cannot get X, and Q cannot get Y. How many valid ways are there to hand out the prizes?",
+     "wanted": "lr-cases",
+     "rank": 14,
+     "got": [
+      "cnt-share",
+      "cnt-repeats",
+      "eq-system"
+     ]
+    }
+   ]
   }
  },
- "cards": 117,
- "misses": [
-  {
-   "asked": "In a class of 30 students, 20% passed a test; in another class of 70 students, 50% passed. What percent of all 100 students passed?",
-   "wanted": "pct-one-base",
-   "rank": 6,
-   "got": [
-    "pct-successive",
-    "ci-year-ratio",
-    "num-nine-eleven"
-   ]
-  },
-  {
-   "asked": "Why does going from 40 up to 60 count as a different percent than going from 60 back down to 40, even though it's the same two numbers?",
-   "wanted": "pct-change",
-   "rank": 9,
-   "got": [
-    "pct-one-base",
-    "pct-expenditure",
-    "avg-alligation"
-   ]
-  },
-  {
-   "asked": "How do I list all the whole-number pairs that fit a equation like 6x plus 9y equals some number, and can it happen that there are no such pairs at all?",
-   "wanted": "eq-whole-solutions",
-   "rank": 7,
-   "got": [
-    "eq-system",
-    "crd-lattice",
-    "num-nine-eleven"
-   ]
-  },
-  {
-   "asked": "If I know the two solutions of a quadratic, can I get things like their squares added together without actually finding the solutions, just from the coefficients?",
-   "wanted": "quad-vieta",
-   "rank": 8,
-   "got": [
-    "eq-system",
-    "quad-common-root",
-    "eq-whole-solutions"
-   ]
-  },
-  {
-   "asked": "If p and q are the roots of 3x² + 12x − 5 = 0, find the value of p² + q².",
-   "wanted": "quad-vieta",
-   "rank": 9,
-   "got": [
-    "quad-common-root",
-    "num-divisor-count",
-    "ratio-chain"
-   ]
-  },
-  {
-   "asked": "For a quadratic with a plain x squared term, how can I quickly check whether its solutions come out as whole numbers before I actually solve it?",
-   "wanted": "quad-whole-roots",
-   "rank": 7,
-   "got": [
-    "quad-common-root",
-    "eq-whole-solutions",
-    "quad-vertex"
-   ]
-  },
-  {
-   "asked": "If I have to walk from a point to two other spots on a number line and back, is there a best place to stand so the total distance is smallest?",
-   "wanted": "ineq-modulus-sum",
-   "rank": 29,
-   "got": [
-    "crd-distance-line",
-    "set-least-overlap",
-    "eq-system"
-   ]
-  },
-  {
-   "asked": "Solve 8 − 2x ≥ 4 for real x.",
-   "wanted": "ineq-flip",
-   "rank": 15,
-   "got": [
-    "quad-common-root",
-    "quad-discriminant",
-    "ineq-modulus-sum"
-   ]
-  },
-  {
-   "asked": "Solve 4^(x+1) = 8^(x−1) for real x.",
-   "wanted": "idx-same-base",
-   "rank": 7,
-   "got": [
-    "quad-common-root",
-    "surd-nested",
-    "fn-additive"
-   ]
-  },
-  {
-   "asked": "Write 1/(√7 + √5) in the form (√p − √q)/r where p, q, r are positive integers. Give p, q and r.",
-   "wanted": "surd-conjugate",
-   "rank": 12,
-   "got": [
-    "num-divisor-count",
-    "geo-inradius",
-    "ratio-chain"
-   ]
-  },
-  {
-   "asked": "Simplify √(9 + 4√5) into the form a + √b with a, b positive integers.",
-   "wanted": "surd-nested",
-   "rank": 8,
-   "got": [
-    "quad-whole-roots",
-    "num-square-diff",
-    "ineq-am-gm"
-   ]
-  },
-  {
-   "asked": "How do I quickly add up a long list of numbers that each go up by the same fixed step every time?",
-   "wanted": "ap-sum",
-   "rank": 6,
-   "got": [
-    "fn-cycle",
-    "tsd-stream",
-    "tsd-escalator"
-   ]
-  }
- ],
- "missed": 30,
+ "contenders": [],
  "clones": {
   "reworded": {
    "words": {
