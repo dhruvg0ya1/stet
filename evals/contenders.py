@@ -16,8 +16,8 @@ import argparse
 import time
 from typing import Any
 
-from common import RESULTS, read, save
-from retrieval import SETS
+from common import RESULTS, read
+from retrieval import SETS, pack
 
 from stet.shelf import ASK, Shelf, load
 
@@ -75,7 +75,7 @@ def main() -> None:
                 orders[k].append([first[i] for i in sorted(range(DEPTH), key=lambda i, s=s: -s[i])])
         keep(name, "second reader", model, orders, time.perf_counter() - began)
         del m
-    save(RESULTS / "contenders.json", sorted(out.values(), key=lambda x: (x["kind"], x["name"])))
+    pack(RESULTS / "contenders.json", sorted(out.values(), key=lambda x: (x["kind"], x["name"])))
 
 
 if __name__ == "__main__":

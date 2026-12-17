@@ -15,10 +15,10 @@
   ],
   "after": [
    "pct-one-base",
-   "avg-weighted",
-   "tsd-average",
    "avg-alligation",
-   "crd-lattice"
+   "avg-weighted",
+   "pct-successive",
+   "ratio-chain"
   ]
  },
  {
@@ -27,7 +27,7 @@
   "asked": "In a class of 30 students, 20% passed a test; in another class of 70 students, 50% passed. What percent of all 100 students passed?",
   "wanted": "pct-one-base",
   "was": 2,
-  "now": 5,
+  "now": 2,
   "before": [
    "pct-whole-count",
    "pct-one-base",
@@ -36,11 +36,11 @@
    "ci-year-ratio"
   ],
   "after": [
-   "avg-swap",
-   "pct-successive",
    "pct-whole-count",
+   "pct-one-base",
+   "pct-successive",
    "pct-change",
-   "pct-one-base"
+   "ci-year-ratio"
   ]
  },
  {
@@ -49,7 +49,7 @@
   "asked": "Why does going from 40 up to 60 count as a different percent than going from 60 back down to 40, even though it's the same two numbers?",
   "wanted": "pct-change",
   "was": 1,
-  "now": 2,
+  "now": 1,
   "before": [
    "pct-change",
    "pct-reverse",
@@ -58,11 +58,11 @@
    "work-together"
   ],
   "after": [
-   "pct-one-base",
    "pct-change",
-   "pct-expenditure",
-   "ci-year-ratio",
-   "pct-reverse"
+   "pct-reverse",
+   "pct-successive",
+   "ratio-shift",
+   "pct-one-base"
   ]
  },
  {
@@ -76,15 +76,15 @@
    "pct-change",
    "pct-expenditure",
    "pct-successive",
-   "pl-basics",
-   "pl-false-weight"
+   "pl-false-weight",
+   "pl-basics"
   ],
   "after": [
    "pct-change",
    "pct-successive",
-   "pct-expenditure",
-   "pct-reverse",
-   "ci-instalments"
+   "pl-same-sp",
+   "pl-basics",
+   "pct-expenditure"
   ]
  },
  {
@@ -103,10 +103,10 @@
   ],
   "after": [
    "pct-successive",
-   "pl-same-sp",
-   "di-row-column",
    "pct-change",
-   "pl-markup-discount"
+   "pl-same-sp",
+   "pct-reverse",
+   "ratio-shift"
   ]
  },
  {
@@ -115,7 +115,7 @@
   "asked": "A quantity is increased by 20% and then the new value is decreased by 10%. What is the net percentage change from the original value?",
   "wanted": "pct-successive",
   "was": 2,
-  "now": 1,
+  "now": 2,
   "before": [
    "pct-change",
    "pct-successive",
@@ -124,11 +124,11 @@
    "pl-false-weight"
   ],
   "after": [
-   "pct-successive",
    "pct-change",
+   "pct-successive",
    "pct-reverse",
    "avg-swap",
-   "pct-whole-count"
+   "pl-same-sp"
   ]
  },
  {
@@ -148,9 +148,9 @@
   "after": [
    "pct-reverse",
    "pct-change",
+   "pct-successive",
    "pct-one-base",
-   "ci-instalments",
-   "pl-basics"
+   "pl-false-weight"
   ]
  },
  {
@@ -159,7 +159,7 @@
   "asked": "A number is increased by 25% and becomes 150. By what percent must 150 be decreased to return to the original number?",
   "wanted": "pct-reverse",
   "was": 1,
-  "now": 2,
+  "now": 1,
   "before": [
    "pct-reverse",
    "pct-successive",
@@ -168,11 +168,11 @@
    "pl-same-sp"
   ],
   "after": [
-   "pct-change",
    "pct-reverse",
-   "pct-whole-count",
+   "pct-change",
+   "pct-successive",
    "ratio-shift",
-   "pct-successive"
+   "pl-false-weight"
   ]
  },
  {
@@ -192,9 +192,9 @@
   "after": [
    "pct-expenditure",
    "pl-same-sp",
-   "pl-free-goods",
    "pl-cost-equals-sale",
-   "pl-basics"
+   "pl-free-goods",
+   "ci-year-ratio"
   ]
  },
  {
@@ -214,9 +214,9 @@
   "after": [
    "pct-expenditure",
    "pct-change",
+   "pl-same-sp",
    "pl-cost-equals-sale",
-   "pct-reverse",
-   "pct-successive"
+   "pl-false-weight"
   ]
  },
  {
@@ -236,9 +236,9 @@
   "after": [
    "pct-whole-count",
    "set-exactly",
-   "cnt-gaps",
-   "cnt-share",
-   "set-least-overlap"
+   "set-least-overlap",
+   "pct-change",
+   "pct-one-base"
   ]
  },
  {
@@ -247,7 +247,7 @@
   "asked": "Exactly 35% of a group of N students are girls, and N is less than 100. What is the smallest possible value of N?",
   "wanted": "pct-whole-count",
   "was": 1,
-  "now": 2,
+  "now": 1,
   "before": [
    "pct-whole-count",
    "num-trailing-zeros",
@@ -256,10 +256,10 @@
    "set-least-overlap"
   ],
   "after": [
-   "set-least-overlap",
    "pct-whole-count",
+   "num-trailing-zeros",
+   "set-least-overlap",
    "set-exactly",
-   "avg-swap",
    "num-two-remainders"
   ]
  },
@@ -279,10 +279,10 @@
   ],
   "after": [
    "pl-cost-equals-sale",
-   "pl-free-goods",
+   "pl-false-weight",
    "pl-same-sp",
    "pl-basics",
-   "pl-false-weight"
+   "pl-markup-discount"
   ]
  },
  {
@@ -300,11 +300,11 @@
    "ci-year-ratio"
   ],
   "after": [
-   "pl-same-sp",
    "pl-false-weight",
+   "pl-same-sp",
    "pl-basics",
    "pl-cost-equals-sale",
-   "pl-markup-discount"
+   "pct-successive"
   ]
  },
  {
@@ -326,7 +326,7 @@
    "pl-false-weight",
    "pl-cost-equals-sale",
    "pl-free-goods",
-   "pl-basics"
+   "pl-same-sp"
   ]
  },
  {
@@ -345,8 +345,8 @@
   ],
   "after": [
    "pl-markup-discount",
-   "pl-basics",
    "pl-cost-equals-sale",
+   "pl-basics",
    "pl-same-sp",
    "pl-free-goods"
   ]
@@ -367,10 +367,10 @@
   ],
   "after": [
    "pl-same-sp",
-   "pl-basics",
    "pl-cost-equals-sale",
-   "pl-markup-discount",
-   "pct-one-base"
+   "pl-basics",
+   "pl-free-goods",
+   "pl-markup-discount"
   ]
  },
  {
@@ -389,10 +389,10 @@
   ],
   "after": [
    "pl-same-sp",
-   "pl-basics",
    "pl-false-weight",
-   "pl-cost-equals-sale",
-   "pl-markup-discount"
+   "pl-basics",
+   "pl-markup-discount",
+   "pl-cost-equals-sale"
   ]
  },
  {
@@ -411,10 +411,10 @@
   ],
   "after": [
    "pl-false-weight",
-   "pl-basics",
+   "pl-cost-equals-sale",
    "pl-same-sp",
    "pl-markup-discount",
-   "pl-cost-equals-sale"
+   "pl-basics"
   ]
  },
  {
@@ -434,9 +434,9 @@
   "after": [
    "pl-false-weight",
    "pl-basics",
-   "pl-same-sp",
    "pl-cost-equals-sale",
-   "pl-markup-discount"
+   "pl-same-sp",
+   "pl-free-goods"
   ]
  },
  {
@@ -445,7 +445,7 @@
   "asked": "If the money I paid for a dozen of something equals what I'd get selling just ten of them, what's my percent gain or loss?",
   "wanted": "pl-cost-equals-sale",
   "was": 1,
-  "now": 2,
+  "now": 1,
   "before": [
    "pl-cost-equals-sale",
    "pl-same-sp",
@@ -454,10 +454,10 @@
    "pl-basics"
   ],
   "after": [
-   "pl-same-sp",
    "pl-cost-equals-sale",
-   "pl-basics",
+   "pl-same-sp",
    "pl-false-weight",
+   "pl-basics",
    "pl-free-goods"
   ]
  },
@@ -467,7 +467,7 @@
   "asked": "The cost price of 12 pens equals the selling price of 10 pens. Find the profit percent.",
   "wanted": "pl-cost-equals-sale",
   "was": 1,
-  "now": 2,
+  "now": 1,
   "before": [
    "pl-cost-equals-sale",
    "pl-basics",
@@ -476,10 +476,10 @@
    "pl-false-weight"
   ],
   "after": [
-   "pl-basics",
    "pl-cost-equals-sale",
-   "pl-same-sp",
    "pl-markup-discount",
+   "pl-basics",
+   "pl-same-sp",
    "pl-false-weight"
   ]
  },
@@ -499,10 +499,10 @@
   ],
   "after": [
    "pl-free-goods",
+   "pl-markup-discount",
    "pl-same-sp",
    "pl-cost-equals-sale",
-   "pl-basics",
-   "ci-instalments"
+   "pl-false-weight"
   ]
  },
  {
@@ -521,9 +521,9 @@
   ],
   "after": [
    "pl-free-goods",
-   "pl-cost-equals-sale",
-   "pl-markup-discount",
    "pl-same-sp",
+   "pl-markup-discount",
+   "pl-cost-equals-sale",
    "pl-basics"
   ]
  },
@@ -545,8 +545,8 @@
    "ci-growth",
    "ci-year-ratio",
    "ci-si-two",
-   "ci-si-three",
-   "ci-instalments"
+   "ci-instalments",
+   "ci-si-three"
   ]
  },
  {
@@ -555,7 +555,7 @@
   "asked": "Rs 5000 is invested at 10% per annum, with interest compounded yearly, for 2 years. Find the final amount.",
   "wanted": "ci-growth",
   "was": 2,
-  "now": 2,
+  "now": 3,
   "before": [
    "ci-si-two",
    "ci-growth",
@@ -565,8 +565,8 @@
   ],
   "after": [
    "ci-year-ratio",
-   "ci-growth",
    "ci-si-two",
+   "ci-growth",
    "ci-si-three",
    "ci-instalments"
   ]
@@ -587,8 +587,8 @@
   ],
   "after": [
    "ci-si-two",
-   "ci-si-three",
    "ci-year-ratio",
+   "ci-si-three",
    "ci-growth",
    "ci-instalments"
   ]
@@ -609,8 +609,8 @@
   ],
   "after": [
    "ci-si-two",
-   "ci-si-three",
    "ci-year-ratio",
+   "ci-si-three",
    "ci-growth",
    "ci-instalments"
   ]
@@ -631,8 +631,8 @@
   ],
   "after": [
    "ci-si-three",
-   "ci-year-ratio",
    "ci-si-two",
+   "ci-year-ratio",
    "ci-growth",
    "ci-instalments"
   ]
@@ -643,7 +643,7 @@
   "asked": "The difference between compound interest and simple interest on a sum at 10% per annum for 3 years is Rs 62. Find the principal.",
   "wanted": "ci-si-three",
   "was": 2,
-  "now": 2,
+  "now": 1,
   "before": [
    "ci-growth",
    "ci-si-three",
@@ -652,10 +652,10 @@
    "ci-instalments"
   ],
   "after": [
-   "ci-si-two",
    "ci-si-three",
-   "ci-growth",
+   "ci-si-two",
    "ci-year-ratio",
+   "ci-growth",
    "ci-instalments"
   ]
  },
@@ -675,10 +675,10 @@
   ],
   "after": [
    "ci-year-ratio",
-   "ci-growth",
    "ci-instalments",
-   "ci-si-two",
-   "ci-si-three"
+   "ci-growth",
+   "ci-si-three",
+   "ci-si-two"
   ]
  },
  {
@@ -698,9 +698,9 @@
   "after": [
    "ci-year-ratio",
    "ci-growth",
-   "ci-si-two",
    "ci-si-three",
-   "ci-instalments"
+   "ci-instalments",
+   "ci-si-two"
   ]
  },
  {
@@ -721,8 +721,8 @@
    "ci-instalments",
    "ci-year-ratio",
    "ci-growth",
-   "pct-reverse",
-   "work-man-days"
+   "pl-same-sp",
+   "ratio-chain"
   ]
  },
  {
@@ -742,8 +742,8 @@
   "after": [
    "ci-instalments",
    "ci-growth",
-   "ci-si-three",
    "ci-year-ratio",
+   "ci-si-three",
    "ci-si-two"
   ]
  },
@@ -764,8 +764,8 @@
   "after": [
    "avg-weighted",
    "pct-one-base",
-   "ap-middle",
    "avg-swap",
+   "ap-middle",
    "ap-shared"
   ]
  },
@@ -786,8 +786,8 @@
   "after": [
    "avg-weighted",
    "pct-one-base",
-   "tsd-average",
    "set-exactly",
+   "pl-false-weight",
    "avg-swap"
   ]
  },
@@ -807,10 +807,10 @@
   ],
   "after": [
    "avg-swap",
-   "avg-weighted",
+   "num-digit-form",
    "cnt-none",
-   "ratio-shift",
-   "pct-one-base"
+   "avg-weighted",
+   "ratio-parts"
   ]
  },
  {
@@ -829,10 +829,10 @@
   ],
   "after": [
    "avg-swap",
-   "avg-weighted",
-   "ap-middle",
-   "tsd-average",
-   "num-nine-eleven"
+   "num-digit-form",
+   "num-nine-eleven",
+   "ratio-parts",
+   "cnt-none"
   ]
  },
  {
@@ -851,10 +851,10 @@
   ],
   "after": [
    "avg-alligation",
-   "pl-basics",
    "pl-false-weight",
+   "pct-expenditure",
    "pl-cost-equals-sale",
-   "pl-markup-discount"
+   "ratio-chain"
   ]
  },
  {
@@ -873,10 +873,10 @@
   ],
   "after": [
    "avg-alligation",
+   "ratio-chain",
    "pl-false-weight",
-   "pl-same-sp",
-   "pl-cost-equals-sale",
-   "tsd-meet-root"
+   "pct-one-base",
+   "ratio-parts"
   ]
  },
  {
@@ -896,9 +896,9 @@
   "after": [
    "mix-replace",
    "lr-cases",
+   "men-recast",
    "va-summary",
-   "pl-cost-equals-sale",
-   "tsd-stream"
+   "work-leak"
   ]
  },
  {
@@ -917,10 +917,10 @@
   ],
   "after": [
    "mix-replace",
+   "work-leak",
    "tsd-stream",
    "eq-system",
-   "men-recast",
-   "lr-matches"
+   "men-recast"
   ]
  },
  {
@@ -939,10 +939,10 @@
   ],
   "after": [
    "ratio-parts",
-   "ratio-capital",
-   "work-together",
+   "ratio-chain",
+   "cnt-share",
    "set-exactly",
-   "ap-shared"
+   "ratio-capital"
   ]
  },
  {
@@ -963,8 +963,8 @@
    "avg-alligation",
    "ratio-parts",
    "ratio-chain",
-   "eq-system",
-   "geo-bisector"
+   "ci-si-three",
+   "pl-cost-equals-sale"
   ]
  },
  {
@@ -984,9 +984,9 @@
   "after": [
    "ratio-shift",
    "ratio-parts",
-   "eq-system",
-   "ratio-chain",
-   "ci-year-ratio"
+   "ci-year-ratio",
+   "pct-successive",
+   "eq-system"
   ]
  },
  {
@@ -1007,8 +1007,8 @@
    "ratio-shift",
    "ineq-modulus-sum",
    "ratio-chain",
-   "quad-vertex",
-   "geo-cevian-area"
+   "num-two-remainders",
+   "num-nine-eleven"
   ]
  },
  {
@@ -1017,7 +1017,7 @@
   "asked": "if I know A:B and B:C separately but B's numbers don't match, how do I get A:B:C in one go?",
   "wanted": "ratio-chain",
   "was": 6,
-  "now": 3,
+  "now": 6,
   "before": [
    "eq-system",
    "num-digit-form",
@@ -1026,11 +1026,11 @@
    "num-two-remainders"
   ],
   "after": [
-   "num-digit-form",
    "eq-system",
-   "ratio-chain",
-   "eq-whole-solutions",
-   "tsd-stream"
+   "num-digit-form",
+   "num-hcf-lcm",
+   "num-two-remainders",
+   "num-square-diff"
   ]
  },
  {
@@ -1049,10 +1049,10 @@
   ],
   "after": [
    "ratio-chain",
+   "geo-cevian-area",
    "ratio-parts",
-   "geo-bisector",
-   "eq-system",
-   "ratio-shift"
+   "ratio-shift",
+   "geo-bisector"
   ]
  },
  {
@@ -1071,10 +1071,10 @@
   ],
   "after": [
    "ratio-capital",
-   "ci-year-ratio",
-   "pct-one-base",
+   "work-together",
    "ratio-parts",
-   "pl-cost-equals-sale"
+   "pl-same-sp",
+   "pl-basics"
   ]
  },
  {
@@ -1087,16 +1087,16 @@
   "before": [
    "ratio-capital",
    "pl-basics",
-   "pl-markup-discount",
    "work-together",
+   "pl-markup-discount",
    "pl-same-sp"
   ],
   "after": [
    "ratio-capital",
    "pl-basics",
    "pl-markup-discount",
-   "pl-same-sp",
-   "pl-cost-equals-sale"
+   "ci-instalments",
+   "pl-same-sp"
   ]
  },
  {
@@ -1127,7 +1127,7 @@
   "asked": "Ramesh can complete a piece of work in 24 days. How many days will he need to complete 5/6 of the same work?",
   "wanted": "work-rate",
   "was": 3,
-  "now": 4,
+  "now": 3,
   "before": [
    "work-together",
    "work-turns",
@@ -1138,9 +1138,9 @@
   "after": [
    "work-together",
    "work-turns",
-   "work-man-days",
    "work-rate",
-   "eq-system"
+   "work-man-days",
+   "ap-sum"
   ]
  },
  {
@@ -1160,8 +1160,8 @@
   "after": [
    "work-together",
    "work-turns",
-   "work-rate",
    "work-man-days",
+   "work-rate",
    "tsd-meet-root"
   ]
  },
@@ -1182,8 +1182,8 @@
   "after": [
    "work-together",
    "work-turns",
-   "work-man-days",
    "work-rate",
+   "work-man-days",
    "tsd-meet-root"
   ]
  },
@@ -1203,10 +1203,10 @@
   ],
   "after": [
    "work-man-days",
-   "work-turns",
    "work-together",
+   "work-turns",
    "work-rate",
-   "tsd-meet-root"
+   "work-leak"
   ]
  },
  {
@@ -1215,7 +1215,7 @@
   "asked": "12 men working 8 hours a day finish a road in 15 days. How many men working 10 hours a day would finish a road twice as long in 12 days?",
   "wanted": "work-man-days",
   "was": 2,
-  "now": 1,
+  "now": 2,
   "before": [
    "work-turns",
    "work-man-days",
@@ -1224,11 +1224,11 @@
    "tsd-average"
   ],
   "after": [
-   "work-man-days",
    "work-turns",
-   "work-rate",
+   "work-man-days",
+   "tsd-meet-root",
    "work-together",
-   "tsd-meet-root"
+   "work-rate"
   ]
  },
  {
@@ -1247,10 +1247,10 @@
   ],
   "after": [
    "work-leak",
-   "tsd-stream",
    "mix-replace",
-   "di-row-column",
-   "work-together"
+   "tsd-stream",
+   "lr-flow",
+   "men-recast"
   ]
  },
  {
@@ -1269,10 +1269,10 @@
   ],
   "after": [
    "work-leak",
-   "di-row-column",
-   "tsd-meet-root",
-   "work-together",
-   "work-man-days"
+   "mix-replace",
+   "lr-flow",
+   "tsd-stream",
+   "men-recast"
   ]
  },
  {
@@ -1291,8 +1291,8 @@
   ],
   "after": [
    "work-turns",
-   "work-rate",
    "work-together",
+   "work-rate",
    "tsd-meet-root",
    "work-man-days"
   ]
@@ -1325,7 +1325,7 @@
   "asked": "Why does my answer come out wrong when I just add two speeds and halve them, for a trip where the car covers equal stretches at two different speeds?",
   "wanted": "tsd-average",
   "was": 4,
-  "now": 1,
+  "now": 3,
   "before": [
    "tsd-meet-root",
    "tsd-stream",
@@ -1334,11 +1334,11 @@
    "lr-cases"
   ],
   "after": [
-   "tsd-average",
-   "tsd-stream",
    "tsd-meet-root",
-   "tsd-relative",
-   "tsd-train-length"
+   "tsd-stream",
+   "tsd-average",
+   "eq-system",
+   "pl-same-sp"
   ]
  },
  {
@@ -1357,10 +1357,10 @@
   ],
   "after": [
    "tsd-average",
-   "tsd-train-length",
-   "tsd-relative",
    "tsd-circle",
-   "tsd-stream"
+   "tsd-meet-root",
+   "tsd-stream",
+   "tsd-train-length"
   ]
  },
  {
@@ -1379,10 +1379,10 @@
   ],
   "after": [
    "tsd-meet-root",
-   "tsd-relative",
    "tsd-circle",
-   "tsd-train-length",
-   "work-turns"
+   "tsd-relative",
+   "tsd-stream",
+   "work-together"
   ]
  },
  {
@@ -1395,8 +1395,8 @@
   "before": [
    "tsd-meet-root",
    "tsd-relative",
-   "tsd-circle",
    "tsd-train-length",
+   "tsd-circle",
    "work-together"
   ],
   "after": [
@@ -1404,7 +1404,7 @@
    "tsd-train-length",
    "tsd-circle",
    "tsd-relative",
-   "geo-power-point"
+   "tsd-stream"
   ]
  },
  {
@@ -1424,9 +1424,9 @@
   "after": [
    "tsd-relative",
    "tsd-meet-root",
-   "tsd-train-length",
-   "lr-cases",
-   "work-together"
+   "tsd-circle",
+   "tsd-average",
+   "lr-flow"
   ]
  },
  {
@@ -1435,7 +1435,7 @@
   "asked": "Sam is 200 m behind Ravi on a straight road. Sam runs at 9 m/s and Ravi runs at 5 m/s in the same direction. How many seconds does Sam take to catch up with Ravi?",
   "wanted": "tsd-relative",
   "was": 3,
-  "now": 1,
+  "now": 3,
   "before": [
    "tsd-circle",
    "tsd-meet-root",
@@ -1444,11 +1444,11 @@
    "tsd-stream"
   ],
   "after": [
-   "tsd-relative",
-   "tsd-train-length",
-   "tsd-stream",
+   "tsd-circle",
    "tsd-meet-root",
-   "tsd-circle"
+   "tsd-relative",
+   "tsd-stream",
+   "tsd-average"
   ]
  },
  {
@@ -1467,10 +1467,10 @@
   ],
   "after": [
    "tsd-train-length",
-   "men-scale",
-   "tsd-stream",
    "tsd-meet-root",
-   "geo-tangents"
+   "tsd-stream",
+   "work-together",
+   "tsd-circle"
   ]
  },
  {
@@ -1489,10 +1489,10 @@
   ],
   "after": [
    "tsd-train-length",
-   "tsd-relative",
-   "work-man-days",
-   "geo-tangents",
-   "geo-power-point"
+   "tsd-stream",
+   "tsd-meet-root",
+   "tsd-circle",
+   "tsd-relative"
   ]
  },
  {
@@ -1511,10 +1511,10 @@
   ],
   "after": [
    "tsd-stream",
-   "tsd-average",
+   "tsd-meet-root",
    "tsd-train-length",
-   "mix-replace",
-   "tsd-escalator"
+   "tsd-average",
+   "lr-flow"
   ]
  },
  {
@@ -1533,10 +1533,10 @@
   ],
   "after": [
    "tsd-stream",
+   "tsd-average",
    "tsd-train-length",
    "tsd-meet-root",
-   "tsd-average",
-   "work-leak"
+   "lr-flow"
   ]
  },
  {
@@ -1558,7 +1558,7 @@
    "tsd-meet-root",
    "tsd-relative",
    "tsd-stream",
-   "cnt-circle"
+   "work-together"
   ]
  },
  {
@@ -1577,9 +1577,9 @@
   ],
   "after": [
    "tsd-circle",
-   "tsd-train-length",
    "tsd-meet-root",
    "tsd-relative",
+   "tsd-train-length",
    "geo-power-point"
   ]
  },
@@ -1599,10 +1599,10 @@
   ],
   "after": [
    "tsd-escalator",
+   "pct-successive",
    "ineq-flip",
-   "cnt-none",
-   "cnt-circle",
-   "num-trailing-zeros"
+   "series-telescope",
+   "lr-most-tied"
   ]
  },
  {
@@ -1616,15 +1616,15 @@
    "tsd-escalator",
    "pct-successive",
    "tsd-relative",
-   "tsd-circle",
-   "fn-cycle"
+   "fn-cycle",
+   "tsd-circle"
   ],
   "after": [
    "tsd-escalator",
-   "tsd-relative",
    "pct-successive",
-   "tsd-train-length",
-   "tsd-meet-root"
+   "tsd-meet-root",
+   "lr-most-tied",
+   "tsd-relative"
   ]
  },
  {
@@ -1633,7 +1633,7 @@
   "asked": "How do I list all the whole-number pairs that fit a equation like 6x plus 9y equals some number, and can it happen that there are no such pairs at all?",
   "wanted": "eq-whole-solutions",
   "was": 8,
-  "now": 2,
+  "now": 4,
   "before": [
    "num-nine-eleven",
    "cnt-none",
@@ -1642,11 +1642,11 @@
    "num-digit-form"
   ],
   "after": [
-   "eq-system",
-   "eq-whole-solutions",
    "num-nine-eleven",
    "num-square-diff",
-   "crd-lattice"
+   "eq-system",
+   "eq-whole-solutions",
+   "num-digit-form"
   ]
  },
  {
@@ -1665,10 +1665,10 @@
   ],
   "after": [
    "eq-whole-solutions",
-   "quad-whole-roots",
-   "fn-additive",
-   "eq-system",
-   "crd-lattice"
+   "num-nine-eleven",
+   "quad-discriminant",
+   "cnt-none",
+   "quad-whole-roots"
   ]
  },
  {
@@ -1687,10 +1687,10 @@
   ],
   "after": [
    "eq-system",
+   "quad-common-root",
    "idx-same-base",
    "tsd-meet-root",
-   "crd-lattice",
-   "crd-distance-line"
+   "lr-flow"
   ]
  },
  {
@@ -1710,9 +1710,9 @@
   "after": [
    "eq-system",
    "eq-whole-solutions",
-   "fn-cycle",
+   "quad-discriminant",
    "gp-forever",
-   "fn-additive"
+   "num-two-remainders"
   ]
  },
  {
@@ -1721,7 +1721,7 @@
   "asked": "If I know the two solutions of a quadratic, can I get things like their squares added together without actually finding the solutions, just from the coefficients?",
   "wanted": "quad-vieta",
   "was": 6,
-  "now": 7,
+  "now": 8,
   "before": [
    "quad-common-root",
    "quad-whole-roots",
@@ -1732,9 +1732,9 @@
   "after": [
    "quad-common-root",
    "eq-system",
-   "eq-whole-solutions",
    "quad-whole-roots",
-   "quad-discriminant"
+   "quad-discriminant",
+   "eq-whole-solutions"
   ]
  },
  {
@@ -1743,7 +1743,7 @@
   "asked": "If p and q are the roots of 3x² + 12x − 5 = 0, find the value of p² + q².",
   "wanted": "quad-vieta",
   "was": 4,
-  "now": 7,
+  "now": 4,
   "before": [
    "quad-discriminant",
    "quad-common-root",
@@ -1752,11 +1752,11 @@
    "num-divisor-count"
   ],
   "after": [
+   "quad-discriminant",
    "quad-common-root",
-   "ratio-chain",
-   "num-divisor-count",
    "quad-whole-roots",
-   "surd-nested"
+   "quad-vieta",
+   "num-divisor-count"
   ]
  },
  {
@@ -1775,10 +1775,10 @@
   ],
   "after": [
    "quad-discriminant",
-   "eq-system",
    "eq-whole-solutions",
+   "eq-system",
    "quad-common-root",
-   "log-domain"
+   "quad-whole-roots"
   ]
  },
  {
@@ -1797,10 +1797,10 @@
   ],
   "after": [
    "quad-discriminant",
-   "eq-whole-solutions",
    "quad-common-root",
    "fn-additive",
-   "eq-system"
+   "eq-system",
+   "eq-whole-solutions"
   ]
  },
  {
@@ -1819,10 +1819,10 @@
   ],
   "after": [
    "quad-vertex",
-   "ineq-modulus-sum",
-   "quad-common-root",
    "quad-whole-roots",
-   "num-hcf-lcm"
+   "quad-discriminant",
+   "ineq-modulus-sum",
+   "quad-common-root"
   ]
  },
  {
@@ -1843,8 +1843,8 @@
    "quad-vertex",
    "fn-additive",
    "ineq-modulus-sum",
-   "fn-cycle",
-   "quad-common-root"
+   "num-trailing-zeros",
+   "quad-whole-roots"
   ]
  },
  {
@@ -1852,21 +1852,21 @@
   "kind": "doubt",
   "asked": "For a quadratic with a plain x squared term, how can I quickly check whether its solutions come out as whole numbers before I actually solve it?",
   "wanted": "quad-whole-roots",
-  "was": 2,
+  "was": 3,
   "now": 3,
   "before": [
    "quad-common-root",
-   "quad-whole-roots",
    "eq-system",
+   "quad-whole-roots",
    "quad-vertex",
    "eq-whole-solutions"
   ],
   "after": [
+   "eq-system",
    "quad-common-root",
-   "eq-whole-solutions",
    "quad-whole-roots",
    "quad-discriminant",
-   "eq-system"
+   "eq-whole-solutions"
   ]
  },
  {
@@ -1887,7 +1887,7 @@
    "eq-whole-solutions",
    "quad-whole-roots",
    "eq-system",
-   "crd-lattice",
+   "num-square-diff",
    "num-two-remainders"
   ]
  },
@@ -1907,10 +1907,10 @@
   ],
   "after": [
    "quad-common-root",
-   "quad-whole-roots",
-   "idx-same-base",
+   "eq-system",
    "eq-whole-solutions",
-   "ap-shared"
+   "quad-whole-roots",
+   "ratio-chain"
   ]
  },
  {
@@ -1919,7 +1919,7 @@
   "asked": "Find the value of x that satisfies both 2x² − 3x − 5 = 0 and 3x² − 4x − 7 = 0.",
   "wanted": "quad-common-root",
   "was": 1,
-  "now": 1,
+  "now": 2,
   "before": [
    "quad-common-root",
    "quad-whole-roots",
@@ -1928,10 +1928,10 @@
    "num-square-diff"
   ],
   "after": [
+   "num-square-diff",
    "quad-common-root",
-   "ineq-modulus-sum",
    "quad-whole-roots",
-   "ratio-shift",
+   "ineq-modulus-sum",
    "idx-same-base"
   ]
  },
@@ -1952,9 +1952,9 @@
   "after": [
    "ineq-am-gm",
    "ineq-modulus-sum",
-   "quad-vertex",
+   "set-least-overlap",
    "num-two-remainders",
-   "set-least-overlap"
+   "quad-vertex"
   ]
  },
  {
@@ -1974,9 +1974,9 @@
   "after": [
    "ineq-am-gm",
    "ineq-modulus-sum",
-   "num-hcf-lcm",
    "num-two-remainders",
-   "set-least-overlap"
+   "num-square-diff",
+   "num-hcf-lcm"
   ]
  },
  {
@@ -1985,7 +1985,7 @@
   "asked": "If I have to walk from a point to two other spots on a number line and back, is there a best place to stand so the total distance is smallest?",
   "wanted": "ineq-modulus-sum",
   "was": 17,
-  "now": 4,
+  "now": 14,
   "before": [
    "crd-distance-line",
    "lr-most-tied",
@@ -1994,11 +1994,11 @@
    "cnt-gaps"
   ],
   "after": [
-   "crd-distance-line",
    "set-least-overlap",
+   "crd-distance-line",
+   "lr-most-tied",
    "crd-lattice",
-   "ineq-modulus-sum",
-   "tsd-meet-root"
+   "geo-triangle-sides"
   ]
  },
  {
@@ -2007,18 +2007,18 @@
   "asked": "Find the minimum value of |x − 3| + |x + 5| as x ranges over all real numbers. Give the value and say which x give it.",
   "wanted": "ineq-modulus-sum",
   "was": 1,
-  "now": 2,
+  "now": 1,
   "before": [
    "ineq-modulus-sum",
    "quad-vertex",
    "quad-discriminant",
-   "crd-distance-line",
-   "eq-system"
+   "eq-system",
+   "crd-distance-line"
   ],
   "after": [
-   "quad-vertex",
    "ineq-modulus-sum",
-   "ineq-am-gm",
+   "quad-vertex",
+   "set-least-overlap",
    "quad-discriminant",
    "fn-additive"
   ]
@@ -2040,9 +2040,9 @@
   "after": [
    "ineq-flip",
    "ineq-signs",
-   "num-divisor-count",
-   "log-rules",
-   "eq-system"
+   "eq-system",
+   "num-square-diff",
+   "ratio-shift"
   ]
  },
  {
@@ -2051,7 +2051,7 @@
   "asked": "For which real values of x is (x − 1)(x − 4)(x − 7) negative?",
   "wanted": "ineq-signs",
   "was": 3,
-  "now": 2,
+  "now": 4,
   "before": [
    "ineq-modulus-sum",
    "ineq-flip",
@@ -2060,11 +2060,11 @@
    "idx-same-base"
   ],
   "after": [
+   "quad-discriminant",
    "ineq-modulus-sum",
-   "ineq-signs",
-   "log-domain",
    "ineq-flip",
-   "quad-vertex"
+   "ineq-signs",
+   "log-domain"
   ]
  },
  {
@@ -2084,9 +2084,9 @@
   "after": [
    "ineq-flip",
    "ineq-signs",
-   "geo-triangle-sides",
    "num-nine-eleven",
-   "geo-median"
+   "geo-triangle-sides",
+   "geo-bisector"
   ]
  },
  {
@@ -2095,7 +2095,7 @@
   "asked": "Solve 8 − 2x ≥ 4 for real x.",
   "wanted": "ineq-flip",
   "was": 16,
-  "now": 11,
+  "now": 12,
   "before": [
    "quad-common-root",
    "quad-whole-roots",
@@ -2104,11 +2104,11 @@
    "eq-whole-solutions"
   ],
   "after": [
-   "quad-common-root",
    "quad-discriminant",
-   "ineq-modulus-sum",
-   "surd-nested",
-   "fn-additive"
+   "quad-common-root",
+   "quad-whole-roots",
+   "eq-whole-solutions",
+   "num-square-diff"
   ]
  },
  {
@@ -2127,10 +2127,10 @@
   ],
   "after": [
    "log-rules",
-   "ineq-flip",
+   "log-domain",
    "lr-cases",
-   "ratio-parts",
-   "log-domain"
+   "idx-same-base",
+   "num-divisor-count"
   ]
  },
  {
@@ -2139,7 +2139,7 @@
   "asked": "Express log₃(27x²/y) in terms of log₃x, log₃y and a constant, for x, y > 0.",
   "wanted": "log-rules",
   "was": 1,
-  "now": 1,
+  "now": 2,
   "before": [
    "log-rules",
    "log-domain",
@@ -2148,11 +2148,11 @@
    "quad-vieta"
   ],
   "after": [
-   "log-rules",
    "log-domain",
-   "log-base",
+   "log-rules",
+   "num-digit-form",
    "fn-additive",
-   "idx-same-base"
+   "crd-distance-line"
   ]
  },
  {
@@ -2161,7 +2161,7 @@
   "asked": "Is there a way to swap the base of a logarithm, say from base 2 to base 7, when I only know one of them?",
   "wanted": "log-base",
   "was": 1,
-  "now": 2,
+  "now": 1,
   "before": [
    "log-base",
    "log-domain",
@@ -2170,8 +2170,8 @@
    "idx-same-base"
   ],
   "after": [
-   "log-domain",
    "log-base",
+   "log-domain",
    "log-rules",
    "idx-same-base",
    "num-digit-form"
@@ -2192,11 +2192,11 @@
    "series-powers"
   ],
   "after": [
-   "log-domain",
    "log-rules",
+   "log-domain",
    "log-base",
-   "num-two-remainders",
-   "series-powers"
+   "num-divisor-count",
+   "num-square-diff"
   ]
  },
  {
@@ -2217,8 +2217,8 @@
    "log-domain",
    "log-rules",
    "log-base",
-   "ineq-flip",
-   "ineq-signs"
+   "idx-same-base",
+   "eq-whole-solutions"
   ]
  },
  {
@@ -2227,7 +2227,7 @@
   "asked": "Find all real x for which log_(x−2)(x² − 5x + 6) is defined.",
   "wanted": "log-domain",
   "was": 2,
-  "now": 1,
+  "now": 2,
   "before": [
    "log-rules",
    "log-domain",
@@ -2236,11 +2236,11 @@
    "quad-discriminant"
   ],
   "after": [
-   "log-domain",
    "log-rules",
-   "log-base",
+   "log-domain",
+   "quad-discriminant",
    "fn-additive",
-   "quad-discriminant"
+   "num-square-diff"
   ]
  },
  {
@@ -2260,9 +2260,9 @@
   "after": [
    "idx-same-base",
    "num-divisor-count",
+   "eq-system",
    "num-cycle",
-   "geo-power-point",
-   "pl-same-sp"
+   "quad-common-root"
   ]
  },
  {
@@ -2271,20 +2271,20 @@
   "asked": "Solve 4^(x+1) = 8^(x−1) for real x.",
   "wanted": "idx-same-base",
   "was": 1,
-  "now": 6,
+  "now": 1,
   "before": [
    "idx-same-base",
    "quad-common-root",
    "surd-nested",
-   "quad-discriminant",
-   "fn-additive"
+   "fn-additive",
+   "quad-discriminant"
   ],
   "after": [
-   "quad-common-root",
+   "idx-same-base",
    "quad-discriminant",
    "fn-additive",
-   "surd-nested",
-   "log-domain"
+   "quad-common-root",
+   "surd-nested"
   ]
  },
  {
@@ -2304,9 +2304,9 @@
   "after": [
    "surd-conjugate",
    "surd-nested",
-   "quad-common-root",
-   "quad-whole-roots",
-   "quad-discriminant"
+   "num-trailing-zeros",
+   "ineq-flip",
+   "quad-common-root"
   ]
  },
  {
@@ -2315,7 +2315,7 @@
   "asked": "Write 1/(√7 + √5) in the form (√p − √q)/r where p, q, r are positive integers. Give p, q and r.",
   "wanted": "surd-conjugate",
   "was": 2,
-  "now": 13,
+  "now": 3,
   "before": [
    "num-divisor-count",
    "surd-conjugate",
@@ -2324,11 +2324,11 @@
    "ineq-flip"
   ],
   "after": [
+   "surd-nested",
    "num-divisor-count",
-   "geo-inradius",
-   "ineq-flip",
-   "ratio-chain",
-   "cnt-repeats"
+   "surd-conjugate",
+   "num-nine-eleven",
+   "quad-vieta"
   ]
  },
  {
@@ -2347,9 +2347,9 @@
   ],
   "after": [
    "surd-nested",
+   "quad-common-root",
    "quad-whole-roots",
    "surd-conjugate",
-   "quad-common-root",
    "quad-discriminant"
   ]
  },
@@ -2359,7 +2359,7 @@
   "asked": "Simplify √(9 + 4√5) into the form a + √b with a, b positive integers.",
   "wanted": "surd-nested",
   "was": 1,
-  "now": 2,
+  "now": 1,
   "before": [
    "surd-nested",
    "surd-conjugate",
@@ -2368,11 +2368,11 @@
    "geo-cyclic"
   ],
   "after": [
-   "quad-whole-roots",
    "surd-nested",
-   "eq-whole-solutions",
-   "num-square-diff",
-   "geo-triangle-sides"
+   "surd-conjugate",
+   "quad-whole-roots",
+   "quad-common-root",
+   "num-nine-eleven"
   ]
  },
  {
@@ -2381,7 +2381,7 @@
   "asked": "How do I quickly add up a long list of numbers that each go up by the same fixed step every time?",
   "wanted": "ap-sum",
   "was": 2,
-  "now": 10,
+  "now": 9,
   "before": [
    "work-together",
    "ap-sum",
@@ -2391,10 +2391,10 @@
   ],
   "after": [
    "tsd-escalator",
+   "ratio-shift",
+   "pct-successive",
    "fn-cycle",
-   "tsd-stream",
-   "ap-shared",
-   "lr-matches"
+   "set-three"
   ]
  },
  {
@@ -2414,9 +2414,9 @@
   "after": [
    "ap-sum",
    "gp-sum",
-   "series-powers",
-   "ap-shared",
-   "gp-forever"
+   "gp-forever",
+   "series-telescope",
+   "series-powers"
   ]
  },
  {
@@ -2425,7 +2425,7 @@
   "asked": "If seven numbers are spaced out evenly, is there a shortcut to find the one in the middle given their total?",
   "wanted": "ap-middle",
   "was": 15,
-  "now": 3,
+  "now": 12,
   "before": [
    "di-row-column",
    "num-nine-eleven",
@@ -2434,11 +2434,11 @@
    "set-three"
   ],
   "after": [
-   "ratio-parts",
-   "num-nine-eleven",
-   "ap-middle",
    "di-row-column",
-   "set-three"
+   "num-nine-eleven",
+   "crd-lattice",
+   "cnt-gaps",
+   "num-two-remainders"
   ]
  },
  {
@@ -2447,7 +2447,7 @@
   "asked": "Seven numbers are spaced out evenly in order and their total is 91. What is the fourth number?",
   "wanted": "ap-middle",
   "was": 17,
-  "now": 8,
+  "now": 16,
   "before": [
    "num-nine-eleven",
    "cnt-repeats",
@@ -2458,9 +2458,9 @@
   "after": [
    "num-nine-eleven",
    "cnt-repeats",
-   "cnt-circle",
+   "set-exactly",
    "pct-whole-count",
-   "ratio-parts"
+   "num-cycle"
   ]
  },
  {
@@ -2469,7 +2469,7 @@
   "asked": "How do I add up a list where every term is the previous one times some fixed number, like 1, 2, 4, 8 and so on?",
   "wanted": "gp-sum",
   "was": 12,
-  "now": 12,
+  "now": 16,
   "before": [
    "series-telescope",
    "ap-sum",
@@ -2479,10 +2479,10 @@
   ],
   "after": [
    "ap-sum",
-   "ap-shared",
-   "ci-year-ratio",
    "series-telescope",
-   "num-divisor-count"
+   "fn-cycle",
+   "ap-shared",
+   "cnt-repeats"
   ]
  },
  {
@@ -2491,7 +2491,7 @@
   "asked": "Find the sum of the first 6 terms of the sequence 2, 6, 18, 54, ...",
   "wanted": "gp-sum",
   "was": 7,
-  "now": 2,
+  "now": 3,
   "before": [
    "series-powers",
    "ap-sum",
@@ -2501,8 +2501,8 @@
   ],
   "after": [
    "ap-sum",
-   "gp-sum",
    "series-powers",
+   "gp-sum",
    "ap-shared",
    "gp-forever"
   ]
@@ -2513,7 +2513,7 @@
   "asked": "If I keep adding smaller and smaller pieces forever, does the total ever settle down to a finite number?",
   "wanted": "gp-forever",
   "was": 6,
-  "now": 3,
+  "now": 1,
   "before": [
    "eq-system",
    "set-least-overlap",
@@ -2522,11 +2522,11 @@
    "men-recast"
   ],
   "after": [
-   "set-least-overlap",
-   "pct-expenditure",
    "gp-forever",
-   "num-two-remainders",
-   "num-trailing-zeros"
+   "eq-system",
+   "ratio-shift",
+   "men-scale",
+   "men-recast"
   ]
  },
  {
@@ -2535,7 +2535,7 @@
   "asked": "A sequence starts at 12 and each term is one third of the term before it. Find the total of all its terms added together, going on forever.",
   "wanted": "gp-forever",
   "was": 3,
-  "now": 5,
+  "now": 3,
   "before": [
    "series-telescope",
    "ap-sum",
@@ -2545,10 +2545,10 @@
   ],
   "after": [
    "ap-sum",
-   "gp-sum",
-   "ap-shared",
    "series-telescope",
-   "gp-forever"
+   "gp-forever",
+   "gp-sum",
+   "num-cycle"
   ]
  },
  {
@@ -2557,7 +2557,7 @@
   "asked": "If I list two different families of evenly spaced numbers, which numbers appear in both lists and how often?",
   "wanted": "ap-shared",
   "was": 4,
-  "now": 1,
+  "now": 3,
   "before": [
    "num-hcf-lcm",
    "cnt-repeats",
@@ -2566,11 +2566,11 @@
    "set-two"
   ],
   "after": [
-   "ap-shared",
    "num-hcf-lcm",
    "cnt-repeats",
-   "set-least-overlap",
-   "ap-middle"
+   "ap-shared",
+   "num-nine-eleven",
+   "set-two"
   ]
  },
  {
@@ -2579,7 +2579,7 @@
   "asked": "Sequence A is 2, 7, 12, 17, ... and sequence B is 3, 9, 15, 21, ... How many numbers between 1 and 200 inclusive appear in both sequences?",
   "wanted": "ap-shared",
   "was": 17,
-  "now": 2,
+  "now": 13,
   "before": [
    "num-nine-eleven",
    "num-digit-form",
@@ -2588,11 +2588,11 @@
    "num-square-diff"
   ],
   "after": [
-   "ap-sum",
-   "ap-shared",
+   "num-nine-eleven",
    "set-two",
-   "set-least-overlap",
-   "eq-system"
+   "num-digit-form",
+   "set-exactly",
+   "set-three"
   ]
  },
  {
@@ -2601,7 +2601,7 @@
   "asked": "When I add up a bunch of fractions like 1/(1·2) + 1/(2·3) + 1/(3·4) and so on, why does most of it seem to disappear?",
   "wanted": "series-telescope",
   "was": 3,
-  "now": 1,
+  "now": 2,
   "before": [
    "ratio-shift",
    "eq-system",
@@ -2610,11 +2610,11 @@
    "pct-reverse"
   ],
   "after": [
-   "series-telescope",
    "ratio-shift",
-   "num-trailing-zeros",
-   "ineq-flip",
-   "num-divisor-count"
+   "series-telescope",
+   "eq-system",
+   "num-nine-eleven",
+   "surd-conjugate"
   ]
  },
  {
@@ -2622,8 +2622,8 @@
   "kind": "problem",
   "asked": "Find the value of 1/(1·2) + 1/(2·3) + 1/(3·4) + ... + 1/(10·11).",
   "wanted": "series-telescope",
-  "was": 22,
-  "now": 60,
+  "was": 23,
+  "now": 39,
   "before": [
    "num-digit-form",
    "num-nine-eleven",
@@ -2632,11 +2632,11 @@
    "series-powers"
   ],
   "after": [
-   "ratio-parts",
-   "ineq-modulus-sum",
    "num-digit-form",
-   "quad-common-root",
-   "ap-sum"
+   "num-nine-eleven",
+   "num-cycle",
+   "set-exactly",
+   "num-trailing-zeros"
   ]
  },
  {
@@ -2656,9 +2656,9 @@
   "after": [
    "series-powers",
    "set-three",
-   "num-divisor-count",
    "set-exactly",
-   "geo-cyclic"
+   "num-divisor-count",
+   "men-scale"
   ]
  },
  {
@@ -2677,10 +2677,10 @@
   ],
   "after": [
    "series-powers",
-   "quad-whole-roots",
+   "set-exactly",
    "num-nine-eleven",
-   "eq-whole-solutions",
-   "set-exactly"
+   "quad-whole-roots",
+   "crd-lattice"
   ]
  },
  {
@@ -2689,7 +2689,7 @@
   "asked": "if a function turns adding the inputs into multiplying the outputs, what does the function have to look like?",
   "wanted": "fn-additive",
   "was": 2,
-  "now": 3,
+  "now": 2,
   "before": [
    "ineq-flip",
    "fn-additive",
@@ -2698,11 +2698,11 @@
    "series-telescope"
   ],
   "after": [
-   "fn-cycle",
    "ineq-flip",
    "fn-additive",
-   "num-divisor-count",
-   "ratio-shift"
+   "fn-cycle",
+   "ratio-shift",
+   "surd-conjugate"
   ]
  },
  {
@@ -2723,8 +2723,8 @@
    "fn-additive",
    "fn-symmetry",
    "fn-cycle",
-   "eq-system",
-   "idx-same-base"
+   "idx-same-base",
+   "eq-system"
   ]
  },
  {
@@ -2743,10 +2743,10 @@
   ],
   "after": [
    "fn-cycle",
+   "mix-replace",
    "lr-cases",
-   "gp-forever",
    "series-telescope",
-   "lr-most-tied"
+   "gp-forever"
   ]
  },
  {
@@ -2765,10 +2765,10 @@
   ],
   "after": [
    "fn-cycle",
-   "eq-whole-solutions",
+   "set-exactly",
    "pl-same-sp",
-   "crd-lattice",
-   "ineq-modulus-sum"
+   "num-digit-form",
+   "crd-lattice"
   ]
  },
  {
@@ -2787,10 +2787,10 @@
   ],
   "after": [
    "fn-symmetry",
-   "fn-cycle",
+   "eq-system",
+   "ineq-flip",
    "ratio-chain",
-   "rc-weaken",
-   "avg-alligation"
+   "crd-lattice"
   ]
  },
  {
@@ -2809,10 +2809,10 @@
   ],
   "after": [
    "fn-symmetry",
-   "crd-lattice",
-   "fn-additive",
+   "ratio-chain",
    "log-domain",
-   "fn-cycle"
+   "geo-cevian-area",
+   "num-hcf-lcm"
   ]
  },
  {
@@ -2827,14 +2827,14 @@
    "num-nine-eleven",
    "num-digit-form",
    "num-trailing-zeros",
-   "cnt-none"
+   "crd-lattice"
   ],
   "after": [
    "num-cycle",
    "num-digit-form",
    "num-nine-eleven",
-   "ap-sum",
-   "num-trailing-zeros"
+   "num-trailing-zeros",
+   "num-divisor-count"
   ]
  },
  {
@@ -2843,7 +2843,7 @@
   "asked": "What is the units digit of 7^2026 + 3^2026?",
   "wanted": "num-cycle",
   "was": 3,
-  "now": 1,
+  "now": 2,
   "before": [
    "num-digit-form",
    "num-nine-eleven",
@@ -2852,11 +2852,11 @@
    "ap-sum"
   ],
   "after": [
-   "num-cycle",
    "num-digit-form",
+   "num-cycle",
    "num-nine-eleven",
-   "cnt-none",
-   "mix-replace"
+   "num-trailing-zeros",
+   "num-divisor-count"
   ]
  },
  {
@@ -2875,10 +2875,10 @@
   ],
   "after": [
    "num-two-remainders",
-   "ineq-am-gm",
-   "idx-same-base",
+   "num-nine-eleven",
+   "eq-system",
    "set-least-overlap",
-   "num-square-diff"
+   "ineq-am-gm"
   ]
  },
  {
@@ -2897,10 +2897,10 @@
   ],
   "after": [
    "num-two-remainders",
-   "num-cycle",
    "num-nine-eleven",
+   "num-cycle",
    "eq-whole-solutions",
-   "quad-whole-roots"
+   "log-domain"
   ]
  },
  {
@@ -2909,7 +2909,7 @@
   "asked": "how many factors does 1800 have? I keep missing some when I list them out.",
   "wanted": "num-divisor-count",
   "was": 22,
-  "now": 1,
+  "now": 2,
   "before": [
    "num-trailing-zeros",
    "num-hcf-lcm",
@@ -2918,11 +2918,11 @@
    "fn-cycle"
   ],
   "after": [
-   "num-divisor-count",
    "num-trailing-zeros",
-   "ineq-signs",
-   "eq-system",
-   "num-hcf-lcm"
+   "num-divisor-count",
+   "num-hcf-lcm",
+   "geo-similar-area",
+   "ci-year-ratio"
   ]
  },
  {
@@ -2941,10 +2941,10 @@
   ],
   "after": [
    "num-divisor-count",
+   "num-nine-eleven",
    "num-hcf-lcm",
-   "num-two-remainders",
    "num-trailing-zeros",
-   "ineq-signs"
+   "num-two-remainders"
   ]
  },
  {
@@ -2963,10 +2963,10 @@
   ],
   "after": [
    "num-trailing-zeros",
-   "ineq-flip",
-   "crd-lattice",
    "eq-system",
-   "num-divisor-count"
+   "crd-lattice",
+   "ineq-flip",
+   "num-nine-eleven"
   ]
  },
  {
@@ -2985,10 +2985,10 @@
   ],
   "after": [
    "num-trailing-zeros",
+   "num-digit-form",
    "ineq-signs",
-   "eq-system",
-   "geo-circumradius",
-   "ineq-am-gm"
+   "num-two-remainders",
+   "num-nine-eleven"
   ]
  },
  {
@@ -3007,9 +3007,9 @@
   ],
   "after": [
    "num-nine-eleven",
-   "num-two-remainders",
-   "num-cycle",
+   "crd-lattice",
    "num-trailing-zeros",
+   "num-cycle",
    "eq-whole-solutions"
   ]
  },
@@ -3019,7 +3019,7 @@
   "asked": "Find the remainder when 98765432 is divided by 9, and the remainder when it is divided by 11.",
   "wanted": "num-nine-eleven",
   "was": 1,
-  "now": 2,
+  "now": 1,
   "before": [
    "num-nine-eleven",
    "num-digit-form",
@@ -3028,11 +3028,11 @@
    "num-trailing-zeros"
   ],
   "after": [
-   "num-two-remainders",
    "num-nine-eleven",
+   "num-two-remainders",
+   "num-digit-form",
    "num-cycle",
-   "eq-whole-solutions",
-   "num-trailing-zeros"
+   "eq-whole-solutions"
   ]
  },
  {
@@ -3054,7 +3054,7 @@
    "num-two-remainders",
    "ineq-am-gm",
    "set-least-overlap",
-   "ap-shared"
+   "num-nine-eleven"
   ]
  },
  {
@@ -3063,7 +3063,7 @@
   "asked": "The product of two positive integers is 1200 and their greatest common divisor is 10. Find their least common multiple.",
   "wanted": "num-hcf-lcm",
   "was": 22,
-  "now": 1,
+  "now": 2,
   "before": [
    "num-two-remainders",
    "ineq-am-gm",
@@ -3072,11 +3072,11 @@
    "quad-whole-roots"
   ],
   "after": [
-   "num-hcf-lcm",
    "num-two-remainders",
+   "num-hcf-lcm",
+   "num-nine-eleven",
    "ineq-am-gm",
-   "quad-common-root",
-   "set-least-overlap"
+   "num-digit-form"
   ]
  },
  {
@@ -3096,9 +3096,9 @@
   "after": [
    "num-digit-form",
    "num-nine-eleven",
+   "ineq-flip",
    "cnt-none",
-   "num-cycle",
-   "num-hcf-lcm"
+   "eq-system"
   ]
  },
  {
@@ -3119,8 +3119,8 @@
    "num-digit-form",
    "num-nine-eleven",
    "num-cycle",
-   "set-three",
-   "set-exactly"
+   "num-hcf-lcm",
+   "set-three"
   ]
  },
  {
@@ -3129,7 +3129,7 @@
   "asked": "which whole numbers can be written as one square minus another square, and is there a quick way to tell which ones are impossible?",
   "wanted": "num-square-diff",
   "was": 1,
-  "now": 2,
+  "now": 1,
   "before": [
    "num-square-diff",
    "crd-lattice",
@@ -3138,11 +3138,11 @@
    "series-powers"
   ],
   "after": [
-   "num-digit-form",
    "num-square-diff",
-   "series-powers",
-   "quad-whole-roots",
-   "num-nine-eleven"
+   "num-nine-eleven",
+   "num-digit-form",
+   "crd-lattice",
+   "ineq-flip"
   ]
  },
  {
@@ -3151,7 +3151,7 @@
   "asked": "Can 2026 be written as x^2 - y^2 for whole numbers x and y? What about 2025?",
   "wanted": "num-square-diff",
   "was": 3,
-  "now": 6,
+  "now": 1,
   "before": [
    "fn-additive",
    "surd-nested",
@@ -3160,11 +3160,11 @@
    "log-rules"
   ],
   "after": [
+   "num-square-diff",
    "fn-additive",
-   "log-rules",
-   "surd-nested",
+   "num-digit-form",
    "idx-same-base",
-   "crd-lattice"
+   "log-rules"
   ]
  },
  {
@@ -3183,10 +3183,10 @@
   ],
   "after": [
    "geo-cevian-area",
-   "crd-area",
    "geo-similar-area",
-   "geo-inradius",
-   "geo-triangle-sides"
+   "crd-area",
+   "geo-triangle-sides",
+   "crd-lattice"
   ]
  },
  {
@@ -3206,9 +3206,9 @@
   "after": [
    "geo-cevian-area",
    "geo-bisector",
+   "geo-cyclic",
    "geo-altitude-right",
-   "geo-circumradius",
-   "crd-area"
+   "geo-median"
   ]
  },
  {
@@ -3217,7 +3217,7 @@
   "asked": "if I scale a triangle so every side is twice as long, how much bigger does its area get, and does the perimeter change the same way?",
   "wanted": "geo-similar-area",
   "was": 2,
-  "now": 1,
+  "now": 2,
   "before": [
    "men-scale",
    "geo-similar-area",
@@ -3226,11 +3226,11 @@
    "geo-triangle-sides"
   ],
   "after": [
+   "men-scale",
    "geo-similar-area",
    "geo-inradius",
-   "men-scale",
-   "geo-circumradius",
-   "geo-cevian-area"
+   "geo-cevian-area",
+   "geo-circumradius"
   ]
  },
  {
@@ -3250,9 +3250,9 @@
   "after": [
    "geo-similar-area",
    "geo-cevian-area",
-   "geo-circumradius",
    "geo-triangle-sides",
-   "geo-inradius"
+   "geo-inradius",
+   "geo-circumradius"
   ]
  },
  {
@@ -3272,9 +3272,9 @@
   "after": [
    "geo-bisector",
    "geo-cevian-area",
-   "geo-triangle-sides",
-   "geo-circumradius",
-   "geo-altitude-right"
+   "geo-altitude-right",
+   "geo-cyclic",
+   "geo-circumradius"
   ]
  },
  {
@@ -3294,9 +3294,9 @@
   "after": [
    "geo-bisector",
    "geo-cevian-area",
+   "geo-cyclic",
    "geo-altitude-right",
-   "geo-median",
-   "geo-circumradius"
+   "geo-median"
   ]
  },
  {
@@ -3305,7 +3305,7 @@
   "asked": "is there a shortcut for the length of the line from a corner to the middle of the opposite side when I only know the three side lengths?",
   "wanted": "geo-median",
   "was": 1,
-  "now": 1,
+  "now": 2,
   "before": [
    "geo-median",
    "geo-circumradius",
@@ -3314,11 +3314,11 @@
    "geo-cevian-area"
   ],
   "after": [
-   "geo-median",
-   "geo-triangle-sides",
    "crd-distance-line",
+   "geo-median",
+   "geo-tangents",
    "geo-bisector",
-   "geo-cevian-area"
+   "geo-triangle-sides"
   ]
  },
  {
@@ -3337,8 +3337,8 @@
   ],
   "after": [
    "geo-median",
-   "geo-bisector",
    "geo-cevian-area",
+   "geo-bisector",
    "geo-altitude-right",
    "geo-triangle-sides"
   ]
@@ -3358,11 +3358,11 @@
    "geo-inradius"
   ],
   "after": [
-   "geo-circumradius",
    "geo-bisector",
+   "geo-circumradius",
    "geo-altitude-right",
-   "geo-inradius",
-   "geo-cevian-area"
+   "geo-cevian-area",
+   "geo-triangle-sides"
   ]
  },
  {
@@ -3371,7 +3371,7 @@
   "asked": "In a right triangle with the right angle at A, the perpendicular from A to the longest side cuts that side into pieces of length 4 and 9. Find the length of this perpendicular.",
   "wanted": "geo-altitude-right",
   "was": 8,
-  "now": 1,
+  "now": 3,
   "before": [
    "geo-circumradius",
    "geo-triangle-sides",
@@ -3380,11 +3380,11 @@
    "geo-tangents"
   ],
   "after": [
-   "geo-altitude-right",
-   "geo-triangle-sides",
-   "geo-circumradius",
    "geo-median",
-   "geo-tangents"
+   "geo-triangle-sides",
+   "geo-altitude-right",
+   "geo-tangents",
+   "geo-circumradius"
   ]
  },
  {
@@ -3404,9 +3404,9 @@
   "after": [
    "geo-circumradius",
    "geo-inradius",
-   "geo-triangle-sides",
    "crd-area",
-   "geo-cevian-area"
+   "geo-median",
+   "set-three"
   ]
  },
  {
@@ -3427,7 +3427,7 @@
    "geo-circumradius",
    "geo-inradius",
    "geo-altitude-right",
-   "geo-tangents",
+   "geo-cyclic",
    "geo-median"
   ]
  },
@@ -3449,8 +3449,8 @@
    "geo-circumradius",
    "geo-inradius",
    "crd-area",
-   "geo-triangle-sides",
-   "set-three"
+   "set-three",
+   "geo-median"
   ]
  },
  {
@@ -3471,8 +3471,8 @@
    "geo-circumradius",
    "geo-inradius",
    "crd-area",
-   "geo-triangle-sides",
-   "geo-cevian-area"
+   "geo-median",
+   "geo-triangle-sides"
   ]
  },
  {
@@ -3491,10 +3491,10 @@
   ],
   "after": [
    "geo-tangents",
-   "geo-power-point",
    "crd-distance-line",
+   "geo-power-point",
    "geo-cyclic",
-   "crd-lattice"
+   "geo-circumradius"
   ]
  },
  {
@@ -3513,10 +3513,10 @@
   ],
   "after": [
    "geo-tangents",
-   "geo-power-point",
    "crd-distance-line",
+   "geo-power-point",
    "geo-inradius",
-   "geo-circumradius"
+   "geo-median"
   ]
  },
  {
@@ -3535,10 +3535,10 @@
   ],
   "after": [
    "geo-power-point",
-   "geo-tangents",
-   "crd-lattice",
+   "geo-bisector",
+   "geo-cyclic",
    "eq-system",
-   "geo-cyclic"
+   "crd-lattice"
   ]
  },
  {
@@ -3557,9 +3557,9 @@
   ],
   "after": [
    "geo-power-point",
+   "crd-lattice",
    "geo-tangents",
    "geo-inradius",
-   "crd-lattice",
    "geo-bisector"
   ]
  },
@@ -3579,10 +3579,10 @@
   ],
   "after": [
    "geo-cyclic",
+   "geo-bisector",
    "geo-circumradius",
-   "crd-area",
-   "geo-polygon",
-   "fn-symmetry"
+   "cnt-circle",
+   "geo-inradius"
   ]
  },
  {
@@ -3602,9 +3602,9 @@
   "after": [
    "geo-cyclic",
    "geo-circumradius",
+   "geo-cevian-area",
    "geo-bisector",
-   "geo-altitude-right",
-   "geo-inradius"
+   "geo-median"
   ]
  },
  {
@@ -3623,10 +3623,10 @@
   ],
   "after": [
    "geo-polygon",
-   "geo-similar-area",
+   "geo-cyclic",
    "geo-bisector",
-   "geo-circumradius",
-   "geo-cyclic"
+   "geo-similar-area",
+   "geo-inradius"
   ]
  },
  {
@@ -3647,8 +3647,8 @@
    "geo-polygon",
    "geo-cyclic",
    "geo-bisector",
-   "geo-similar-area",
-   "geo-circumradius"
+   "geo-inradius",
+   "geo-similar-area"
   ]
  },
  {
@@ -3667,10 +3667,10 @@
   ],
   "after": [
    "geo-triangle-sides",
-   "ratio-chain",
-   "geo-median",
-   "geo-circumradius",
-   "set-three"
+   "set-three",
+   "set-exactly",
+   "geo-cyclic",
+   "geo-median"
   ]
  },
  {
@@ -3690,9 +3690,9 @@
   "after": [
    "geo-triangle-sides",
    "geo-median",
-   "eq-whole-solutions",
-   "geo-circumradius",
-   "geo-cevian-area"
+   "num-nine-eleven",
+   "geo-cyclic",
+   "geo-circumradius"
   ]
  },
  {
@@ -3711,10 +3711,10 @@
   ],
   "after": [
    "men-solids",
-   "geo-circumradius",
-   "men-recast",
    "geo-cevian-area",
-   "geo-inradius"
+   "geo-circumradius",
+   "geo-inradius",
+   "men-recast"
   ]
  },
  {
@@ -3734,9 +3734,9 @@
   "after": [
    "men-solids",
    "geo-circumradius",
-   "men-recast",
    "geo-inradius",
-   "geo-cevian-area"
+   "geo-cevian-area",
+   "men-recast"
   ]
  },
  {
@@ -3757,7 +3757,7 @@
    "men-scale",
    "men-recast",
    "men-solids",
-   "num-hcf-lcm",
+   "mix-replace",
    "geo-inradius"
   ]
  },
@@ -3767,7 +3767,7 @@
   "asked": "A model tank is built with every length equal to one quarter of the real tank's length. If the real tank holds 6400 litres, how many litres does the model hold?",
   "wanted": "men-scale",
   "was": 6,
-  "now": 2,
+  "now": 6,
   "before": [
    "work-leak",
    "mix-replace",
@@ -3777,10 +3777,10 @@
   ],
   "after": [
    "work-leak",
-   "men-scale",
-   "geo-tangents",
-   "geo-median",
-   "quad-discriminant"
+   "men-solids",
+   "mix-replace",
+   "tsd-stream",
+   "men-recast"
   ]
  },
  {
@@ -3799,10 +3799,10 @@
   ],
   "after": [
    "men-recast",
+   "men-scale",
    "cnt-share",
-   "lr-cases",
-   "set-least-overlap",
-   "pl-false-weight"
+   "pl-false-weight",
+   "avg-alligation"
   ]
  },
  {
@@ -3824,7 +3824,7 @@
    "geo-inradius",
    "geo-circumradius",
    "men-solids",
-   "geo-tangents"
+   "men-scale"
   ]
  },
  {
@@ -3843,10 +3843,10 @@
   ],
   "after": [
    "crd-area",
-   "geo-polygon",
    "geo-inradius",
-   "men-scale",
-   "geo-similar-area"
+   "geo-circumradius",
+   "geo-similar-area",
+   "geo-cevian-area"
   ]
  },
  {
@@ -3865,10 +3865,10 @@
   ],
   "after": [
    "crd-area",
-   "geo-circumradius",
    "geo-cevian-area",
-   "geo-inradius",
-   "geo-similar-area"
+   "geo-similar-area",
+   "geo-circumradius",
+   "geo-inradius"
   ]
  },
  {
@@ -3877,7 +3877,7 @@
   "asked": "how far is a dot from a straight line drawn on a coordinate grid, measured straight across?",
   "wanted": "crd-distance-line",
   "was": 1,
-  "now": 1,
+  "now": 2,
   "before": [
    "crd-distance-line",
    "crd-area",
@@ -3886,11 +3886,11 @@
    "men-solids"
   ],
   "after": [
-   "crd-distance-line",
    "crd-lattice",
-   "geo-cevian-area",
-   "geo-median",
-   "mix-replace"
+   "crd-distance-line",
+   "crd-area",
+   "geo-tangents",
+   "geo-cyclic"
   ]
  },
  {
@@ -3909,10 +3909,10 @@
   ],
   "after": [
    "crd-distance-line",
-   "crd-lattice",
+   "geo-median",
    "ineq-modulus-sum",
-   "eq-system",
-   "crd-area"
+   "geo-tangents",
+   "crd-lattice"
   ]
  },
  {
@@ -3932,9 +3932,9 @@
   "after": [
    "crd-lattice",
    "num-trailing-zeros",
-   "geo-power-point",
+   "set-three",
    "eq-system",
-   "crd-area"
+   "set-exactly"
   ]
  },
  {
@@ -3953,10 +3953,10 @@
   ],
   "after": [
    "crd-lattice",
-   "crd-area",
-   "geo-power-point",
    "set-three",
-   "geo-tangents"
+   "set-exactly",
+   "geo-bisector",
+   "num-nine-eleven"
   ]
  },
  {
@@ -3975,10 +3975,10 @@
   ],
   "after": [
    "cnt-repeats",
-   "va-odd-one",
-   "ap-shared",
    "va-jumble-links",
-   "eq-system"
+   "lr-most-tied",
+   "va-odd-one",
+   "set-three"
   ]
  },
  {
@@ -3987,7 +3987,7 @@
   "asked": "A bag holds 4 red, 3 blue and 2 green balls. In how many different orders can all 9 balls be laid out in a line?",
   "wanted": "cnt-repeats",
   "was": 1,
-  "now": 9,
+  "now": 2,
   "before": [
    "cnt-repeats",
    "cnt-share",
@@ -3997,10 +3997,10 @@
   ],
   "after": [
    "cnt-share",
-   "eq-system",
-   "cnt-circle",
-   "men-recast",
-   "cnt-gaps"
+   "cnt-repeats",
+   "set-exactly",
+   "num-nine-eleven",
+   "num-hcf-lcm"
   ]
  },
  {
@@ -4020,9 +4020,9 @@
   "after": [
    "cnt-circle",
    "cnt-gaps",
-   "set-exactly",
-   "avg-swap",
-   "cnt-share"
+   "tsd-meet-root",
+   "tsd-circle",
+   "set-exactly"
   ]
  },
  {
@@ -4042,9 +4042,9 @@
   "after": [
    "cnt-circle",
    "cnt-gaps",
-   "lr-matches",
    "set-exactly",
-   "tsd-meet-root"
+   "set-three",
+   "set-two"
   ]
  },
  {
@@ -4053,7 +4053,7 @@
   "asked": "How many ways are there to hand out a pile of candies that all look alike to a few kids, when some kids might walk away with nothing?",
   "wanted": "cnt-share",
   "was": 1,
-  "now": 3,
+  "now": 1,
   "before": [
    "cnt-share",
    "cnt-gaps",
@@ -4062,11 +4062,11 @@
    "cnt-circle"
   ],
   "after": [
-   "cnt-gaps",
-   "cnt-repeats",
    "cnt-share",
-   "eq-system",
-   "cnt-circle"
+   "cnt-repeats",
+   "cnt-gaps",
+   "set-exactly",
+   "num-nine-eleven"
   ]
  },
  {
@@ -4085,10 +4085,10 @@
   ],
   "after": [
    "cnt-share",
-   "eq-system",
+   "num-nine-eleven",
    "cnt-repeats",
-   "prob-at-least",
-   "set-exactly"
+   "set-exactly",
+   "eq-system"
   ]
  },
  {
@@ -4097,7 +4097,7 @@
   "asked": "Is there a quick way to count codes that contain some letter somewhere, without going through every single code one by one?",
   "wanted": "cnt-none",
   "was": 2,
-  "now": 2,
+  "now": 1,
   "before": [
    "cnt-repeats",
    "cnt-none",
@@ -4106,11 +4106,11 @@
    "set-three"
   ],
   "after": [
-   "cnt-repeats",
    "cnt-none",
-   "work-turns",
-   "quad-discriminant",
-   "crd-lattice"
+   "set-exactly",
+   "cnt-repeats",
+   "num-divisor-count",
+   "num-nine-eleven"
   ]
  },
  {
@@ -4119,7 +4119,7 @@
   "asked": "How many 3-letter codes made from the 26 letters of the alphabet contain the letter Q somewhere?",
   "wanted": "cnt-none",
   "was": 38,
-  "now": 101,
+  "now": 69,
   "before": [
    "cnt-repeats",
    "num-digit-form",
@@ -4130,9 +4130,9 @@
   "after": [
    "cnt-repeats",
    "num-divisor-count",
-   "num-digit-form",
-   "geo-inradius",
-   "ratio-chain"
+   "num-nine-eleven",
+   "set-exactly",
+   "num-cycle"
   ]
  },
  {
@@ -4151,10 +4151,10 @@
   ],
   "after": [
    "cnt-gaps",
-   "cnt-share",
-   "set-three",
+   "cnt-circle",
    "set-exactly",
-   "cnt-circle"
+   "set-three",
+   "cnt-share"
   ]
  },
  {
@@ -4163,7 +4163,7 @@
   "asked": "In how many ways can 3 girls and 4 boys stand in a line so that no two girls stand side by side?",
   "wanted": "cnt-gaps",
   "was": 1,
-  "now": 2,
+  "now": 1,
   "before": [
    "cnt-gaps",
    "cnt-circle",
@@ -4172,11 +4172,11 @@
    "cnt-repeats"
   ],
   "after": [
-   "eq-system",
    "cnt-gaps",
-   "geo-triangle-sides",
-   "geo-median",
-   "cnt-share"
+   "set-three",
+   "cnt-share",
+   "cnt-circle",
+   "eq-system"
   ]
  },
  {
@@ -4185,7 +4185,7 @@
   "asked": "If I pick two numbers from 1 to 10 at random, what are the chances both of them turn out to be even?",
   "wanted": "prob-equal",
   "was": 1,
-  "now": 1,
+  "now": 2,
   "before": [
    "prob-equal",
    "prob-at-least",
@@ -4194,11 +4194,11 @@
    "cnt-none"
   ],
   "after": [
+   "prob-at-least",
    "prob-equal",
    "num-nine-eleven",
-   "set-least-overlap",
-   "ratio-shift",
-   "crd-lattice"
+   "num-digit-form",
+   "eq-system"
   ]
  },
  {
@@ -4218,9 +4218,9 @@
   "after": [
    "prob-equal",
    "prob-at-least",
-   "num-hcf-lcm",
    "num-nine-eleven",
-   "set-two"
+   "num-digit-form",
+   "num-hcf-lcm"
   ]
  },
  {
@@ -4239,10 +4239,10 @@
   ],
   "after": [
    "prob-at-least",
-   "mix-replace",
    "num-nine-eleven",
-   "prob-equal",
-   "geo-cyclic"
+   "mix-replace",
+   "lr-cases",
+   "cnt-circle"
   ]
  },
  {
@@ -4251,7 +4251,7 @@
   "asked": "A fair die is rolled 4 times. What is the probability that a 6 shows up somewhere among the 4 rolls?",
   "wanted": "prob-at-least",
   "was": 2,
-  "now": 1,
+  "now": 2,
   "before": [
    "prob-equal",
    "prob-at-least",
@@ -4260,11 +4260,11 @@
    "num-nine-eleven"
   ],
   "after": [
-   "prob-at-least",
    "prob-equal",
-   "cnt-share",
+   "prob-at-least",
    "mix-replace",
-   "num-hcf-lcm"
+   "num-nine-eleven",
+   "cnt-share"
   ]
  },
  {
@@ -4283,10 +4283,10 @@
   ],
   "after": [
    "set-two",
-   "lr-matches",
-   "cnt-gaps",
+   "num-nine-eleven",
    "cnt-share",
-   "num-hcf-lcm"
+   "eq-system",
+   "cnt-none"
   ]
  },
  {
@@ -4295,7 +4295,7 @@
   "asked": "In a group of 50 students, 30 play cricket and 25 play football, and 12 play both. How many play neither sport?",
   "wanted": "set-two",
   "was": 9,
-  "now": 2,
+  "now": 8,
   "before": [
    "num-nine-eleven",
    "pct-whole-count",
@@ -4305,10 +4305,10 @@
   ],
   "after": [
    "lr-matches",
-   "set-two",
-   "avg-weighted",
-   "pct-one-base",
-   "avg-swap"
+   "cnt-share",
+   "num-nine-eleven",
+   "pct-whole-count",
+   "cnt-circle"
   ]
  },
  {
@@ -4328,8 +4328,8 @@
   "after": [
    "set-exactly",
    "set-three",
-   "set-two",
    "cnt-gaps",
+   "set-two",
    "set-least-overlap"
   ]
  },
@@ -4339,7 +4339,7 @@
   "asked": "Among 100 people, 40 like tea, 35 like coffee, and 30 like juice. 15 like tea and coffee, 10 like coffee and juice, 12 like tea and juice, and 5 like all three. How many like at least one of the drinks?",
   "wanted": "set-three",
   "was": 6,
-  "now": 5,
+  "now": 6,
   "before": [
    "cnt-repeats",
    "pct-whole-count",
@@ -4350,9 +4350,9 @@
   "after": [
    "set-exactly",
    "cnt-share",
-   "prob-at-least",
+   "mix-replace",
    "pct-whole-count",
-   "set-three"
+   "prob-at-least"
   ]
  },
  {
@@ -4361,7 +4361,7 @@
   "asked": "Given how big two groups are and the total number of people, what is the fewest people that could possibly be in both groups?",
   "wanted": "set-least-overlap",
   "was": 1,
-  "now": 3,
+  "now": 1,
   "before": [
    "set-least-overlap",
    "cnt-gaps",
@@ -4370,11 +4370,11 @@
    "set-two"
   ],
   "after": [
-   "pct-whole-count",
-   "set-two",
    "set-least-overlap",
+   "pct-whole-count",
    "set-exactly",
-   "cnt-share"
+   "set-two",
+   "cnt-gaps"
   ]
  },
  {
@@ -4383,7 +4383,7 @@
   "asked": "A class of 30 students has 22 who take Hindi and 19 who take French. What is the smallest possible number of students who take both languages?",
   "wanted": "set-least-overlap",
   "was": 4,
-  "now": 1,
+  "now": 2,
   "before": [
    "quad-discriminant",
    "num-two-remainders",
@@ -4392,11 +4392,11 @@
    "num-digit-form"
   ],
   "after": [
-   "set-least-overlap",
-   "pct-whole-count",
    "num-two-remainders",
-   "ineq-modulus-sum",
-   "tsd-meet-root"
+   "set-least-overlap",
+   "quad-discriminant",
+   "eq-system",
+   "pct-whole-count"
   ]
  },
  {
@@ -4417,8 +4417,8 @@
    "set-exactly",
    "set-three",
    "set-least-overlap",
-   "cnt-gaps",
-   "eq-system"
+   "lr-matches",
+   "set-two"
   ]
  },
  {
@@ -4438,9 +4438,9 @@
   "after": [
    "set-exactly",
    "pct-whole-count",
-   "set-three",
-   "cnt-gaps",
-   "avg-swap"
+   "lr-matches",
+   "avg-swap",
+   "cnt-share"
   ]
  },
  {
@@ -4449,7 +4449,7 @@
   "asked": "In logic puzzles with a list of statements, how do I spot the one statement that just can't possibly happen under the given clues?",
   "wanted": "lr-must-could",
   "was": 7,
-  "now": 4,
+  "now": 8,
   "before": [
    "lr-most-tied",
    "lr-cases",
@@ -4458,11 +4458,11 @@
    "rc-too-strong"
   ],
   "after": [
-   "lr-truth-lie",
    "lr-most-tied",
    "lr-cases",
-   "lr-must-could",
-   "rc-too-strong"
+   "rc-inference",
+   "lr-truth-lie",
+   "rc-weaken"
   ]
  },
  {
@@ -4470,8 +4470,8 @@
   "kind": "problem",
   "asked": "Five runners finish a race with no ties, and runner Q finishes directly behind runner P. Which of these could still hold: Q finishes 1st, P finishes 2nd, or S finishes 5th?",
   "wanted": "lr-must-could",
-  "was": 88,
-  "now": 40,
+  "was": 89,
+  "now": 97,
   "before": [
    "tsd-circle",
    "prob-equal",
@@ -4481,10 +4481,10 @@
   ],
   "after": [
    "tsd-circle",
-   "pct-successive",
-   "pct-one-base",
-   "ratio-chain",
-   "geo-inradius"
+   "lr-most-tied",
+   "tsd-relative",
+   "va-jumble-links",
+   "lr-cases"
   ]
  },
  {
@@ -4493,7 +4493,7 @@
   "asked": "When placing a group of people into seats that each have rules, which person should I put down first so I don't get stuck later?",
   "wanted": "lr-most-tied",
   "was": 1,
-  "now": 5,
+  "now": 2,
   "before": [
    "lr-most-tied",
    "cnt-gaps",
@@ -4503,10 +4503,10 @@
   ],
   "after": [
    "cnt-gaps",
+   "lr-most-tied",
    "cnt-circle",
-   "cnt-share",
    "va-jumble-links",
-   "lr-most-tied"
+   "tsd-circle"
   ]
  },
  {
@@ -4515,7 +4515,7 @@
   "asked": "Five people sit in seats 1 to 5 in a row. Ben must sit in seat 1, Ana must sit in seat 2 or 3, and Cy must sit in seat 4 or 5, with no other restrictions. In how many valid seatings is this possible?",
   "wanted": "lr-most-tied",
   "was": 5,
-  "now": 8,
+  "now": 5,
   "before": [
    "cnt-circle",
    "cnt-gaps",
@@ -4527,8 +4527,8 @@
    "cnt-circle",
    "cnt-gaps",
    "set-least-overlap",
-   "pct-whole-count",
-   "geo-triangle-sides"
+   "set-exactly",
+   "lr-most-tied"
   ]
  },
  {
@@ -4537,7 +4537,7 @@
   "asked": "In a puzzle where the clues leave only a few possibilities, should I test each possibility separately and drop the ones that break a clue?",
   "wanted": "lr-cases",
   "was": 1,
-  "now": 2,
+  "now": 1,
   "before": [
    "lr-cases",
    "lr-most-tied",
@@ -4546,11 +4546,11 @@
    "rc-inference"
   ],
   "after": [
-   "lr-most-tied",
    "lr-cases",
-   "va-odd-one",
-   "lr-truth-lie",
-   "cnt-share"
+   "lr-most-tied",
+   "rc-weaken",
+   "rc-inference",
+   "prob-at-least"
   ]
  },
  {
@@ -4559,7 +4559,7 @@
   "asked": "Three people P, Q and R each get exactly one of the prizes X, Y and Z. P cannot get X, R cannot get X, and Q cannot get Y. How many valid ways are there to hand out the prizes?",
   "wanted": "lr-cases",
   "was": 9,
-  "now": 14,
+  "now": 4,
   "before": [
    "cnt-share",
    "set-exactly",
@@ -4569,10 +4569,10 @@
   ],
   "after": [
    "cnt-share",
-   "cnt-repeats",
-   "eq-system",
-   "pct-whole-count",
-   "cnt-gaps"
+   "set-exactly",
+   "prob-at-least",
+   "lr-cases",
+   "lr-most-tied"
   ]
  },
  {
@@ -4592,9 +4592,9 @@
   "after": [
    "di-row-column",
    "crd-lattice",
+   "num-nine-eleven",
    "set-two",
-   "ratio-parts",
-   "num-nine-eleven"
+   "cnt-none"
   ]
  },
  {
@@ -4613,10 +4613,10 @@
   ],
   "after": [
    "di-row-column",
-   "series-powers",
    "set-two",
-   "pl-same-sp",
-   "avg-swap"
+   "series-powers",
+   "set-exactly",
+   "crd-lattice"
   ]
  },
  {
@@ -4636,9 +4636,9 @@
   "after": [
    "lr-matches",
    "avg-swap",
-   "series-telescope",
-   "set-least-overlap",
-   "cnt-gaps"
+   "gp-forever",
+   "cnt-gaps",
+   "set-exactly"
   ]
  },
  {
@@ -4657,10 +4657,10 @@
   ],
   "after": [
    "lr-matches",
+   "tsd-circle",
    "eq-system",
-   "set-exactly",
-   "work-man-days",
-   "prob-equal"
+   "cnt-repeats",
+   "work-man-days"
   ]
  },
  {
@@ -4679,10 +4679,10 @@
   ],
   "after": [
    "lr-truth-lie",
-   "cnt-gaps",
+   "lr-most-tied",
    "eq-system",
-   "rc-inference",
-   "lr-must-could"
+   "lr-cases",
+   "cnt-share"
   ]
  },
  {
@@ -4701,10 +4701,10 @@
   ],
   "after": [
    "lr-truth-lie",
-   "eq-system",
-   "geo-triangle-sides",
-   "set-exactly",
-   "num-hcf-lcm"
+   "lr-must-could",
+   "num-hcf-lcm",
+   "rc-inference",
+   "rc-weaken"
   ]
  },
  {
@@ -4713,7 +4713,7 @@
   "asked": "at a point where several pipes meet, I'm never sure how to figure out the leftover amount when I know what's coming in and what's going out.",
   "wanted": "lr-flow",
   "was": 3,
-  "now": 2,
+  "now": 3,
   "before": [
    "work-leak",
    "mix-replace",
@@ -4723,10 +4723,10 @@
   ],
   "after": [
    "work-leak",
-   "lr-flow",
    "mix-replace",
-   "series-telescope",
-   "tsd-circle"
+   "lr-flow",
+   "lr-cases",
+   "lr-most-tied"
   ]
  },
  {
@@ -4735,7 +4735,7 @@
   "asked": "At a point where three pipes meet, 14 litres per minute enter through the first pipe and 9 litres per minute leave through the second. The third pipe carries away the remainder. How many litres per minute leave through the third pipe?",
   "wanted": "lr-flow",
   "was": 3,
-  "now": 3,
+  "now": 4,
   "before": [
    "work-leak",
    "mix-replace",
@@ -4745,10 +4745,10 @@
   ],
   "after": [
    "work-leak",
-   "tsd-circle",
-   "lr-flow",
+   "mix-replace",
    "tsd-meet-root",
-   "geo-power-point"
+   "lr-flow",
+   "tsd-stream"
   ]
  },
  {
@@ -4768,9 +4768,9 @@
   "after": [
    "rc-inference",
    "rc-too-strong",
-   "rc-tone",
    "va-summary",
-   "rc-purpose"
+   "rc-weaken",
+   "rc-main-idea"
   ]
  },
  {
@@ -4779,20 +4779,20 @@
   "asked": "A passage states: 'Of the 40 graduates surveyed, 28 found jobs within a year.' Which of the following is certain to be true based on the passage? (a) All 40 graduates found jobs within a year. (b) More than half of the graduates surveyed found jobs within a year.",
   "wanted": "rc-inference",
   "was": 16,
-  "now": 1,
+  "now": 3,
   "before": [
    "ci-year-ratio",
    "work-turns",
    "work-rate",
-   "ci-instalments",
-   "num-nine-eleven"
+   "num-nine-eleven",
+   "ci-instalments"
   ],
   "after": [
-   "rc-inference",
    "ci-year-ratio",
-   "lr-cases",
-   "ci-si-two",
-   "rc-purpose"
+   "work-turns",
+   "rc-inference",
+   "avg-swap",
+   "work-rate"
   ]
  },
  {
@@ -4801,7 +4801,7 @@
   "asked": "when a whole reading passage feels like a bunch of separate examples, what's the one big point the writer is really getting at?",
   "wanted": "rc-main-idea",
   "was": 1,
-  "now": 2,
+  "now": 1,
   "before": [
    "rc-main-idea",
    "va-summary",
@@ -4810,11 +4810,11 @@
    "rc-too-strong"
   ],
   "after": [
-   "rc-tone",
    "rc-main-idea",
    "va-summary",
-   "rc-inference",
-   "rc-purpose"
+   "rc-purpose",
+   "rc-tone",
+   "rc-inference"
   ]
  },
  {
@@ -4835,8 +4835,8 @@
    "rc-main-idea",
    "va-summary",
    "rc-purpose",
-   "rc-tone",
-   "rc-inference"
+   "rc-inference",
+   "va-jumble-links"
   ]
  },
  {
@@ -4845,7 +4845,7 @@
   "asked": "why would the writer bring up that random survey or side example in the middle of the argument, and what is it doing there?",
   "wanted": "rc-purpose",
   "was": 3,
-  "now": 1,
+  "now": 2,
   "before": [
    "rc-main-idea",
    "va-summary",
@@ -4854,11 +4854,11 @@
    "rc-tone"
   ],
   "after": [
+   "va-summary",
    "rc-purpose",
+   "rc-main-idea",
    "rc-tone",
-   "rc-weaken",
-   "ap-middle",
-   "va-summary"
+   "rc-inference"
   ]
  },
  {
@@ -4879,8 +4879,8 @@
    "rc-purpose",
    "va-summary",
    "rc-tone",
-   "rc-main-idea",
-   "rc-inference"
+   "work-together",
+   "work-rate"
   ]
  },
  {
@@ -4899,10 +4899,10 @@
   ],
   "after": [
    "rc-tone",
-   "rc-too-strong",
+   "va-summary",
+   "rc-purpose",
    "rc-main-idea",
-   "lr-truth-lie",
-   "va-summary"
+   "rc-too-strong"
   ]
  },
  {
@@ -4922,9 +4922,9 @@
   "after": [
    "rc-tone",
    "ci-si-three",
-   "ci-si-two",
    "rc-purpose",
-   "ci-year-ratio"
+   "va-summary",
+   "rc-main-idea"
   ]
  },
  {
@@ -4944,9 +4944,9 @@
   "after": [
    "rc-too-strong",
    "rc-inference",
-   "rc-purpose",
-   "lr-cases",
-   "lr-must-could"
+   "va-summary",
+   "rc-weaken",
+   "rc-purpose"
   ]
  },
  {
@@ -4955,7 +4955,7 @@
   "asked": "A passage says: 'Some of the 50 trial participants may have improved.' Which option goes beyond what the passage supports? (a) Some of the participants may have improved. (b) All 50 participants improved.",
   "wanted": "rc-too-strong",
   "was": 1,
-  "now": 1,
+  "now": 2,
   "before": [
    "rc-too-strong",
    "prob-at-least",
@@ -4964,11 +4964,11 @@
    "lr-cases"
   ],
   "after": [
-   "rc-too-strong",
    "rc-inference",
-   "rc-main-idea",
+   "rc-too-strong",
    "va-summary",
-   "rc-purpose"
+   "rc-main-idea",
+   "lr-most-tied"
   ]
  },
  {
@@ -4988,9 +4988,9 @@
   "after": [
    "rc-weaken",
    "rc-too-strong",
-   "rc-tone",
+   "rc-inference",
    "lr-truth-lie",
-   "log-domain"
+   "rc-tone"
   ]
  },
  {
@@ -4999,7 +4999,7 @@
   "asked": "A study finds that students who use planners score 15 points higher on exams, and the author concludes that planners raise scores. Which choice most damages this reasoning: students who buy planners already had higher grades before the study began?",
   "wanted": "rc-weaken",
   "was": 25,
-  "now": 4,
+  "now": 10,
   "before": [
    "rc-main-idea",
    "lr-most-tied",
@@ -5008,11 +5008,11 @@
    "va-summary"
   ],
   "after": [
-   "rc-purpose",
-   "va-summary",
    "rc-main-idea",
-   "rc-weaken",
-   "lr-most-tied"
+   "pct-successive",
+   "va-summary",
+   "lr-most-tied",
+   "rc-too-strong"
   ]
  },
  {
@@ -5021,7 +5021,7 @@
   "asked": "when I'm given a bunch of shuffled sentences to rearrange, I can never tell which one has to come first or which one only makes sense after another.",
   "wanted": "va-jumble-links",
   "was": 3,
-  "now": 1,
+  "now": 2,
   "before": [
    "va-odd-one",
    "lr-most-tied",
@@ -5030,11 +5030,11 @@
    "cnt-repeats"
   ],
   "after": [
-   "va-jumble-links",
    "va-odd-one",
+   "va-jumble-links",
    "lr-most-tied",
    "lr-cases",
-   "lr-truth-lie"
+   "cnt-repeats"
   ]
  },
  {
@@ -5049,14 +5049,14 @@
    "va-jumble-links",
    "rc-main-idea",
    "lr-most-tied",
-   "va-summary"
+   "lr-cases"
   ],
   "after": [
    "va-jumble-links",
    "va-odd-one",
-   "avg-swap",
-   "ap-middle",
-   "va-summary"
+   "va-summary",
+   "rc-main-idea",
+   "rc-inference"
   ]
  },
  {
@@ -5076,9 +5076,9 @@
   "after": [
    "va-odd-one",
    "va-jumble-links",
-   "rc-main-idea",
-   "rc-too-strong",
-   "rc-tone"
+   "rc-purpose",
+   "va-summary",
+   "rc-main-idea"
   ]
  },
  {
@@ -5087,7 +5087,7 @@
   "asked": "Four sentences describe how a coastal town restores its mangrove forests, while the fifth describes a 12-kilometre highway built inland in 1998. Which sentence does not fit with the others?",
   "wanted": "va-odd-one",
   "was": 20,
-  "now": 3,
+  "now": 19,
   "before": [
    "geo-median",
    "men-recast",
@@ -5096,11 +5096,11 @@
    "tsd-stream"
   ],
   "after": [
-   "va-jumble-links",
    "men-recast",
-   "va-odd-one",
-   "geo-cyclic",
-   "num-cycle"
+   "geo-cevian-area",
+   "va-summary",
+   "va-jumble-links",
+   "tsd-stream"
   ]
  },
  {
@@ -5109,7 +5109,7 @@
   "asked": "how do I shorten a long paragraph into a couple of sentences without dropping the main point or the reason behind it?",
   "wanted": "va-summary",
   "was": 2,
-  "now": 3,
+  "now": 1,
   "before": [
    "rc-main-idea",
    "va-summary",
@@ -5118,11 +5118,11 @@
    "rc-too-strong"
   ],
   "after": [
-   "rc-main-idea",
-   "va-jumble-links",
    "va-summary",
-   "rc-purpose",
-   "va-odd-one"
+   "rc-main-idea",
+   "va-odd-one",
+   "va-jumble-links",
+   "rc-purpose"
   ]
  },
  {
@@ -5143,8 +5143,5156 @@
    "va-summary",
    "rc-main-idea",
    "rc-purpose",
-   "rc-tone",
+   "va-jumble-links",
+   "rc-tone"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I find the average percentage when two different-sized groups have different percentages?",
+  "wanted": "pct-one-base",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pct-one-base",
+   "avg-weighted",
+   "avg-swap",
+   "pct-change",
+   "pct-whole-count"
+  ],
+  "after": [
+   "pct-one-base",
+   "avg-weighted",
+   "pct-whole-count",
+   "avg-swap",
+   "pct-change"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "In a class of 40 students, 60% passed, and in a group of 60 students, 90% passed. What is the overall pass rate for both groups combined?",
+  "wanted": "pct-one-base",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pct-one-base",
+   "pct-whole-count",
+   "avg-weighted",
+   "pct-successive",
+   "work-together"
+  ],
+  "after": [
+   "pct-one-base",
+   "avg-weighted",
+   "pct-whole-count",
+   "work-together",
+   "tsd-meet-root"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out the percentage increase or decrease between two numbers?",
+  "wanted": "pct-change",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pct-change",
+   "pct-successive",
+   "pct-reverse",
+   "ratio-shift",
+   "pl-same-sp"
+  ],
+  "after": [
+   "pct-change",
+   "pct-successive",
+   "pct-reverse",
+   "ratio-shift",
+   "pl-same-sp"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A value moves from 50 to 75. What is the percentage change? If it then moves back to 50, what is the percentage change for the second movement?",
+  "wanted": "pct-change",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pct-change",
+   "pct-successive",
+   "pct-reverse",
+   "pl-same-sp",
+   "pl-basics"
+  ],
+  "after": [
+   "pct-change",
+   "pct-reverse",
+   "pct-successive",
+   "pl-same-sp",
+   "avg-swap"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I calculate the net change when something goes up and then down?",
+  "wanted": "pct-successive",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pct-successive",
+   "pct-change",
+   "avg-swap",
+   "pct-expenditure",
+   "tsd-stream"
+  ],
+  "after": [
+   "pct-successive",
+   "pct-change",
+   "avg-swap",
+   "pl-same-sp",
+   "tsd-stream"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A value increases by 20% and then decreases by 10%. What is the final percentage change from the original value?",
+  "wanted": "pct-successive",
+  "was": 2,
+  "now": 2,
+  "before": [
+   "pct-change",
+   "pct-successive",
+   "pct-reverse",
+   "avg-swap",
+   "pl-same-sp"
+  ],
+  "after": [
+   "pct-change",
+   "pct-successive",
+   "pct-reverse",
+   "avg-swap",
+   "pl-same-sp"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I get back to the original number if I've increased or decreased it by a certain percentage?",
+  "wanted": "pct-reverse",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pct-reverse",
+   "pct-change",
+   "pct-successive",
+   "ci-instalments",
+   "pl-false-weight"
+  ],
+  "after": [
+   "pct-reverse",
+   "pct-change",
+   "pct-successive",
+   "num-digit-form",
+   "ratio-shift"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A quantity increases by 20%. What percentage increase is needed to return it to its starting value?",
+  "wanted": "pct-reverse",
+  "was": 3,
+  "now": 2,
+  "before": [
+   "pct-change",
+   "pct-successive",
+   "pct-reverse",
+   "pl-false-weight",
+   "pct-expenditure"
+  ],
+  "after": [
+   "pct-change",
+   "pct-reverse",
+   "pct-successive",
+   "pl-false-weight",
+   "ratio-shift"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "If the price goes up, how much does the amount you buy have to drop if your total budget stays the same?",
+  "wanted": "pct-expenditure",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pct-expenditure",
+   "pl-same-sp",
+   "pct-change",
+   "ci-instalments",
+   "pl-free-goods"
+  ],
+  "after": [
+   "pct-expenditure",
+   "pl-same-sp",
+   "pct-change",
+   "pl-cost-equals-sale",
+   "pl-free-goods"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A consumer spends $100 on a good. If the price increases by 20%, what percentage decrease in quantity must occur for the spending to remain $100?",
+  "wanted": "pct-expenditure",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pct-expenditure",
+   "pct-successive",
+   "pl-same-sp",
+   "pct-reverse",
+   "pct-change"
+  ],
+  "after": [
+   "pct-expenditure",
+   "pct-successive",
+   "pl-same-sp",
+   "pct-change",
+   "pct-reverse"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I need to know what kind of total number works when I'm talking about a certain percentage of people.",
+  "wanted": "pct-whole-count",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pct-whole-count",
+   "di-row-column",
+   "pct-change",
+   "pct-one-base",
+   "num-nine-eleven"
+  ],
+  "after": [
+   "pct-whole-count",
+   "pct-one-base",
+   "di-row-column",
+   "pct-change",
+   "num-nine-eleven"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If 37% of a group of people is exactly 114 individuals, what is the total size of the group?",
+  "wanted": "pct-whole-count",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pct-whole-count",
+   "cnt-gaps",
+   "pct-one-base",
+   "cnt-share",
+   "avg-swap"
+  ],
+  "after": [
+   "pct-whole-count",
+   "set-exactly",
+   "pct-one-base",
+   "cnt-share",
+   "avg-swap"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out the profit percentage if I know the cost and selling price?",
+  "wanted": "pl-basics",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pl-basics",
+   "pl-cost-equals-sale",
+   "pl-markup-discount",
+   "pl-same-sp",
+   "pl-false-weight"
+  ],
+  "after": [
+   "pl-basics",
+   "pl-cost-equals-sale",
+   "pl-markup-discount",
+   "pl-same-sp",
+   "pl-false-weight"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "An item is bought for 500 and sold for 650. What is the profit percentage based on the original price?",
+  "wanted": "pl-basics",
+  "was": 2,
+  "now": 3,
+  "before": [
+   "pl-cost-equals-sale",
+   "pl-basics",
+   "pl-same-sp",
+   "pl-markup-discount",
+   "pl-false-weight"
+  ],
+  "after": [
+   "pl-cost-equals-sale",
+   "pl-same-sp",
+   "pl-basics",
+   "pl-markup-discount",
+   "pl-false-weight"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out the final selling price if I mark something up and then offer a percentage off?",
+  "wanted": "pl-markup-discount",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pl-markup-discount",
+   "pl-same-sp",
+   "pl-basics",
+   "pl-cost-equals-sale",
+   "pl-false-weight"
+  ],
+  "after": [
+   "pl-markup-discount",
+   "pl-same-sp",
+   "pl-basics",
+   "pl-cost-equals-sale",
+   "pl-free-goods"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "An item's cost is 50. It is priced 25% higher, and then a 20% reduction is applied. What is the final revenue?",
+  "wanted": "pl-markup-discount",
+  "was": 6,
+  "now": 3,
+  "before": [
+   "pl-same-sp",
+   "pl-cost-equals-sale",
+   "pct-expenditure",
+   "pl-free-goods",
+   "pl-basics"
+  ],
+  "after": [
+   "pl-same-sp",
+   "pl-cost-equals-sale",
+   "pl-markup-discount",
+   "pct-expenditure",
+   "pl-free-goods"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "If I sell two things for the same amount, one making a profit and the other taking a loss, how do I figure out the overall loss?",
+  "wanted": "pl-same-sp",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pl-same-sp",
+   "pl-cost-equals-sale",
+   "pl-basics",
+   "pl-markup-discount",
+   "ratio-capital"
+  ],
+  "after": [
+   "pl-same-sp",
+   "pl-cost-equals-sale",
+   "pl-basics",
+   "pl-markup-discount",
+   "pl-false-weight"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A vendor sells two articles for the same selling price. One is sold at a 20% profit, and the other at a 20% loss. What is the net loss percentage on the entire transaction?",
+  "wanted": "pl-same-sp",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pl-same-sp",
+   "pl-cost-equals-sale",
+   "pl-basics",
+   "pl-markup-discount",
+   "pl-false-weight"
+  ],
+  "after": [
+   "pl-same-sp",
+   "pl-cost-equals-sale",
+   "pl-basics",
+   "pl-markup-discount",
+   "pl-false-weight"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What's the percentage profit if I under-weigh the product I'm selling?",
+  "wanted": "pl-false-weight",
+  "was": 3,
+  "now": 1,
+  "before": [
+   "pl-basics",
+   "pl-cost-equals-sale",
+   "pl-false-weight",
+   "pl-markup-discount",
+   "pl-same-sp"
+  ],
+  "after": [
+   "pl-false-weight",
+   "pl-basics",
+   "pl-cost-equals-sale",
+   "pl-markup-discount",
+   "pl-same-sp"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A vendor sells goods claiming to give 1000g but only gives the buyer 800g. If the cost price is fixed, what is the percentage gain?",
+  "wanted": "pl-false-weight",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pl-false-weight",
+   "pl-same-sp",
+   "pl-cost-equals-sale",
+   "pct-expenditure",
+   "pl-basics"
+  ],
+  "after": [
+   "pl-false-weight",
+   "pl-same-sp",
+   "pl-cost-equals-sale",
+   "pl-basics",
+   "pct-successive"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm stuck on a problem where the cost of some things equals the selling price of others, and I don't know how to calculate the profit or loss percentage.",
+  "wanted": "pl-cost-equals-sale",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pl-cost-equals-sale",
+   "pl-basics",
+   "pl-same-sp",
+   "pl-markup-discount",
+   "ratio-capital"
+  ],
+  "after": [
+   "pl-cost-equals-sale",
+   "pl-basics",
+   "pl-same-sp",
+   "pl-markup-discount",
+   "pct-one-base"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "The cost price of 5 pens is equal to the selling price of 7 pens. What is the percentage gain or loss?",
+  "wanted": "pl-cost-equals-sale",
+  "was": 3,
+  "now": 2,
+  "before": [
+   "pl-same-sp",
+   "pl-basics",
+   "pl-cost-equals-sale",
+   "pl-false-weight",
+   "pl-markup-discount"
+  ],
+  "after": [
+   "pl-same-sp",
+   "pl-cost-equals-sale",
+   "pl-basics",
+   "pl-markup-discount",
+   "pl-false-weight"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What's the percentage savings when a store gives me some free items with a purchase?",
+  "wanted": "pl-free-goods",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pl-free-goods",
+   "pl-cost-equals-sale",
+   "pl-same-sp",
+   "pl-markup-discount",
+   "pct-expenditure"
+  ],
+  "after": [
+   "pl-free-goods",
+   "pl-cost-equals-sale",
+   "pl-same-sp",
+   "pl-markup-discount",
+   "pl-false-weight"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If a retailer offers 3 free items when you purchase 5, what is the customer's overall price reduction on the whole set of items received?",
+  "wanted": "pl-free-goods",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "pl-free-goods",
+   "pl-cost-equals-sale",
+   "pl-same-sp",
+   "pct-expenditure",
+   "pl-false-weight"
+  ],
+  "after": [
+   "pl-free-goods",
+   "pl-cost-equals-sale",
+   "pl-same-sp",
+   "pl-markup-discount",
+   "pct-expenditure"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I calculate the final total when money is earning interest on itself yearly?",
+  "wanted": "ci-growth",
+  "was": 1,
+  "now": 2,
+  "before": [
+   "ci-growth",
+   "ci-instalments",
+   "ci-year-ratio",
+   "ci-si-two",
+   "ci-si-three"
+  ],
+  "after": [
+   "ci-year-ratio",
+   "ci-growth",
+   "ci-instalments",
+   "ci-si-two",
+   "ci-si-three"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If you invest 500 dollars at a 4% yearly rate for 3 years, what is the total amount you will have?",
+  "wanted": "ci-growth",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ci-growth",
+   "ci-si-three",
+   "ci-year-ratio",
+   "ci-si-two",
+   "ci-instalments"
+  ],
+  "after": [
+   "ci-growth",
+   "ci-year-ratio",
+   "ci-instalments",
+   "ci-si-three",
+   "ci-si-two"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "Why is the difference between compound and simple interest so small over two years?",
+  "wanted": "ci-si-two",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ci-si-two",
+   "ci-si-three",
+   "ci-year-ratio",
+   "ci-growth",
+   "ci-instalments"
+  ],
+  "after": [
+   "ci-si-two",
+   "ci-si-three",
+   "ci-year-ratio",
+   "ci-growth",
+   "ci-instalments"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A principal of 5000 earns interest at 8% per year. Calculate the difference between the amount accrued using simple interest and the amount accrued using compounded interest over two years.",
+  "wanted": "ci-si-two",
+  "was": 3,
+  "now": 2,
+  "before": [
+   "ci-growth",
+   "ci-year-ratio",
+   "ci-si-two",
+   "ci-si-three",
+   "ci-instalments"
+  ],
+  "after": [
+   "ci-year-ratio",
+   "ci-si-two",
+   "ci-growth",
+   "ci-si-three",
+   "ci-instalments"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What's the difference between compound and simple interest over three years?",
+  "wanted": "ci-si-three",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ci-si-three",
+   "ci-si-two",
+   "ci-growth",
+   "ci-year-ratio",
+   "ci-instalments"
+  ],
+  "after": [
+   "ci-si-three",
+   "ci-si-two",
+   "ci-year-ratio",
+   "ci-growth",
+   "ci-instalments"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Calculate the extra amount earned when investing 5000 at 4% for 3 years under compounding versus simple interest.",
+  "wanted": "ci-si-three",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ci-si-three",
+   "ci-growth",
+   "ci-year-ratio",
+   "ci-si-two",
+   "ci-instalments"
+  ],
+  "after": [
+   "ci-si-three",
+   "ci-year-ratio",
+   "ci-growth",
+   "ci-si-two",
+   "ci-instalments"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out the ratio of how much interest is made each year when it compounds annually?",
+  "wanted": "ci-year-ratio",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ci-year-ratio",
+   "ci-growth",
+   "ci-si-two",
+   "ci-si-three",
+   "ci-instalments"
+  ],
+  "after": [
+   "ci-year-ratio",
+   "ci-growth",
+   "ci-instalments",
+   "ci-si-two",
+   "ci-si-three"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If the interest rate is 5% per year, what is the ratio of the interest earned in the second year compared to the first year?",
+  "wanted": "ci-year-ratio",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ci-year-ratio",
+   "ci-si-two",
+   "ci-growth",
+   "ci-instalments",
+   "ci-si-three"
+  ],
+  "after": [
+   "ci-year-ratio",
+   "ci-si-two",
+   "ci-growth",
+   "ci-instalments",
+   "ci-si-three"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I need a formula for calculating the total amount of a loan if I pay it off with the same amount every year.",
+  "wanted": "ci-instalments",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ci-instalments",
+   "ci-growth",
+   "ci-year-ratio",
+   "work-turns",
+   "pl-same-sp"
+  ],
+  "after": [
+   "ci-instalments",
+   "ci-growth",
+   "ci-year-ratio",
+   "pl-same-sp",
+   "ratio-chain"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A borrower takes out a loan of 10,000 at 5% interest compounded annually and plans to pay it off in 5 equal yearly installments. Find the required installment amount.",
+  "wanted": "ci-instalments",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ci-instalments",
+   "ci-growth",
+   "ci-year-ratio",
+   "ci-si-two",
+   "ci-si-three"
+  ],
+  "after": [
+   "ci-instalments",
+   "ci-year-ratio",
+   "ci-growth",
+   "ci-si-two",
+   "ci-si-three"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I find the average when I mix two different sets of numbers?",
+  "wanted": "avg-weighted",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "avg-weighted",
+   "pct-one-base",
+   "avg-alligation",
+   "set-two",
+   "tsd-average"
+  ],
+  "after": [
+   "avg-weighted",
+   "pct-one-base",
+   "ratio-chain",
+   "avg-alligation",
+   "set-three"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A class of 20 students has an average score of 75. When 10 more students, whose average score is 80, join the class, what is the new class average?",
+  "wanted": "avg-weighted",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "avg-weighted",
+   "avg-swap",
+   "ap-middle",
+   "pct-whole-count",
+   "pct-one-base"
+  ],
+  "after": [
+   "avg-weighted",
+   "avg-swap",
+   "pct-one-base",
+   "pct-whole-count",
+   "ap-middle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What happens to the average when you swap one number in a set for a different one?",
+  "wanted": "avg-swap",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "avg-swap",
+   "work-together",
+   "pct-successive",
+   "prob-at-least",
+   "cnt-none"
+  ],
+  "after": [
+   "avg-swap",
+   "avg-weighted",
+   "num-digit-form",
+   "num-nine-eleven",
+   "pct-one-base"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A class of 30 students has an average score of 75. If one student with a score of 60 is replaced by a student with a score of 90, what is the new average?",
+  "wanted": "avg-swap",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "avg-swap",
+   "avg-weighted",
+   "pct-one-base",
+   "pct-whole-count",
+   "pct-change"
+  ],
+  "after": [
+   "avg-swap",
+   "avg-weighted",
+   "pct-one-base",
+   "pct-whole-count",
+   "pct-change"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out the amounts needed to mix two different things to get a specific average quality?",
+  "wanted": "avg-alligation",
+  "was": 1,
+  "now": 3,
+  "before": [
+   "avg-alligation",
+   "avg-weighted",
+   "pct-one-base",
+   "pl-false-weight",
+   "ratio-chain"
+  ],
+  "after": [
+   "avg-weighted",
+   "pct-one-base",
+   "avg-alligation",
+   "ratio-chain",
+   "pl-false-weight"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A blend needs to have a value of 50. It is made from a substance worth 20 and another worth 80. What is the ratio of the two substances used?",
+  "wanted": "avg-alligation",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "avg-alligation",
+   "pl-false-weight",
+   "ratio-chain",
+   "pct-expenditure",
+   "ratio-parts"
+  ],
+  "after": [
+   "avg-alligation",
+   "ratio-chain",
+   "pl-false-weight",
+   "ratio-parts",
+   "avg-weighted"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What's the formula for how much of the original stuff is left after repeatedly pouring out some and adding water back in?",
+  "wanted": "mix-replace",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "mix-replace",
+   "men-recast",
+   "ratio-shift",
+   "work-leak",
+   "lr-cases"
+  ],
+  "after": [
+   "mix-replace",
+   "men-recast",
+   "gp-forever",
+   "ratio-shift",
+   "pct-reverse"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A tank has 100 liters of pure juice. If 10 liters are removed and replaced with water, this is done 3 times. How many liters of pure juice remain?",
+  "wanted": "mix-replace",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "mix-replace",
+   "work-leak",
+   "num-digit-form",
+   "pl-false-weight",
+   "lr-flow"
+  ],
+  "after": [
+   "mix-replace",
+   "work-leak",
+   "num-digit-form",
+   "tsd-stream",
+   "lr-flow"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I divide a number between two amounts based on a given ratio?",
+  "wanted": "ratio-parts",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ratio-parts",
+   "avg-alligation",
+   "ratio-shift",
+   "ratio-chain",
+   "eq-system"
+  ],
+  "after": [
+   "ratio-parts",
+   "ratio-chain",
+   "ratio-shift",
+   "avg-alligation",
+   "ci-year-ratio"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If 120 is shared between two people in the ratio 3:5, how much does the second person receive?",
+  "wanted": "ratio-parts",
+  "was": 9,
+  "now": 1,
+  "before": [
+   "work-together",
+   "cnt-share",
+   "ratio-chain",
+   "set-exactly",
+   "cnt-gaps"
+  ],
+  "after": [
+   "ratio-parts",
+   "ratio-chain",
+   "cnt-share",
+   "set-exactly",
+   "work-together"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I make two numbers that are in a ratio closer to each other?",
+  "wanted": "ratio-shift",
+  "was": 1,
+  "now": 2,
+  "before": [
+   "ratio-shift",
+   "ratio-chain",
+   "ratio-parts",
+   "geo-similar-area",
+   "avg-alligation"
+  ],
+  "after": [
+   "ratio-chain",
+   "ratio-shift",
+   "ratio-parts",
+   "geo-similar-area",
+   "num-digit-form"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If a mixture has a ratio of 2:5, and you add 10 units to both quantities, what is the new ratio?",
+  "wanted": "ratio-shift",
+  "was": 3,
+  "now": 2,
+  "before": [
+   "ratio-parts",
+   "avg-alligation",
+   "ratio-shift",
+   "ratio-chain",
+   "eq-system"
+  ],
+  "after": [
+   "ratio-parts",
+   "ratio-shift",
+   "ratio-chain",
+   "avg-alligation",
+   "men-scale"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I combine two ratios when they share a middle number?",
+  "wanted": "ratio-chain",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ratio-chain",
+   "ratio-parts",
+   "pct-one-base",
+   "num-hcf-lcm",
+   "ratio-capital"
+  ],
+  "after": [
+   "ratio-chain",
+   "ratio-parts",
+   "pct-one-base",
+   "ratio-shift",
+   "num-hcf-lcm"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If $2:3 = 4:5$ and $3:6 = 5:7$, what is the combined ratio $2:3:6$?",
+  "wanted": "ratio-chain",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ratio-chain",
+   "eq-system",
+   "ratio-parts",
+   "crd-lattice",
+   "avg-alligation"
+  ],
+  "after": [
+   "ratio-chain",
+   "ratio-parts",
+   "eq-system",
+   "ratio-shift",
+   "num-hcf-lcm"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I split earnings when people put in different amounts of money and for different lengths of time?",
+  "wanted": "ratio-capital",
+  "was": 3,
+  "now": 2,
+  "before": [
+   "work-together",
+   "ratio-parts",
+   "ratio-capital",
+   "pct-expenditure",
+   "ci-instalments"
+  ],
+  "after": [
+   "ratio-parts",
+   "ratio-capital",
+   "work-together",
+   "ci-instalments",
+   "ci-year-ratio"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Partner A invests $5000 for 6 months, and Partner B invests $8000 for 4 months. What is the ratio of their shares of the total profit?",
+  "wanted": "ratio-capital",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ratio-capital",
+   "work-together",
+   "ratio-parts",
+   "ci-year-ratio",
+   "pl-basics"
+  ],
+  "after": [
+   "ratio-capital",
+   "ratio-parts",
+   "ci-year-ratio",
+   "work-together",
+   "ci-instalments"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out how much work is done in a certain number of days if I know how long it takes to finish the whole thing?",
+  "wanted": "work-rate",
+  "was": 2,
+  "now": 2,
+  "before": [
+   "work-turns",
+   "work-rate",
+   "work-man-days",
+   "fn-cycle",
+   "work-together"
+  ],
+  "after": [
+   "work-turns",
+   "work-rate",
+   "work-man-days",
+   "work-together",
+   "crd-lattice"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If three workers take 12 days to complete a project, how much of the project is finished after 5 days?",
+  "wanted": "work-rate",
+  "was": 2,
+  "now": 3,
+  "before": [
+   "work-turns",
+   "work-rate",
+   "work-man-days",
+   "work-together",
+   "tsd-meet-root"
+  ],
+  "after": [
+   "work-turns",
+   "work-together",
+   "work-rate",
+   "work-man-days",
+   "tsd-meet-root"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out how fast two people finish a job when I know how long each one takes alone?",
+  "wanted": "work-together",
+  "was": 2,
+  "now": 1,
+  "before": [
+   "work-turns",
+   "work-together",
+   "tsd-meet-root",
+   "work-rate",
+   "tsd-relative"
+  ],
+  "after": [
+   "work-together",
+   "work-turns",
+   "tsd-meet-root",
+   "work-rate",
+   "tsd-circle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Person X can paint a house in 4 days, and Person Y can paint the same house in 6 days. How many days will it take for both of them working together?",
+  "wanted": "work-together",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "work-together",
+   "work-turns",
+   "work-man-days",
+   "tsd-meet-root",
+   "work-rate"
+  ],
+  "after": [
+   "work-together",
+   "work-turns",
+   "tsd-meet-root",
+   "work-man-days",
+   "ratio-capital"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out how many workers I need if I know the amount of work and the time/hours?",
+  "wanted": "work-man-days",
+  "was": 2,
+  "now": 2,
+  "before": [
+   "work-turns",
+   "work-man-days",
+   "work-rate",
+   "work-together",
+   "num-nine-eleven"
+  ],
+  "after": [
+   "work-turns",
+   "work-man-days",
+   "work-rate",
+   "work-together",
+   "set-three"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If 10 workers can complete a task in 15 days working 8 hours a day, how many workers are required to finish a task that takes 30 days if the work amount is doubled?",
+  "wanted": "work-man-days",
+  "was": 3,
+  "now": 2,
+  "before": [
+   "work-turns",
+   "work-rate",
+   "work-man-days",
+   "work-together",
+   "tsd-meet-root"
+  ],
+  "after": [
+   "work-turns",
+   "work-man-days",
+   "work-together",
+   "work-rate",
+   "tsd-meet-root"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out how fast a tank fills if there's a slow leak?",
+  "wanted": "work-leak",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "work-leak",
+   "tsd-stream",
+   "mix-replace",
+   "tsd-relative",
+   "lr-flow"
+  ],
+  "after": [
+   "work-leak",
+   "tsd-stream",
+   "mix-replace",
+   "lr-flow",
+   "tsd-meet-root"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A hose fills a reservoir in 4 hours, but a small drain leaks water out, emptying it in 12 hours. How long until the reservoir is full?",
+  "wanted": "work-leak",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "work-leak",
+   "mix-replace",
+   "tsd-stream",
+   "lr-flow",
+   "num-cycle"
+  ],
+  "after": [
+   "work-leak",
+   "tsd-stream",
+   "mix-replace",
+   "lr-flow",
+   "num-cycle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out the work rate when two people take turns?",
+  "wanted": "work-turns",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "work-turns",
+   "tsd-meet-root",
+   "work-together",
+   "work-man-days",
+   "tsd-circle"
+  ],
+  "after": [
+   "work-turns",
+   "work-together",
+   "tsd-meet-root",
+   "work-man-days",
+   "tsd-circle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Person X takes 10 days alone and Person Y takes 15 days alone. If they work in alternating days starting with X, how many full two-day cycles will they complete before the job is done?",
+  "wanted": "work-turns",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "work-turns",
+   "work-together",
+   "work-man-days",
+   "work-rate",
+   "tsd-meet-root"
+  ],
+  "after": [
+   "work-turns",
+   "work-together",
+   "tsd-meet-root",
+   "work-rate",
+   "work-man-days"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What is the average speed if I drive the same distance twice but at two different speeds?",
+  "wanted": "tsd-average",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "tsd-average",
+   "tsd-stream",
+   "tsd-relative",
+   "tsd-meet-root",
+   "tsd-circle"
+  ],
+  "after": [
+   "tsd-average",
+   "tsd-meet-root",
+   "tsd-relative",
+   "tsd-stream",
+   "tsd-circle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A car travels 100 km to a city and then returns the same distance at a different speed. If the initial speed was 50 km/h and the return speed was 75 km/h, what was the average speed for the entire trip?",
+  "wanted": "tsd-average",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "tsd-average",
+   "tsd-meet-root",
+   "tsd-circle",
+   "tsd-train-length",
+   "tsd-stream"
+  ],
+  "after": [
+   "tsd-average",
+   "tsd-meet-root",
+   "tsd-stream",
+   "tsd-train-length",
+   "tsd-circle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I need help with a problem where two people are going towards each other and I'm given the time it takes them to finish the journey after they meet.",
+  "wanted": "tsd-meet-root",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "tsd-meet-root",
+   "tsd-circle",
+   "tsd-relative",
+   "work-together",
+   "tsd-train-length"
+  ],
+  "after": [
+   "tsd-meet-root",
+   "tsd-train-length",
+   "tsd-circle",
+   "tsd-stream",
+   "work-together"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Two cars start 300 miles apart and travel toward each other. After they meet, the first car takes 4 hours to reach the second's starting point, and the second car takes 9 hours to reach the first's starting point. How long did they travel before meeting?",
+  "wanted": "tsd-meet-root",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "tsd-meet-root",
+   "tsd-circle",
+   "tsd-relative",
+   "work-together",
+   "tsd-average"
+  ],
+  "after": [
+   "tsd-meet-root",
+   "tsd-circle",
+   "tsd-relative",
+   "work-together",
+   "tsd-train-length"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out how fast two things are getting closer or farther apart?",
+  "wanted": "tsd-relative",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "tsd-relative",
+   "tsd-meet-root",
+   "tsd-stream",
+   "tsd-circle",
+   "tsd-average"
+  ],
+  "after": [
+   "tsd-relative",
+   "tsd-meet-root",
+   "tsd-stream",
+   "tsd-circle",
+   "lr-flow"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Car A is traveling at 60 km/h and Car B is traveling at 40 km/h in the opposite direction. If they start 300 km apart, how long until they meet?",
+  "wanted": "tsd-relative",
+  "was": 2,
+  "now": 2,
+  "before": [
+   "tsd-meet-root",
+   "tsd-relative",
+   "tsd-circle",
+   "tsd-stream",
+   "tsd-train-length"
+  ],
+  "after": [
+   "tsd-meet-root",
+   "tsd-relative",
+   "tsd-stream",
+   "tsd-train-length",
+   "tsd-circle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm confused about how to calculate the time it takes for a train to go past something else, like another train.",
+  "wanted": "tsd-train-length",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "tsd-train-length",
+   "tsd-meet-root",
+   "tsd-relative",
+   "tsd-stream",
+   "tsd-circle"
+  ],
+  "after": [
+   "tsd-train-length",
+   "tsd-meet-root",
+   "tsd-stream",
+   "tsd-average",
+   "tsd-circle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A train 200m long travels at 72 km/h. How long will it take for this train to completely pass a station platform that is 300m long?",
+  "wanted": "tsd-train-length",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "tsd-train-length",
+   "tsd-meet-root",
+   "tsd-stream",
+   "tsd-circle",
+   "tsd-relative"
+  ],
+  "after": [
+   "tsd-train-length",
+   "tsd-meet-root",
+   "tsd-stream",
+   "tsd-circle",
+   "crd-lattice"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm confused about how to figure out the speeds when a boat is going against and with a river current.",
+  "wanted": "tsd-stream",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "tsd-stream",
+   "tsd-relative",
+   "tsd-meet-root",
+   "mix-replace",
+   "tsd-average"
+  ],
+  "after": [
+   "tsd-stream",
+   "lr-flow",
+   "tsd-meet-root",
+   "tsd-average",
+   "work-leak"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A boat covers a distance of 60 km downstream in 2 hours and returns the same distance upstream in 3 hours. What is the speed of the current?",
+  "wanted": "tsd-stream",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "tsd-stream",
+   "tsd-average",
+   "tsd-meet-root",
+   "tsd-relative",
+   "work-leak"
+  ],
+  "after": [
+   "tsd-stream",
+   "tsd-average",
+   "tsd-meet-root",
+   "work-leak",
+   "tsd-train-length"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "When two people running laps on a track first meet again, how do I figure out the time?",
+  "wanted": "tsd-circle",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "tsd-circle",
+   "tsd-meet-root",
+   "tsd-relative",
+   "work-turns",
+   "work-together"
+  ],
+  "after": [
+   "tsd-circle",
+   "tsd-meet-root",
+   "tsd-relative",
+   "work-turns",
+   "work-together"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Two runners start at the same point on a 120m track. If one runs at 4 m/s and the other at 6 m/s, when will they next be at the start line together?",
+  "wanted": "tsd-circle",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "tsd-circle",
+   "tsd-relative",
+   "tsd-meet-root",
+   "tsd-average",
+   "tsd-train-length"
+  ],
+  "after": [
+   "tsd-circle",
+   "tsd-relative",
+   "tsd-meet-root",
+   "eq-system",
+   "work-together"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm confused about how to calculate the number of steps when someone is on a moving escalator.",
+  "wanted": "tsd-escalator",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "tsd-escalator",
+   "fn-cycle",
+   "lr-most-tied",
+   "work-turns",
+   "tsd-relative"
+  ],
+  "after": [
+   "tsd-escalator",
+   "lr-most-tied",
+   "tsd-meet-root",
+   "work-turns",
+   "pct-successive"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A person takes 100 total steps on an escalator moving at 5 steps/second. If the person walks at 10 steps/second, how many steps do they see?",
+  "wanted": "tsd-escalator",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "tsd-escalator",
+   "pct-successive",
+   "fn-cycle",
+   "tsd-relative",
+   "tsd-circle"
+  ],
+  "after": [
+   "tsd-escalator",
+   "pct-successive",
+   "tsd-meet-root",
+   "lr-most-tied",
+   "tsd-relative"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm stuck on when an equation like 3x + 5y = 17 actually has whole number answers.",
+  "wanted": "eq-whole-solutions",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "eq-whole-solutions",
+   "eq-system",
+   "num-nine-eleven",
+   "crd-lattice",
+   "idx-same-base"
+  ],
+  "after": [
+   "eq-whole-solutions",
+   "eq-system",
+   "num-nine-eleven",
+   "crd-lattice",
+   "num-digit-form"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Find all positive integer pairs $(x, y)$ that satisfy $12x + 18y = 30$.",
+  "wanted": "eq-whole-solutions",
+  "was": 2,
+  "now": 2,
+  "before": [
+   "quad-whole-roots",
+   "eq-whole-solutions",
+   "quad-common-root",
+   "eq-system",
+   "crd-lattice"
+  ],
+  "after": [
+   "quad-whole-roots",
+   "eq-whole-solutions",
+   "quad-common-root",
+   "eq-system",
+   "num-square-diff"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm stuck on when two lines on a graph will cross, or if they run parallel.",
+  "wanted": "eq-system",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "eq-system",
+   "work-turns",
+   "fn-symmetry",
+   "tsd-relative",
+   "tsd-circle"
+  ],
+  "after": [
+   "eq-system",
+   "work-turns",
+   "tsd-circle",
+   "set-two",
+   "ap-shared"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Find the number of solutions for the system of equations: $2x + 3y = 6$ and $4x + 6y = 10$.",
+  "wanted": "eq-system",
+  "was": 2,
+  "now": 3,
+  "before": [
+   "eq-whole-solutions",
+   "eq-system",
+   "quad-common-root",
+   "quad-discriminant",
+   "series-powers"
+  ],
+  "after": [
+   "eq-whole-solutions",
+   "quad-discriminant",
+   "eq-system",
+   "quad-common-root",
+   "num-divisor-count"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I find the sum and product of the solutions for a quadratic equation?",
+  "wanted": "quad-vieta",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "quad-vieta",
+   "quad-common-root",
+   "ineq-am-gm",
+   "quad-whole-roots",
+   "eq-system"
+  ],
+  "after": [
+   "quad-vieta",
+   "quad-common-root",
+   "quad-whole-roots",
+   "eq-system",
+   "eq-whole-solutions"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Find the sum and product of the roots of the equation $3x^2 - 12x + 5 = 0$.",
+  "wanted": "quad-vieta",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "quad-vieta",
+   "quad-discriminant",
+   "quad-common-root",
+   "quad-whole-roots",
+   "ineq-am-gm"
+  ],
+  "after": [
+   "quad-vieta",
+   "quad-discriminant",
+   "quad-whole-roots",
+   "quad-common-root",
+   "ineq-am-gm"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I know if a quadratic equation has real solutions or not?",
+  "wanted": "quad-discriminant",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "quad-discriminant",
+   "eq-system",
+   "eq-whole-solutions",
+   "quad-common-root",
+   "quad-whole-roots"
+  ],
+  "after": [
+   "quad-discriminant",
+   "eq-system",
+   "eq-whole-solutions",
+   "quad-common-root",
+   "quad-whole-roots"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Find the number of real solutions for $3x^2 + 5x + 2 = 0$.",
+  "wanted": "quad-discriminant",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "quad-discriminant",
+   "eq-system",
+   "eq-whole-solutions",
+   "series-powers",
+   "quad-common-root"
+  ],
+  "after": [
+   "quad-discriminant",
+   "eq-whole-solutions",
+   "eq-system",
+   "quad-common-root",
+   "num-trailing-zeros"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I find the highest or lowest point of a parabola?",
+  "wanted": "quad-vertex",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "quad-vertex",
+   "crd-distance-line",
+   "ineq-modulus-sum",
+   "geo-altitude-right",
+   "fn-symmetry"
+  ],
+  "after": [
+   "quad-vertex",
+   "lr-most-tied",
+   "ineq-modulus-sum",
+   "crd-distance-line",
+   "num-trailing-zeros"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Find the maximum value of the function $f(x) = -2x^2 + 8x + 5$.",
+  "wanted": "quad-vertex",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "quad-vertex",
+   "fn-additive",
+   "quad-whole-roots",
+   "fn-cycle",
+   "ineq-modulus-sum"
+  ],
+  "after": [
+   "quad-vertex",
+   "fn-additive",
+   "quad-whole-roots",
+   "ineq-modulus-sum",
+   "fn-cycle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I know if the answers to a quadratic equation are whole numbers?",
+  "wanted": "quad-whole-roots",
+  "was": 4,
+  "now": 2,
+  "before": [
+   "crd-lattice",
+   "eq-whole-solutions",
+   "num-square-diff",
+   "quad-whole-roots",
+   "eq-system"
+  ],
+  "after": [
+   "eq-whole-solutions",
+   "quad-whole-roots",
+   "num-square-diff",
+   "eq-system",
+   "quad-discriminant"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Find the roots of $x^2 - 5x + 6 = 0$.",
+  "wanted": "quad-whole-roots",
+  "was": 4,
+  "now": 3,
+  "before": [
+   "quad-common-root",
+   "quad-discriminant",
+   "surd-nested",
+   "quad-whole-roots",
+   "quad-vieta"
+  ],
+  "after": [
+   "quad-discriminant",
+   "quad-common-root",
+   "quad-whole-roots",
+   "quad-vieta",
+   "surd-nested"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I find the common root of two different quadratic equations?",
+  "wanted": "quad-common-root",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "quad-common-root",
+   "quad-whole-roots",
+   "quad-vieta",
+   "ap-shared",
+   "surd-nested"
+  ],
+  "after": [
+   "quad-common-root",
+   "quad-whole-roots",
+   "quad-discriminant",
+   "quad-vieta",
+   "surd-nested"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Given $2x^2 + 3x + 1 = 0$ and $4x^2 + 5x + 2 = 0$, find the value that satisfies both equations.",
+  "wanted": "quad-common-root",
+  "was": 1,
+  "now": 2,
+  "before": [
+   "quad-common-root",
+   "idx-same-base",
+   "quad-discriminant",
+   "eq-system",
+   "quad-whole-roots"
+  ],
+  "after": [
+   "quad-discriminant",
+   "quad-common-root",
+   "idx-same-base",
+   "eq-system",
+   "eq-whole-solutions"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I find the minimum sum when I know the product of two numbers?",
+  "wanted": "ineq-am-gm",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ineq-am-gm",
+   "num-two-remainders",
+   "series-powers",
+   "quad-vieta",
+   "set-least-overlap"
+  ],
+  "after": [
+   "ineq-am-gm",
+   "num-two-remainders",
+   "set-least-overlap",
+   "num-hcf-lcm",
+   "quad-vieta"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Given two positive numbers whose product is 75, what is the smallest possible total when adding them together?",
+  "wanted": "ineq-am-gm",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ineq-am-gm",
+   "set-least-overlap",
+   "num-two-remainders",
+   "prob-at-least",
+   "geo-triangle-sides"
+  ],
+  "after": [
+   "ineq-am-gm",
+   "set-least-overlap",
+   "num-two-remainders",
+   "num-hcf-lcm",
+   "pct-one-base"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What's the smallest possible answer when I add the distances from a point to two other fixed points?",
+  "wanted": "ineq-modulus-sum",
+  "was": 4,
+  "now": 1,
+  "before": [
+   "crd-distance-line",
+   "set-least-overlap",
+   "ineq-am-gm",
+   "ineq-modulus-sum",
+   "quad-vertex"
+  ],
+  "after": [
+   "ineq-modulus-sum",
+   "set-least-overlap",
+   "crd-distance-line",
+   "ineq-am-gm",
+   "quad-vertex"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Find the minimum value of $|x-3| + |x-7|$.",
+  "wanted": "ineq-modulus-sum",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ineq-modulus-sum",
+   "quad-vertex",
+   "ineq-am-gm",
+   "num-two-remainders",
+   "set-least-overlap"
+  ],
+  "after": [
+   "ineq-modulus-sum",
+   "quad-vertex",
+   "num-two-remainders",
+   "set-least-overlap",
+   "ineq-am-gm"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I know if the answer is positive or negative when I multiply several terms together?",
+  "wanted": "ineq-signs",
+  "was": 7,
+  "now": 4,
+  "before": [
+   "ineq-flip",
+   "surd-conjugate",
+   "log-domain",
+   "num-two-remainders",
+   "idx-same-base"
+  ],
+  "after": [
+   "ineq-flip",
+   "log-domain",
+   "eq-system",
+   "ineq-signs",
+   "eq-whole-solutions"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If the polynomial $(x-1)(x-3)(x-5)$ is evaluated at $x=0$, what is the sign of the result?",
+  "wanted": "ineq-signs",
+  "was": 2,
+  "now": 1,
+  "before": [
+   "quad-discriminant",
+   "ineq-signs",
+   "ineq-flip",
+   "quad-whole-roots",
+   "quad-vertex"
+  ],
+  "after": [
+   "ineq-signs",
+   "quad-discriminant",
+   "ineq-flip",
+   "quad-whole-roots",
+   "ineq-modulus-sum"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What do I do if I have to multiply an inequality by a negative number?",
+  "wanted": "ineq-flip",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ineq-flip",
+   "surd-conjugate",
+   "ratio-shift",
+   "pct-successive",
+   "cnt-none"
+  ],
+  "after": [
+   "ineq-flip",
+   "cnt-none",
+   "ratio-shift",
+   "eq-whole-solutions",
+   "ineq-am-gm"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If $3x < 12$ and $x$ could be negative, how do you solve for $x$ if you are unsure of its sign?",
+  "wanted": "ineq-flip",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ineq-flip",
+   "log-domain",
+   "ineq-signs",
+   "idx-same-base",
+   "log-rules"
+  ],
+  "after": [
+   "ineq-flip",
+   "ineq-signs",
+   "log-domain",
+   "quad-discriminant",
+   "eq-whole-solutions"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I combine logs when I'm multiplying or dividing numbers?",
+  "wanted": "log-rules",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "log-rules",
+   "log-base",
+   "work-turns",
+   "num-hcf-lcm",
+   "ineq-flip"
+  ],
+  "after": [
+   "log-rules",
+   "ratio-chain",
+   "num-nine-eleven",
+   "log-domain",
+   "ineq-flip"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If $ ext{log}_2(A) = 5$ and $ ext{log}_2(B) = 3$, what is the value of $ ext{log}_2(A/B)$?",
+  "wanted": "log-rules",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "log-rules",
+   "num-digit-form",
+   "log-base",
+   "log-domain",
+   "crd-lattice"
+  ],
+  "after": [
+   "log-rules",
+   "num-digit-form",
+   "log-domain",
+   "ineq-modulus-sum",
+   "pl-markup-discount"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I switch logarithms to a different base?",
+  "wanted": "log-base",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "log-base",
+   "log-rules",
+   "log-domain",
+   "idx-same-base",
+   "ratio-chain"
+  ],
+  "after": [
+   "log-base",
+   "log-rules",
+   "log-domain",
+   "idx-same-base",
+   "num-digit-form"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Evaluate $ ext{log}_2 32$ and $ ext{log}_3 1/9$ using a common log.",
+  "wanted": "log-base",
+  "was": 2,
+  "now": 4,
+  "before": [
+   "log-rules",
+   "log-base",
+   "log-domain",
+   "ap-shared",
+   "ap-sum"
+  ],
+  "after": [
+   "log-rules",
+   "log-domain",
+   "ap-shared",
+   "log-base",
+   "num-nine-eleven"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "when can i use a logarithm?",
+  "wanted": "log-domain",
+  "was": 2,
+  "now": 1,
+  "before": [
+   "log-rules",
+   "log-domain",
+   "log-base",
+   "fn-cycle",
+   "num-hcf-lcm"
+  ],
+  "after": [
+   "log-domain",
+   "log-rules",
+   "log-base",
+   "num-hcf-lcm",
+   "num-cycle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Find the domain of the function $f(x) = rac{1}{ ext{log}_{3}(4-x)}$.",
+  "wanted": "log-domain",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "log-domain",
+   "fn-additive",
+   "log-rules",
+   "fn-cycle",
+   "log-base"
+  ],
+  "after": [
+   "log-domain",
+   "fn-additive",
+   "log-rules",
+   "fn-cycle",
+   "log-base"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I have an equation where the bases are the same, but I'm not sure how to solve for the variables.",
+  "wanted": "idx-same-base",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "idx-same-base",
+   "quad-common-root",
+   "log-base",
+   "quad-vieta",
+   "eq-system"
+  ],
+  "after": [
+   "idx-same-base",
+   "eq-system",
+   "quad-common-root",
+   "eq-whole-solutions",
+   "quad-vieta"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Solve for $x$ in $3^{2x-1} = 3^{5-x}$.",
+  "wanted": "idx-same-base",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "idx-same-base",
+   "quad-common-root",
+   "eq-whole-solutions",
+   "eq-system",
+   "quad-whole-roots"
+  ],
+  "after": [
+   "idx-same-base",
+   "eq-whole-solutions",
+   "quad-common-root",
+   "eq-system",
+   "ratio-chain"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I get rid of the square roots in the bottom of a fraction?",
+  "wanted": "surd-conjugate",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "surd-conjugate",
+   "surd-nested",
+   "quad-whole-roots",
+   "quad-common-root",
+   "log-base"
+  ],
+  "after": [
+   "surd-conjugate",
+   "surd-nested",
+   "quad-common-root",
+   "quad-whole-roots",
+   "ineq-flip"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Simplify the expression $ rac{1}{ oot{5}{2} + oot{5}{3}}$.",
+  "wanted": "surd-conjugate",
+  "was": 6,
+  "now": 2,
+  "before": [
+   "surd-nested",
+   "series-telescope",
+   "gp-forever",
+   "quad-discriminant",
+   "idx-same-base"
+  ],
+  "after": [
+   "surd-nested",
+   "surd-conjugate",
+   "ratio-chain",
+   "idx-same-base",
+   "series-telescope"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I need a trick to simplify square roots that look like they have a plus or minus inside.",
+  "wanted": "surd-nested",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "surd-nested",
+   "surd-conjugate",
+   "quad-whole-roots",
+   "quad-common-root",
+   "quad-discriminant"
+  ],
+  "after": [
+   "surd-nested",
+   "surd-conjugate",
+   "quad-whole-roots",
+   "quad-discriminant",
+   "quad-common-root"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Simplify $\\sqrt{11+2\\sqrt{28}}$ and $\\sqrt{11-2\\sqrt{28}}$.",
+  "wanted": "surd-nested",
+  "was": 1,
+  "now": 2,
+  "before": [
+   "surd-nested",
+   "surd-conjugate",
+   "quad-common-root",
+   "quad-whole-roots",
+   "ratio-chain"
+  ],
+  "after": [
+   "surd-conjugate",
+   "surd-nested",
+   "quad-common-root",
+   "quad-whole-roots",
+   "ratio-chain"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I find the next number in a sequence if I know the first and the step size?",
+  "wanted": "ap-sum",
+  "was": 3,
+  "now": 2,
+  "before": [
+   "lr-most-tied",
+   "fn-cycle",
+   "ap-sum",
+   "crd-lattice",
+   "tsd-circle"
+  ],
+  "after": [
+   "lr-most-tied",
+   "ap-sum",
+   "gp-forever",
+   "num-cycle",
+   "gp-sum"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Find the 15th term and the total sum of the first 15 terms of an arithmetic progression starting at 3 with a constant increase of 4 between terms.",
+  "wanted": "ap-sum",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ap-sum",
+   "series-powers",
+   "gp-forever",
+   "ratio-shift",
+   "pct-successive"
+  ],
+  "after": [
+   "ap-sum",
+   "gp-sum",
+   "gp-forever",
+   "num-divisor-count",
+   "series-powers"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm stuck on how to find the average value when a sequence is in arithmetic progression.",
+  "wanted": "ap-middle",
+  "was": 2,
+  "now": 2,
+  "before": [
+   "avg-swap",
+   "ap-middle",
+   "ap-sum",
+   "series-powers",
+   "pct-successive"
+  ],
+  "after": [
+   "ap-sum",
+   "ap-middle",
+   "gp-sum",
+   "ap-shared",
+   "avg-swap"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If three consecutive terms of a sequence sum to 30, what is the value of the middle term?",
+  "wanted": "ap-middle",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ap-middle",
+   "ap-sum",
+   "gp-forever",
+   "series-telescope",
+   "ratio-chain"
+  ],
+  "after": [
+   "ap-middle",
+   "ap-sum",
+   "ratio-chain",
+   "gp-forever",
+   "series-telescope"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I find the total when I have a sequence where each number is multiplied by the same value to get the next one?",
+  "wanted": "gp-sum",
+  "was": 17,
+  "now": 2,
+  "before": [
+   "fn-cycle",
+   "ratio-parts",
+   "ap-sum",
+   "series-powers",
+   "eq-system"
+  ],
+  "after": [
+   "ap-sum",
+   "gp-sum",
+   "num-divisor-count",
+   "eq-system",
+   "series-powers"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A sequence begins with 3 and each subsequent term is 5 times the previous one. What is the sum of the first 6 terms of this sequence?",
+  "wanted": "gp-sum",
+  "was": 9,
+  "now": 2,
+  "before": [
+   "ap-sum",
+   "series-telescope",
+   "fn-cycle",
+   "gp-forever",
+   "series-powers"
+  ],
+  "after": [
+   "ap-sum",
+   "gp-sum",
+   "series-telescope",
+   "gp-forever",
+   "fn-cycle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I find the total when a sequence goes on forever?",
+  "wanted": "gp-forever",
+  "was": 2,
+  "now": 1,
+  "before": [
+   "work-turns",
+   "gp-forever",
+   "fn-cycle",
+   "num-cycle",
+   "ap-sum"
+  ],
+  "after": [
+   "gp-forever",
+   "num-cycle",
+   "ap-sum",
+   "series-telescope",
+   "work-turns"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A geometric series starts with 10 and has a ratio of 0.5. What is the remaining amount after 5 terms if the total sum is known?",
+  "wanted": "gp-forever",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "gp-forever",
+   "gp-sum",
+   "series-telescope",
+   "series-powers",
+   "num-trailing-zeros"
+  ],
+  "after": [
+   "gp-forever",
+   "gp-sum",
+   "num-trailing-zeros",
+   "ap-sum",
+   "series-telescope"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm trying to find the difference between terms when two sequences share numbers, and I'm confused about the rules.",
+  "wanted": "ap-shared",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "ap-shared",
+   "ap-sum",
+   "num-square-diff",
+   "series-telescope",
+   "set-two"
+  ],
+  "after": [
+   "ap-shared",
+   "ap-sum",
+   "num-nine-eleven",
+   "num-digit-form",
+   "num-hcf-lcm"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "An arithmetic sequence has a difference of 4, and another one has a difference of 6. If they both contain the number 10, what is the difference between any two consecutive terms that appear in both sequences?",
+  "wanted": "ap-shared",
+  "was": 5,
+  "now": 2,
+  "before": [
+   "ap-sum",
+   "num-nine-eleven",
+   "num-square-diff",
+   "num-digit-form",
+   "ap-shared"
+  ],
+  "after": [
+   "ap-sum",
+   "ap-shared",
+   "num-nine-eleven",
+   "num-digit-form",
+   "num-cycle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What's the trick for summing up fractions like this?",
+  "wanted": "series-telescope",
+  "was": 3,
+  "now": 2,
+  "before": [
+   "series-powers",
+   "surd-conjugate",
+   "series-telescope",
+   "ratio-shift",
+   "set-exactly"
+  ],
+  "after": [
+   "ratio-shift",
+   "series-telescope",
+   "surd-conjugate",
+   "series-powers",
+   "ap-sum"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Find the sum of the series $\\sum_{i=1}^{100} \\frac{1}{i(i+2)}$.",
+  "wanted": "series-telescope",
+  "was": 13,
+  "now": 11,
+  "before": [
+   "series-powers",
+   "gp-sum",
+   "ap-sum",
+   "pct-successive",
+   "set-exactly"
+  ],
+  "after": [
+   "series-powers",
+   "gp-sum",
+   "ap-sum",
+   "num-divisor-count",
+   "set-exactly"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I need a formula to quickly add up the squares of the first few counting numbers.",
+  "wanted": "series-powers",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "series-powers",
+   "set-three",
+   "ap-sum",
+   "set-two",
+   "pct-successive"
+  ],
+  "after": [
+   "series-powers",
+   "set-three",
+   "num-divisor-count",
+   "ap-sum",
+   "set-exactly"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "What is the sum of the cubes of the integers from 1 to 50?",
+  "wanted": "series-powers",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "series-powers",
+   "set-exactly",
+   "num-nine-eleven",
+   "crd-lattice",
+   "set-three"
+  ],
+  "after": [
+   "series-powers",
+   "set-exactly",
+   "num-nine-eleven",
+   "geo-median",
+   "gp-sum"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm stuck on a question where the function rule involves adding the inputs on the left side, and I need to figure out the form of the function.",
+  "wanted": "fn-additive",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "fn-additive",
+   "series-telescope",
+   "fn-symmetry",
+   "geo-triangle-sides",
+   "idx-same-base"
+  ],
+  "after": [
+   "fn-additive",
+   "geo-triangle-sides",
+   "log-domain",
+   "fn-symmetry",
+   "prob-at-least"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If $g(x+y) = g(x)g(y)$ for all real numbers, and $g(1) = 2$, what is the value of $g(5)$?",
+  "wanted": "fn-additive",
+  "was": 11,
+  "now": 4,
+  "before": [
+   "eq-whole-solutions",
+   "crd-lattice",
+   "surd-conjugate",
+   "quad-discriminant",
+   "idx-same-base"
+  ],
+  "after": [
+   "eq-whole-solutions",
+   "quad-discriminant",
+   "ineq-modulus-sum",
+   "fn-additive",
+   "num-trailing-zeros"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm not sure how to handle functions that eventually cycle back to the starting value.",
+  "wanted": "fn-cycle",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "fn-cycle",
+   "work-turns",
+   "lr-cases",
+   "series-telescope",
+   "lr-most-tied"
+  ],
+  "after": [
+   "fn-cycle",
+   "lr-most-tied",
+   "work-turns",
+   "lr-cases",
+   "series-telescope"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If a transformation takes a value to itself after 4 applications, what is the result of applying it 10 times?",
+  "wanted": "fn-cycle",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "fn-cycle",
+   "num-cycle",
+   "pct-successive",
+   "men-scale",
+   "quad-discriminant"
+  ],
+  "after": [
+   "fn-cycle",
+   "num-cycle",
+   "pct-successive",
+   "num-divisor-count",
+   "num-digit-form"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "When is a graph perfectly balanced around a certain line or point?",
+  "wanted": "fn-symmetry",
+  "was": 1,
+  "now": 2,
+  "before": [
+   "fn-symmetry",
+   "eq-system",
+   "geo-similar-area",
+   "ineq-flip",
+   "geo-triangle-sides"
+  ],
+  "after": [
+   "eq-system",
+   "fn-symmetry",
+   "crd-lattice",
+   "ineq-flip",
+   "geo-similar-area"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Determine the nature of the graph defined by the equation $y = (x-3)^2$ when considering transformations involving $f(6-x)$.",
+  "wanted": "fn-symmetry",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "fn-symmetry",
+   "fn-additive",
+   "series-powers",
+   "quad-discriminant",
+   "quad-whole-roots"
+  ],
+  "after": [
+   "fn-symmetry",
+   "fn-additive",
+   "quad-discriminant",
+   "quad-common-root",
+   "quad-whole-roots"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "Why do the ending digits of numbers keep repeating?",
+  "wanted": "num-cycle",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "num-cycle",
+   "num-nine-eleven",
+   "fn-cycle",
+   "num-digit-form",
+   "num-trailing-zeros"
+  ],
+  "after": [
+   "num-cycle",
+   "num-nine-eleven",
+   "num-digit-form",
+   "num-trailing-zeros",
+   "series-telescope"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "What is the units digit of $3^{200}$? Also, find the units digit of $7^{31}$.",
+  "wanted": "num-cycle",
+  "was": 3,
+  "now": 2,
+  "before": [
+   "num-digit-form",
+   "num-nine-eleven",
+   "num-cycle",
+   "num-trailing-zeros",
+   "cnt-none"
+  ],
+  "after": [
+   "num-digit-form",
+   "num-cycle",
+   "num-nine-eleven",
+   "num-trailing-zeros",
+   "geo-circumradius"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I find a number when I know what it leaves as a remainder when divided by two different numbers?",
+  "wanted": "num-two-remainders",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "num-two-remainders",
+   "num-nine-eleven",
+   "crd-lattice",
+   "ineq-flip",
+   "num-cycle"
+  ],
+  "after": [
+   "num-two-remainders",
+   "num-nine-eleven",
+   "eq-whole-solutions",
+   "crd-lattice",
+   "num-cycle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A number leaves a remainder of 3 when divided by 5, and a remainder of 3 when divided by 7. What is the smallest such positive number?",
+  "wanted": "num-two-remainders",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "num-two-remainders",
+   "num-nine-eleven",
+   "num-cycle",
+   "num-trailing-zeros",
+   "eq-whole-solutions"
+  ],
+  "after": [
+   "num-two-remainders",
+   "num-nine-eleven",
+   "num-trailing-zeros",
+   "num-cycle",
+   "eq-whole-solutions"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "how do i figure out how many factors a number has?",
+  "wanted": "num-divisor-count",
+  "was": 6,
+  "now": 1,
+  "before": [
+   "num-nine-eleven",
+   "num-trailing-zeros",
+   "cnt-none",
+   "num-digit-form",
+   "num-hcf-lcm"
+  ],
+  "after": [
+   "num-divisor-count",
+   "num-trailing-zeros",
+   "num-nine-eleven",
+   "num-digit-form",
+   "num-hcf-lcm"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A number is $2^3 imes 5^2$. How many total factors does this number have?",
+  "wanted": "num-divisor-count",
+  "was": 4,
+  "now": 2,
+  "before": [
+   "num-trailing-zeros",
+   "set-exactly",
+   "num-nine-eleven",
+   "num-divisor-count",
+   "series-powers"
+  ],
+  "after": [
+   "num-trailing-zeros",
+   "num-divisor-count",
+   "set-exactly",
+   "num-hcf-lcm",
+   "num-nine-eleven"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm stuck on how to figure out how many zeros are at the end of a really big factorial number.",
+  "wanted": "num-trailing-zeros",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "num-trailing-zeros",
+   "num-nine-eleven",
+   "crd-lattice",
+   "num-cycle",
+   "cnt-none"
+  ],
+  "after": [
+   "num-trailing-zeros",
+   "num-nine-eleven",
+   "num-divisor-count",
+   "crd-lattice",
+   "num-cycle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "How many trailing zeros are there in 100!?",
+  "wanted": "num-trailing-zeros",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "num-trailing-zeros",
+   "num-digit-form",
+   "num-nine-eleven",
+   "pct-whole-count",
+   "ci-si-three"
+  ],
+  "after": [
+   "num-trailing-zeros",
+   "num-digit-form",
+   "num-nine-eleven",
+   "set-exactly",
+   "num-cycle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I quickly check if a big number is divisible by 9 or 11 without doing the full division?",
+  "wanted": "num-nine-eleven",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "num-nine-eleven",
+   "eq-whole-solutions",
+   "crd-lattice",
+   "num-two-remainders",
+   "cnt-none"
+  ],
+  "after": [
+   "num-nine-eleven",
+   "eq-whole-solutions",
+   "num-divisor-count",
+   "crd-lattice",
+   "num-two-remainders"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "What is the remainder when 45,872 is divided by 9? Also, what is the remainder when 91,583 is divided by 11?",
+  "wanted": "num-nine-eleven",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "num-nine-eleven",
+   "num-two-remainders",
+   "crd-lattice",
+   "num-hcf-lcm",
+   "num-trailing-zeros"
+  ],
+  "after": [
+   "num-nine-eleven",
+   "num-two-remainders",
+   "num-hcf-lcm",
+   "num-trailing-zeros",
+   "set-exactly"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What's the relationship between the greatest common divisor and the least common multiple of two numbers?",
+  "wanted": "num-hcf-lcm",
+  "was": 43,
+  "now": 2,
+  "before": [
+   "num-two-remainders",
+   "ap-shared",
+   "set-least-overlap",
+   "ineq-am-gm",
+   "num-divisor-count"
+  ],
+  "after": [
+   "num-two-remainders",
+   "num-hcf-lcm",
+   "set-least-overlap",
+   "ap-shared",
+   "ineq-modulus-sum"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If the greatest common factor of two numbers is 4 and their smallest common multiple is 48, what is the product of the two numbers?",
+  "wanted": "num-hcf-lcm",
+  "was": 3,
+  "now": 1,
+  "before": [
+   "ineq-am-gm",
+   "num-two-remainders",
+   "num-hcf-lcm",
+   "set-least-overlap",
+   "quad-whole-roots"
+  ],
+  "after": [
+   "num-hcf-lcm",
+   "ineq-am-gm",
+   "set-least-overlap",
+   "num-two-remainders",
+   "geo-median"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I find the difference between a number and its reverse?",
+  "wanted": "num-digit-form",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "num-digit-form",
+   "ineq-flip",
+   "cnt-none",
+   "num-square-diff",
+   "num-nine-eleven"
+  ],
+  "after": [
+   "num-digit-form",
+   "ineq-flip",
+   "num-nine-eleven",
+   "cnt-none",
+   "num-square-diff"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A two-digit number has digits that differ by 5. If the difference between the number and its reverse is 45, what is the original number?",
+  "wanted": "num-digit-form",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "num-digit-form",
+   "num-nine-eleven",
+   "num-square-diff",
+   "num-trailing-zeros",
+   "cnt-none"
+  ],
+  "after": [
+   "num-digit-form",
+   "num-nine-eleven",
+   "num-square-diff",
+   "num-trailing-zeros",
+   "num-cycle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "When can a number be written as the difference of two perfect squares?",
+  "wanted": "num-square-diff",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "num-square-diff",
+   "num-digit-form",
+   "ineq-flip",
+   "num-nine-eleven",
+   "quad-whole-roots"
+  ],
+  "after": [
+   "num-square-diff",
+   "num-digit-form",
+   "num-nine-eleven",
+   "quad-whole-roots",
+   "ineq-flip"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Is 17 a difference of two squares? Check the remainder when 17 is divided by 4.",
+  "wanted": "num-square-diff",
+  "was": 1,
+  "now": 2,
+  "before": [
+   "num-square-diff",
+   "num-nine-eleven",
+   "num-two-remainders",
+   "ineq-flip",
+   "crd-lattice"
+  ],
+  "after": [
+   "num-nine-eleven",
+   "num-square-diff",
+   "num-two-remainders",
+   "ineq-flip",
+   "eq-system"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How can I compare the areas of two triangles that share a height?",
+  "wanted": "geo-cevian-area",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-cevian-area",
+   "geo-similar-area",
+   "crd-area",
+   "geo-triangle-sides",
+   "geo-circumradius"
+  ],
+  "after": [
+   "geo-cevian-area",
+   "geo-similar-area",
+   "geo-altitude-right",
+   "geo-triangle-sides",
+   "geo-circumradius"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "In a triangle with a line drawn from a vertex to the opposite side, if the base is divided into segments of length 3 and 5, what is the ratio of the areas of the two resulting triangles?",
+  "wanted": "geo-cevian-area",
+  "was": 2,
+  "now": 1,
+  "before": [
+   "geo-similar-area",
+   "geo-cevian-area",
+   "crd-area",
+   "geo-median",
+   "geo-triangle-sides"
+  ],
+  "after": [
+   "geo-cevian-area",
+   "geo-similar-area",
+   "geo-median",
+   "crd-area",
+   "geo-bisector"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What's the relationship between the size difference of two similar shapes and the difference in their surface areas?",
+  "wanted": "geo-similar-area",
+  "was": 1,
+  "now": 2,
+  "before": [
+   "geo-similar-area",
+   "men-scale",
+   "geo-cevian-area",
+   "men-recast",
+   "crd-area"
+  ],
+  "after": [
+   "men-scale",
+   "geo-similar-area",
+   "geo-cevian-area",
+   "men-recast",
+   "geo-circumradius"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If two triangles have sides in the ratio $3:2$, and the smaller triangle has an area of 16 sq units, what is the area of the larger one?",
+  "wanted": "geo-similar-area",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-similar-area",
+   "crd-area",
+   "geo-inradius",
+   "geo-circumradius",
+   "geo-cevian-area"
+  ],
+  "after": [
+   "geo-similar-area",
+   "geo-cevian-area",
+   "geo-inradius",
+   "geo-circumradius",
+   "geo-triangle-sides"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What's the rule for splitting the opposite side when an angle is bisected?",
+  "wanted": "geo-bisector",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-bisector",
+   "geo-cyclic",
+   "ineq-flip",
+   "eq-system",
+   "geo-similar-area"
+  ],
+  "after": [
+   "geo-bisector",
+   "geo-cyclic",
+   "ineq-flip",
+   "geo-cevian-area",
+   "eq-system"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "In a triangle with sides 5, 8, and 10, if the angle between sides 5 and 10 is split by a line segment to the opposite side, how long is the segment on the side of length 8?",
+  "wanted": "geo-bisector",
+  "was": 2,
+  "now": 1,
+  "before": [
+   "geo-cevian-area",
+   "geo-bisector",
+   "geo-median",
+   "geo-circumradius",
+   "geo-cyclic"
+  ],
+  "after": [
+   "geo-bisector",
+   "geo-cevian-area",
+   "geo-cyclic",
+   "geo-median",
+   "geo-tangents"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I find the length of a line from a vertex to the middle of the opposite side in a triangle?",
+  "wanted": "geo-median",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-median",
+   "geo-altitude-right",
+   "geo-triangle-sides",
+   "crd-distance-line",
+   "geo-cevian-area"
+  ],
+  "after": [
+   "geo-median",
+   "crd-distance-line",
+   "geo-altitude-right",
+   "geo-tangents",
+   "geo-cevian-area"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Given a triangle with side lengths 5, 7, and 8, what is the square of the length of the line drawn from the vertex between the sides of length 5 and 7 to the midpoint of the side of length 8?",
+  "wanted": "geo-median",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-median",
+   "geo-cevian-area",
+   "geo-similar-area",
+   "geo-circumradius",
+   "crd-area"
+  ],
+  "after": [
+   "geo-median",
+   "geo-cevian-area",
+   "crd-area",
+   "geo-triangle-sides",
+   "geo-circumradius"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm stuck on a geometry problem involving a right triangle and an altitude to the longest side; how do I find the length of that altitude?",
+  "wanted": "geo-altitude-right",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-altitude-right",
+   "geo-inradius",
+   "geo-circumradius",
+   "geo-median",
+   "geo-cevian-area"
+  ],
+  "after": [
+   "geo-altitude-right",
+   "geo-median",
+   "geo-circumradius",
+   "geo-triangle-sides",
+   "geo-inradius"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "In a right triangle, the two segments created by the altitude to the hypotenuse are 4 and 9. What is the length of the altitude?",
+  "wanted": "geo-altitude-right",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-altitude-right",
+   "geo-circumradius",
+   "geo-inradius",
+   "geo-median",
+   "geo-cevian-area"
+  ],
+  "after": [
+   "geo-altitude-right",
+   "geo-circumradius",
+   "geo-median",
+   "geo-tangents",
+   "geo-inradius"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm stuck on how to find the radius of the inscribed circle when I have the area and the side lengths.",
+  "wanted": "geo-inradius",
+  "was": 7,
+  "now": 1,
+  "before": [
+   "geo-tangents",
+   "geo-median",
+   "geo-circumradius",
+   "geo-similar-area",
+   "geo-cevian-area"
+  ],
+  "after": [
+   "geo-inradius",
+   "geo-circumradius",
+   "geo-median",
+   "geo-tangents",
+   "crd-area"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A triangle has an area of 24 square units and a semi-perimeter of 8. What is the radius of its inscribed circle?",
+  "wanted": "geo-inradius",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-inradius",
+   "geo-similar-area",
+   "geo-median",
+   "crd-area",
+   "geo-circumradius"
+  ],
+  "after": [
+   "geo-inradius",
+   "geo-circumradius",
+   "geo-median",
+   "geo-similar-area",
+   "geo-cevian-area"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "how do I find the circle's radius if I know the sides and the area of a triangle?",
+  "wanted": "geo-circumradius",
+  "was": 4,
+  "now": 1,
+  "before": [
+   "crd-area",
+   "geo-similar-area",
+   "geo-inradius",
+   "geo-circumradius",
+   "geo-cevian-area"
+  ],
+  "after": [
+   "geo-circumradius",
+   "geo-inradius",
+   "crd-area",
+   "geo-similar-area",
+   "geo-cevian-area"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A triangle has side lengths 5, 6, and 7. If its area is 14.69, what is the radius of its circumscribed circle?",
+  "wanted": "geo-circumradius",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-circumradius",
+   "geo-inradius",
+   "geo-median",
+   "geo-cevian-area",
+   "geo-similar-area"
+  ],
+  "after": [
+   "geo-circumradius",
+   "geo-inradius",
+   "geo-median",
+   "geo-cevian-area",
+   "geo-triangle-sides"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What's the formula to find how long the line is from outside a circle to the touching point?",
+  "wanted": "geo-tangents",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-tangents",
+   "crd-distance-line",
+   "tsd-circle",
+   "fn-symmetry",
+   "geo-power-point"
+  ],
+  "after": [
+   "geo-tangents",
+   "crd-distance-line",
+   "geo-median",
+   "crd-area",
+   "tsd-circle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A point is 13 units away from the center of a circle, and the circle has a radius of 5. What is the length of the line drawn from that point tangent to the circle?",
+  "wanted": "geo-tangents",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-tangents",
+   "crd-distance-line",
+   "geo-median",
+   "geo-power-point",
+   "crd-area"
+  ],
+  "after": [
+   "geo-tangents",
+   "crd-distance-line",
+   "geo-median",
+   "geo-circumradius",
+   "geo-inradius"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What's the rule for when two lines cross inside a circle?",
+  "wanted": "geo-power-point",
+  "was": 2,
+  "now": 1,
+  "before": [
+   "fn-symmetry",
+   "geo-power-point",
+   "eq-system",
+   "geo-inradius",
+   "geo-bisector"
+  ],
+  "after": [
+   "geo-power-point",
+   "eq-system",
+   "geo-inradius",
+   "set-two",
+   "geo-cyclic"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Two chords intersect inside a circle. If the segments are 3, 4, and 2, 5, what is the missing segment length?",
+  "wanted": "geo-power-point",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-power-point",
+   "geo-median",
+   "crd-lattice",
+   "geo-triangle-sides",
+   "set-three"
+  ],
+  "after": [
+   "geo-power-point",
+   "set-three",
+   "geo-tangents",
+   "geo-median",
+   "geo-inradius"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What's the rule for the angles inside a four-sided shape that fits in a circle?",
+  "wanted": "geo-cyclic",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-cyclic",
+   "geo-polygon",
+   "geo-circumradius",
+   "cnt-circle",
+   "geo-similar-area"
+  ],
+  "after": [
+   "geo-cyclic",
+   "geo-circumradius",
+   "geo-polygon",
+   "geo-inradius",
+   "geo-bisector"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "In a quadrilateral inscribed in a circle, if one angle is $110^ ext{o}$, what is the measure of the angle directly across from it?",
+  "wanted": "geo-cyclic",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-cyclic",
+   "geo-polygon",
+   "geo-tangents",
+   "geo-similar-area",
+   "geo-power-point"
+  ],
+  "after": [
+   "geo-cyclic",
+   "geo-polygon",
+   "geo-inradius",
+   "geo-tangents",
+   "geo-circumradius"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I need to know how to find the inside angle of a shape when I know how many sides it has.",
+  "wanted": "geo-polygon",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-polygon",
+   "geo-cyclic",
+   "crd-area",
+   "geo-bisector",
+   "geo-triangle-sides"
+  ],
+  "after": [
+   "geo-polygon",
+   "geo-bisector",
+   "geo-cyclic",
+   "geo-power-point",
+   "geo-triangle-sides"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "What is the measure of an interior angle in a 12-sided, perfectly even polygon?",
+  "wanted": "geo-polygon",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-polygon",
+   "geo-cyclic",
+   "crd-area",
+   "geo-inradius",
+   "geo-circumradius"
+  ],
+  "after": [
+   "geo-polygon",
+   "geo-bisector",
+   "geo-cyclic",
+   "crd-area",
+   "geo-inradius"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What are the rules for three sides to actually form a triangle?",
+  "wanted": "geo-triangle-sides",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-triangle-sides",
+   "geo-circumradius",
+   "geo-inradius",
+   "crd-area",
+   "geo-cevian-area"
+  ],
+  "after": [
+   "geo-triangle-sides",
+   "geo-cyclic",
+   "geo-circumradius",
+   "geo-bisector",
+   "geo-cevian-area"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Can sides of length 4, 7, and 10 form a triangle? Check the lengths to see if it works.",
+  "wanted": "geo-triangle-sides",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "geo-triangle-sides",
+   "geo-cevian-area",
+   "geo-circumradius",
+   "geo-median",
+   "geo-similar-area"
+  ],
+  "after": [
+   "geo-triangle-sides",
+   "geo-median",
+   "geo-circumradius",
+   "geo-cevian-area",
+   "geo-cyclic"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm stuck on calculating the space inside different 3D shapes like cylinders, cones, and balls.",
+  "wanted": "men-solids",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "men-solids",
+   "men-recast",
+   "crd-area",
+   "men-scale",
+   "geo-polygon"
+  ],
+  "after": [
+   "men-solids",
+   "crd-area",
+   "geo-inradius",
+   "set-three",
+   "men-recast"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A cylinder, a cone, and a sphere all share a radius of 5 units. If the cylinder's height is 10 units, what is the relationship between their respective capacities?",
+  "wanted": "men-solids",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "men-solids",
+   "men-recast",
+   "men-scale",
+   "geo-cevian-area",
+   "geo-tangents"
+  ],
+  "after": [
+   "men-solids",
+   "men-recast",
+   "geo-circumradius",
+   "men-scale",
+   "geo-cevian-area"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I don't remember the rule for how dimensions change when you make something bigger or smaller.",
+  "wanted": "men-scale",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "men-scale",
+   "men-recast",
+   "avg-swap",
+   "log-base",
+   "lr-cases"
+  ],
+  "after": [
+   "men-scale",
+   "men-recast",
+   "avg-swap",
+   "lr-most-tied",
+   "lr-cases"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A cube has side lengths of 4 cm. If the side lengths are increased by a factor of 3, what is the new total surface area?",
+  "wanted": "men-scale",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "men-scale",
+   "geo-circumradius",
+   "geo-median",
+   "geo-triangle-sides",
+   "geo-cevian-area"
+  ],
+  "after": [
+   "men-scale",
+   "geo-circumradius",
+   "geo-median",
+   "men-solids",
+   "geo-triangle-sides"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "When I melt one big solid into many smaller ones, how do I figure out how many small ones I end up with?",
+  "wanted": "men-recast",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "men-recast",
+   "men-scale",
+   "set-three",
+   "mix-replace",
+   "series-powers"
+  ],
+  "after": [
+   "men-recast",
+   "men-scale",
+   "set-three",
+   "mix-replace",
+   "lr-cases"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A lump of metal with a radius of 3 cm is melted and reformed into smaller identical spheres, each with a radius of 0.1 cm. How many smaller spheres can be made?",
+  "wanted": "men-recast",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "men-recast",
+   "men-solids",
+   "men-scale",
+   "geo-tangents",
+   "set-least-overlap"
+  ],
+  "after": [
+   "men-recast",
+   "men-solids",
+   "geo-inradius",
+   "geo-circumradius",
+   "men-scale"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What's the formula to find the area of a shape if I know all its corner coordinates?",
+  "wanted": "crd-area",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "crd-area",
+   "geo-similar-area",
+   "geo-circumradius",
+   "geo-inradius",
+   "geo-cevian-area"
+  ],
+  "after": [
+   "crd-area",
+   "geo-inradius",
+   "geo-circumradius",
+   "geo-cevian-area",
+   "geo-similar-area"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Find the area of a quadrilateral with vertices at (1, 2), (5, 4), (7, 1), and (3, -2).",
+  "wanted": "crd-area",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "crd-area",
+   "geo-similar-area",
+   "geo-cyclic",
+   "geo-circumradius",
+   "geo-cevian-area"
+  ],
+  "after": [
+   "crd-area",
+   "geo-cevian-area",
+   "geo-cyclic",
+   "geo-circumradius",
+   "geo-inradius"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What's the formula to find the closest distance from a specific point to a given straight line?",
+  "wanted": "crd-distance-line",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "crd-distance-line",
+   "geo-tangents",
+   "geo-altitude-right",
+   "fn-symmetry",
+   "crd-area"
+  ],
+  "after": [
+   "crd-distance-line",
+   "geo-tangents",
+   "crd-area",
+   "geo-altitude-right",
+   "geo-median"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A point is located at (3, 1) and a line is defined by $2x - 3y + 7 = 0$. Calculate the minimum separation between the point and the line.",
+  "wanted": "crd-distance-line",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "crd-distance-line",
+   "eq-system",
+   "crd-lattice",
+   "fn-symmetry",
+   "num-two-remainders"
+  ],
+  "after": [
+   "crd-distance-line",
+   "crd-lattice",
+   "eq-system",
+   "geo-power-point",
+   "geo-cevian-area"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out how many integer points are on a line between two integer coordinates?",
+  "wanted": "crd-lattice",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "crd-lattice",
+   "crd-distance-line",
+   "eq-system",
+   "set-three",
+   "num-trailing-zeros"
+  ],
+  "after": [
+   "crd-lattice",
+   "crd-distance-line",
+   "eq-system",
+   "num-nine-eleven",
+   "num-trailing-zeros"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A line segment connects the points (1, 2) and (10, 14). How many points with integer coordinates lie on this segment, including the endpoints?",
+  "wanted": "crd-lattice",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "crd-lattice",
+   "num-trailing-zeros",
+   "eq-system",
+   "crd-area",
+   "num-nine-eleven"
+  ],
+  "after": [
+   "crd-lattice",
+   "num-trailing-zeros",
+   "geo-power-point",
+   "num-nine-eleven",
+   "geo-cevian-area"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I count the different ways to arrange a set of letters when some letters are the same?",
+  "wanted": "cnt-repeats",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "cnt-repeats",
+   "cnt-circle",
+   "lr-most-tied",
+   "cnt-gaps",
+   "set-three"
+  ],
+  "after": [
+   "cnt-repeats",
+   "cnt-circle",
+   "lr-most-tied",
+   "va-jumble-links",
+   "cnt-gaps"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "How many unique sequences can be formed from the letters in the word MISSISSIPPI?",
+  "wanted": "cnt-repeats",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "cnt-repeats",
+   "ap-shared",
+   "prob-at-least",
+   "series-telescope",
+   "ratio-chain"
+  ],
+  "after": [
+   "cnt-repeats",
+   "ap-shared",
+   "series-telescope",
+   "set-exactly",
+   "ratio-chain"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How many ways can a group of people sit around a circular table?",
+  "wanted": "cnt-circle",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "cnt-circle",
+   "cnt-gaps",
+   "cnt-share",
+   "cnt-repeats",
+   "tsd-circle"
+  ],
+  "after": [
+   "cnt-circle",
+   "cnt-gaps",
+   "tsd-circle",
+   "cnt-share",
+   "set-exactly"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "In how many distinct arrangements can 5 friends sit around a perfectly round table?",
+  "wanted": "cnt-circle",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "cnt-circle",
+   "cnt-repeats",
+   "cnt-gaps",
+   "cnt-share",
+   "set-exactly"
+  ],
+  "after": [
+   "cnt-circle",
+   "cnt-gaps",
+   "cnt-repeats",
+   "cnt-share",
+   "set-exactly"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out how many ways there are to distribute some identical items to different people?",
+  "wanted": "cnt-share",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "cnt-share",
+   "cnt-gaps",
+   "cnt-repeats",
+   "set-exactly",
+   "cnt-circle"
+  ],
+  "after": [
+   "cnt-share",
+   "cnt-gaps",
+   "set-exactly",
+   "cnt-repeats",
+   "cnt-circle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "How many ways can 10 identical candies be given to 4 distinct friends if nobody can go without at least one?",
+  "wanted": "cnt-share",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "cnt-share",
+   "cnt-repeats",
+   "set-exactly",
+   "cnt-gaps",
+   "num-nine-eleven"
+  ],
+  "after": [
+   "cnt-share",
+   "cnt-repeats",
+   "set-exactly",
+   "num-nine-eleven",
+   "num-divisor-count"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I count things that have at least one of something?",
+  "wanted": "cnt-none",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "cnt-none",
+   "set-two",
+   "set-three",
+   "cnt-share",
+   "prob-equal"
+  ],
+  "after": [
+   "cnt-none",
+   "set-exactly",
+   "set-two",
+   "prob-at-least",
+   "cnt-share"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "How many 3-digit numbers contain the digit 4 at least once?",
+  "wanted": "cnt-none",
+  "was": 7,
+  "now": 18,
+  "before": [
+   "num-digit-form",
+   "num-cycle",
+   "num-nine-eleven",
+   "set-exactly",
+   "cnt-repeats"
+  ],
+  "after": [
+   "num-cycle",
+   "num-digit-form",
+   "num-nine-eleven",
+   "set-exactly",
+   "num-trailing-zeros"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I count the arrangements if I have to keep certain people separated in a line with others?",
+  "wanted": "cnt-gaps",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "cnt-gaps",
+   "lr-most-tied",
+   "cnt-share",
+   "cnt-repeats",
+   "cnt-circle"
+  ],
+  "after": [
+   "cnt-gaps",
+   "lr-most-tied",
+   "cnt-circle",
+   "set-exactly",
+   "cnt-repeats"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "In a line of 10 people, how many ways can 3 specific individuals be seated such that no two of them are adjacent to each other?",
+  "wanted": "cnt-gaps",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "cnt-gaps",
+   "cnt-circle",
+   "set-exactly",
+   "cnt-share",
+   "cnt-repeats"
+  ],
+  "after": [
+   "cnt-gaps",
+   "cnt-circle",
+   "set-exactly",
+   "cnt-share",
+   "cnt-repeats"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out the chance of something happening if all outcomes are equal?",
+  "wanted": "prob-equal",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "prob-equal",
+   "prob-at-least",
+   "eq-system",
+   "lr-cases",
+   "pl-same-sp"
+  ],
+  "after": [
+   "prob-equal",
+   "prob-at-least",
+   "pl-same-sp",
+   "eq-system",
+   "lr-cases"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "From the set of numbers 1 through 8, what is the likelihood of selecting two numbers that are both divisible by 2?",
+  "wanted": "prob-equal",
+  "was": 1,
+  "now": 6,
+  "before": [
+   "prob-equal",
+   "num-nine-eleven",
+   "set-two",
+   "crd-lattice",
+   "num-two-remainders"
+  ],
+  "after": [
+   "num-nine-eleven",
+   "num-two-remainders",
+   "set-two",
+   "num-divisor-count",
+   "set-exactly"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I find the chance that something happens at least once in a bunch of tries?",
+  "wanted": "prob-at-least",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "prob-at-least",
+   "prob-equal",
+   "fn-cycle",
+   "lr-cases",
+   "lr-most-tied"
+  ],
+  "after": [
+   "prob-at-least",
+   "fn-cycle",
+   "lr-most-tied",
+   "lr-cases",
+   "eq-system"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If you flip a fair coin 10 times, what's the probability you get at least one heads?",
+  "wanted": "prob-at-least",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "prob-at-least",
+   "prob-equal",
+   "cnt-share",
+   "cnt-none",
+   "fn-cycle"
+  ],
+  "after": [
+   "prob-at-least",
+   "cnt-share",
+   "prob-equal",
+   "num-hcf-lcm",
+   "pl-same-sp"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out how many things are in neither group when I have two overlapping groups?",
+  "wanted": "set-two",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "set-two",
+   "set-three",
+   "avg-weighted",
+   "set-least-overlap",
+   "set-exactly"
+  ],
+  "after": [
+   "set-two",
+   "set-three",
+   "set-least-overlap",
+   "set-exactly",
+   "avg-weighted"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "In a class of 50 students, 30 like math and 25 like science. If 10 students like both, how many students like neither subject?",
+  "wanted": "set-two",
+  "was": 7,
+  "now": 3,
+  "before": [
+   "pct-whole-count",
+   "num-nine-eleven",
+   "num-trailing-zeros",
+   "cnt-share",
+   "eq-system"
+  ],
+  "after": [
+   "pct-whole-count",
+   "cnt-share",
+   "set-two",
+   "num-nine-eleven",
+   "num-trailing-zeros"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I count everything if there are three groups and some overlap?",
+  "wanted": "set-three",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "set-three",
+   "set-exactly",
+   "set-two",
+   "set-least-overlap",
+   "avg-weighted"
+  ],
+  "after": [
+   "set-three",
+   "set-exactly",
+   "set-two",
+   "set-least-overlap",
+   "avg-weighted"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "In a class of 50 students, 30 play soccer, 25 play basketball, and 15 play both. If 10 students play all three sports, how many play only one sport?",
+  "wanted": "set-three",
+  "was": 11,
+  "now": 8,
+  "before": [
+   "lr-matches",
+   "pct-whole-count",
+   "set-exactly",
+   "num-nine-eleven",
+   "cnt-share"
+  ],
+  "after": [
+   "lr-matches",
+   "set-exactly",
+   "pct-whole-count",
+   "cnt-share",
+   "num-nine-eleven"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What's the minimum overlap between two groups if they are both inside a larger group?",
+  "wanted": "set-least-overlap",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "set-least-overlap",
+   "set-two",
+   "avg-weighted",
+   "cnt-gaps",
+   "set-three"
+  ],
+  "after": [
+   "set-least-overlap",
+   "set-two",
+   "set-three",
+   "avg-weighted",
+   "set-exactly"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If 12 students are in a class of 20, and 8 are in the math club, what is the smallest number of students who must be in both?",
+  "wanted": "set-least-overlap",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "set-least-overlap",
+   "num-two-remainders",
+   "ineq-am-gm",
+   "avg-swap",
+   "eq-system"
+  ],
+  "after": [
+   "set-least-overlap",
+   "pct-whole-count",
+   "num-two-remainders",
+   "set-exactly",
+   "set-two"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm stuck on how to relate the total number of people in sets to the numbers in the different overlap categories.",
+  "wanted": "set-exactly",
+  "was": 5,
+  "now": 4,
+  "before": [
+   "set-two",
+   "set-least-overlap",
+   "cnt-gaps",
+   "set-three",
+   "set-exactly"
+  ],
+  "after": [
+   "set-two",
+   "set-three",
+   "set-least-overlap",
+   "set-exactly",
+   "cnt-gaps"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "In a group of 100 people, 50 like apples, 40 like bananas, and 30 like cherries. If 15 people like both apples and bananas, and 10 like all three, how many people like only one fruit?",
+  "wanted": "set-exactly",
+  "was": 4,
+  "now": 3,
+  "before": [
+   "pct-whole-count",
+   "cnt-share",
+   "prob-at-least",
+   "set-exactly",
+   "cnt-repeats"
+  ],
+  "after": [
+   "pct-whole-count",
+   "cnt-share",
+   "set-exactly",
+   "cnt-repeats",
+   "num-nine-eleven"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm confused about how to tell if a statement has to be correct or if it just might be correct in a logic puzzle.",
+  "wanted": "lr-must-could",
+  "was": 3,
+  "now": 3,
+  "before": [
+   "rc-inference",
+   "lr-truth-lie",
+   "lr-must-could",
+   "lr-cases",
+   "lr-most-tied"
+  ],
+  "after": [
+   "rc-inference",
+   "lr-truth-lie",
+   "lr-must-could",
+   "lr-cases",
+   "rc-weaken"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If a sequence of five numbers must contain at least one prime, and we know the first two are 4 and 6, which of the following statements about the fifth number must hold?",
+  "wanted": "lr-must-could",
+  "was": 33,
+  "now": 42,
+  "before": [
+   "num-divisor-count",
+   "num-trailing-zeros",
+   "num-cycle",
+   "num-nine-eleven",
+   "eq-system"
+  ],
+  "after": [
+   "num-divisor-count",
+   "num-trailing-zeros",
+   "num-cycle",
+   "num-nine-eleven",
+   "num-hcf-lcm"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I best start solving these logic puzzles?",
+  "wanted": "lr-most-tied",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "lr-most-tied",
+   "lr-cases",
+   "series-powers",
+   "rc-inference",
+   "rc-main-idea"
+  ],
+  "after": [
+   "lr-most-tied",
+   "lr-cases",
+   "rc-inference",
+   "lr-truth-lie",
    "va-jumble-links"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If John cannot be in the first or third spot, and Mary must be next to him, where should Sarah be placed if she has to be in the second spot?",
+  "wanted": "lr-most-tied",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "lr-most-tied",
+   "cnt-gaps",
+   "va-jumble-links",
+   "cnt-circle",
+   "lr-must-could"
+  ],
+  "after": [
+   "lr-most-tied",
+   "cnt-gaps",
+   "va-jumble-links",
+   "lr-must-could",
+   "cnt-circle"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I solve a problem when I only have a few possibilities left?",
+  "wanted": "lr-cases",
+  "was": 2,
+  "now": 1,
+  "before": [
+   "lr-most-tied",
+   "lr-cases",
+   "eq-system",
+   "series-telescope",
+   "set-least-overlap"
+  ],
+  "after": [
+   "lr-cases",
+   "lr-most-tied",
+   "eq-system",
+   "prob-at-least",
+   "rc-weaken"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If a person is either wearing a red or a blue shirt, and the person is not wearing stripes, what color shirt must they be wearing if we check all possibilities?",
+  "wanted": "lr-cases",
+  "was": 10,
+  "now": 12,
+  "before": [
+   "lr-most-tied",
+   "lr-must-could",
+   "cnt-share",
+   "pct-whole-count",
+   "lr-truth-lie"
+  ],
+  "after": [
+   "lr-must-could",
+   "lr-truth-lie",
+   "pct-whole-count",
+   "lr-most-tied",
+   "rc-inference"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out a missing number in a grid when I know all the sums for the rows and columns?",
+  "wanted": "di-row-column",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "di-row-column",
+   "series-powers",
+   "set-two",
+   "set-three",
+   "crd-lattice"
+  ],
+  "after": [
+   "di-row-column",
+   "crd-lattice",
+   "set-three",
+   "series-powers",
+   "set-two"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "In a $3 imes 3$ table, the row sums are 10, 15, and 20. The column sums are 5, 8, and 12. If the top-left cell is 2, what is the value of the bottom-right cell?",
+  "wanted": "di-row-column",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "di-row-column",
+   "series-powers",
+   "num-nine-eleven",
+   "set-exactly",
+   "num-digit-form"
+  ],
+  "after": [
+   "di-row-column",
+   "set-exactly",
+   "series-powers",
+   "num-nine-eleven",
+   "num-digit-form"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How many games are needed for a round-robin tournament if there are 10 teams and they play each other twice?",
+  "wanted": "lr-matches",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "lr-matches",
+   "prob-equal",
+   "eq-system",
+   "set-two",
+   "tsd-circle"
+  ],
+  "after": [
+   "lr-matches",
+   "tsd-circle",
+   "eq-system",
+   "set-two",
+   "set-three"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "In a competition with 8 teams, how many total contests are played if every team plays every other team exactly once?",
+  "wanted": "lr-matches",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "lr-matches",
+   "prob-equal",
+   "prob-at-least",
+   "fn-cycle",
+   "tsd-circle"
+  ],
+  "after": [
+   "lr-matches",
+   "prob-at-least",
+   "tsd-circle",
+   "eq-system",
+   "lr-flow"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "Help me figure out who is lying in a group of people when some might be telling the truth.",
+  "wanted": "lr-truth-lie",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "lr-truth-lie",
+   "cnt-gaps",
+   "lr-most-tied",
+   "cnt-share",
+   "avg-swap"
+  ],
+  "after": [
+   "lr-truth-lie",
+   "cnt-gaps",
+   "set-exactly",
+   "pct-whole-count",
+   "rc-inference"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "In a group of 5 people, person 3 claims that precisely 3 of the group are deceivers. Determine the actual distribution of truth-tellers and liars.",
+  "wanted": "lr-truth-lie",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "lr-truth-lie",
+   "set-exactly",
+   "cnt-share",
+   "cnt-gaps",
+   "pct-whole-count"
+  ],
+  "after": [
+   "lr-truth-lie",
+   "set-exactly",
+   "cnt-share",
+   "pct-whole-count",
+   "num-nine-eleven"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "Why does the total amount coming into a connection always have to equal the total amount going out?",
+  "wanted": "lr-flow",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "lr-flow",
+   "eq-system",
+   "work-leak",
+   "tsd-stream",
+   "work-together"
+  ],
+  "after": [
+   "lr-flow",
+   "eq-system",
+   "ratio-parts",
+   "work-leak",
+   "tsd-stream"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If 10 units flow into a node, and 4 units go out through path A, how much must go out through path B?",
+  "wanted": "lr-flow",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "lr-flow",
+   "num-trailing-zeros",
+   "tsd-train-length",
+   "tsd-stream",
+   "tsd-relative"
+  ],
+  "after": [
+   "lr-flow",
+   "tsd-stream",
+   "tsd-train-length",
+   "work-leak",
+   "tsd-meet-root"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What do I do when a question asks what has to be true based on a text?",
+  "wanted": "rc-inference",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "rc-inference",
+   "lr-must-could",
+   "rc-purpose",
+   "rc-weaken",
+   "rc-main-idea"
+  ],
+  "after": [
+   "rc-inference",
+   "lr-must-could",
+   "rc-weaken",
+   "rc-purpose",
+   "lr-truth-lie"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "If a passage states that all cats are furry and Mittens is a cat, which of the following must be true about Mittens?",
+  "wanted": "rc-inference",
+  "was": 10,
+  "now": 6,
+  "before": [
+   "rc-main-idea",
+   "va-jumble-links",
+   "lr-must-could",
+   "cnt-repeats",
+   "rc-too-strong"
+  ],
+  "after": [
+   "va-jumble-links",
+   "rc-main-idea",
+   "va-summary",
+   "cnt-repeats",
+   "set-exactly"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What am I supposed to find when I'm looking for the main point of a reading passage?",
+  "wanted": "rc-main-idea",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "rc-main-idea",
+   "rc-purpose",
+   "va-summary",
+   "rc-inference",
+   "va-jumble-links"
+  ],
+  "after": [
+   "rc-main-idea",
+   "rc-purpose",
+   "rc-inference",
+   "va-summary",
+   "rc-weaken"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "In a text discussing renewable energy, the primary argument is that solar power is the most viable option, while supporting details cover cost and efficiency.",
+  "wanted": "rc-main-idea",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "rc-main-idea",
+   "rc-too-strong",
+   "rc-weaken",
+   "va-summary",
+   "rc-inference"
+  ],
+  "after": [
+   "rc-main-idea",
+   "rc-weaken",
+   "rc-too-strong",
+   "rc-inference",
+   "va-summary"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "What am I supposed to do when I'm asked why a certain piece of information was included?",
+  "wanted": "rc-purpose",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "rc-purpose",
+   "lr-cases",
+   "rc-main-idea",
+   "rc-inference",
+   "va-summary"
+  ],
+  "after": [
+   "rc-purpose",
+   "rc-inference",
+   "va-summary",
+   "lr-cases",
+   "rc-weaken"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "In a short essay, a writer mentions a company's low sales figures, followed by a statement that the company is still profitable. What function does the mention of low sales serve in relation to the profitability claim?",
+  "wanted": "rc-purpose",
+  "was": 3,
+  "now": 3,
+  "before": [
+   "va-summary",
+   "pl-cost-equals-sale",
+   "rc-purpose",
+   "pl-same-sp",
+   "pl-basics"
+  ],
+  "after": [
+   "pl-cost-equals-sale",
+   "pl-same-sp",
+   "rc-purpose",
+   "va-summary",
+   "pl-markup-discount"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I figure out what the writer is actually feeling about what they are saying?",
+  "wanted": "rc-tone",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "rc-tone",
+   "rc-main-idea",
+   "rc-purpose",
+   "va-summary",
+   "va-odd-one"
+  ],
+  "after": [
+   "rc-tone",
+   "va-summary",
+   "rc-purpose",
+   "rc-main-idea",
+   "rc-inference"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "In the following passage, the writer uses words that suggest they are unimpressed with the main idea. What is the author's attitude toward the subject matter?",
+  "wanted": "rc-tone",
+  "was": 2,
+  "now": 1,
+  "before": [
+   "rc-main-idea",
+   "rc-tone",
+   "va-summary",
+   "rc-purpose",
+   "va-odd-one"
+  ],
+  "after": [
+   "rc-tone",
+   "rc-main-idea",
+   "va-summary",
+   "rc-purpose",
+   "va-odd-one"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "Why is this answer definitely wrong even though it seems right based on the reading?",
+  "wanted": "rc-too-strong",
+  "was": 1,
+  "now": 2,
+  "before": [
+   "rc-too-strong",
+   "rc-inference",
+   "eq-system",
+   "lr-must-could",
+   "rc-main-idea"
+  ],
+  "after": [
+   "rc-inference",
+   "rc-too-strong",
+   "lr-must-could",
+   "rc-weaken",
+   "lr-truth-lie"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A passage suggests some policies might lead to better outcomes. Which choice claims that this will always happen?",
+  "wanted": "rc-too-strong",
+  "was": 1,
+  "now": 2,
+  "before": [
+   "rc-too-strong",
+   "rc-inference",
+   "rc-main-idea",
+   "prob-equal",
+   "va-summary"
+  ],
+  "after": [
+   "rc-inference",
+   "rc-too-strong",
+   "rc-weaken",
+   "prob-equal",
+   "rc-main-idea"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I find an answer that weakens what someone is trying to prove?",
+  "wanted": "rc-weaken",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "rc-weaken",
+   "rc-too-strong",
+   "lr-cases",
+   "lr-most-tied",
+   "lr-truth-lie"
+  ],
+  "after": [
+   "rc-weaken",
+   "lr-truth-lie",
+   "rc-too-strong",
+   "rc-inference",
+   "lr-most-tied"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "A study shows that students who eat breakfast score higher on tests. Which of these options best challenges the idea that eating breakfast *causes* the higher scores?",
+  "wanted": "rc-weaken",
+  "was": 3,
+  "now": 2,
+  "before": [
+   "rc-main-idea",
+   "rc-inference",
+   "rc-weaken",
+   "va-summary",
+   "rc-too-strong"
+  ],
+  "after": [
+   "rc-main-idea",
+   "rc-weaken",
+   "rc-inference",
+   "va-summary",
+   "rc-too-strong"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm stuck on how to arrange sentences in a passage when they don't seem to follow a clear flow.",
+  "wanted": "va-jumble-links",
+  "was": 3,
+  "now": 1,
+  "before": [
+   "lr-most-tied",
+   "va-odd-one",
+   "va-jumble-links",
+   "rc-main-idea",
+   "lr-cases"
+  ],
+  "after": [
+   "va-jumble-links",
+   "va-odd-one",
+   "lr-most-tied",
+   "cnt-gaps",
+   "rc-inference"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Sentence 3 refers to the idea presented in Sentence 1, and Sentence 4 requires the transition word from Sentence 2 to connect logically.",
+  "wanted": "va-jumble-links",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "va-jumble-links",
+   "rc-main-idea",
+   "va-odd-one",
+   "rc-purpose",
+   "rc-inference"
+  ],
+  "after": [
+   "va-jumble-links",
+   "rc-main-idea",
+   "va-odd-one",
+   "rc-inference",
+   "lr-most-tied"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "I'm stuck on this question about finding the sentence that doesn't fit the group. What am I supposed to look for?",
+  "wanted": "va-odd-one",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "va-odd-one",
+   "lr-most-tied",
+   "va-jumble-links",
+   "rc-inference",
+   "rc-main-idea"
+  ],
+  "after": [
+   "va-odd-one",
+   "va-jumble-links",
+   "lr-most-tied",
+   "rc-inference",
+   "rc-too-strong"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "Which sentence is different from the others? A: The cat jumped over the fence. B: The dog chased the ball. C: The bird flew high. D: The fish swam fast.",
+  "wanted": "va-odd-one",
+  "was": 1,
+  "now": 1,
+  "before": [
+   "va-odd-one",
+   "va-jumble-links",
+   "rc-main-idea",
+   "rc-too-strong",
+   "rc-inference"
+  ],
+  "after": [
+   "va-odd-one",
+   "va-jumble-links",
+   "rc-inference",
+   "rc-too-strong",
+   "rc-main-idea"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "doubt",
+  "asked": "How do I make a short version of a text without losing the main ideas?",
+  "wanted": "va-summary",
+  "was": 2,
+  "now": 1,
+  "before": [
+   "rc-main-idea",
+   "va-summary",
+   "va-odd-one",
+   "rc-purpose",
+   "rc-weaken"
+  ],
+  "after": [
+   "va-summary",
+   "rc-main-idea",
+   "rc-purpose",
+   "rc-weaken",
+   "va-jumble-links"
+  ]
+ },
+ {
+  "set": "fresh",
+  "kind": "problem",
+  "asked": "The author argues that climate change is accelerating; the supporting evidence includes rising sea levels and extreme weather events. Briefly capture the core argument and the primary backing points.",
+  "wanted": "va-summary",
+  "was": 3,
+  "now": 4,
+  "before": [
+   "rc-weaken",
+   "rc-too-strong",
+   "va-summary",
+   "rc-main-idea",
+   "rc-inference"
+  ],
+  "after": [
+   "rc-weaken",
+   "rc-too-strong",
+   "pct-change",
+   "va-summary",
+   "rc-main-idea"
   ]
  }
 ]

@@ -24,10 +24,10 @@ I built this as the screening assignment for AI Engineer, Retrieval and Evaluati
 | Faulty questions found in 100 from a public test set | 17, and all 17 are faulty |
 | Weakest spot: a condition was taken out | 42 of 45 noticed |
 | A second program, written by another model from the printed words alone, reaches the same key | 44 of 45 |
-| Keys an open model from another lab reached on its own (Gemma 4 E4B) | 68 of 78 |
+| Keys an open model from another lab reached on its own (Gemma 4 E4B) | 68 of 81 |
 | Copies with a new story and new numbers, caught by embeddings alone | 0 of 40 |
 | The same copies, caught by feeding both questions the same numbers | 32 of 40 |
-| Right reference card in the top five | 94% |
+| Right reference card in the top five, on searches written after the last change | 97% |
 | Level asked for and level rated agree | 56 of 87 |
 | Model cost of one finished Quant question | about ₹26 |
 
@@ -42,7 +42,7 @@ git clone https://github.com/dhruvg0ya1/stet && cd stet
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 
-pytest                                   # 252 tests, about a minute
+pytest                                   # 254 tests, about a minute
 stet mark bank/qa.json --id qa-11        # mark one question again, offline
 stet fresh bank/qa.json --id qa-11       # the same question with new numbers, proved again
 python scripts/replay.py                 # build every question again from the taped replies

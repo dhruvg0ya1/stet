@@ -33,6 +33,7 @@ VECTORS = ROOT / "shelf" / "vectors.json"
 # The first set showed what was wrong with the cards. The fresh one was written after they were mended, by another lab's model.
 SETS = (("first", "queries.json", "query-vectors.json"), ("fresh", "queries-fresh.json", "query-vectors-fresh.json"))
 WAYS = ("words", "meaning", "both")
+USED = "meaning"  # the one the desk uses
 
 
 def queries(live: bool) -> None:
@@ -148,11 +149,11 @@ def searches() -> dict[str, Any]:
                 kept[text, how] = orders, ranks
                 table[text][how] = rated(qs, ranks)
                 line(f"{label}, {text}, {how}", table[text][how]["all"])
-                if (text, how) == ("named", "both"):
+                if (text, how) == ("named", USED):
                     best[label] = ranks
                     table["misses"] = [{"asked": q["text"], "wanted": q["card"], "rank": r, "got": [cards[i].id for i in o[:3]]} for q, r, o in zip(qs, ranks, orders, strict=True) if r > 5]
         # what the desk did with each search before and after, so that every hit and every miss can be looked at
-        (o1, r1), (o2, r2) = kept["plain", "meaning"], kept["named", "both"]
+        (o1, r1), (o2, r2) = kept["plain", USED], kept["named", USED]
         lists += [{"set": label, "kind": q["kind"], "asked": q["text"], "wanted": q["card"], "was": a, "now": b, "before": [cards[i].id for i in x[:5]], "after": [cards[i].id for i in y[:5]]} for q, a, b, x, y in zip(qs, r1, r2, o1, o2, strict=True)]
         out["sets"][label] = {"n": len(qs), "by": qs[0].get("by", "claude-haiku-5-5"), **table}
     save(RESULTS / "search-lists.json", lists)

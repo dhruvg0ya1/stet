@@ -25,14 +25,15 @@ def every() -> list[dict[str, Any]]:
     return out + [{**q, "asked": q["lod"]} for q in read(BANK / "verbal.json")]
 
 
-def accuracy(panel: list[dict[str, Any]], bank: list[dict[str, Any]]) -> dict[str, Any]:
-    """How often each outside model reached the key. An answer cut off before it was finished says nothing either way, so it is counted apart."""
+def accuracy(panel: list[dict[str, Any]], bank: list[dict[str, Any]], paper: int) -> dict[str, Any]:
+    """How often each outside model reached the key. An answer cut off before it was finished says nothing either way, so it is counted
+    apart. A model that has not yet been asked the whole paper is left out."""
     keep = {q["id"]: q for q in bank if q["verdict"] != "struck"}
     models = []
     for m, name in NAMES.items():
         rows = [r for r in panel if r["model"] == m and r["id"] in keep]
         done = [r for r in rows if r["right"] or (r["answer"] and r.get("stopped") != "length" and not r.get("error"))]
-        if not done:
+        if not done or len({r["id"] for r in rows}) < paper:
             continue
         by: dict[str, list[bool]] = defaultdict(list)
         for r in done:
@@ -109,7 +110,7 @@ def main() -> None:
     out["cost"]["audit_usd"] = round(audit_cost(), 4)
     out["cost"]["audit_rupees"] = round(audit_cost() * RUPEES, 2)
     if panel:
-        out["accuracy"] = accuracy(panel, bank)
+        out["accuracy"] = accuracy(panel, bank, len(items))
     two = [(q.get("evidence") or {}).get("second_proof") or {} for q in bank if q["section"] == "QA"]
     out["second_proof"] = share(sum(bool(t.get("agrees") and t.get("count") == 1) for t in two), len(two))
     keys = [q["key"] for q in bank if q.get("key")]

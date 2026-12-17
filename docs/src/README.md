@@ -27,7 +27,7 @@ I built this as the screening assignment for AI Engineer, Retrieval and Evaluati
 {{acc.rows}}
 | Copies with a new story and new numbers, caught by embeddings alone | {{c.emb}} of {{c.n}} |
 | The same copies, caught by feeding both questions the same numbers | {{c.beh}} of {{c.n}} |
-| Right reference card in the top five | {{s.at5}} |
+| Right reference card in the top five, on searches written after the last change | {{s.at5}} |
 | Level asked for and level rated agree | {{l.k}} of {{l.n}} |
 | Model cost of one finished Quant question | about ₹{{cost.qa}} |
 

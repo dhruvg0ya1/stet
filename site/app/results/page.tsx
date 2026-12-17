@@ -22,7 +22,7 @@ export default function Page() {
   const level = results.level;
   const cost = results.cost;
   const missing = results.missing;
-  const look = results.search as { lead: string; heads: string[]; rows: { name: string; named: boolean; best: boolean; sets: { at1: Share; at5: Share; mrr: number }[] }[]; notes: string[]; bigger: string };
+  const look = results.search as { lead: string; heads: string[]; rows: { name: string; named: boolean; best: boolean; sets: { at1: Share; at5: Share; mrr: number }[] }[]; notes: string[] };
   return (
     <>
       <section className="wrap pt-10" id="top" data-mark="Results">
@@ -118,7 +118,7 @@ export default function Page() {
             <table className="tbl num w-full min-w-[540px]">
               <thead>
                 {look.heads.length > 1 && <tr><td className="!border-0 !p-0" />{look.heads.map((h) => <th key={h} colSpan={2} scope="colgroup" className="!border-0 !pb-0">{h}</th>)}</tr>}
-                <tr><th>Search</th>{look.heads.map((h) => <Fragment key={h}><th>First</th><th>In top 5</th></Fragment>)}</tr>
+                <tr><th>Search</th>{look.heads.map((h) => <Fragment key={h}><th>Came first</th><th>In top 5</th></Fragment>)}</tr>
               </thead>
               {[false, true].map((named) => (
                 <tbody key={String(named)}>
@@ -128,7 +128,7 @@ export default function Page() {
               ))}
             </table>
           </div>
-          <div className="grid gap-4 text-[1.08rem]">{[...look.notes, look.bigger].filter(Boolean).map((n) => <p key={n} dangerouslySetInnerHTML={{ __html: rich(n).replace(/\*([^*]+)\*/g, "<i>$1</i>") }} />)}</div>
+          <div className="grid gap-4 text-[1.08rem]">{look.notes.map((n) => <p key={n} dangerouslySetInnerHTML={{ __html: rich(n).replace(/\*([^*]+)\*/g, "<i>$1</i>") }} />)}</div>
         </div>
         <h3 className="mb-5 mt-12 !text-[1.9rem]">Look at any of them</h3>
         <Searches {...(lookups as Lookups)} />

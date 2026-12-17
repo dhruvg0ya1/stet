@@ -220,7 +220,7 @@
       {
        "other": "qa-07",
        "layer": "meaning",
-       "score": 0.6386,
+       "score": 0.6387,
        "text": "A fruit seller buys 200 kg of apples at Rs 80 per kg. 10% of the apples rot and are thrown away. He sells 30 kg of the good apples at a loss of 25% on the cost price. At what price, in rupees per kg, must he sell all the remaining apples to make an overall profit of 20% on his total cost?"
       }
      ],
@@ -810,7 +810,7 @@
       {
        "other": "qa-43",
        "layer": "meaning",
-       "score": 0.6358,
+       "score": 0.6356,
        "text": "A club has 9 members, including Asha and Bimal, who refuse to serve on the same committee. In how many ways can a committee of 4 members be chosen from the club so that Asha and Bimal are not both on it?"
       }
      ],
@@ -1103,7 +1103,7 @@
       {
        "other": "qa-02",
        "layer": "meaning",
-       "score": 0.6321,
+       "score": 0.6326,
        "text": "In a class, exactly 45% of the girls wear glasses and exactly 24% of the boys wear glasses. Taking the whole class together, exactly 32% of the students wear glasses. What is the smallest possible number of students in the class?"
       }
      ],
@@ -1413,7 +1413,7 @@
       {
        "other": "qa-07",
        "layer": "meaning",
-       "score": 0.832,
+       "score": 0.8321,
        "text": "A fruit seller buys 200 kg of apples at Rs 80 per kg. 10% of the apples rot and are thrown away. He sells 30 kg of the good apples at a loss of 25% on the cost price. At what price, in rupees per kg, must he sell all the remaining apples to make an overall profit of 20% on his total cost?"
       }
      ],
@@ -2039,7 +2039,7 @@
       {
        "other": "qa-05",
        "layer": "meaning",
-       "score": 0.832,
+       "score": 0.8321,
        "text": "A shopkeeper sold two mixer grinders for the same price each. He made a profit of 25% on one and a loss of 20% on the other, both measured on cost price. On the whole deal he lost Rs 60. What was the cost price, in rupees, of the grinder sold at a loss?"
       }
      ],
@@ -2326,7 +2326,7 @@
       {
        "other": "qa-09",
        "layer": "meaning",
-       "score": 0.756,
+       "score": 0.7561,
        "text": "Meena borrows Rs 31000 at 10% per year, compounded yearly. She clears the loan in two payments, one at the end of the first year and one at the end of the second year. The second payment is 2 times the first. How much, in rupees, is the second payment?"
       }
      ],
@@ -2597,7 +2597,7 @@
       {
        "other": "qa-08",
        "layer": "meaning",
-       "score": 0.756,
+       "score": 0.7561,
        "text": "A sum is invested at a fixed rate of compound interest, compounded yearly. Compound interest exceeds simple interest by Rs 500 over two years and by Rs 1600 over three years. What is the rate of interest per annum?"
       }
      ],
@@ -2862,7 +2862,7 @@
       {
        "other": "qa-46",
        "layer": "meaning",
-       "score": 0.6941,
+       "score": 0.6942,
        "text": "Each of 80 students joined at least one of three clubs: Quiz, Drama and Music. The club memberships add up to 120. The number of students in exactly two clubs is 2 times the number in all three clubs. How many students are in exactly one club?"
       }
      ],
@@ -3131,7 +3131,7 @@
       {
        "other": "qa-12",
        "layer": "meaning",
-       "score": 0.7308,
+       "score": 0.7307,
        "text": "Three acid solutions of strength 20%, 35% and 60% are mixed to get exactly 90 litres of a 40% solution. Each solution is used in a whole number of litres, and at least 1 litre of each is used. In how many different ways can the mixture be made?"
       }
      ],
@@ -3440,7 +3440,7 @@
       {
        "other": "qa-11",
        "layer": "meaning",
-       "score": 0.7308,
+       "score": 0.7307,
        "text": "A vessel holds 80 litres of pure milk. 20 litres are drawn off and replaced by water. After thorough mixing, 40 litres of the mixture are drawn off and again replaced by water. How many litres of water are in the vessel now?"
       }
      ],
@@ -3766,7 +3766,7 @@
       {
        "other": "qa-06",
        "layer": "meaning",
-       "score": 0.6971,
+       "score": 0.6973,
        "text": "A shopkeeper buys rice at Rs 40 per kg and marks it 25% above cost. On any single bill for 12 kg or more, he gives 20% off the marked price. His scale is rigged: whenever it shows 1 kg, it holds only 800 g, and he bills by what the scale shows. Ravi knows this. He needs at least 8 kg of rice, buys it in one bill and pays the least amount possible. What is the shopkeeper's profit, in rupees, on this sale?"
       }
      ],
@@ -4080,7 +4080,7 @@
       {
        "other": "qa-44",
        "layer": "meaning",
-       "score": 0.6946,
+       "score": 0.6947,
        "text": "12 identical chocolates are to be shared among four children: Arun, Bela, Chetan and Diya. Arun must get at least 3, Bela must get at most 5, and Arun must get more chocolates than Bela. Chetan and Diya may get any number, including none, and Bela may get none. In how many ways can the chocolates be shared?"
       }
      ],
@@ -4342,7 +4342,7 @@
       {
        "other": "qa-17",
        "layer": "meaning",
-       "score": 0.7934,
+       "score": 0.7936,
        "text": "15 workers, all equally fast, can finish a job in 30 days. A contractor starts the same job with 8 workers on day 1. At the start of each later day, 2 more workers join, and nobody leaves. All workers work the full day. How many days does the job take?"
       }
      ],
@@ -5010,7 +5010,7 @@
       {
        "other": "qa-15",
        "layer": "meaning",
-       "score": 0.7934,
+       "score": 0.7936,
        "text": "A can finish a job alone in 12 days and B can finish it alone in 24 days. They start the job together, but B leaves after 4 days and A completes the rest alone. In how many days in all is the job finished, counting from the day they started?"
       }
      ],
@@ -5576,7 +5576,7 @@
       {
        "other": "qa-20",
        "layer": "meaning",
-       "score": 0.684,
+       "score": 0.6841,
        "text": "Two runners start together from the same point on a circular track and run in opposite directions at constant speeds. One takes 40 seconds per lap and the other takes 56 seconds per lap. If they keep running for ever, at how many different points of the track do they meet, counting the starting point?"
       }
      ],
@@ -5839,7 +5839,7 @@
       {
        "other": "qa-19",
        "layer": "meaning",
-       "score": 0.684,
+       "score": 0.6841,
        "text": "A car covers a journey of 240 km. The first half of the distance is covered at 30 km/h. The second half of the distance is covered in two parts of equal time, the first at 40 km/h and the second at 80 km/h. What is the average speed for the whole journey, in km/h?"
       }
      ],
@@ -6148,7 +6148,7 @@
       {
        "other": "qa-09",
        "layer": "meaning",
-       "score": 0.7123,
+       "score": 0.7126,
        "text": "Meena borrows Rs 31000 at 10% per year, compounded yearly. She clears the loan in two payments, one at the end of the first year and one at the end of the second year. The second payment is 2 times the first. How much, in rupees, is the second payment?"
       }
      ],
@@ -6438,7 +6438,7 @@
       {
        "other": "qa-23",
        "layer": "meaning",
-       "score": 0.847,
+       "score": 0.8469,
        "text": "Find the sum of all real values of $k$ for which the equations $x^2 + kx + (k^2 - 6k + 5) = 0$ and $2x^2 + (3 - k)x + (k^2 - 6k + 5) = 0$ have exactly one common root, that is, they share one root but not both."
       }
      ],
@@ -6728,7 +6728,7 @@
       {
        "other": "qa-22",
        "layer": "meaning",
-       "score": 0.847,
+       "score": 0.8469,
        "text": "For how many integer values of $k$ does the equation $x^2 - kx + 6k = 0$ have both its roots as integers? (The two roots may be equal.)"
       }
      ],
@@ -7022,7 +7022,7 @@
       {
        "other": "qa-25",
        "layer": "meaning",
-       "score": 0.7415,
+       "score": 0.7416,
        "text": "Positive real numbers $x$, $y$ and $z$ satisfy $x + y + z = 12$ and $x \\ge y$. What is the largest possible value of $x\\,y^2 z^3$?"
       }
      ],
@@ -7598,7 +7598,7 @@
       {
        "other": "qa-23",
        "layer": "meaning",
-       "score": 0.7656,
+       "score": 0.7655,
        "text": "Find the sum of all real values of $k$ for which the equations $x^2 + kx + (k^2 - 6k + 5) = 0$ and $2x^2 + (3 - k)x + (k^2 - 6k + 5) = 0$ have exactly one common root, that is, they share one root but not both."
       }
      ],
@@ -8151,7 +8151,7 @@
       {
        "other": "qa-33",
        "layer": "meaning",
-       "score": 0.6984,
+       "score": 0.6982,
        "text": "What is the remainder when $8^{1018}$ is divided by 10?"
       }
      ],
@@ -8398,7 +8398,7 @@
       {
        "other": "qa-25",
        "layer": "meaning",
-       "score": 0.7609,
+       "score": 0.7608,
        "text": "Positive real numbers $x$, $y$ and $z$ satisfy $x + y + z = 12$ and $x \\ge y$. What is the largest possible value of $x\\,y^2 z^3$?"
       }
      ],
@@ -8681,7 +8681,7 @@
       {
        "other": "qa-30",
        "layer": "meaning",
-       "score": 0.7244,
+       "score": 0.7246,
        "text": "A function $f$ is defined on the positive integers. $f(1)$ and $f(2)$ are positive integers, and for every $n \\ge 3$, $f(n) = \\dfrac{1 + f(n-1)}{f(n-2)}$. Every value $f(n)$ is an integer. What is the largest possible value of $f(1) + f(2) + \\cdots + f(2027)$?"
       }
      ],
@@ -9002,7 +9002,7 @@
       {
        "other": "qa-42",
        "layer": "meaning",
-       "score": 0.7868,
+       "score": 0.7866,
        "text": "How many 4-digit numbers divisible by 6 can be formed using the digits 0 to 5, with no digit used more than once in a number? A number cannot begin with 0."
       }
      ],
@@ -9305,7 +9305,7 @@
       {
        "other": "qa-29",
        "layer": "meaning",
-       "score": 0.6984,
+       "score": 0.6982,
        "text": "What is the value of $\\displaystyle\\sum_{k=1}^{10}\\frac{k}{k^4+k^2+1}$?"
       }
      ],
@@ -9568,7 +9568,7 @@
       {
        "other": "qa-42",
        "layer": "meaning",
-       "score": 0.7272,
+       "score": 0.727,
        "text": "How many 4-digit numbers divisible by 6 can be formed using the digits 0 to 5, with no digit used more than once in a number? A number cannot begin with 0."
       }
      ],
@@ -10008,7 +10008,10 @@
      3
     ],
     "final": 3,
-    "small_models": null
+    "small_models": {
+     "right": 0,
+     "of": 1
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -10104,7 +10107,7 @@
       {
        "other": "qa-38",
        "layer": "meaning",
-       "score": 0.7195,
+       "score": 0.7197,
        "text": "Two circles with centres A and B and radii 9 cm and 4 cm touch each other externally. A common tangent, not the one through the point of contact, touches the circles at P and Q. What is the area, in cm², of the quadrilateral PQBA?"
       }
      ],
@@ -10123,7 +10126,10 @@
       3
      ],
      "final": 3,
-     "small_models": null
+     "small_models": {
+      "right": 0,
+      "of": 1
+     }
     }
    }
   ],
@@ -10402,7 +10408,7 @@
       {
        "other": "qa-38",
        "layer": "meaning",
-       "score": 0.6772,
+       "score": 0.6773,
        "text": "Two circles with centres A and B and radii 9 cm and 4 cm touch each other externally. A common tangent, not the one through the point of contact, touches the circles at P and Q. What is the area, in cm², of the quadrilateral PQBA?"
       }
      ],
@@ -10678,7 +10684,7 @@
       {
        "other": "qa-36",
        "layer": "meaning",
-       "score": 0.7195,
+       "score": 0.7197,
        "text": "In triangle ABC, F is a point on AB and E is a point on AC. BE and CF meet at P. Triangles PBF and PCE each have an area of 6 sq cm. The area of triangle PBC and the area of quadrilateral AFPE, both in sq cm, are whole numbers. What is the smallest possible area of triangle ABC, in sq cm?"
       }
      ],
@@ -11045,7 +11051,7 @@
       {
        "other": "qa-36",
        "layer": "meaning",
-       "score": 0.6585,
+       "score": 0.6584,
        "text": "In triangle ABC, F is a point on AB and E is a point on AC. BE and CF meet at P. Triangles PBF and PCE each have an area of 6 sq cm. The area of triangle PBC and the area of quadrilateral AFPE, both in sq cm, are whole numbers. What is the smallest possible area of triangle ABC, in sq cm?"
       }
      ],
@@ -11611,7 +11617,7 @@
       {
        "other": "qa-26",
        "layer": "meaning",
-       "score": 0.6777,
+       "score": 0.6778,
        "text": "Find the sum of all real values of $x$ that satisfy $\\log_2(x+12)\\cdot\\log_x 2 = 2$."
       }
      ],
@@ -11911,7 +11917,7 @@
       {
        "other": "qa-32",
        "layer": "meaning",
-       "score": 0.7868,
+       "score": 0.7866,
        "text": "A number uses each of the digits from 0 to 9 exactly once. What is the largest such number that is divisible by 11?"
       }
      ],
@@ -12176,7 +12182,7 @@
       {
        "other": "qa-46",
        "layer": "meaning",
-       "score": 0.6893,
+       "score": 0.6894,
        "text": "Each of 80 students joined at least one of three clubs: Quiz, Drama and Music. The club memberships add up to 120. The number of students in exactly two clubs is 2 times the number in all three clubs. How many students are in exactly one club?"
       }
      ],
@@ -12449,7 +12455,7 @@
       {
        "other": "qa-14",
        "layer": "meaning",
-       "score": 0.6946,
+       "score": 0.6947,
        "text": "Amit and Bina together hold some coins, and the total never changes. At first Amit and Bina have coins in the ratio 4:5. Amit gives Bina some coins, and the ratio becomes 3:4. Bina then gives Amit some coins, and the ratio becomes 5:6. Amit's first gift was more than 15 coins. What is the least possible total number of coins?"
       }
      ],
@@ -12723,7 +12729,7 @@
       {
        "other": "qa-02",
        "layer": "meaning",
-       "score": 0.6255,
+       "score": 0.6254,
        "text": "In a class, exactly 45% of the girls wear glasses and exactly 24% of the boys wear glasses. Taking the whole class together, exactly 32% of the students wear glasses. What is the smallest possible number of students in the class?"
       }
      ],

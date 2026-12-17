@@ -617,153 +617,183 @@
    },
    "misses": [
     {
-     "asked": "If I know the two solutions of a quadratic, can I get things like their squares added together without actually finding the solutions, just from the coefficients?",
-     "wanted": "quad-vieta",
-     "rank": 7,
+     "asked": "if I know A:B and B:C separately but B's numbers don't match, how do I get A:B:C in one go?",
+     "wanted": "ratio-chain",
+     "rank": 6,
      "got": [
-      "quad-common-root",
       "eq-system",
-      "eq-whole-solutions"
+      "num-digit-form",
+      "num-hcf-lcm"
      ]
     },
     {
-     "asked": "If p and q are the roots of 3x² + 12x − 5 = 0, find the value of p² + q².",
+     "asked": "If I know the two solutions of a quadratic, can I get things like their squares added together without actually finding the solutions, just from the coefficients?",
      "wanted": "quad-vieta",
-     "rank": 7,
+     "rank": 8,
      "got": [
       "quad-common-root",
-      "ratio-chain",
-      "num-divisor-count"
+      "eq-system",
+      "quad-whole-roots"
+     ]
+    },
+    {
+     "asked": "If I have to walk from a point to two other spots on a number line and back, is there a best place to stand so the total distance is smallest?",
+     "wanted": "ineq-modulus-sum",
+     "rank": 14,
+     "got": [
+      "set-least-overlap",
+      "crd-distance-line",
+      "lr-most-tied"
      ]
     },
     {
      "asked": "Solve 8 − 2x ≥ 4 for real x.",
      "wanted": "ineq-flip",
-     "rank": 11,
+     "rank": 12,
      "got": [
-      "quad-common-root",
       "quad-discriminant",
-      "ineq-modulus-sum"
-     ]
-    },
-    {
-     "asked": "Solve 4^(x+1) = 8^(x−1) for real x.",
-     "wanted": "idx-same-base",
-     "rank": 6,
-     "got": [
       "quad-common-root",
-      "quad-discriminant",
-      "fn-additive"
-     ]
-    },
-    {
-     "asked": "Write 1/(√7 + √5) in the form (√p − √q)/r where p, q, r are positive integers. Give p, q and r.",
-     "wanted": "surd-conjugate",
-     "rank": 13,
-     "got": [
-      "num-divisor-count",
-      "geo-inradius",
-      "ineq-flip"
+      "quad-whole-roots"
      ]
     },
     {
      "asked": "How do I quickly add up a long list of numbers that each go up by the same fixed step every time?",
      "wanted": "ap-sum",
-     "rank": 10,
+     "rank": 9,
      "got": [
       "tsd-escalator",
-      "fn-cycle",
-      "tsd-stream"
+      "ratio-shift",
+      "pct-successive"
+     ]
+    },
+    {
+     "asked": "If seven numbers are spaced out evenly, is there a shortcut to find the one in the middle given their total?",
+     "wanted": "ap-middle",
+     "rank": 12,
+     "got": [
+      "di-row-column",
+      "num-nine-eleven",
+      "crd-lattice"
      ]
     },
     {
      "asked": "Seven numbers are spaced out evenly in order and their total is 91. What is the fourth number?",
      "wanted": "ap-middle",
-     "rank": 8,
+     "rank": 16,
      "got": [
       "num-nine-eleven",
       "cnt-repeats",
-      "cnt-circle"
+      "set-exactly"
      ]
     },
     {
      "asked": "How do I add up a list where every term is the previous one times some fixed number, like 1, 2, 4, 8 and so on?",
      "wanted": "gp-sum",
-     "rank": 12,
+     "rank": 16,
      "got": [
       "ap-sum",
-      "ap-shared",
-      "ci-year-ratio"
+      "series-telescope",
+      "fn-cycle"
+     ]
+    },
+    {
+     "asked": "Sequence A is 2, 7, 12, 17, ... and sequence B is 3, 9, 15, 21, ... How many numbers between 1 and 200 inclusive appear in both sequences?",
+     "wanted": "ap-shared",
+     "rank": 13,
+     "got": [
+      "num-nine-eleven",
+      "set-two",
+      "num-digit-form"
      ]
     },
     {
      "asked": "Find the value of 1/(1·2) + 1/(2·3) + 1/(3·4) + ... + 1/(10·11).",
      "wanted": "series-telescope",
-     "rank": 59,
+     "rank": 39,
      "got": [
-      "ratio-parts",
-      "ineq-modulus-sum",
-      "num-digit-form"
+      "num-digit-form",
+      "num-nine-eleven",
+      "num-cycle"
      ]
     },
     {
-     "asked": "Can 2026 be written as x^2 - y^2 for whole numbers x and y? What about 2025?",
-     "wanted": "num-square-diff",
+     "asked": "A model tank is built with every length equal to one quarter of the real tank's length. If the real tank holds 6400 litres, how many litres does the model hold?",
+     "wanted": "men-scale",
      "rank": 6,
      "got": [
-      "fn-additive",
-      "log-rules",
-      "surd-nested"
-     ]
-    },
-    {
-     "asked": "A bag holds 4 red, 3 blue and 2 green balls. In how many different orders can all 9 balls be laid out in a line?",
-     "wanted": "cnt-repeats",
-     "rank": 10,
-     "got": [
-      "cnt-share",
-      "eq-system",
-      "cnt-circle"
+      "work-leak",
+      "men-solids",
+      "mix-replace"
      ]
     },
     {
      "asked": "How many 3-letter codes made from the 26 letters of the alphabet contain the letter Q somewhere?",
      "wanted": "cnt-none",
-     "rank": 101,
+     "rank": 69,
      "got": [
       "cnt-repeats",
       "num-divisor-count",
-      "num-digit-form"
+      "num-nine-eleven"
+     ]
+    },
+    {
+     "asked": "In a group of 50 students, 30 play cricket and 25 play football, and 12 play both. How many play neither sport?",
+     "wanted": "set-two",
+     "rank": 8,
+     "got": [
+      "lr-matches",
+      "cnt-share",
+      "num-nine-eleven"
+     ]
+    },
+    {
+     "asked": "Among 100 people, 40 like tea, 35 like coffee, and 30 like juice. 15 like tea and coffee, 10 like coffee and juice, 12 like tea and juice, and 5 like all three. How many like at least one of the drinks?",
+     "wanted": "set-three",
+     "rank": 6,
+     "got": [
+      "set-exactly",
+      "cnt-share",
+      "mix-replace"
+     ]
+    },
+    {
+     "asked": "In logic puzzles with a list of statements, how do I spot the one statement that just can't possibly happen under the given clues?",
+     "wanted": "lr-must-could",
+     "rank": 8,
+     "got": [
+      "lr-most-tied",
+      "lr-cases",
+      "rc-inference"
      ]
     },
     {
      "asked": "Five runners finish a race with no ties, and runner Q finishes directly behind runner P. Which of these could still hold: Q finishes 1st, P finishes 2nd, or S finishes 5th?",
      "wanted": "lr-must-could",
-     "rank": 40,
+     "rank": 97,
      "got": [
       "tsd-circle",
+      "lr-most-tied",
+      "tsd-relative"
+     ]
+    },
+    {
+     "asked": "A study finds that students who use planners score 15 points higher on exams, and the author concludes that planners raise scores. Which choice most damages this reasoning: students who buy planners already had higher grades before the study began?",
+     "wanted": "rc-weaken",
+     "rank": 10,
+     "got": [
+      "rc-main-idea",
       "pct-successive",
-      "pct-one-base"
+      "va-summary"
      ]
     },
     {
-     "asked": "Five people sit in seats 1 to 5 in a row. Ben must sit in seat 1, Ana must sit in seat 2 or 3, and Cy must sit in seat 4 or 5, with no other restrictions. In how many valid seatings is this possible?",
-     "wanted": "lr-most-tied",
-     "rank": 8,
+     "asked": "Four sentences describe how a coastal town restores its mangrove forests, while the fifth describes a 12-kilometre highway built inland in 1998. Which sentence does not fit with the others?",
+     "wanted": "va-odd-one",
+     "rank": 19,
      "got": [
-      "cnt-circle",
-      "cnt-gaps",
-      "set-least-overlap"
-     ]
-    },
-    {
-     "asked": "Three people P, Q and R each get exactly one of the prizes X, Y and Z. P cannot get X, R cannot get X, and Q cannot get Y. How many valid ways are there to hand out the prizes?",
-     "wanted": "lr-cases",
-     "rank": 15,
-     "got": [
-      "cnt-share",
-      "cnt-repeats",
-      "eq-system"
+      "men-recast",
+      "geo-cevian-area",
+      "va-summary"
      ]
     }
    ]
@@ -1383,63 +1413,73 @@
    },
    "misses": [
     {
-     "asked": "How do I figure out the amounts needed to mix two different things to get a specific average quality?",
-     "wanted": "avg-alligation",
-     "rank": 6,
+     "asked": "Find the sum of the series $\\sum_{i=1}^{100} \\frac{1}{i(i+2)}$.",
+     "wanted": "series-telescope",
+     "rank": 11,
      "got": [
-      "pct-one-base",
-      "avg-weighted",
-      "tsd-average"
-     ]
-    },
-    {
-     "asked": "How do I figure out how fast two things are getting closer or farther apart?",
-     "wanted": "tsd-relative",
-     "rank": 6,
-     "got": [
-      "lr-flow",
-      "cnt-gaps",
-      "pct-successive"
+      "series-powers",
+      "gp-sum",
+      "ap-sum"
      ]
     },
     {
      "asked": "How many 3-digit numbers contain the digit 4 at least once?",
      "wanted": "cnt-none",
-     "rank": 6,
+     "rank": 18,
      "got": [
-      "num-digit-form",
       "num-cycle",
+      "num-digit-form",
       "num-nine-eleven"
      ]
     },
     {
      "asked": "From the set of numbers 1 through 8, what is the likelihood of selecting two numbers that are both divisible by 2?",
      "wanted": "prob-equal",
-     "rank": 9,
+     "rank": 6,
      "got": [
-      "set-two",
       "num-nine-eleven",
-      "set-least-overlap"
+      "num-two-remainders",
+      "set-two"
+     ]
+    },
+    {
+     "asked": "In a class of 50 students, 30 play soccer, 25 play basketball, and 15 play both. If 10 students play all three sports, how many play only one sport?",
+     "wanted": "set-three",
+     "rank": 8,
+     "got": [
+      "lr-matches",
+      "set-exactly",
+      "pct-whole-count"
      ]
     },
     {
      "asked": "If a sequence of five numbers must contain at least one prime, and we know the first two are 4 and 6, which of the following statements about the fifth number must hold?",
      "wanted": "lr-must-could",
-     "rank": 10,
+     "rank": 42,
      "got": [
       "num-divisor-count",
-      "lr-cases",
-      "pct-whole-count"
+      "num-trailing-zeros",
+      "num-cycle"
      ]
     },
     {
      "asked": "If a person is either wearing a red or a blue shirt, and the person is not wearing stripes, what color shirt must they be wearing if we check all possibilities?",
      "wanted": "lr-cases",
+     "rank": 12,
+     "got": [
+      "lr-must-could",
+      "lr-truth-lie",
+      "pct-whole-count"
+     ]
+    },
+    {
+     "asked": "If a passage states that all cats are furry and Mittens is a cat, which of the following must be true about Mittens?",
+     "wanted": "rc-inference",
      "rank": 6,
      "got": [
-      "lr-truth-lie",
-      "lr-most-tied",
-      "cnt-share"
+      "va-jumble-links",
+      "rc-main-idea",
+      "va-summary"
      ]
     }
    ]
@@ -1551,8 +1591,8 @@
      "mrr": 0.7853,
      "ndcg5": 0.8091
     },
-    "better": 21,
-    "worse": 16
+    "better": 41,
+    "worse": 33
    },
    "fresh": {
     "all": {
@@ -1654,8 +1694,8 @@
      "mrr": 0.8034,
      "ndcg5": 0.8493
     },
-    "better": 16,
-    "worse": 15
+    "better": 34,
+    "worse": 41
    }
   },
   {
@@ -1763,8 +1803,8 @@
      "mrr": 0.7955,
      "ndcg5": 0.8128
     },
-    "better": 21,
-    "worse": 9
+    "better": 44,
+    "worse": 33
    },
    "fresh": {
     "all": {
@@ -1866,8 +1906,8 @@
      "mrr": 0.8142,
      "ndcg5": 0.8563
     },
-    "better": 19,
-    "worse": 15
+    "better": 33,
+    "worse": 41
    }
   },
   {
@@ -1975,8 +2015,8 @@
      "mrr": 0.7757,
      "ndcg5": 0.8013
     },
-    "better": 0,
-    "worse": 2
+    "better": 41,
+    "worse": 33
    },
    "fresh": {
     "all": {
@@ -2078,8 +2118,8 @@
      "mrr": 0.8051,
      "ndcg5": 0.8428
     },
-    "better": 0,
-    "worse": 0
+    "better": 35,
+    "worse": 39
    }
   },
   {
@@ -2187,8 +2227,8 @@
      "mrr": 0.7549,
      "ndcg5": 0.7809
     },
-    "better": 19,
-    "worse": 22
+    "better": 40,
+    "worse": 32
    },
    "fresh": {
     "all": {
@@ -2290,8 +2330,8 @@
      "mrr": 0.8108,
      "ndcg5": 0.8532
     },
-    "better": 17,
-    "worse": 18
+    "better": 37,
+    "worse": 39
    }
   },
   {
@@ -2399,8 +2439,8 @@
      "mrr": 0.8007,
      "ndcg5": 0.8197
     },
-    "better": 39,
-    "worse": 26
+    "better": 40,
+    "worse": 30
    },
    "fresh": {
     "all": {
@@ -2502,8 +2542,8 @@
      "mrr": 0.7377,
      "ndcg5": 0.7728
     },
-    "better": 33,
-    "worse": 44
+    "better": 30,
+    "worse": 47
    }
   },
   {
@@ -2611,8 +2651,8 @@
      "mrr": 0.7615,
      "ndcg5": 0.7884
     },
-    "better": 29,
-    "worse": 48
+    "better": 34,
+    "worse": 52
    },
    "fresh": {
     "all": {
@@ -2714,8 +2754,8 @@
      "mrr": 0.7686,
      "ndcg5": 0.8027
     },
-    "better": 29,
-    "worse": 43
+    "better": 24,
+    "worse": 47
    }
   },
   {
@@ -2823,8 +2863,8 @@
      "mrr": 0.7973,
      "ndcg5": 0.8174
     },
-    "better": 30,
-    "worse": 21
+    "better": 34,
+    "worse": 22
    },
    "fresh": {
     "all": {
@@ -2926,8 +2966,8 @@
      "mrr": 0.8084,
      "ndcg5": 0.8388
     },
-    "better": 38,
-    "worse": 26
+    "better": 29,
+    "worse": 25
    }
   }
  ],

@@ -34,11 +34,11 @@ The authors of both programs belong to one family of models, though, and a famil
 
 | Examiner | Quant | Logic sets | Reading | All | Did not finish |
 |---|---|---|---|---|---|
-| Gemma 4 E4B | 39 of 44 (76% to 95%) | 19 of 22 (67% to 95%) | 10 of 12 (55% to 95%) | 68 of 78 (78% to 93%) | 3 |
+| Gemma 4 E4B | 39 of 45 (74% to 94%) | 19 of 24 (60% to 91%) | 10 of 12 (55% to 95%) | 68 of 81 (74% to 90%) | 0 |
 | Qwen 3.5 9B, thinking | 26 of 26 (87% to 100%) | 6 of 6 (61% to 100%) | 12 of 12 (76% to 100%) | 44 of 44 (92% to 100%) | 37 |
-| Qwen 3.5 2B, three tries | 54 of 69 (67% to 86%) | 2 of 2 (34% to 100%) | 26 of 36 (56% to 84%) | 82 of 107 (68% to 84%) | 116 |
+| Qwen 3.5 2B, three tries | 54 of 69 (67% to 86%) | 3 of 3 (44% to 100%) | 26 of 36 (56% to 84%) | 83 of 108 (68% to 84%) | 135 |
 
-Qwen 3.5 9B never finished on a wrong answer. It thinks at length, though, and 37 of its 81 answers ran out of room or time before the end. Between them the models got 24 questions wrong. Each of those was worked out again from the printed words, the numbers with new code and the passages with a slow second reading. The key held every time.
+Qwen 3.5 9B never finished on a wrong answer. It thinks at length, though, and 37 of its 81 answers ran out of room or time before the end. Between them the models got 27 questions wrong. Each of those was worked out again from the printed words, the numbers with new code and the passages with a slow second reading. The key held every time.
 
 ## Results: planted faults
 
@@ -131,26 +131,30 @@ The writer now sends six wrong options and two wordings of the right one. A mode
 
 The two agree on 56 of 87 questions and are within one level on 83. When they differ, the readers usually say easier: 25 times against 6. Quadratic kappa is 0.43, which is weak.
 
-Small open models give a second opinion that rests on nobody's judgement: how often they solve the question. On questions asked for at level 1, 2 and 3 they were right 83%, 55% and 33% of the time. The rank correlation between their failures and the level is 0.42 for the level asked for and 0.62 for the level the readers gave.
+Small open models give a second opinion that rests on nobody's judgement: how often they solve the question. On questions asked for at level 1, 2 and 3 they were right 83%, 53% and 31% of the time. The rank correlation between their failures and the level is 0.42 for the level asked for and 0.63 for the level the readers gave.
 
 Neither opinion is trusted alone. The printed level moves only when the readers and the small models both disagree with it on the same side, and then by one step (`scripts/settle_levels.py`). Seven questions came down that way and none went up. An answer that ran out of room is left out of that decision, because it says more about the small model than about the question.
 
 ## Results: search
 
-Each card was searched for twice, with a student's doubt and with an exam question, written by a model told not to borrow the card's words. 234 searches in all.
+Each card was searched for twice, with a student's doubt and with an exam question, written by a model told not to borrow the card's words. 468 searches in all.
 
-| Search | Cards | First searches: first, top 5, MRR |
-|---|---|---|
-| Words (BM25) | as first written | 55%, 79%, 0.64 |
-| Meaning (bge-small) | as first written | 66%, 88%, 0.76 |
-| Both, joined by rank | as first written | 64%, 87%, 0.74 |
-| Words (BM25) | with other names | 66%, 85%, 0.75 |
-| Meaning (bge-small) | with other names | 71%, 92%, 0.80 |
-| Both, joined by rank | with other names | 72%, 94%, 0.81 |
+| Search | Cards | The first set: came first, in top 5, MRR | A fresh set: came first, in top 5, MRR |
+|---|---|---|---|
+| Words (BM25) | as first written | 55%, 79%, 0.64 | 57%, 83%, 0.68 |
+| Meaning (bge-small) | as first written | 66%, 88%, 0.76 | 74%, 93%, 0.82 |
+| Both, joined by rank | as first written | 64%, 87%, 0.74 | 68%, 93%, 0.78 |
+| Words (BM25) | with other names | 66%, 85%, 0.75 | 66%, 92%, 0.78 |
+| Meaning (bge-small) | with other names | 71%, 92%, 0.80 | 77%, 97%, 0.86 |
+| Both, joined by rank | with other names | 72%, 94%, 0.81 | 73%, 97%, 0.84 |
 
 Many misses in the first round had the same cause. A student types *factors* and the card says divisors. A student types *evenly spaced* and the card says arithmetic progression. So every card now carries its other names, 653 in all, written by a model that had seen the cards and none of the searches.
 
-Joining the two kinds of search lost to plain embeddings at first, which I had not expected. With the other names on the cards, word search has something to match, and the joined search comes out ahead. The desk uses that one.
+I had read those misses by the time I mended the cards, so the first set can no longer judge the cure. Gemma 4 E4B, from another lab, wrote 234 fresh searches afterwards. On those, the right card is in the top five 97% of the time, up from 93%, and in first place 77%, up from 74%.
+
+I expected the joined search to win, because it usually does. At first it lost, and with the other names on the cards it only draws level. So the desk uses plain embeddings when the vectors are at hand, and words when they are not, as in your browser.
+
+Bigger models bring little. On the fresh searches three larger embedders put the right card in the top five 98% to 99% of the time, against 97%. A second model that reads the ten best cards again puts the right one first 78% of the time, against 77%, and takes 16 times as long. The writer is shown four cards, so I left them all out.
 
 For repeats, each method's bar was set so that one genuine new question in twenty is stopped by mistake.
 
