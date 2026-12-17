@@ -25,6 +25,8 @@ Three things follow. The parts of a question cannot drift apart. A wrong option 
 
 A model could cheat by writing a proof that returns the key. So each given number is nudged in turn and the proof is run again. If no number makes a difference, the proof was copied and the question is struck.
 
+Then another model writes a second program, from the printed question alone. It has seen neither the key nor the first proof. The first author knows what the question was meant to say. This one knows only what it says, so a condition that is missing from the print shows up as two answers.
+
 **Logic sets.** A small solver lists every arrangement that fits the clues. "Must be true" then has an exact meaning: true in all of them. Each deduction in the solution names the clues it rests on, and the solver looks for an arrangement that keeps those clues and breaks the deduction. If it finds one, the step is rejected and the arrangement is shown.
 
 English can still disagree with the expressions. A second model therefore translates the English clues again without seeing the first translation, and the solver compares the two lists of arrangements. A difference points straight at the sentence that can be read two ways.
@@ -51,6 +53,10 @@ Embeddings come from bge-small-en-v1.5, which is 130 MB and runs on a laptop CPU
 
 Two questions can share no phrase and still be the same sum. A job done by two people and a tank filled by two pipes is the classic pair. Embeddings read the story, so they call these different. Stet gives both questions the same seven sets of test numbers, in every order, and compares the answers. If they always agree, they are one question. How the formula was written makes no difference.
 
+## Marking a bank that already exists
+
+`stet audit` takes a spreadsheet of old questions. Two models solve each one without being told the key, and each writes a program that finds the answer again. If both land on the same thing and it is not the printed key, the question is called faulty. If they disagree, a person looks. [Rubric and results](RUBRIC.md) has the outcome for 100 questions from a public set.
+
 ## Decisions
 
 | Decision | Reason |
@@ -71,6 +77,7 @@ Two questions can share no phrase and still be the same sum. A job done by two p
 |---|---|
 | Writing Quant | {{m.qa}} |
 | Writing logic sets and reading questions | {{m.sets}} |
+| Writing the second proof | Sonnet 5.5 |
 | Reading blind | Haiku 5.5 and Sonnet 5.5 |
 | Sitting the paper afterwards | Qwen 3.5 9B, Gemma 4 E4B, Qwen 3.5 2B, on free GitHub runners |
 

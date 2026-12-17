@@ -18,15 +18,13 @@ from typing import Any
 from common import BANK, RESULTS, read, save, share
 from faults import maths_faults, tape
 
-from stet import exact
-from stet.desk import S, code, obj, render
+from stet.audit import mark
+from stet.desk import S, obj, render
 from stet.llm import plain
 from stet.question import LABELS, printed
-from stet.sandbox import call
 
 FIT = obj({"fit": {"type": "boolean"}, "problem": S})
 SCORE = obj({"score": {"type": "integer"}, "why": S})
-AUDIT = obj({"answer": S, "option": S, "also": S, "state": S, "why": S, "proof": S})
 
 
 def sheet(q: dict[str, Any]) -> tuple[str, str, str]:
@@ -124,41 +122,14 @@ def audit(live: bool, n: int = 100) -> None:
         chosen = sorted(random.Random(3).sample(range(len(rows)), n))
         items = [{"id": f"aqua-test-{rows[i]['row_idx']}", "question": rows[i]["row"]["question"], "options": rows[i]["row"]["options"], "key": rows[i]["row"]["correct"]} for i in chosen]
         save(path, items)
-    first, second = tape("claude-sonnet-5-5", live), tape("claude-haiku-5-5", live)
-
-    def one(x: dict[str, Any]) -> dict[str, Any]:
-        out = {"id": x["id"], "key": x["key"], "reads": []}
-        for m in (first, second):
-            try:
-                d = plain(m.ask(render("audit.md", question=x["question"], options="\n".join(x["options"])), AUDIT, "You check exam questions and trust nothing that is printed.").data)
-            except Exception as e:  # noqa: BLE001
-                out["reads"].append({"model": m.name, "error": f"{type(e).__name__}: {e}"[:120]})
-                continue
-            proved = None
-            if d["proof"].strip():
-                try:
-                    v = call(code(d["proof"]), {}, seconds=6.0)
-                    vals = v if isinstance(v, list) else [v]
-                    hit = [LABELS[i] for i, o in enumerate(x["options"]) if any(exact.read_value(o) is not None and exact.same(exact.read_value(o), y) for y in vals)]
-                    proved = {"value": exact.show(vals[0]) if vals else "", "options": hit, "found": len(vals)}
-                except Exception as e:  # noqa: BLE001
-                    proved = {"error": f"{type(e).__name__}"}
-            out["reads"].append({"model": m.name, "option": d["option"].strip()[:1].upper() if d["option"].strip().lower() != "none" else "none", "also": d["also"], "state": d["state"], "answer": d["answer"], "why": d["why"], "proof": proved})
-        return out
-
+    models = [tape("claude-sonnet-5-5", live), tape("claude-haiku-5-5", live)]
     with ThreadPoolExecutor(5) as ex:
-        rows = list(ex.map(one, items))
-    flagged = []
-    for x, r in zip(items, rows, strict=True):
-        reads = [y for y in r["reads"] if "option" in y]
-        agree = len(reads) == 2 and reads[0]["option"] == reads[1]["option"]
-        r["verdict"] = "sound" if agree and reads[0]["option"] == x["key"] and all(y["state"] == "sound" for y in reads) else "bad" if agree and reads[0]["option"] != x["key"] or (len(reads) == 2 and all(y["state"] != "sound" for y in reads)) else "look"
-        if r["verdict"] != "sound":
-            flagged.append(r)
+        rows = list(ex.map(lambda x: mark(x, models), items))
+    flagged = [r for r in rows if r["verdict"] != "sound"]
     save(RESULTS / "aqua-rows.json", rows)
-    print({v: sum(r["verdict"] == v for r in rows) for v in ("sound", "look", "bad")}, "of", len(rows))
+    print({v: sum(r["verdict"] == v for r in rows) for v in ("sound", "look", "faulty")}, "of", len(rows))
     for r in flagged:
-        if r["verdict"] == "bad":
+        if r["verdict"] == "faulty":
             x = next(i for i in items if i["id"] == r["id"])
             print("-", r["id"], x["question"][:160], x["options"], "key", x["key"], "|", [(y.get("option"), y.get("state"), y.get("why", "")[:120], y.get("proof")) for y in r["reads"]])
 

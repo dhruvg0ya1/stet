@@ -54,7 +54,7 @@ def tokens() -> dict[str, Any]:
     v, fa = s["verdicts"], f["faults"]
     c = r["clones"]["retold"]
     t: dict[str, Any] = {
-        "q.total": nq + nd + nv, "q.qa": nq, "q.dilr": nd, "q.sets": words(len(dilr)), "q.varc": nv, "v.stands": v["stands"], "v.waits": v["waits"], "v.struck": words(v["struck"]), "tally": story.tally(v),
+        "q.total": nq + nd + nv, "q.qa": nq, "q.dilr": nd, "q.sets": words(len(dilr)), "q.varc": nv, "two.k": s["second_proof"]["k"], "two.n": s["second_proof"]["n"], "v.stands": v["stands"], "v.waits": v["waits"], "v.struck": words(v["struck"]), "tally": story.tally(v),
         "f.k": f["all"]["k"], "f.n": f["all"]["n"], "f.pct": pct(f["all"]["share"]), "f.lo": pct(f["all"]["low"]), "f.hi": pct(f["all"]["high"]),
         "f.loosened.k": fa["loosened"]["k"], "f.loosened.n": fa["loosened"]["n"], "f.loosened.miss": words(fa["loosened"]["n"] - fa["loosened"]["k"]).capitalize(),
         "f.table": table(["What was done", "Stopped", "Range", "Box that objected most"], [[x["name"], f"{x['k']} of {x['n']}", rng(x), next(iter(x["boxes"]), "-")] for x in fa.values()]),
@@ -79,6 +79,7 @@ def tokens() -> dict[str, Any]:
     t["audit.text"] = aud["text"] if aud else "Not run yet."
     t["audit.row"] = "| The audit | AQuA-RAT, test split (DeepMind) | Apache 2.0 |" if aud else ""
     t["audit.licence"] = "The audit uses the test split of AQuA-RAT, Apache 2.0." if aud else ""
+    t["audit.count"], t["audit.drawn"] = (aud["count"], aud["drawn"]) if aud else (0, 0)
     miss = story.missing()
     t["missing.text"] = "" if not miss else "### Who notices a missing phrase\n\n" + table(["Who looked", "Noticed", "Objected to a whole one"], [[x["name"], f"{x['k']} of {x['n']}", f"{x['wolf']['k']} of {x['wolf']['n']}" if x.get("wolf") else "-"] for x in miss["rows"]]) + ("\n\n" + miss["note"] if miss["note"] else "")
     t["miss.note"] = (read(RES / "notes.json") or {}).get("missing") or "It takes a reader who trips over the gap, and a strong model often repairs the sentence in its head without saying so."
@@ -101,15 +102,16 @@ def count_tests() -> int:
 
 
 def accuracy_text(s: dict[str, Any]) -> dict[str, Any]:
-    a = s.get("accuracy")
-    if not a or not a["models"]:
-        return {"acc.rows": "", "acc.text": "The open panel has not reported yet."}
+    a = story.accuracy(s)
+    text = f"Every key in the bank is reached by a proof, or it would not be here. {a['inside']}"
+    if not a["models"]:
+        return {"acc.rows": "", "acc.text": text, "acc.line": ""}
     best = a["models"][0]
     cell = lambda x: f"{x['k']} of {x['n']} ({rng(x)})" if x else "-"  # noqa: E731
-    text = "The marks that let a question in should not be the ones that grade it. So open-weights models from other labs sat the whole paper on free GitHub runners. They saw the question and the options and nothing else, and nothing they said fed back into the bank.\n\n" + table(["Examiner", "Quant", "Logic sets", "Reading", "All"], [[m["name"], *[cell(m.get(k)) for k in ("QA", "DILR", "VARC", "all")]] for m in a["models"]])
-    if a.get("text"):
-        text += "\n\n" + a["text"]
-    return {"acc.rows": f"| Keys confirmed by an open model from another lab ({best['name']}) | {best['all']['k']} of {best['all']['n']} |", "acc.text": text}
+    text += f"\n\n{a['outside']}\n\n" + table(["Examiner", "Quant", "Logic sets", "Reading", "All"], [[m["name"], *[cell(m.get(k)) for k in ("QA", "DILR", "VARC", "all")]] for m in a["models"]])
+    if a["note"]:
+        text += "\n\n" + a["note"]
+    return {"acc.rows": f"| Keys an open model from another lab reached on its own ({best['name']}) | {best['all']['k']} of {best['all']['n']} |", "acc.text": text, "acc.line": f"The strongest of them reached the key on {best['all']['k']} of {best['all']['n']}."}
 
 
 def level_text(s: dict[str, Any]) -> dict[str, Any]:
@@ -255,7 +257,7 @@ def pdf(t: dict[str, Any]) -> None:
     for i in (2, 3, 4):  # these chapters are short, so they run on
         parts[i] = parts[i].replace("<h1>", "<h1 class=on>", 1)
     readme = fill((SRC / "README.md").read_text(encoding="utf-8"), t, "README")
-    summary = md.render("# In short\n\n" + SUMMARY.format(**{k.replace(".", "_"): v for k, v in t.items()}) + "\n\n## Results at a glance\n\n" + readme.split("## How it does")[1].split("The last two rows")[0].strip() + "\n\n## Running it\n\n" + readme.split("## Try it")[1].split("## One question")[0].strip() + "\n\n<div class=small>\n\n## One question, in and out\n\n" + readme.split("## One question, in and out")[1].split("The full shape")[0].strip() + "\n\n</div>")
+    summary = md.render("# In short\n\n" + SUMMARY.format(**{k.replace(".", "_"): v for k, v in t.items()}) + "\n\n## Results at a glance\n\n" + readme.split("## How it does")[1].split("The level row is")[0].strip() + "\n\n## Running it\n\n" + readme.split("## Try it")[1].split("## One question")[0].strip() + "\n\n<div class=small>\n\n## One question, in and out\n\n" + readme.split("## One question, in and out")[1].split("The full shape")[0].strip() + "\n\n</div>")
     toc = [("In short", "What it is, what it scores, how to run it"), ("Architecture and decisions", "The path of a question, three kinds of proof, search, and why each choice was made"), ("Rubric and results", "How questions are judged, and every measurement"), ("How a person should review", "Roles, sampling, stop rules and what to watch after launch"), ("What went wrong, and what I would change", "Error analysis and the next five steps"), ("Assumptions, limits and dependencies", "What to know before trusting it")]
     marks = "".join(f"<i class=t style='top:{20 + k * 32}mm'></i>" for k in range(9))
     cover = f"<section class=cover>{marks}<div class=logo>stet<div class=dots>{'<b></b>' * 6}</div></div><h1>AI writes CAT questions in blue. Stet marks them in red.</h1><p class=lead>A question generator for Quant, logic sets and reading that has to prove each question before anyone sees it.</p><img class=shot src='img/front.png'><p class=by><b>Dhruv Goyal</b><br>Screening assignment for AI Engineer, Retrieval and Evaluation, AthenaPrep. December 2026.<br>dhruvg0ya1.github.io/stet &nbsp; github.com/dhruvg0ya1/stet &nbsp; dhruvg096@gmail.com</p></section>"
@@ -269,7 +271,9 @@ SUMMARY = """A language model can draft a CAT question in half a minute. The tro
 
 Stet drafts questions for Quant, logic sets and reading, and then tries hard to break each one. The writer has to hand over evidence with every question: a program that finds the answer by another road, the mistake behind each wrong option, the clues behind each deduction, the lines behind each reading answer. Code tests that evidence. Two other models read the question without the key. What cannot be proved is struck, or goes to a teacher with the doubt written down.
 
-The bank holds {q_total} questions. {tally} To find out what the checks miss, {f_n} faults were planted in questions that had passed. {f_k} were stopped. The weakest spot is a missing condition, where {f_loosened_k} of {f_loosened_n} were noticed."""
+The bank holds {q_total} questions. {tally} To find out what the checks miss, {f_n} faults were planted in questions that had passed. {f_k} were stopped. The weakest spot is a missing condition, where {f_loosened_k} of {f_loosened_n} were noticed.
+
+The same idea works on a bank that already exists. In {audit_drawn} questions drawn at random from a public test set that many models are graded on, it called {audit_count} faulty. Each was worked out again from scratch, and all {audit_count} are."""
 
 
 def main() -> None:

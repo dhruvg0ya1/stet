@@ -110,7 +110,7 @@ class Outcome:
         best = None
         for d in self.attempts:
             rated = min(_rated(d.question), self.brief.lod)
-            score = (rank[d.verdict["verdict"]], rated if self.brief.lod == 3 else 0)
+            score = (rank[d.verdict["verdict"]], rated if self.brief.lod == 3 else 0, -round(d.verdict.get("risk", 0), 1))
             if best is None or score >= best[0]:
                 best = (score, d)
         return best[1] if best else None
@@ -140,8 +140,11 @@ def code(text: str) -> str:
     if "\n" not in t and "\\n" in t:
         t = t.replace("\\n", "\n").replace("\\t", "    ").replace('\\"', '"')
     # Everything these modules offer is already on the proof's table, so the import lines can simply go.
-    t = re.sub(r"^\s*(?:from (?:math|fractions|itertools|collections) import .*|import (?:math|fractions|itertools|collections))\s*$", "", t, flags=re.M)
-    return re.sub(r"\b(?:math|fractions|itertools|collections)\.(?=[A-Za-z])", "", t).strip()
+    tables = "math|fractions|itertools|collections"
+    short = [a for a in re.findall(rf"^\s*import (?:{tables}) as (\w+)\s*$", t, flags=re.M)]
+    t = re.sub(rf"^(\s*)from (?:{tables}) import (.*)$", lambda m: "\n".join(f"{m[1]}{b} = {a}" for a, b in re.findall(r"(\w+) as (\w+)", m[2])), t, flags=re.M)
+    t = re.sub(rf"^\s*import (?:{tables})(?: as \w+)?\s*$", "", t, flags=re.M)
+    return re.sub(rf"\b(?:{'|'.join([tables, *short])})\.(?=[A-Za-z])", "", t).strip()
 
 
 def assemble(b: Brief, d: dict[str, Any]) -> Question:
@@ -278,7 +281,7 @@ def write_maths(b: Brief, writer: Model, readers: list[Model], bank: Bank | None
         v = verdict(marks)
         out.attempts.append(Draft(q, marks, v, r.key))
         easy = insist and 0 < _rated(q) < b.lod
-        rough = any(m.box == "working" and m.status == "query" for m in marks)
+        rough = any(m.box in ("working", "wording") and m.status == "query" for m in marks)
         if (v["verdict"] == "stands" and not easy and not rough) or n == tries - 1:
             break
         draft = {k: q[k] for k in ("stem", "params", "let", "answer", "options", "slips", "proof", "solution") if k in q}

@@ -25,7 +25,7 @@ def main() -> None:
     qa = read(ROOT / "bank" / "qa.json")
 
     def one(q: dict) -> None:
-        if a.again or not q["evidence"].get("second_proof"):
+        if a.again or not q["evidence"].get("second_proof") or q["evidence"]["second_proof"].get("problem"):
             try:
                 q["evidence"]["second_proof"] = second_proof(q, prover)
             except Exception as e:  # noqa: BLE001

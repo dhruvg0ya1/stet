@@ -5,6 +5,7 @@ stet fresh bank/qa.json --id qa-11
 stet write --topic percentages --level 2 --model anthropic:claude-sonnet-5-5
 stet shelf "milk is drawn off and replaced with water"
 stet export bank/qa.json --to csv
+stet audit old-bank.csv --model anthropic:claude-sonnet-5-5 --model gemini:gemini-3.5-flash
 """
 
 from __future__ import annotations
@@ -66,6 +67,10 @@ def main(argv: list[str] | None = None) -> None:
     w.add_argument("--out", help="save the question here")
     f = sub.add_parser("shelf", help="search the reference cards")
     f.add_argument("query")
+    u = sub.add_parser("audit", help="look for faulty questions in a bank somebody else wrote")
+    u.add_argument("file", help="CSV with question, A, B, C, D and key, or JSON")
+    u.add_argument("--model", action="append", required=True, help="give two, from different makers if you can")
+    u.add_argument("--out", default="audit.csv")
     e = sub.add_parser("export", help="write the bank for another system")
     e.add_argument("file")
     e.add_argument("--to", choices=("csv", "jsonl"), default="csv")
@@ -101,6 +106,24 @@ def main(argv: list[str] | None = None) -> None:
         print("\n" + show(o.final.question, o.final.marks))
         if a.out:
             Path(a.out).write_text(json.dumps({**o.final.question, "marks": [m.dict() for m in o.final.marks], **o.final.verdict}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    elif a.do == "audit":
+        from concurrent.futures import ThreadPoolExecutor
+
+        from stet.audit import load, mark
+        from stet.llm import connect
+
+        if len(a.model) != 2:
+            sys.exit("An audit needs two models, so that neither is taken at its word.")
+        items, models = load(a.file), [connect(m) for m in a.model]
+        with ThreadPoolExecutor(4) as ex:
+            found = list(ex.map(lambda x: mark(x, models), items))
+        with Path(a.out).open("w", encoding="utf-8-sig", newline="") as f:
+            t = csv.writer(f)
+            t.writerow(["id", "verdict", "printed key", "first says", "second says", "why", "question"])
+            for x, r in sorted(zip(items, found, strict=True), key=lambda p: ("faulty", "look", "sound").index(p[1]["verdict"])):
+                says = [y.get("option", y.get("error", "")) for y in r["reads"]]
+                t.writerow([x["id"], r["verdict"], x["key"], *says, next((y["why"] for y in r["reads"] if y.get("why")), ""), x["question"]])
+        print({v: sum(r["verdict"] == v for r in found) for v in ("faulty", "look", "sound")}, "written to", a.out)
     elif a.do == "shelf":
         from stet.shelf import ready
 

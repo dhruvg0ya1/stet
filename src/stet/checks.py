@@ -259,7 +259,7 @@ def maths_working(q: Question) -> Mark:
         return query("working", f"All {read} tested lines hold, but the last step does not say {answer}.", 0.1, read=read, unread=unread)
     if clumsy:
         return query("working", f"Every line holds, but step {clumsy[0]} prints {_plain(clumsy[1])}, which nobody would write by hand.", 0.1, read=read, unread=unread)
-    note = f"All {read} printed equations hold when they are worked out as printed." if read > 1 else "The printed equation holds when it is worked out as printed."
+    note = f"{'Both' if read == 2 else f'All {read}'} printed equations hold when they are worked out as printed." if read > 1 else "The printed equation holds when it is worked out as printed."
     return passed("working", note, read=read, unread=unread)
 
 
@@ -416,9 +416,12 @@ def reader_mark(q: Question) -> Mark:
     agree = [r for r in rs if r.get("agrees")]
     closed = (q.get("evidence") or {}).get("closed_book")
     if len(agree) == len(rs):
-        if closed and closed.get("right", 0) >= 4:
-            return query("reader", f"{'Both' if len(rs) == 2 else f'All {len(rs)}'} readers agree, but {closed['right']} of {closed['of']} also got it without seeing the passage.", 0.2, readers=rs, closed_book=closed)
-        extra = f" Without the passage, {closed['right']} of {closed['of']} got it." if closed else ""
+        other = (q.get("evidence") or {}).get("closed_book_other") or {}
+        blind = (closed or {}).get("right", 0) + other.get("right", 0)
+        tries = (closed or {}).get("of", 0) + other.get("of", 0)
+        if closed and blind >= 0.8 * tries:
+            return query("reader", f"{'Both' if len(rs) == 2 else f'All {len(rs)}'} readers agree, but it was also picked {blind} times in {tries} without the passage. The options give it away.", 0.32, readers=rs, closed_book=closed)
+        extra = f" Without the passage it was picked {blind} times in {tries}." if closed else ""
         return passed("reader", f"{_count(len(rs))} who saw only the question got the same answer.{extra}", readers=rs, closed_book=closed)
     others = sorted({str(r["answer"]) for r in rs if not r.get("agrees")})
     if len(agree) * 2 > len(rs):

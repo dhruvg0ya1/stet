@@ -59,12 +59,21 @@ def cost(s: dict[str, Any], fresh: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def accuracy(s: dict[str, Any]) -> dict[str, Any] | None:
-    a = s.get("accuracy")
-    if not a or not a["models"]:
-        return None
-    notes = read("notes.json") or {}
-    return {"models": a["models"], "note": notes.get("accuracy", "")}
+def accuracy(s: dict[str, Any]) -> dict[str, Any]:
+    a, two = s.get("accuracy") or {}, s["second_proof"]
+    inside = f"For each Quant question another model wrote its own program, from the printed words alone. {two['k']} of {two['n']} reached the key and nothing else."
+    outside = "The authors of both programs belong to one family of models, though, and a family can share a blind spot. So open-weights models from other labs sat the whole paper on free GitHub machines. They saw the question and the options and nothing else, and nothing they said went back into the bank."
+    return {"models": a.get("models") or [], "note": (read("notes.json") or {}).get("accuracy", ""), "inside": inside, "outside": outside}
+
+
+def guessing(s: dict[str, Any]) -> dict[str, Any]:
+    """The reading questions without their passage: the first batch, and the one in the bank."""
+    now, first = s["closed_book"], (read("before.json") or {}).get("closed_book") or {}
+    rows = [{"name": "First batch, small model", "k": first["right"], "n": first["of"]}] if first else []
+    rows.append({"name": "In the bank now, the same model", "k": now["right"], "n": now["of"]})
+    if now.get("other"):
+        rows.append({"name": "In the bank now, a model that had no say in the options", "k": now["other"]["right"], "n": now["other"]["of"]})
+    return {"rows": rows, "chance": 0.25, "note": (read("notes.json") or {}).get("guessing", "")}
 
 
 def missing() -> dict[str, Any] | None:

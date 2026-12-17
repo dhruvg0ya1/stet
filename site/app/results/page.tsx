@@ -88,12 +88,17 @@ export default function Page() {
       {a && (
         <section className="wrap mt-24" id="accuracy" data-mark="Accuracy">
           <h2>Are the keys right?</h2>
-          <p className="lead mb-7 mt-4">The checks that let a question in should not be the ones that grade it. So open-weights models from other labs sat the whole paper on a free GitHub runner. They saw the question and the options and nothing else.</p>
-          <div className="sheet scroll-x px-6 py-5" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen">
-            <table className="tbl w-full min-w-[640px]"><thead><tr><th>Examiner</th><th>Quant</th><th>Logic sets</th><th>Verbal</th><th>All</th></tr></thead><tbody>
-              {a.models.map((m: { name: string; QA: Share; DILR: Share; VARC: Share; all: Share }) => <tr key={m.name}><td className="font-semibold">{m.name}</td>{[m.QA, m.DILR, m.VARC, m.all].map((s, i) => <td key={i} className="num">{s?.n ? <>{s.k} of {s.n} <span className="text-soft">({range(s)})</span></> : "not asked"}</td>)}</tr>)}
-            </tbody></table>
-          </div>
+          <p className="lead mt-4">{a.inside}</p>
+          {a.models.length > 0 && (
+            <>
+              <p className="mb-7 mt-4 max-w-[44em] text-[1.12rem]">{a.outside}</p>
+              <div className="sheet scroll-x px-6 py-5" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen">
+                <table className="tbl w-full min-w-[640px]"><thead><tr><th>Examiner</th><th>Quant</th><th>Logic sets</th><th>Verbal</th><th>All</th></tr></thead><tbody>
+                  {a.models.map((m: { name: string; QA: Share; DILR: Share; VARC: Share; all: Share }) => <tr key={m.name}><td className="font-semibold">{m.name}</td>{[m.QA, m.DILR, m.VARC, m.all].map((s, i) => <td key={i} className="num">{s?.n ? <>{s.k} of {s.n} <span className="text-soft">({range(s)})</span></> : "not asked"}</td>)}</tr>)}
+                </tbody></table>
+              </div>
+            </>
+          )}
           <p className="mt-5 max-w-[48em] text-[1.08rem]">{a.note}</p>
         </section>
       )}
@@ -122,6 +127,23 @@ export default function Page() {
           </tbody></table>
         </div>
         <p className="mt-5 max-w-[48em] text-[1.08rem]">Hiding the numbers before embedding was supposed to help and made things worse. Embeddings see the story, so a question moved from a shop to a pumping station looks new to them. Feeding both the same numbers sees through it. The four that still got away are questions with fixed search ranges, where made-up test numbers fall outside the question.</p>
+      </section>
+
+      <section className="wrap mt-24" id="guessing" data-mark="Guessing">
+        <h2 className="max-w-[18em]">Can it be answered without reading?</h2>
+        <p className="lead mb-7 mt-4">Every reading question was put to a model that had lost the passage. Chance is one in four. Anything well above that means the options give the key away.</p>
+        <div className="grid items-start gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <ul className="sheet">
+            {results.guessing.rows.map((r: { name: string; k: number; n: number }) => (
+              <li key={r.name} className="border-b-[1.5px] border-form-deep px-6 py-4 last:border-0">
+                <div className="flex items-baseline justify-between gap-6"><span className="font-semibold">{r.name}</span><span className="hand red num whitespace-nowrap text-[1.3rem] font-bold">{r.k} of {r.n}</span></div>
+                <div className="relative mt-2 h-3 bg-form" aria-hidden="true"><span className="absolute inset-y-0 left-0 bg-red" style={{ width: `${(r.k / r.n) * 100}%` }} /><span className="absolute -inset-y-1 left-1/4 w-[2px] bg-print" /></div>
+              </li>
+            ))}
+            <li className="px-6 py-3 text-[0.96rem] text-soft">The black line is chance.</li>
+          </ul>
+          {results.guessing.note && <p className="text-[1.08rem]">{results.guessing.note}</p>}
+        </div>
       </section>
 
       {level && (

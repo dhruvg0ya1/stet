@@ -1,196 +1,245 @@
 [
  {
   "id": "qa-01",
-  "reworded": "Cooking oil becomes 25% dearer. A family caps the growth of its monthly oil expenditure at 10%. What is the smallest percentage reduction, relative to its previous volume, that the family has to make in the amount of oil it purchases? (Express the answer as a plain number of percent.)",
+  "reworded": "Cooking oil becomes 25% more expensive. Each month, a household is prepared to see its outlay on oil grow by no more than 10%. What is the smallest percentage, relative to the amount it bought before, by which it has to reduce its purchases? (Give the answer as a number, in %.)",
   "retold": {
-   "stem": "The cost of steel pipe rises by 40%. A contractor will allow its monthly spending on pipe to go up by at most 15%. By what least percentage of its earlier length must it cut the pipe it orders? (The answer is a number, in %.)",
+   "stem": "The hourly rental fee for a workshop rises by 60%. A club will let its total monthly rental bill go up by at most 20%. By what least percentage of its earlier booked hours must it cut the hours it books? (The answer is a number, in %.)",
    "values": [
     {
      "name": "p",
-     "value": "40"
+     "value": "60"
     },
     {
      "name": "s",
-     "value": "15"
+     "value": "20"
     }
    ]
   },
   "loosened": {
-   "stem": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up. By what least percentage of its earlier quantity must it cut the oil it buys? (The answer is a number, in %.)",
-   "removed": "by at most 10% (the limit on how much the monthly spending on oil may increase)"
+   "stem": "The price of cooking oil changes by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys? (The answer is a number, in %.)",
+   "removed": "The direction of the price change: 'rises by 25%' became 'changes by 25%', so the price could rise or fall.",
+   "other": "0 (if the price falls by 25%, no cut is needed, since the household could even buy more; if it rises, the answer is 12)"
   }
  },
  {
   "id": "qa-02",
-  "reworded": "An academy's pupil body is 44 percent female. Of the female pupils, 25 percent belong to the chorus; of the male pupils, 35 percent do. Each of these tallies must come out as an integer. Find the minimum enrollment consistent with this. Give your answer as a count of pupils.",
+  "reworded": "A school class has girls and boys. Precisely 45% of the girls have glasses, and precisely 24% of the boys have glasses. Counting everyone in the class as a single group, glasses are worn by exactly 32% of the pupils. How few pupils could the class contain?\n(The answer is a number, in students.)",
   "retold": {
-   "stem": "In a depot, 40% of the pipes are plastic. Exactly 20% of the plastic pipes and exactly 30% of the metal pipes are fitted with a valve. Every one of these counts is a whole number of pipes. What is the smallest possible number of pipes in the depot? (The answer is a number, in pipes.)",
+   "stem": "A water company tests pipes. Exactly 35% of the steel pipes tested leak and exactly 20% of the plastic pipes tested leak. Taking all the pipes tested together, exactly 26% leak. What is the smallest possible number of pipes tested?\n(The answer is a number, in pipes.)",
    "values": [
     {
-     "name": "g",
-     "value": "40"
+     "name": "p",
+     "value": "35"
     },
     {
-     "name": "c",
+     "name": "r",
      "value": "20"
     },
     {
-     "name": "b",
-     "value": "30"
+     "name": "t",
+     "value": "26"
     }
    ]
   },
   "loosened": {
-   "stem": "In a school, 44% of the students are girls. Exactly 25% of the girls and exactly 35% of the boys are in the choir. What is the smallest possible number of students in the school? (The answer is a number, in students.)",
-   "removed": "Every one of these counts is a whole number of students."
+   "stem": "In a class, exactly 45% of the girls wear glasses and exactly 24% of the boys wear glasses. Taking the whole class together, exactly 32% of the students wear glasses. What is the number of students in the class?\n(The answer is a number, in students.)",
+   "removed": "The requirement that the number be the smallest possible (the words \"smallest possible\"), so any multiple of 525 now fits.",
+   "other": "1050"
   }
  },
  {
   "id": "qa-03",
-  "reworded": "A test is marked out of a fixed total. Asha earns 36 percent of that total and lands 14 points below the cutoff. Bilal earns 44 percent and lands 10 points above the cutoff. How many points is the total worth? Give a plain number of points.",
+  "reworded": "Asha's mark on a test is 36% of the total available, and she is 14 marks short of the pass mark. Bilal's mark is 44% of the total, and he clears the pass mark by 10 marks. What is the maximum possible score on the test? (The answer is a number, in marks.)",
   "retold": {
-   "stem": "At a pumping station, Joy's pipe carries 20% of the full flow capacity and falls 8 litres per second short of the required minimum. Kiran's pipe carries 60% of the full flow capacity and exceeds the required minimum by 12 litres per second. What is the full flow capacity of the system? (The answer is a number, in litres per second.)",
+   "stem": "In a fundraising drive, Team Red collects 35% of the target amount and falls short of the goal by 12 units. Team Blue collects 45% of the target amount and exceeds the goal by 8 units. What is the target amount of the drive? (The answer is a number, in units.)",
    "values": [
     {
      "name": "a",
-     "value": "20"
+     "value": "35"
     },
     {
      "name": "f",
-     "value": "8"
+     "value": "12"
     },
     {
      "name": "b",
-     "value": "60"
+     "value": "45"
     },
     {
      "name": "g",
-     "value": "12"
+     "value": "8"
     }
    ]
   },
   "loosened": {
-   "stem": "In an exam, Asha scores 36% of the full marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam? (The answer is a number, in marks.)",
-   "removed": "the clause \"and fails by 14 marks\" (Asha's margin relative to the pass mark), so the pass mark is no longer fixed"
+   "stem": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and is 10 marks away from the pass mark. What are the full marks of the exam?\n(The answer is a number, in marks.)",
+   "removed": "Whether Bilal is above or below the pass mark (the words 'passes by 10 marks' became 'is 10 marks away from the pass mark').",
+   "other": "50"
   }
  },
  {
   "id": "qa-04",
-  "reworded": "Women make up 90% of a firm's supervisors and 40% of its remaining personnel. Across the whole headcount, 50% of the people are female. Expressed in percent, what portion of the firm's female workers hold supervisory posts?",
+  "reworded": "A firm's supervisory staff is nine-tenths female, whereas among everyone else on the payroll the female share is two-fifths. Looking at the whole workforce, half the people are female. Of all the females working there, what percent hold supervisory posts? (The answer is a number, in %.)",
   "retold": {
-   "stem": "In a plumbing supplier's stock, {p}% of the large pipes are blue and {q}% of the small pipes are blue. Overall, {r}% of all pipes are blue. What percentage of the blue pipes are large? (The answer is a number, in %.)",
+   "stem": "In an exam, a student answers 60% of the multiple-choice questions correctly and 20% of the other questions correctly. Overall, 40% of all the questions are answered correctly. What percentage of the correct answers are to multiple-choice questions? (The answer is a number, in %.)",
    "values": [
     {
      "name": "p",
-     "value": "70"
+     "value": "60"
     },
     {
      "name": "q",
-     "value": "30"
+     "value": "20"
     },
     {
      "name": "r",
-     "value": "60"
+     "value": "40"
     }
    ]
   },
   "loosened": {
-   "stem": "In a company, 90% of the managers are women and 40% of the other employees are women. What percentage of the company's women are managers?",
-   "removed": "Overall, 50% of all employees are women."
+   "stem": "In a company, 90% of the managers are women and 40% of the other employees are women. What percentage of the company's women are managers? (The answer is a number, in %.)",
+   "removed": "The overall share of women among all employees (50%), which fixes the proportion of managers in the company.",
+   "other": "60% (if overall 60% of all employees were women, the answer would be 60 instead of 36)"
   }
  },
  {
   "id": "qa-05",
-  "reworded": "A vendor fixes one selling price for two wristwatches. Selling the first returns a 20 percent profit over its cost, while selling the second produces a 10 percent shortfall against its cost. Taken together, the two sales leave him Rs 100 ahead. What price was each watch sold for, in rupees? (The result is a figure in rupees.)",
+  "reworded": "A dealer parted with a pair of mixer grinders, getting an identical selling price for each. Relative to what he had paid for them, one sale brought a 25% gain and the other a 20% shortfall. Taken together, the two sales left him Rs 60 worse off. How much, in rupees, had he paid for the grinder that was sold at a loss?",
   "retold": {
-   "stem": "At an exam centre, a vendor sells two pens at the same selling price. On one he gains {a}% and on the other he loses {b}%. Overall he makes a profit of Rs {p}. What is the selling price of each pen, in rupees? (The answer is a number, in rupees.)",
+   "stem": "Two workshops each delivered the same number of units in a week. Relative to its weekly quota, one workshop exceeded its quota by 10% and the other fell short of its quota by 20%. Together the two workshops were 14 units short of their combined quotas. What was the quota, in units, of the workshop that fell short? (The answer is a number, in units.)",
    "values": [
     {
-     "name": "a",
-     "value": "25"
+     "name": "g",
+     "value": "10"
     },
     {
-     "name": "b",
-     "value": "15"
+     "name": "l",
+     "value": "20"
     },
     {
-     "name": "p",
-     "value": "140"
+     "name": "L",
+     "value": "14"
     }
    ]
   },
   "loosened": {
-   "stem": "A shopkeeper sells two watches. On one he gains 20% and on the other he loses 10%. Overall he makes a profit of Rs 100. What is the selling price of each watch, in rupees? (The answer is a number, in rupees.)",
-   "removed": "at the same selling price"
+   "stem": "A shopkeeper sold two mixer grinders. He made a profit of 25% on one and a loss of 20% on the other, both measured on cost price. On the whole deal he lost Rs 60. What was the cost price, in rupees, of the grinder sold at a loss?\n(The answer is a number, in rupees.)",
+   "removed": "The condition that the two grinders were sold for the same price each.",
+   "other": "1000 (e.g. the loss-making grinder cost Rs 1000 and sold for Rs 800, while the other cost Rs 560 and sold for Rs 700, giving a net loss of Rs 60; the equal-price case gives 1500)"
+  }
+ },
+ {
+  "id": "qa-06",
+  "reworded": "A grocer purchases rice at 40 rupees for each kilogram and puts a price tag a quarter higher than what he paid. Whenever a customer's single invoice reaches 12 kilograms or beyond, the tag price is cut by one fifth. The grocer's weighing machine cheats: each time its dial reads 1 kilogram, the rice on it actually weighs just 800 grams, and the invoice follows the dial. Ravi is aware of the trick. He requires a minimum of 8 kilograms of real rice, gets it all on a single invoice, and spends as little as he can. How much does the grocer earn as profit from this transaction, in rupees? (The answer is a number, in rupees.)",
+  "retold": {
+   "stem": "A supplier buys olive oil at Rs 60 per litre and lists it at 50% above cost. On any single order of 14 litres or more, he gives 10% off the listed price. His meter is rigged: whenever it shows 1 litre, only 750 mL is dispensed, and he bills by what the meter shows. A restaurant owner knows this. She needs at least 9 litres of oil, buys it in one order and pays the least amount possible. What is the supplier's profit, in rupees, on this sale? (The answer is a number, in rupees.)",
+   "values": [
+    {
+     "name": "c",
+     "value": "60"
+    },
+    {
+     "name": "m",
+     "value": "50"
+    },
+    {
+     "name": "T",
+     "value": "14"
+    },
+    {
+     "name": "d",
+     "value": "10"
+    },
+    {
+     "name": "g",
+     "value": "750"
+    },
+    {
+     "name": "N",
+     "value": "9"
+    }
+   ]
+  },
+  "loosened": {
+   "stem": "A shopkeeper buys rice at Rs 40 per kg and marks it 25% above cost. On any single bill for 12 kg or more, he gives 20% off the marked price. His scale is rigged: whenever it shows 1 kg, it holds only 800 g. Ravi knows this. He needs at least 8 kg of rice, buys it in one bill and pays the least amount possible. What is the shopkeeper's profit, in rupees, on this sale? (The answer is a number, in rupees.)",
+   "removed": "The sentence part 'and he bills by what the scale shows', so it is unclear whether the bill uses the scale reading or the true weight.",
+   "other": "80 (if the bill is by true weight: 8 kg at Rs 50 = Rs 400, cost Rs 320; the original reading gives 96)"
   }
  },
  {
   "id": "qa-07",
-  "reworded": "A merchant acquires 200 kilograms of grain at 40 rupees per kilo. Of that lot, 20 percent perishes and is offloaded at 10 rupees per kilo. What price per kilo, in rupees, should he set for the remaining grain so that his net gain across the entire purchase equals 25 percent of what he paid? (Give the answer as a number of rupees per kilo.)",
+  "reworded": "An apple vendor pays Rs 80 for each kilogram in a purchase of 200 kg. Spoilage ruins one tenth of the fruit, and the vendor discards it. From what is left in good condition, he first disposes of 30 kg for a quarter less than what it cost him per kg. What rate per kg must he charge for every kilogram still unsold if his earnings are to exceed his entire outlay by 20%?",
   "retold": {
-   "stem": "A contractor buys {q} metres of copper pipe at Rs {c} per metre. {d}% of it gets corroded and is sold as scrap at Rs {s} per metre. At what price per metre, in rupees, must he sell the rest so that his overall profit on the whole purchase is {p}% of the total cost? (The answer is a number, in rupees per metre.)",
+   "stem": "A dairy cooperative buys 500 litres of milk at Rs 40 per litre. 20% of the milk spoils and is poured away. It sells 100 litres of the good milk at a loss of 20% on the cost price. At what price, in rupees per litre, must it sell all the remaining milk to make an overall profit of 15% on its total cost?",
    "values": [
     {
-     "name": "q",
-     "value": "150"
+     "name": "n",
+     "value": "500"
     },
     {
      "name": "c",
-     "value": "55"
+     "value": "40"
     },
     {
      "name": "d",
-     "value": "30"
+     "value": "20"
     },
     {
      "name": "s",
-     "value": "12"
+     "value": "100"
     },
     {
-     "name": "p",
+     "name": "l",
+     "value": "20"
+    },
+    {
+     "name": "r",
      "value": "15"
     }
    ]
   },
   "loosened": {
-   "stem": "A trader buys 200 kg of rice at Rs 40 per kg. 20% of it gets spoilt. At what price per kg, in rupees, must he sell the rest so that his overall profit on the whole purchase is 25% of the total cost? (The answer is a number, in rupees per kg.)",
-   "removed": "and is sold at Rs 10 per kg"
+   "stem": "A fruit seller buys 200 kg of apples at Rs 80 per kg. 10% of the apples rot. He sells 30 kg of the good apples at a loss of 25% on the cost price. At what price, in rupees per kg, must he sell all the remaining apples to make an overall profit of 20% on his total cost?",
+   "removed": "The words \"and are thrown away\", so it is no longer stated that the rotten apples are discarded. \"All the remaining apples\" can then mean only the 150 kg of good apples left, or also the 20 kg of rotten ones (170 kg in all).",
+   "other": "102.35 rupees per kg (17400 / 170, if the 20 kg of rotten apples are also sold). The original answer is 116."
   }
  },
  {
   "id": "qa-08",
-  "reworded": "Someone deposits a principal that grows under yearly compounding at one unchanging annual percentage. After two years, the compounded amount beats a flat-interest amount on that same principal by Rs 500; after three years, the margin is Rs 1600. Find that annual percentage. (Give the answer as a plain number, expressed in percent.)",
+  "reworded": "An investor puts money into an account that pays interest at a constant yearly percentage, with the interest added to the balance at the end of each year. After 2 years, the amount earned this way is Rs 500 greater than what simple interest would have given, and after 3 years it is Rs 1600 greater. Find the annual percentage rate.\n(The answer is a number, in %.)",
   "retold": {
-   "stem": "A water tank's stored volume grows by a fixed percentage each year, with each year's gain added to the volume before the next year's gain is computed. Compounded growth exceeds growth computed only on the original volume by {d2} litres over two years and by {d3} litres over three years. What is the rate of growth per annum? (The answer is a number, in %.)",
+   "stem": "A museum endowment fund grows each year by a fixed percentage of its current value. A second fund grows by the same percentage, but always of its starting value only. Over two years the first fund ends up ahead of the second by Rs {e2} lakh, and over three years by Rs {e3} lakh. What is the yearly growth rate?\n(The answer is a number, in %.)",
    "values": [
     {
-     "name": "d2",
-     "value": "400"
+     "name": "e2",
+     "value": "310"
     },
     {
-     "name": "d3",
-     "value": "1240"
+     "name": "e3",
+     "value": "961"
     }
    ]
   },
   "loosened": {
-   "stem": "A sum is invested at a fixed rate of compound interest. Compound interest exceeds simple interest by Rs 500 over two years and by Rs 1600 over three years. What is the rate of interest per annum? (The answer is a number, in %.)",
-   "removed": ", compounded yearly"
+   "stem": "A sum is invested at a fixed rate of compound interest, compounded yearly. Compound interest exceeds simple interest by Rs 500 over two years. What is the rate of interest per annum?\n(The answer is a number, in %.)",
+   "removed": "The condition that compound interest exceeds simple interest by Rs 1600 over three years. That condition fixes the rate without the sum being known.",
+   "other": "10 (with a sum of Rs 50000 the two-year difference is also Rs 500; the original answer is 20, with a sum of Rs 12500)"
   }
  },
  {
   "id": "qa-09",
-  "reworded": "A man takes Rs 31000 from a lender. Interest accrues at 10 percent annually, and it is added to the balance once each year. He settles the debt through a pair of installments: the first falls due after one year, and the later one falls due a further year on. The later installment equals twice the earlier one. Find, in rupees, the amount of the later installment. (Give a numerical answer in rupees.)",
+  "reworded": "Meena takes a loan of Rs 31000 that grows by 10% every year, with interest added to the balance annually. She pays it off in two instalments, the first when one year has passed and the second when two years have passed. The later instalment is double the earlier one. What is the amount of the later instalment, in rupees?",
   "retold": {
-   "stem": "A trust sets aside Rs {L} in a fund that earns {r} percent a year, compounded yearly. It pays the fund out as a pair of grants: one at the end of the first year and one at the end of the second year. The second grant is {k} times the first. How much, in rupees, is the second grant?\n(The answer is a number, in rupees.)",
+   "stem": "A pond holds 3500 fish, and its population grows by 20% each year, with the growth added to the population every year. A farmer empties the pond in two harvests, one at the end of the first year and one at the end of the second year. The second harvest is 3 times the first. How many fish are taken in the second harvest? (The answer is a number of fish.)",
    "values": [
     {
      "name": "L",
-     "value": "45000"
+     "value": "3500"
     },
     {
      "name": "r",
-     "value": "12"
+     "value": "20"
     },
     {
      "name": "k",
@@ -200,138 +249,143 @@
   },
   "loosened": {
    "stem": "Meena borrows Rs 31000 at 10% per year, compounded yearly. She clears the loan in two payments, one at the end of the first year and one at the end of the second year. How much, in rupees, is the second payment?\n(The answer is a number, in rupees.)",
-   "removed": "The second payment is 2 times the first. "
+   "removed": "The condition that the second payment is 2 times the first, which fixes how the loan is split between the two payments.",
+   "other": "26510 (this is the second payment if the first payment is Rs 10000: (34100 - 10000) x 1.1 = 26510)"
   }
  },
  {
   "id": "qa-10",
-  "reworded": "Eight people form a team whose ages average out to 40 years. One of them departs, and his daughter takes over his spot on the team. Her age falls short of his by 24 years. What will the team's ages average out to after the change, in years?",
+  "reworded": "A society has 8 people, and their ages come to a mean of 40 years. When one of them departs, his daughter takes over his spot, and she is 24 years his junior. After the swap, what is the mean age of the society's members? (The answer is a number, in years.)",
   "retold": {
-   "stem": "The mean length of {n} pipe segments in a line is {a} metres. One segment is removed and replaced by a new segment that is {d} metres shorter than the removed one. What is the mean length of the segments in the line now? (The answer is a number, in metres.)",
+   "stem": "A tank is fed by 6 pipes, and the average flow rate of the pipes is 50 litres per minute. One pipe is removed and replaced by a new pipe whose flow rate is 18 litres per minute lower than that of the pipe removed. What is the average flow rate of the pipes now? (The answer is a number, in litres per minute.)",
    "values": [
     {
      "name": "n",
-     "value": "5"
+     "value": "6"
     },
     {
      "name": "a",
-     "value": "60"
+     "value": "50"
     },
     {
      "name": "d",
-     "value": "15"
+     "value": "18"
     }
    ]
   },
   "loosened": {
-   "stem": "The average age of the 8 members of a club is 40 years. One member leaves, and his daughter joins the club in his place. She is younger than her father. What is the average age of the club now? (The answer is a number, in years.)",
-   "removed": "24 years"
+   "stem": "The average age of the 8 members of a club is 40 years. One member leaves, and his daughter joins the club in his place. What is the average age of the club now? (The answer is a number, in years.)",
+   "removed": "The sentence giving the daughter's age relative to her father (she is 24 years younger than her father), so her age is undetermined.",
+   "other": "38 (if the daughter were 16 years younger than her father instead of 24; the original gives 37)"
   }
  },
  {
   "id": "qa-11",
-  "reworded": "A tank is filled with 80 litres of unadulterated dairy. Twenty litres are siphoned out and topped up with water. Once stirred well, forty litres of the blend are removed and refilled with water again. How many litres of water does the tank contain at the end? Reply with a numeric value in litres.",
+  "reworded": "A container is filled with 80 litres of undiluted milk. Someone removes 20 litres and tops it up with water. Once the contents are well stirred, 40 litres of the liquid are taken out and water is poured in again to refill the container. What volume of water does the container now hold, in litres?",
   "retold": {
-   "stem": "A cistern holds {V} litres of pure orange cordial. {a} litres are drained off and replaced by water. After thorough stirring, {b} litres of the mixture are drained off and again replaced by water. How many litres of water are in the cistern now?",
+   "stem": "A laboratory flask contains 90 mL of undiluted dye concentrate. A technician pipettes out 18 mL and replaces it with distilled water. After stirring well, she pipettes out 30 mL of the mixture and again replaces it with distilled water. How many millilitres of distilled water are in the flask now? (The answer is a number, in millilitres.)",
    "values": [
     {
      "name": "V",
-     "value": "150"
+     "value": "90"
     },
     {
      "name": "a",
-     "value": "30"
+     "value": "18"
     },
     {
      "name": "b",
-     "value": "60"
+     "value": "30"
     }
    ]
   },
   "loosened": {
-   "stem": "A vessel holds 80 litres of pure milk. 20 litres are drawn off and replaced by water. 40 litres of the mixture are drawn off and again replaced by water. How many litres of water are in the vessel now?",
-   "removed": "After thorough mixing,"
+   "stem": "A vessel holds 80 litres of pure milk. Some of the milk is drawn off and replaced by water. After thorough mixing, 40 litres of the mixture are drawn off and again replaced by water. How many litres of water are in the vessel now?\n(The answer is a number, in litres.)",
+   "removed": "The amount drawn off the first time (20 litres), replaced with 'Some of the milk'.",
+   "other": "45 (if 10 litres were drawn off first; the original value of 20 gives 50)"
   }
  },
  {
   "id": "qa-12",
-  "reworded": "Blending three acid liquids, of concentrations 20%, 35% and 60%, can produce exactly 90 L of a 40% mixture. Each liquid must supply an integer amount of litres, with a minimum of 1 L apiece. How many distinct blending recipes exist? (Respond with a count; the unit is ways.)",
+  "reworded": "A chemist has acid at concentrations of 20 percent, 35 percent and 60 percent, and blends them into a batch totalling precisely 90 litres with a concentration of 40 percent. The volume taken from each concentration must be an integer number of litres and cannot fall below 1 litre. How many distinct combinations of volumes produce the blend?\n(Give the answer as a count of combinations.)",
   "retold": {
-   "stem": "Three alloys with silver content {p1}%, {p2}% and {p3}% are melted together to make exactly {T} kilograms of a {m}% silver alloy. Each alloy is used in a whole number of kilograms, and at least 1 kilogram of each is used. In how many different ways can the alloy be made? (The answer is a number, in ways.)",
+   "stem": "A quiz has three kinds of question, worth 2 marks, 5 marks and 8 marks each. A paper is set with exactly 30 questions in total, and the average mark per question is 4. Each kind appears a whole number of times, and at least 1 question of each kind is included. In how many different ways can the paper be set?\n(The answer is a number, in ways.)",
    "values": [
     {
      "name": "p1",
-     "value": "15"
+     "value": "2"
     },
     {
      "name": "p2",
-     "value": "30"
+     "value": "5"
     },
     {
      "name": "p3",
-     "value": "55"
+     "value": "8"
     },
     {
      "name": "m",
-     "value": "35"
+     "value": "4"
     },
     {
      "name": "T",
-     "value": "80"
+     "value": "30"
     }
    ]
   },
   "loosened": {
-   "stem": "Three acid solutions of strength 20%, 35% and 60% are mixed to get exactly 90 litres of a 40% solution. At least 1 litre of each is used. In how many different ways can the mixture be made? (The answer is a number, in ways.)",
-   "removed": "\"Each solution is used in a whole number of litres, and\" (the remaining clause was capitalised to start the sentence: \"At least 1 litre of each is used.\")"
+   "stem": "Three acid solutions of strength 20%, 35% and 60% are mixed to get exactly 90 litres of a 40% solution. At least 1 litre of each is used. In how many different ways can the mixture be made?\n(The answer is a number, in ways.)",
+   "removed": "The condition that each solution is used in a whole number of litres (the sentence 'Each solution is used in a whole number of litres, and at least 1 litre of each is used' was cut down to 'At least 1 litre of each is used'). Without it, amounts can be any real values.",
+   "other": "Infinitely many ways (any real amounts allowed), instead of 8 when amounts must be whole litres."
   }
  },
  {
   "id": "qa-13",
-  "reworded": "Anil and Bina bring in money in proportion 5 to 7, yet they spend in proportion 3 to 2. What Anil sets aside each month equals Bina's total spending for that month. Each month Bina puts away Rs 10000. How many rupees does Anil bring in? (Give the answer as a number, in Rs.)",
+  "reworded": "Ravi and Sunil earn every month in a proportion of 4 to 3, while what they spend each month stands in a proportion of 3 to 2. What Ravi has left over after paying his costs (earnings less spending) matches exactly what Sunil spends. Given that Sunil has Rs 5600 left over monthly, find how much Ravi earns in a month. (Give the answer as a number of rupees.)",
   "retold": {
-   "stem": "Pipe A and pipe B feed water into two tanks at flow rates in the ratio {ia}:{ib}, and their drain outflows are in the ratio {ea}:{eb}. Pipe A's net flow each hour equals pipe B's drain outflow each hour. Pipe B's net flow is {sb} litres each hour. What is pipe A's inflow per hour, in litres? (The answer is a number, in litres.)",
+   "stem": "The hourly inflows of water into tank A and tank B are in the ratio 3 : 2, and their hourly leakages are in the ratio 4 : 1. Each hour, tank A's net gain (inflow minus leakage) is exactly equal to tank B's leakage. If tank B gains a net 4200 litres an hour, what is tank A's hourly inflow? (The answer is a number, in litres.)",
    "values": [
     {
-     "name": "ia",
-     "value": "4"
-    },
-    {
-     "name": "ib",
-     "value": "9"
-    },
-    {
-     "name": "ea",
-     "value": "5"
-    },
-    {
-     "name": "eb",
+     "name": "a",
      "value": "3"
     },
     {
-     "name": "sb",
-     "value": "12000"
+     "name": "b",
+     "value": "2"
+    },
+    {
+     "name": "p",
+     "value": "4"
+    },
+    {
+     "name": "q",
+     "value": "1"
+    },
+    {
+     "name": "s",
+     "value": "4200"
     }
    ]
   },
   "loosened": {
-   "stem": "The monthly incomes of Anil and Bina are in the ratio 5:7, and their monthly expenditures are in the ratio 3:2. Anil's monthly saving is exactly equal to Bina's monthly expenditure. What is Anil's monthly income? (The answer is a number, in Rs.)",
-   "removed": "Bina saves Rs 10000 a month."
+   "stem": "The monthly incomes of Ravi and Sunil are in the ratio 4 : 3, and their monthly expenses are in the ratio 3 : 2. If Sunil saves Rs 5600 a month, what is Ravi's monthly income? (The answer is a number, in rupees.)",
+   "removed": "The condition that Ravi's monthly savings equal Sunil's monthly expenses.",
+   "other": "13600 (Ravi's income, with Sunil's expenses Rs 4600 and Sunil's income Rs 10200; the original answer is 16000)"
   }
  },
  {
   "id": "qa-14",
-  "reworded": "Between them, Amit and Bina own a fixed quantity of coins that never varies over time. Initially, the proportion of Amit's coins to Bina's is 4 to 5. Amit hands a number of coins over to Bina, after which the proportion is 3 to 4. Afterwards, Bina returns some coins to Amit, leaving the proportion at 5 to 6. The coins Amit initially handed over numbered more than 15. Find the smallest conceivable overall count of coins. (Respond with a numeric count of coins.)",
+  "reworded": "Together, Amit and Bina own a fixed number of coins that stays constant throughout. Their holdings begin in the proportion 4 to 5, Amit being the first. After Amit hands over a certain amount to Bina, the proportion of Amit's coins to Bina's is 3 to 4. Next, Bina passes some coins back to Amit, leaving them in the proportion 5 to 6. The amount Amit handed over the first time exceeded 15. Find the smallest total of coins they could own. (Give your answer as a number of coins.)",
   "retold": {
-   "stem": "Two warehouses, A and B, store apples in crates, and the total number of crates never changes. At first warehouse A and warehouse B hold crates in the ratio {a1}:{b1}. Warehouse A ships some crates to warehouse B, and the ratio becomes {a2}:{b2}. Warehouse B then ships some crates back to warehouse A, and the ratio becomes {a3}:{b3}. Warehouse A's first shipment was more than {lim} crates. What is the smallest possible combined count of crates? (The answer is a number, in crates.)",
+   "stem": "Two tanks, P and Q, hold some litres of water between them, and the combined amount never changes. At first P and Q hold water in the ratio 7:8. Some water is pumped from P into Q, and the ratio becomes 1:2. Water is then pumped from Q back into P, and the ratio becomes 9:10. The amount first pumped from P into Q was more than 50 litres. What is the least possible total volume of water? (The answer is a number, in litres.)",
    "values": [
     {
      "name": "a1",
-     "value": "2"
+     "value": "7"
     },
     {
      "name": "b1",
-     "value": "9"
+     "value": "8"
     },
     {
      "name": "a2",
@@ -339,427 +393,445 @@
     },
     {
      "name": "b2",
-     "value": "7"
+     "value": "2"
     },
     {
      "name": "a3",
-     "value": "8"
+     "value": "9"
     },
     {
      "name": "b3",
-     "value": "11"
+     "value": "10"
     },
     {
      "name": "lim",
+     "value": "50"
+    }
+   ]
+  },
+  "loosened": {
+   "stem": "Amit and Bina together hold some coins, and the total never changes. At first Amit and Bina have coins in the ratio 4:5. Amit gives Bina some coins, and the ratio becomes 3:4. Bina then gives Amit some coins, and the ratio becomes 5:6. Amit's first gift was more than 15 coins. What is the total number of coins?\n(The answer is a number, in coins.)",
+   "removed": "The word 'least possible' was removed, so the question no longer asks for the minimum total. Any multiple of 693 with Amit's first gift (11 per 693 coins) above 15 fits.",
+   "other": "2079"
+  }
+ },
+ {
+  "id": "qa-15",
+  "reworded": "Working on a task, person A would need 12 days to complete it single-handedly, whereas person B would need 24 days on their own. The two begin the task side by side, but after 4 days B drops out and A carries on to the end alone. Measured from the first day of work, what is the total number of days until the task is done? (Give the answer as a number of days.)",
+  "retold": {
+   "stem": "Pipe P can fill an empty tank alone in 15 hours and pipe Q can fill it alone in 30 hours. Both pipes are opened together, but Q is closed after 6 hours and P fills the rest of the tank alone. In how many hours in all is the tank filled, counting from the moment the pipes were opened? (The answer is a number, in hours.)",
+   "values": [
+    {
+     "name": "a",
+     "value": "15"
+    },
+    {
+     "name": "b",
+     "value": "30"
+    },
+    {
+     "name": "t",
+     "value": "6"
+    }
+   ]
+  },
+  "loosened": {
+   "stem": "A can finish a job alone in 12 days and B can finish it alone in 24 days. B leaves after 4 days and A completes the rest alone. In how many days in all is the job finished, counting from the day they started? (The answer is a number, in days.)",
+   "removed": "The statement that A and B start the job together (it is no longer said who works during the first 4 days, so B might have worked those days alone).",
+   "other": "14"
+  }
+ },
+ {
+  "id": "qa-16",
+  "reworded": "A tank that starts out empty can contain 150 litres. Each inlet pipe delivers 10 litres every minute. There is also a small leak in the wall of the tank, which drains water at a constant speed, though only when the surface of the water is higher than the leak. If a single pipe is switched on, it takes 24 minutes to fill the tank to the top. If two of these pipes are switched on together, it takes 9 minutes. Once the tank is full, every pipe is turned off. How long, in minutes, does the leak go on draining water? (The answer is a number, in minutes.)",
+  "retold": {
+   "stem": "A server's storage is empty and can hold 96 gigabytes. One uploader writes data at 8 gigabytes a minute. A faulty cleanup process deletes data at a steady rate, but only while the stored amount is above a certain hidden level. With one uploader running, the storage is full in 18 minutes. With two such uploaders running, it is full in 7 minutes. The full storage is then left with all uploaders stopped. For how many minutes does data keep being deleted? (The answer is a number, in minutes.)",
+   "values": [
+    {
+     "name": "C",
+     "value": "96"
+    },
+    {
+     "name": "p",
+     "value": "8"
+    },
+    {
+     "name": "T1",
+     "value": "18"
+    },
+    {
+     "name": "T2",
+     "value": "7"
+    }
+   ]
+  },
+  "loosened": {
+   "stem": "An empty tank holds 150 litres. A pipe fills it at 10 litres a minute. A small hole in the side lets water out at a steady rate, but only while the water level is above the hole. With one pipe running, the tank is full in 24 minutes. The full tank is then left with all pipes shut. For how many minutes does water keep leaking out?\n(The answer is a number, in minutes.)",
+   "removed": "The sentence giving the filling time with two pipes running (T2 = 9 minutes). Without it, the leak rate and the hole's height cannot both be found from the one-pipe time alone.",
+   "other": "10 (for example, a leak of 6 litres a minute with the hole at the 90-litre mark also fills the tank in 24 minutes with one pipe, and then 60 litres leak out in 10 minutes; the original gives 18)"
+  }
+ },
+ {
+  "id": "qa-17",
+  "reworded": "A crew of 15 equally quick workers would complete a certain job in 30 days. A contractor begins that identical job on the first day with a crew of 8. Every following morning the crew grows by 2 people, and no one ever quits. Everyone works through each whole day. In how many days is the job done? (Give your answer as a number of days.)",
+  "retold": {
+   "stem": "7 identical pipes, all flowing at the same constant rate, can fill a tank in 25 hours. Someone starts filling the same tank in hour 1 with 4 pipes open. At the start of each later hour, 3 more pipes are opened, and none is ever closed. Every open pipe flows for the whole hour. How many hours does it take to fill the tank? (The answer is a number, in hours.)",
+   "values": [
+    {
+     "name": "m",
+     "value": "7"
+    },
+    {
+     "name": "D",
+     "value": "25"
+    },
+    {
+     "name": "a",
+     "value": "4"
+    },
+    {
+     "name": "k",
+     "value": "3"
+    }
+   ]
+  },
+  "loosened": {
+   "stem": "15 workers, all equally fast, can finish a job in 30 days. A contractor starts the same job with 8 workers on day 1. At the start of each later day, more workers join, and nobody leaves. All workers work the full day. How many days does the job take?\n(The answer is a number, in days.)",
+   "removed": "The number of workers who join each day (originally 2) was replaced by the vague 'more workers'.",
+   "other": "If 3 workers join each day instead of 2, the job takes 16 days (the original, with 2 per day, gives 18)."
+  }
+ },
+ {
+  "id": "qa-18",
+  "reworded": "A chauffeur normally plans the journey so that he pulls up at the station at the very moment Ravi's train is scheduled to arrive, and then takes Ravi directly back to the house. For the past month, though, he has set out from the house 20 minutes sooner than that. Whenever Ravi's train pulls in before the car has reached the station, Ravi immediately begins to walk home by the same road, and the car collects him at the spot where the two meet. Whenever the car is already waiting, the two depart immediately. Each speed stays fixed, and turning round or stopping takes no time. On one day the train pulled in 50 minutes ahead of schedule, and the pair got home 32 minutes sooner than the normal arrival time (the time of arrival at home when the train is punctual). On a different day they got home 18 minutes sooner than the normal arrival time. By how many minutes was the train early on that day?\n(The answer is a number, in minutes.)",
+  "retold": {
+   "stem": "A warehouse shuttle robot is normally timed to reach the packing bay exactly when a worker's shift ends, and it then carries the worker straight back to the dispatch office. Since the new rota began, the robot leaves the dispatch office 30 minutes earlier than this. If the worker finishes the shift early and the robot has not yet reached the bay, the worker at once starts walking back to the office along the same corridor, and the robot picks the worker up where they meet. If the robot is already at the bay, they leave at once. Both speeds are constant, and no time is lost in turning or stopping. One day the shift ended 60 minutes early, and they reached the office 45 minutes before the usual time (the time they reach the office when the shift ends on schedule). On another day they reached the office 24 minutes before the usual time. How many minutes early did the shift end on that day? (The answer is a number, in minutes.)",
+   "values": [
+    {
+     "name": "d",
+     "value": "30"
+    },
+    {
+     "name": "T1",
+     "value": "60"
+    },
+    {
+     "name": "e1",
+     "value": "45"
+    },
+    {
+     "name": "e2",
+     "value": "24"
+    }
+   ]
+  },
+  "loosened": {
+   "stem": "Ravi's driver usually times his trip to reach the station just as Ravi's train is due, and then drives him straight home. Since last month the driver leaves home earlier than this. If the car is not at the station when Ravi's train comes in, Ravi at once starts walking home along the same road, and the car picks him up where they meet. If the car is already there, they set off at once. Both speeds are constant, and no time is lost in turning or stopping. One day the train came in 50 minutes early, and they reached home 32 minutes before the usual time (the time they reach home when the train is on time). On another day they reached home 18 minutes before the usual time. How many minutes early did the train come in on that day?\n(The answer is a number, in minutes.)",
+   "removed": "The amount of the driver's earlier departure (the 20 minutes) was removed, so it is unknown how much earlier he leaves.",
+   "other": "22 (this results if the driver leaves 14 minutes earlier; the original value of 20 minutes gives 18)"
+  }
+ },
+ {
+  "id": "qa-19",
+  "reworded": "Over a trip of 240 km, a motorist drives the opening 120 km at a steady 30 km/h. For the remaining 120 km, the motorist spends the same length of time at 40 km/h and then at 80 km/h. Find the mean speed over the entire trip, in km/h.",
+  "retold": {
+   "stem": "A tank is filled with 480 litres of water in total. The first half of the volume goes in at 40 litres per hour. The second half of the volume goes in during two periods of equal duration, the first at 30 litres per hour and the second at 90 litres per hour. What is the average filling rate for the whole tank, in litres per hour?",
+   "values": [
+    {
+     "name": "d",
+     "value": "480"
+    },
+    {
+     "name": "p",
+     "value": "40"
+    },
+    {
+     "name": "q",
+     "value": "30"
+    },
+    {
+     "name": "r",
+     "value": "90"
+    }
+   ]
+  },
+  "loosened": {
+   "stem": "A car covers a journey of 240 km. The first half of the distance is covered at 30 km/h. The second half of the distance is covered in two parts, the first at 40 km/h and the second at 80 km/h. What is the average speed for the whole journey, in km/h?",
+   "removed": "The condition that the two parts of the second half take equal time (so the split of the second half between 40 km/h and 80 km/h is no longer fixed).",
+   "other": "38.4 (if the two parts cover equal distances, 60 km each; the original equal-time reading gives 40)"
+  }
+ },
+ {
+  "id": "qa-20",
+  "reworded": "A pair of athletes set off side by side from one spot on a looped course, heading in contrary directions, each holding a steady pace. The first needs 40 seconds to complete a circuit, while the second needs 56 seconds. Assuming both carry on indefinitely, how many distinct spots on the course will see them pass each other, with the spot where they began included? (The answer is a number, in points.)",
+  "retold": {
+   "stem": "Two lighthouse beams begin on the same mark of a circular harbour wall and sweep around it in opposite directions at steady rates. One beam needs 45 seconds for a full turn and the other needs 75 seconds. If they sweep on forever, at how many different marks on the wall do the two beams coincide, counting the starting mark? (The answer is a number, in marks.)",
+   "values": [
+    {
+     "name": "t1",
+     "value": "45"
+    },
+    {
+     "name": "t2",
+     "value": "75"
+    }
+   ]
+  },
+  "loosened": {
+   "stem": "Two runners start together from the same point on a circular track and run at constant speeds. One takes 40 seconds per lap and the other takes 56 seconds per lap. If they keep running for ever, at how many different points of the track do they meet, counting the starting point? (The answer is a number, in points.)",
+   "removed": "The statement that the runners run in opposite directions.",
+   "other": "2 (if they run in the same direction; the original opposite-direction answer is 12)"
+  }
+ },
+ {
+  "id": "qa-21",
+  "reworded": "Meena paid a total of exactly Rs 230 for some pens, which cost Rs 15 apiece, and some notebooks, which cost Rs 20 apiece. The notebooks outnumbered the pens, and the pens numbered five or more. What is the total count of articles she purchased? (The answer is a number, in items.)",
+  "retold": {
+   "stem": "An exam paper carries exactly 70 marks in total. It is made up of short questions worth 4 marks each and long questions worth 6 marks each. There are more long questions than short ones, and there are at least 3 short questions. How many questions are on the paper? (The answer is a number, in questions.)",
+   "values": [
+    {
+     "name": "p",
+     "value": "4"
+    },
+    {
+     "name": "n",
+     "value": "6"
+    },
+    {
+     "name": "T",
+     "value": "70"
+    },
+    {
+     "name": "m",
+     "value": "3"
+    }
+   ]
+  },
+  "loosened": {
+   "stem": "Meena spent exactly Rs 230 on pens at Rs 15 each and notebooks at Rs 20 each. She bought more notebooks than pens. How many items did she buy in all? (The answer is a number, in items.)",
+   "removed": "The condition that she bought at least 5 pens.",
+   "other": "12 (2 pens and 10 notebooks; the original answer is 13 with 6 pens and 7 notebooks)"
+  }
+ },
+ {
+  "id": "qa-22",
+  "reworded": "Determine how many whole-number choices of $k$ make the quadratic $x^2 - kx + 6k = 0$ have two integer solutions. A repeated solution is acceptable. (Give your answer as a number of values.)",
+  "retold": {
+   "stem": "Two markers are placed at integer positions on a number line (a position may be zero or negative, and both markers may share the same position). The sum of the two positions is a whole number $n$, and the product of the two positions equals $12n$. For how many integer values of $n$ is such a placement possible? (The answer is a number, in values.)",
+   "values": [
+    {
+     "name": "p",
+     "value": "3"
+    },
+    {
+     "name": "q",
+     "value": "4"
+    }
+   ]
+  },
+  "loosened": {
+   "stem": "For how many integer values of $k$ does the equation $x^2 - kx + 6k = 0$ have both its roots as integers?\n(The answer is a number, in values.)",
+   "removed": "The clarification '(The two roots may be equal.)', so it is unclear whether a repeated root counts as 'both roots'.",
+   "other": "8"
+  }
+ },
+ {
+  "id": "qa-23",
+  "reworded": "Two quadratics, x^2 + kx + (k^2 - 6k + 5) and 2x^2 + (3 - k)x + (k^2 - 6k + 5), are each set equal to zero. Add up every real k that makes the two quadratics share a single solution and no more than that one. (Your answer will be a number.)",
+  "retold": {
+   "stem": "Two parabolic arches have heights y = x^2 + kx + (k^2 - 6k + 8) and y = 2x^2 + (3 - k)x + (k^2 - 6k + 8), where x is the distance along the ground and k is a design parameter. Each arch touches the ground at the points where its height is zero. Find the sum of all real values of k for which the two arches meet the ground at exactly one point in common, that is, they share one ground point but not both. (The answer is a number.)",
+   "values": [
+    {
+     "name": "n",
+     "value": "2"
+    },
+    {
+     "name": "u",
+     "value": "4"
+    }
+   ]
+  },
+  "loosened": {
+   "stem": "Find the sum of all real values of $k$ for which the equations $x^2 + kx + (k^2 - 6k + 5) = 0$ and $2x^2 + (3 - k)x + (k^2 - 6k + 5) = 0$ have a common root. (The answer is a number.)",
+   "removed": "The requirement that they share exactly one root (one but not both). Without it, k = 1, where both roots are shared, also counts, so the sum is 1 + 2 + 5 = 8 instead of 7.",
+   "other": "8"
+  }
+ },
+ {
+  "id": "qa-24",
+  "reworded": "Find the count of whole-number values of $x$ for which the sum of the distance from $x$ to 3 and the distance from $x$ to $-4$ is no greater than 11. (The answer is a number.)",
+  "retold": {
+   "stem": "Two valves are fixed on a straight pipeline at marks 2 and -5 (in metres). A junction box can be placed only at a whole-number mark $x$, and the total length of cable from the box to the two valves, $|x-2|+|x+5|$, must be at most 13 metres. How many whole-number marks $x$ are possible? (The answer is a number.)",
+   "values": [
+    {
+     "name": "p",
+     "value": "2"
+    },
+    {
+     "name": "q",
+     "value": "5"
+    },
+    {
+     "name": "c",
+     "value": "13"
+    }
+   ]
+  },
+  "loosened": {
+   "stem": "How many $x$ satisfy $|x-3|+|x+4|\\le 11$?\n(The answer is a number.)",
+   "removed": "The word 'integers', i.e. the requirement that x be an integer.",
+   "other": "Infinitely many (if x may be any real number, the solution set is the whole interval [-6, 5]); the original answer was 12."
+  }
+ },
+ {
+  "id": "qa-25",
+  "reworded": "Let x, y and z be strictly positive reals with a sum of 12, where x is at least as big as y. Determine the maximum that the product x·y²·z³ can attain. (Your answer should be a single number.)",
+  "retold": {
+   "stem": "A lab mixes three solutions in amounts of a, b and c litres, all positive real numbers. Together they make 32 litres, and the amount a is at least the amount b. The quality score of the mixture is a^4 · b^5 · c^7. What is the largest possible score? (The answer is a number.)",
+   "values": [
+    {
+     "name": "total (originally s = 12)",
+     "value": "32"
+    },
+    {
+     "name": "exponent on the first quantity (originally 1)",
+     "value": "4"
+    },
+    {
+     "name": "exponent on the second quantity (originally 2)",
+     "value": "5"
+    },
+    {
+     "name": "exponent on the third quantity (originally 3)",
+     "value": "7"
+    }
+   ]
+  },
+  "loosened": {
+   "stem": "Positive real numbers $x$, $y$ and $z$ satisfy $x + y + z = 12$. What is the largest possible value of $x\\,y^2 z^3$?\n(The answer is a number.)",
+   "removed": "The condition x ≥ y. With it, the maximum is 5832 (at x = y = 3, z = 6). Without it, the unconstrained maximum is at x = 2, y = 4, z = 6.",
+   "other": "6912"
+  }
+ },
+ {
+  "id": "qa-26",
+  "reworded": "Determine the total of every real number $x$ for which multiplying the base-2 logarithm of $x+12$ by the base-$x$ logarithm of $2$ gives $2$. (Your answer should be a number.)",
+  "retold": {
+   "stem": "A sound engineer sets a gain level $x$ on a mixing desk. The meter reading is the base-2 logarithm of $(x+20)$ multiplied by the base-$x$ logarithm of $2$, and the engineer needs this reading to equal $2$. Find the sum of all real gain levels $x$ that give this reading. (The answer is a number.)",
+   "values": [
+    {
+     "name": "c",
      "value": "20"
     }
    ]
   },
   "loosened": {
-   "stem": "Amit and Bina together hold some coins, and the total never changes. At first Amit and Bina have coins in the ratio 4:5. Amit gives Bina some coins, and the ratio becomes 3:4. Bina then gives Amit some coins, and the ratio becomes 5:6. Amit's first gift was more than 15 coins. What is the total number of coins? (The answer is a number, in coins.)",
-   "removed": "least possible"
-  }
- },
- {
-  "id": "qa-15",
-  "reworded": "Working by himself, worker A would need 12 days to complete a project, whereas worker B would need 24 days on his own. The two begin at the same moment; once four days have passed, B stops, and A alone finishes whatever is left. Counting from the first day, how many days pass before the project is done? (Express the result as a number of days.)",
-  "retold": {
-   "stem": "A pipe can fill an empty tank alone in {a} hours, and a second pipe can fill it alone in {b} hours. Both pipes are opened together, but the second pipe is shut after {t} hours and the first pipe fills the rest alone. In how many hours in all is the tank full, counting from the moment the pipes were opened? (The answer is a number, in hours.)",
-   "values": [
-    {
-     "name": "a",
-     "value": "6"
-    },
-    {
-     "name": "b",
-     "value": "12"
-    },
-    {
-     "name": "t",
-     "value": "2"
-    }
-   ]
-  },
-  "loosened": {
-   "stem": "A can finish a job alone in 12 days and B can finish it alone in 24 days. They start the job together, but B leaves and A completes the rest alone. In how many days in all is the job finished, counting from the day they started? (The answer is a number, in days.)",
-   "removed": "after 4 days"
-  }
- },
- {
-  "id": "qa-17",
-  "reworded": "A crew of 15 laborers working at identical speeds could complete a certain task in 30 days. An outside firm begins that same task with 8 laborers on the first day, and at the onset of every subsequent day, 2 additional laborers arrive while none depart. Each laborer puts in a complete day's effort. How many days does the firm need to finish? (Report the answer as a count of days.)",
-  "retold": {
-   "stem": "{team_size} proofreaders, all equally quick, can finish a manuscript in {target_days} days. A publisher starts the same manuscript with {starting_count} proofreaders on day 1. At the start of each later day, {daily_increment} more proofreaders join, and nobody leaves. All proofreaders work the full day. How many days does the manuscript take? (The answer is a number, in days.)",
-   "values": [
-    {
-     "name": "team_size",
-     "value": "3"
-    },
-    {
-     "name": "target_days",
-     "value": "25"
-    },
-    {
-     "name": "starting_count",
-     "value": "5"
-    },
-    {
-     "name": "daily_increment",
-     "value": "3"
-    }
-   ]
-  },
-  "loosened": {
-   "stem": "15 workers, all equally fast, can finish a job in 30 days. A contractor starts the same job with 8 workers on day 1. At the start of each later day, 2 more workers join. All workers work the full day. How many days does the job take? (The answer is a number, in days.)",
-   "removed": ", and nobody leaves"
-  }
- },
- {
-  "id": "qa-18",
-  "reworded": "Each dusk, the 6:00 pm train arrives at Nandpur, and a car leaving the commuter's house is timed to meet it there, then carries him home along the same route back. Covering that route one way requires 40 minutes by car. On one occasion the train arrives 60 minutes sooner than scheduled, so the commuter begins hiking homeward immediately. Separately, the car pulls out 10 minutes ahead of its normal departure. The car and the commuter cross paths along the way; the car reverses without pause and reaches the house 20 minutes before its customary time. Assume every vehicle and person moves at a fixed pace. How many minutes did the commuter spend walking?",
-  "retold": {
-   "stem": "Every evening a pipe delivery reaches Rampur yard at {A}. Its van driver leaves home in time to be there then, picks up the crew chief and drives straight back. The drive one way takes {D} minutes. One day the delivery comes {E} minutes early and the chief starts walking home at once. For another reason the driver leaves home {L} minutes earlier than usual. They meet on the road, turn at once, and reach home {S} minutes earlier than usual. All speeds are constant. For how many minutes did the chief walk?",
-   "values": [
-    {
-     "name": "A",
-     "value": "7:00 pm"
-    },
-    {
-     "name": "D",
-     "value": "50"
-    },
-    {
-     "name": "E",
-     "value": "70"
-    },
-    {
-     "name": "L",
-     "value": "12"
-    },
-    {
-     "name": "S",
-     "value": "26"
-    }
-   ]
-  },
-  "loosened": {
-   "stem": "Every evening Mohan's train reaches Nandpur station at 6:00 pm. His driver leaves home in time to be there then, picks him up and drives straight back. The drive one way takes 40 minutes. One day the train comes 60 minutes early and Mohan starts walking home at once. They meet on the road, turn at once, and reach home 20 minutes earlier than usual. All speeds are constant. For how many minutes did Mohan walk?",
-   "removed": "For another reason the driver leaves home 10 minutes earlier than usual."
-  }
- },
- {
-  "id": "qa-19",
-  "reworded": "A vehicle completes a trip spanning 240 km. Its pace is 30 km/h over the initial portion covering exactly half the total length. The remaining portion is split into two stretches of identical duration, traversed at 40 km/h and then at 80 km/h. Determine the mean velocity across the entire trip, expressed in km/h. (Reply with one numeric value in km/h.)",
-  "retold": {
-   "stem": "A pneumatic tube of length d metres carries a capsule. Over the first half of the tube's length the capsule travels at p metres per minute. The second half is covered in two stages of equal duration, at q metres per minute and then at r metres per minute. What is the average speed over the whole tube, in metres per minute?",
-   "values": [
-    {
-     "name": "d",
-     "value": "300"
-    },
-    {
-     "name": "p",
-     "value": "25"
-    },
-    {
-     "name": "q",
-     "value": "50"
-    },
-    {
-     "name": "r",
-     "value": "100"
-    }
-   ]
-  },
-  "loosened": {
-   "stem": "A car covers a journey of 240 km. The first half of the distance is covered at 30 km/h. The second half of the distance is covered in two parts, the first at 40 km/h and the second at 80 km/h. What is the average speed for the whole journey, in km/h? (The answer is a number, in km/h.)",
-   "removed": "of equal time"
-  }
- },
- {
-  "id": "qa-20",
-  "reworded": "Starting from one spot on a loop-shaped course, two athletes set off at the same moment, moving in reverse directions at steady paces. The first completes a circuit every 40 seconds, and the second needs 56 seconds for each circuit. Assuming they continue indefinitely, how many distinct locations on the course will they coincide at, including the launch position? Report the outcome as a number of locations.",
-  "retold": {
-   "stem": "Two water pumps start together from the same point on a circular pipe ring and push water in opposite directions at constant rates. One pump takes {cycle_a} minutes per circuit and the other takes {cycle_b} minutes per circuit. If they keep pumping for ever, at how many different points of the ring do the two flows meet, counting the starting point? (The answer is a number, in points.)",
-   "values": [
-    {
-     "name": "cycle_a",
-     "value": "36"
-    },
-    {
-     "name": "cycle_b",
-     "value": "49"
-    }
-   ]
-  },
-  "loosened": {
-   "stem": "Two runners start together from the same point on a circular track and run in opposite directions. One takes 40 seconds per lap and the other takes 56 seconds per lap. If they keep running for ever, at how many different points of the track do they meet, counting the starting point? (The answer is a number, in points.)",
-   "removed": "at constant speeds"
-  }
- },
- {
-  "id": "qa-21",
-  "reworded": "Across pens costing Rs 15 apiece and notebooks costing Rs 20 apiece, Meena's total outlay came to precisely Rs 230. Notebook count surpassed pen count, and pens numbered no fewer than 5. What is the grand total of articles she acquired?",
-  "retold": {
-   "stem": "In a mock exam, Priya scored exactly {total} marks from short-answer questions worth {short_value} marks each and long-answer questions worth {long_value} marks each. She attempted more long-answer questions than short-answer questions, and at least {min_short} short-answer questions. How many questions did she answer in all?",
-   "values": [
-    {
-     "name": "total",
-     "value": "47"
-    },
-    {
-     "name": "short_value",
-     "value": "3"
-    },
-    {
-     "name": "long_value",
-     "value": "7"
-    },
-    {
-     "name": "min_short",
-     "value": "4"
-    }
-   ]
-  },
-  "loosened": {
-   "stem": "Meena spent exactly Rs 230 on pens at Rs 15 each and notebooks at Rs 20 each. She bought more notebooks than pens. How many items did she buy in all?",
-   "removed": "and at least 5 pens"
-  }
- },
- {
-  "id": "qa-22",
-  "reworded": "Determine the count of integers k such that every solution of x^2 - kx + 2k = 0 belongs to the set of integers. Report it as a numeral.",
-  "retold": {
-   "stem": "A plumber sets an integer dial k on a pressure valve whose flow equation is x^2 - kx + 3k = 0. For how many integer dial settings k are both roots of this equation integers? (The answer is a number.)",
-   "values": [
-    {
-     "name": "coupling factor",
-     "value": "3"
-    },
-    {
-     "name": "m",
-     "value": "4"
-    }
-   ]
-  },
-  "loosened": {
-   "stem": "For how many integer values of $k$ are both roots of $x^2 - kx + 2k = 0$? (The answer is a number.)",
-   "removed": "The word \"integers\" at the end of the question, which removed the requirement that both roots be integers."
-  }
- },
- {
-  "id": "qa-23",
-  "reworded": "Determine the total of every real number k such that the quadratics $x^2+kx+2=0$ and $x^2+2x+k=0$ share at least one real solution. (The answer is a number.)",
-  "retold": {
-   "stem": "A pipe engineer models the pressure in two connected pipes with the equations $x^2+kx+c=0$ and $x^2+cx+k=0$. Find the sum of all real values of $k$ for which the two pipes share a real pressure level $x$. (The answer is a number.)",
-   "values": [
-    {
-     "name": "c",
-     "value": "7"
-    }
-   ]
-  },
-  "loosened": {
-   "stem": "Find the sum of all real values of $k$ for which the equations $x^2+kx+2=0$ and $x^2+2x+k=0$ have a common root. (The answer is a number.)",
-   "removed": "The word \"real\" before \"root\" (the requirement that the common root be real)."
-  }
- },
- {
-  "id": "qa-24",
-  "reworded": "Count the members t of ℤ for which |t−3| + |t+4| ≤ 11.",
-  "retold": {
-   "stem": "A straight pipe has integer positions x along its length. Leaks sit at positions {p} and -{q}. How many integer positions x satisfy |x-{p}| + |x+{q}| ≤ {c}?",
-   "values": [
-    {
-     "name": "p",
-     "value": "5"
-    },
-    {
-     "name": "q",
-     "value": "2"
-    },
-    {
-     "name": "c",
-     "value": "9"
-    }
-   ]
-  },
-  "loosened": {
-   "stem": "How many $x$ satisfy $|x-3|+|x+4|\\le 11$?",
-   "removed": "integers"
-  }
- },
- {
-  "id": "qa-25",
-  "reworded": "Let $x$, $y$ and $z$ be numbers strictly greater than zero that obey $2x + 3y + z = 36$. Find the maximum attainable value of the product $x\\,y^2 z^3$. Your reply should be numeric.",
-  "retold": {
-   "stem": "A water plant routes flow through three pipes at positive rates $A$, $B$, and $C$ that satisfy $pA + qB + RC = S$. What is the greatest possible value of $A\\,B^M C^N$? (The answer is a number.)",
-   "values": [
-    {
-     "name": "p",
-     "value": "5"
-    },
-    {
-     "name": "q",
-     "value": "4"
-    },
-    {
-     "name": "R",
-     "value": "7"
-    },
-    {
-     "name": "S",
-     "value": "60"
-    },
-    {
-     "name": "M",
-     "value": "6"
-    },
-    {
-     "name": "N",
-     "value": "8"
-    }
-   ]
-  },
-  "loosened": {
-   "stem": "Real numbers $x$, $y$, $z$ satisfy $2x + 3y + z = 36$. What is the greatest possible value of $x\\,y^2 z^3$? (The answer is a number.)",
-   "removed": "the word \"Positive\" (before \"real numbers\")"
-  }
- },
- {
-  "id": "qa-26",
-  "reworded": "Determine the real number x for which the base-2 logarithm of (x+4) equals one more than the base-4 logarithm of (x+7). Give your result as a single numerical value.",
-  "retold": {
-   "stem": "A plumber's pressure reading x (in kPa) in a pipe network satisfies log_3(x+6) = 1 + log_9(x+10). Find the real value of x. (The answer is a number.)",
-   "values": [
-    {
-     "name": "a",
-     "value": "9"
-    },
-    {
-     "name": "k",
-     "value": "10"
-    },
-    {
-     "name": "base",
-     "value": "3"
-    },
-    {
-     "name": "offset",
-     "value": "6"
-    }
-   ]
-  },
-  "loosened": {
-   "stem": "Find the value of x satisfying log_2(x+4) = 1 + log_4(x+7). (The answer is a number.)",
-   "removed": "The word \"real\" from \"Find the real value of x\"."
+   "stem": "Find the sum of all real values of $x$ that satisfy $\\log_2 x+12$ times $\\log_x 2 = 2$. (The answer is a number.)",
+   "removed": "The parentheses around x+12, so it is unclear whether 12 is inside the first logarithm's argument or added after the logarithm.",
+   "other": "4096"
   }
  },
  {
   "id": "qa-27",
-  "reworded": "Suppose the positive quantities a, b, c obey 2^a = 3^b = 1944^c, and that 1/c equals m/a + n/b for certain nonnegative integers m and n. Determine 2m + n. The result is a single number.",
+  "reworded": "Let a, b and c be positive reals for which 2^a, 3^b and 1944^c all coincide. Suppose 1/c can be written as m/a + n/b, where m and n are non-negative integers. Determine 2m+n. (Your answer should be a single number.)",
   "retold": {
-   "stem": "Three pipes have positive fill times a, b, c, where {P}^a = {Q}^b = {N}^c. It is known that 1/c = m/a + n/b for some whole numbers m and n. What is the value of 2m+n? (The answer is a number.)",
+   "stem": "Three pipes in a water plant have positive flow ratings $x$, $y$, $z$ satisfying $5^x = 2^y = 400^z$. It is known that $\\dfrac{1}{z} = \\dfrac{m}{x} + \\dfrac{n}{y}$ for some whole numbers $m$ and $n$. What is the value of $3m+2n$?\n(The answer is a number.)",
    "values": [
+    {
+     "name": "N",
+     "value": "400"
+    },
     {
      "name": "P",
      "value": "5"
     },
     {
      "name": "Q",
-     "value": "7"
+     "value": "2"
     },
     {
-     "name": "N",
-     "value": "2100875"
+     "name": "coefficient of m in the final expression (was 2)",
+     "value": "3"
+    },
+    {
+     "name": "coefficient of n in the final expression (was 1)",
+     "value": "2"
     }
    ]
   },
   "loosened": {
-   "stem": "Positive numbers a, b, c satisfy 2^a = 3^b = 1944^c. It is known that 1/c = m/a + n/b for some numbers m and n. What is the value of 2m+n? (The answer is a number.)",
-   "removed": "The word \"whole\" in \"whole numbers\" (so m and n are no longer required to be whole numbers)."
+   "stem": "Positive numbers $a$, $b$, $c$ satisfy $2^a = 3^b = 1944^c$. It is known that $\\dfrac{1}{c} = \\dfrac{m}{a} + \\dfrac{n}{b}$ for some numbers $m$ and $n$. What is the value of $2m+n$?\n(The answer is a number.)",
+   "removed": "The requirement that m and n be whole numbers (they are now just 'numbers', so they can be any reals).",
+   "other": "Taking m = 0 and n = log_3(1944) is allowed, giving 2m+n = log_3(1944) ≈ 6.89 instead of 11 (from m=3, n=5)."
   }
  },
  {
   "id": "qa-29",
-  "reworded": "Add up the fractions $\\frac{k}{k^4+k^2+1}$ for every whole number k from 1 to 20, inclusive, and report the single numerical total.",
+  "reworded": "Evaluate the total you get by adding up the fractions $\\dfrac{k}{k^4+k^2+1}$ as $k$ runs through the integers 1, 2, …, 10. (Your result should be a single number.)",
   "retold": {
-   "stem": "A plumber labels pipe sections $1, 2, \\dots, n$ and gives section $k$ a flow rating of $\\frac{k}{k^4+k^2+1}$. Find the total flow rating $\\displaystyle\\sum_{k=1}^{n}\\frac{k}{k^4+k^2+1}$ over all sections. (The answer is a number.)",
+   "stem": "A water tank is filled in stages. At stage $k$, the inflow pipe delivers $\\dfrac{k}{k^4+k^2+1}$ cubic metres of water. The tank starts empty and is filled through stages $k=1$ to $k=m$. How many cubic metres in total have been delivered? (The answer is a number.)",
    "values": [
     {
-     "name": "n",
-     "value": "35"
+     "name": "n (number of terms/upper limit), written as m",
+     "value": "7"
     }
    ]
   },
   "loosened": {
-   "stem": "Find the value of $\\displaystyle\\sum_{k=1}^{}\\frac{k}{k^4+k^2+1}$. (The answer is a number.)",
-   "removed": "The upper summation limit 20 (the value written above the sigma)."
+   "stem": "What is the value of $\\displaystyle\\sum_{k=1}^{N}\\frac{k}{k^4+k^2+1}$? (The answer is a number.)",
+   "removed": "The value of the upper limit of the sum (10), replaced by an unspecified N.",
+   "other": "If N = 5, the answer is 15/31 (instead of 55/111 for N = 10)."
   }
  },
  {
   "id": "qa-30",
-  "reworded": "Let g be a real-valued function on the positive integers in which every term from the third onward equals the term one place before it minus the term two places before it, that is, g(m) = g(m − 1) − g(m − 2) for all m ≥ 3, with g(1) and g(2) real. Adding g(1) through g(20) produces 10, while the first 35 values add up to 4. What is the total of g(1) through g(2026)? Respond with a single number.",
+  "reworded": "Consider a sequence $f$ whose first two terms, $f(1)$ and $f(2)$, are positive whole numbers. For each $n \\ge 3$ the term $f(n)$ equals $\\dfrac{1 + f(n-1)}{f(n-2)}$, and each term turns out to be a whole number. Over all such sequences, find the maximum possible total $f(1) + f(2) + \\cdots + f(2027)$.\n(The answer is a number.)",
   "retold": {
-   "stem": "A pipeline has segments numbered by positive integers. The pressure reading at segment n, r(n), satisfies r(n) = r(n − 1) − r(n − 2) for every n ≥ 3, where r(1) and r(2) are real numbers. The sum r(1) + r(2) + … + r({K1}) equals {P}, and the sum of the first {K2} readings equals {Q}. Find the sum of the first {N} readings, r(1) + r(2) + … + r({N}). (The answer is a number.)",
+   "stem": "A sensor logs a count $g(k)$ on each day $k$. The counts for day 1 and day 2 are positive integers. From day 3 on, the count is $g(k) = \\dfrac{1 + g(k-1)}{g(k-2)}$, and every daily count is an integer. What is the largest possible total of the counts $g(1) + g(2) + \\cdots + g(M)$ over the first $M$ days?\n(The answer is a number.)",
    "values": [
     {
-     "name": "K1",
-     "value": "14"
-    },
-    {
-     "name": "P",
-     "value": "7"
-    },
-    {
-     "name": "K2",
-     "value": "23"
-    },
-    {
-     "name": "Q",
-     "value": "9"
-    },
-    {
-     "name": "N",
-     "value": "3001"
+     "name": "M",
+     "value": "1202"
     }
    ]
   },
   "loosened": {
-   "stem": "A function on positive integers satisfies f(n) = f(n − 1) − f(n − 2), where f(1) and f(2) are real numbers. The sum f(1) + f(2) + … + f(20) equals 10, and the sum of the first 35 terms equals 4. Find the sum of the first 2026 terms, f(1) + f(2) + … + f(2026). (The answer is a number.)",
-   "removed": "The phrase \"for every n ≥ 3\" after the recurrence f(n) = f(n − 1) − f(n − 2)."
+   "stem": "A function $f$ is defined on the positive integers. $f(1)$ and $f(2)$ are positive integers, and for every $n \\ge 3$, $f(n) = \\dfrac{1 + f(n-1)}{f(n-2)}$. Every value $f(n)$ is an integer. What is the value of $f(1) + f(2) + \\cdots + f(2027)$?\n(The answer is a number.)",
+   "removed": "The words 'largest possible' were removed, so the sum is no longer required to be the maximum over the allowed starting values; it depends on where in the 5-term cycle 1,1,2,3,2 the sequence starts.",
+   "other": "3647"
   }
  },
  {
   "id": "qa-31",
-  "reworded": "Let $h$ be a mapping on the real line that never takes the value zero and turns addition of inputs into multiplication of outputs, so that $h(s+t) = h(s)h(t)$ for every pair of reals $s$ and $t$. Given $h(4) = 16$, find $h(10)$. (Respond with a single number.)",
+  "reworded": "Suppose a function $f$ takes a nonzero value somewhere, and that for any two real numbers $x$ and $y$ the identity $f(x+y) = f(x)\\,f(y)$ holds. Given that $f(4) = 16$, determine the value of $f(10)$. (Give a numerical answer.)",
   "retold": {
-   "stem": "In a pipeline, the pressure gain G(L) of a run of pipe of length L is never zero, and for any two runs of lengths L and M joined end to end, G(L+M) = G(L)G(M). If a run of length 2 m has gain 32, what is the gain of a run of length 8 m? (The answer is a number.)",
+   "stem": "A bacterial culture's growth factor $G(t)$ over a period of $t$ hours is not zero for every $t$, and satisfies $G(s+t) = G(s)\\,G(t)$ for all real $s$ and $t$. If $G(2) = 9$, what is $G(7)$? (The answer is a number.)",
    "values": [
     {
-     "name": "reference length",
+     "name": "a",
      "value": "2"
     },
     {
-     "name": "gain at reference length",
-     "value": "32"
+     "name": "b",
+     "value": "9"
     },
     {
-     "name": "target length",
-     "value": "8"
+     "name": "c",
+     "value": "7"
     }
    ]
   },
   "loosened": {
-   "stem": "A function $f$ is not zero everywhere and satisfies $f(x+y) = f(x)f(y)$. If $f(4) = 16$, what is $f(10)$? (The answer is a number.)",
-   "removed": "for all real x and y"
+   "stem": "A function $f$ is not zero everywhere and satisfies $f(x+y) = f(x)\\,f(y)$ for all $x$ and $y$. If $f(4) = 16$, what is $f(10)$? (The answer is a number.)",
+   "removed": "The word 'real' restricting x and y, so the domain (and values) are no longer limited to real numbers and f may be complex-valued, e.g. f(x) = (2i)^x.",
+   "other": "-1024"
   }
  },
  {
   "id": "qa-32",
-  "reworded": "Identify the greatest integer formed by arranging the ten numerals zero through nine in some order, each used one time, such that the integer is a multiple of eleven. Respond with a numeral only.",
+  "reworded": "Every one of the ten digits, 0 through 9, appears once and only once in a certain integer. Among all integers of this kind that 11 divides evenly, which is the greatest?",
   "retold": {
-   "stem": "A pipe section is stamped with a code made by using each of the tags from {lo} to {hi} exactly once. What is the largest such code that is divisible by {k}? (The answer is a number.)",
+   "stem": "A vault code is made by using each of the digits from 1 to 8 exactly once. What is the largest such code that is a multiple of 7?",
    "values": [
     {
      "name": "k",
@@ -776,198 +848,178 @@
    ]
   },
   "loosened": {
-   "stem": "A number uses each of the digits from 0 to 9. What is the largest such number that is divisible by 11? (The answer is a number.)",
-   "removed": "exactly once"
+   "stem": "A number uses each of the digits from 0 to 9 exactly once. What is such a number that is divisible by 11?",
+   "removed": "The word \"largest\": the question no longer asks for the greatest such number, so any pandigital multiple of 11 qualifies.",
+   "other": "7896524130"
   }
  },
  {
   "id": "qa-33",
-  "reworded": "If eight is multiplied by itself 1018 times, what value is left over after the product is split into equal groups of ten?",
+  "reworded": "Find the amount left over after 8 raised to the power 1018 is split into groups of 10. (The answer is a number.)",
   "retold": {
-   "stem": "A plumber chains {exponent} identical pipe sections, and each section multiplies the water count by {base}. What number of units is left over when the final total is split into equal groups of {divisor}?",
+   "stem": "A machine makes 7^{1031} beads and strings them onto necklaces of 9 beads each, filling as many necklaces as possible. How many beads are left over? (The answer is a number.)",
    "values": [
     {
-     "name": "base",
-     "value": "3"
+     "name": "a",
+     "value": "7"
     },
     {
-     "name": "exponent",
-     "value": "2023"
+     "name": "n",
+     "value": "1031"
     },
     {
-     "name": "divisor",
-     "value": "5"
+     "name": "d",
+     "value": "9"
     }
    ]
   },
   "loosened": {
-   "stem": "What is the remainder when 8^{a large integer} is divided by 10? (The answer is a number.)",
-   "removed": "The exact exponent 1018 was replaced with the vague phrase \"a large integer,\" so the exponent is no longer specified."
+   "stem": "What is the remainder when $8^{1018}$ is divided by a divisor of 10?\n(The answer is a number.)",
+   "removed": "The specific divisor 10 was replaced by 'a divisor of 10', so the divisor is no longer fixed (it could be 1, 2, 5 or 10).",
+   "other": "0 (the remainder when the divisor is 2)"
   }
  },
  {
   "id": "qa-34",
-  "reworded": "Count the positive factors of $N = 2^{6} \\times 3^{4} \\times 5^{2}$ that are divisible by 12 yet fail to be divisible by 18. Reply with a numeral.",
+  "reworded": "Consider the number N = 2^6 × 3^4 × 5^2. Among its factors that are greater than zero, determine how many can be divided evenly by 12 yet cannot be divided evenly by 18.",
   "retold": {
-   "stem": "A pipe plant makes sections whose diameters are the positive divisors of $S = [prime_1]^{[exponent_1]} \\times [prime_2]^{[exponent_2]} \\times [prime_3]^{[exponent_3]}$. How many of these diameters are multiples of [multiple_m] but not multiples of [multiple_k]? (The answer is a number.)",
+   "stem": "A library holds 2^5 × 3^3 × 5^2 = 21600 books and wants to split them into equal stacks with no books left over. How many different stack sizes are possible if the stack size must be a multiple of 24 but not a multiple of 36? (The answer is a number.)",
    "values": [
     {
-     "name": "prime_1",
-     "value": "7"
+     "name": "p",
+     "value": "5"
     },
     {
-     "name": "prime_2",
-     "value": "11"
+     "name": "q",
+     "value": "3"
     },
     {
-     "name": "prime_3",
-     "value": "13"
+     "name": "r",
+     "value": "2"
     },
     {
-     "name": "exponent_1",
-     "value": "8"
+     "name": "m",
+     "value": "24"
     },
     {
-     "name": "exponent_2",
-     "value": "10"
-    },
-    {
-     "name": "exponent_3",
-     "value": "9"
-    },
-    {
-     "name": "multiple_m",
-     "value": "539"
-    },
-    {
-     "name": "multiple_k",
-     "value": "847"
+     "name": "k",
+     "value": "36"
     }
    ]
   },
   "loosened": {
-   "stem": "How many positive divisors of $N$ are multiples of 12 but not multiples of 18? (The answer is a number.)",
-   "removed": "The definition $N = 2^{6} \\times 3^{4} \\times 5^{2}$ (the value of N was removed from the question)"
+   "stem": "How many divisors of $N = 2^{6} \\times 3^{4} \\times 5^{2}$ are multiples of 12 but not multiples of 18?\n(The answer is a number.)",
+   "removed": "The word 'positive' before 'divisors', so negative integer divisors are no longer excluded.",
+   "other": "30"
   }
  },
  {
   "id": "qa-35",
-  "reworded": "A three-place integer surpasses the integer produced by reversing its figures by precisely 297. Its figures total 15, and it is a multiple of 11. Determine it. (Reply with a numeral.)",
+  "reworded": "Take a number with three digits. If you write those digits backwards, the new number is smaller by precisely 297. Adding the digits gives 15, and 11 divides the number evenly. What is the number? (The answer is a number.)",
   "retold": {
-   "stem": "A pipe joint carries a three-digit serial code that is exactly {difference} more than the code formed by writing its digits in reverse order. The digits of the serial code sum to {digit_sum}, and the serial code is divisible by {divisor}. Find the serial code. (The answer is a number.)",
+   "stem": "The three-digit code stamped on a water pipe is exactly 198 more than the code you get by reading its digits in reverse order. The digits of the code add up to 12, and the code is divisible by 11. Find the code. (The answer is a number.)",
    "values": [
     {
-     "name": "difference",
-     "value": "396"
+     "name": "d",
+     "value": "198"
     },
     {
-     "name": "digit_sum",
-     "value": "18"
-    },
-    {
-     "name": "divisor",
-     "value": "7"
+     "name": "s",
+     "value": "12"
     }
    ]
   },
   "loosened": {
    "stem": "A three-digit number is exactly 297 more than the number formed by writing its digits in reverse order. The sum of its digits is 15. Find the number. (The answer is a number.)",
-   "removed": ", and the number is divisible by 11"
+   "removed": "The condition that the number is divisible by 11.",
+   "other": "906"
   }
  },
  {
   "id": "qa-36",
-  "reworded": "Points D and E sit on sides BC and AC of a triangle ABC, respectively. Segments AD and BE intersect at point P. Region PBD measures 4 square units, region PAB measures 20 square units, and the four-sided figure CDPE measures 6 square units. What is the measure, in square units, of the whole triangle ABC? (Give a numerical value in square units.)",
+  "reworded": "Take a triangle ABC with a point F lying on side AB and a point E lying on side AC. The segments BE and CF cross at a point P. Each of the triangles PBF and PCE covers 6 sq cm. Triangle PBC and quadrilateral AFPE both have integer areas in sq cm. Find the least value that the area of triangle ABC can take, in sq cm. (Give a number, in sq cm.)",
   "retold": {
-   "stem": "A triangular farm field ABC has a fence line running from corner A to a point D on side BC, and a second fence line running from corner B to a point E on side AC. The two fence lines cross at point P. The patch PBD measures {u} square metres, the patch PAB measures {v} square metres, and the four-sided patch CDPE measures {x} square metres. Find the area of the whole field ABC in square metres.",
+   "stem": "A triangular cloth banner ABC has a ribbon sewn from corner B to a point E on edge AC, and another ribbon sewn from corner C to a point F on edge AB. The two ribbons cross at P. The small patch PBF and the small patch PCE each have an area of 4 sq m. The patch PBC and the four-sided patch AFPE both have areas that are whole numbers of sq m. What is the smallest possible area of the banner ABC, in sq m? (The answer is a number, in sq m.)",
    "values": [
     {
-     "name": "u",
-     "value": "3"
-    },
-    {
-     "name": "v",
-     "value": "9"
-    },
-    {
-     "name": "x",
-     "value": "15"
+     "name": "a",
+     "value": "4"
     }
    ]
   },
   "loosened": {
-   "stem": "In triangle ABC, D lies on BC. The lines AD and BE meet at P. Triangle PBD has area 4 square units, triangle PAB has area 20 square units, and quadrilateral CDPE has area 6 square units. Find the area of triangle ABC in square units. (The answer is a number, in square units.)",
-   "removed": "\"and E lies on AC\" (the condition that point E lies on side AC)"
+   "stem": "In triangle ABC, F is a point on AB and E is a point on AC. BE and CF meet at P. Triangles PBF and PCE each have an area of 6 sq cm. The area of triangle PBC and the area of quadrilateral AFPE, both in sq cm, are whole numbers. What is the area of triangle ABC, in sq cm?\n(The answer is a number, in sq cm.)",
+   "removed": "The words 'smallest possible' were removed, so the question no longer says which of the possible areas of ABC is wanted.",
+   "other": "36"
   }
  },
  {
   "id": "qa-37",
-  "reworded": "Consider a triangle with a right angle, whose inscribed circle has radius 2 cm and whose circumscribed circle has radius 5 cm. Find the length of the shorter of its two legs, in centimetres. (The result is a single figure in cm.)",
+  "reworded": "Consider a triangle containing a 90° angle. The circle drawn inside it, touching all three sides, has a radius of 2 cm, while the circle passing through all three vertices has a radius of 5 cm. Find the length in cm of the smaller of the two sides that form the right angle. (The answer is a number, in cm.)",
   "retold": {
-   "stem": "A right-angled triangular pipe junction has a snug inner collar of radius {collar radius} cm and a surrounding band of radius {band radius} cm. What is the length of its shorter arm, in cm?",
+   "stem": "A triangular steel plate has one right-angled corner. The largest circular hole that can be cut out of it has a radius of 4 cm, and the smallest circular disc that can cover the whole plate has a radius of 10 cm. What is the length of the shorter of the two edges meeting at the right-angled corner, in cm? (The answer is a number, in cm.)",
    "values": [
     {
-     "name": "collar radius",
-     "value": "3"
+     "name": "r",
+     "value": "4"
     },
     {
-     "name": "band radius",
-     "value": "7.5"
+     "name": "R",
+     "value": "10"
     }
    ]
   },
   "loosened": {
-   "stem": "A triangle has an incircle of radius 2 cm and a circumcircle of radius 5 cm. What is the length of its shorter leg, in cm? (The answer is a number, in cm.)",
-   "removed": "right-angled"
+   "stem": "A right-angled triangle has an incircle of radius 2 cm and a circumcircle of radius 5 cm. What is the length of a leg, in cm? (The answer is a number, in cm.)",
+   "removed": "The word \"shorter\" (which identified which leg is asked for). The legs are 6 and 8, so both are now possible.",
+   "other": "8"
   }
  },
  {
   "id": "qa-38",
-  "reworded": "Circles centred at A and B, with radii 9 cm and 4 cm, are tangent to each other from outside. Choose the common tangent line that avoids their point of contact, and let it touch the circles at P and Q. Find the area, in square centimetres, of the four-sided shape PQBA. Give a plain number.",
+  "reworded": "Circles centred at A and B have radii of 9 cm and 4 cm, and they meet at exactly one point, lying outside one another. Another line, other than the one passing through that meeting point, is tangent to both circles, at P on one and Q on the other. Find, in cm², the area of PQBA, the four-sided figure with those vertices.",
   "retold": {
-   "stem": "Two round flower beds, with centres A and B and radii R m and r m, touch each other edge to edge from the outside. A straight path that does not pass through the point where the beds meet touches the beds at P and Q. What is the area, in m², of the quadrilateral PQBA?",
+   "stem": "Two round coins with centres A and B and radii R mm and r mm lie flat on a horizontal floor and touch each other. The floor touches the coins at P and Q. What is the area, in mm², of the quadrilateral PQBA? (The answer is a number, in mm².)",
    "values": [
     {
      "name": "R",
-     "value": "12"
+     "value": "25"
     },
     {
      "name": "r",
-     "value": "3"
+     "value": "4"
     }
    ]
   },
   "loosened": {
-   "stem": "Two circles with centres A and B and radii 9 cm and 4 cm touch each other externally. A common tangent touches the circles at P and Q. What is the area, in cm², of the quadrilateral PQBA? (The answer is a number, in cm².)",
-   "removed": "The phrase \", not the one through the point of contact,\" (the commas and the words \"not the one through the point of contact\") was removed from the sentence about the common tangent."
+   "stem": "Two circles with centres A and B and radii 9 cm and 4 cm. A common tangent touches the circles at P and Q. What is the area, in cm², of the quadrilateral PQBA?\n(The answer is a number, in cm².)",
+   "removed": "The condition that the circles touch each other externally (and with it the clause about the tangent not passing through the point of contact), so the distance AB is no longer fixed.",
+   "other": "52 cm² (if AB = √89 cm, then PQ = 8 cm and the area is (9+4)/2 × 8 = 52; the original gives 78)"
   }
  },
  {
   "id": "qa-39",
-  "reworded": "Count the triangles, up to congruence, that have integer side lengths in centimetres, a total boundary of 30 cm, and each edge measuring 4 cm or more. Give your answer as a count of triangles.",
+  "reworded": "Counting congruent triangles as a single triangle, find the number of triangles whose side lengths are whole numbers, whose three sides add up to 40 units, and which contain an angle larger than 90 degrees. (The answer is a number.)",
   "retold": {
-   "stem": "How many non-congruent triangular frames can be built from three pipe sections whose lengths are whole numbers of metres, with total length P metres and every section at least m metres long? (The answer is a number, in frames.)",
+   "stem": "A craftsman bends a 30 cm length of wire into a triangular frame whose side lengths are whole numbers of centimetres and which has one angle greater than 90 degrees. How many different frames are possible, if frames of identical shape and size are counted only once? (The answer is a number.)",
    "values": [
     {
-     "name": "P",
-     "value": "36"
-    },
-    {
-     "name": "m",
-     "value": "3"
+     "name": "p",
+     "value": "30"
     }
    ]
   },
   "loosened": {
-   "stem": "How many non-congruent triangles are there with perimeter 30 cm and every side at least 4 cm long? (The answer is a number, in triangles.)",
-   "removed": "\"whose sides are all whole numbers of centimetres,\" (the condition that every side length is a whole number of centimetres)"
+   "stem": "How many triangles have integer sides and a perimeter of 40 units? Count triangles that are congruent to each other only once. (The answer is a number.)",
+   "removed": "The condition that the triangle has one obtuse angle.",
+   "other": "33"
   }
  },
  {
   "id": "qa-40",
-  "reworded": "A sealed, pointed-top vessel shaped like a cone rests on its circular floor, which has a 12 cm radius; its vertical extent measures 24 cm. Liquid fills it to a level 12 cm off the floor. Every bit of that liquid is then transferred into a vacant upright cylinder whose circular bottom has a 6 cm radius. Calculate the depth the liquid attains inside the cylinder, expressed as a figure in cm.",
+  "reworded": "A sealed, hollow conical vessel has a circular bottom of radius 12 cm and is 24 cm tall. With that bottom resting on a table, the liquid inside reaches a level 12 cm up from the bottom. The whole of this liquid is then transferred into an empty upright cylindrical container whose bottom has a radius of 6 cm. How deep is the liquid in the cylinder, in cm? (The answer is a number, in cm.)",
   "retold": {
-   "stem": "A sealed cone-shaped feed bin of base radius {R} m and height {H} m stands on its wide end. It holds grain up to a level of {d} m above that end. All of this grain is emptied into an empty upright drum of base radius {r} m. What is the level of grain in the drum?",
+   "stem": "A sealed conical flask has a base radius of 10 cm and a height of 30 cm and sits on its base. It contains syrup up to a height of 15 cm above the base. All of this syrup is poured into an empty cylindrical jar of base radius 5 cm, standing upright. What is the depth of syrup in the jar? (The answer is a number, in cm.)",
    "values": [
     {
      "name": "R",
@@ -988,15 +1040,16 @@
    ]
   },
   "loosened": {
-   "stem": "A closed hollow cone of base radius 12 cm and height 24 cm stands on its base. It holds water up to a height of 12 cm above the base. All this water is poured into an empty cylinder of base radius 6 cm. What is the height of water in the cylinder? (The answer is a number, in cm.)",
-   "removed": ", standing upright"
+   "stem": "A closed hollow cone of base radius 12 cm and height 24 cm holds water up to a height of 12 cm. All this water is poured into an empty cylinder of base radius 6 cm, standing upright. What is the height of water in the cylinder? (The answer is a number, in cm.)",
+   "removed": "That the cone stands on its base, and that the 12 cm is measured above the base (so the orientation of the cone is no longer fixed).",
+   "other": "4"
   }
  },
  {
   "id": "qa-41",
-  "reworded": "Determine the measure, in units squared, of the flat set of all points (x, y) for which the absolute value of three times x minus three, added to the absolute value of two times y plus four, is at most twelve. (The answer is a number, in units squared.)",
+  "reworded": "Determine the size of the planar figure made up of every point (x, y) for which the absolute value of 3x − 3, added to the absolute value of 2y + 4, does not exceed 12. Express it in square units.",
   "retold": {
-   "stem": "A pipe inspection crew maps a leak-detection zone on a flat site. Using site coordinates x and y in metres, the zone consists of all points where |p x - a| + |q y + b| ≤ c. Find the area of the zone, in square metres. (The answer is a number, in square metres.)",
+   "stem": "A technician tunes a machine using two dials, with settings x and y. A setting pair is acceptable when the total penalty |5x - 10| + |4y + 8| is at most 20. Find the area, in square units, of the region of acceptable settings in the xy-plane of dial settings. (The answer is a number, in square units.)",
    "values": [
     {
      "name": "p",
@@ -1004,15 +1057,15 @@
     },
     {
      "name": "a",
-     "value": "7"
+     "value": "10"
     },
     {
      "name": "q",
-     "value": "6"
+     "value": "4"
     },
     {
      "name": "b",
-     "value": "9"
+     "value": "8"
     },
     {
      "name": "c",
@@ -1021,131 +1074,119 @@
    ]
   },
   "loosened": {
-   "stem": "Find the area, in square units, of the region in the xy-plane given by |3x - 3| + |2y + 4|.\n(The answer is a number, in square units.)",
-   "removed": "The inequality bound \"≤ 12\" (the constant c = 12), so the condition no longer limits the region."
+   "stem": "Find the area, in square units, of the region in the xy-plane given by |3x - 3| + |ky + 4| ≤ 12.\n(The answer is a number, in square units.)",
+   "removed": "The value of the coefficient of y (the 2 in 2y), which is left as an unspecified k, so the shape's height is not fixed.",
+   "other": "96 (taking k = 1; the original value k = 2 gives 48)"
   }
  },
  {
   "id": "qa-42",
-  "reworded": "In how many ways can one write a four-place integer that is a multiple of six, choosing symbols from zero through five and never repeating a symbol within it? Its first symbol must not be zero. (Reply with a numeral.)",
+  "reworded": "Counting only those that are multiples of 6, how many four-figure integers can be built from the digits 0, 1, 2, 3, 4 and 5 if each digit may appear at most once in any integer and the first digit must not be zero? (The answer is a number.)",
   "retold": {
-   "stem": "A plumber sets access codes for a valve bank. Each code has {k} valve numbers, chosen from {lo} through {top}, and no valve number may appear twice in a code. A code may not start with {lo}. How many codes are divisible by {m}? (The answer is a number.)",
+   "stem": "A locker code is made by placing 3 different tiles, chosen from tiles numbered 2 to 8, in a row so that they read as a three-digit number. How many such codes read as a number divisible by 4? (The answer is a number.)",
    "values": [
     {
      "name": "top",
-     "value": "6"
-    },
-    {
-     "name": "k",
-     "value": "5"
-    },
-    {
-     "name": "m",
      "value": "8"
     },
     {
+     "name": "k",
+     "value": "3"
+    },
+    {
+     "name": "m",
+     "value": "4"
+    },
+    {
      "name": "lo",
-     "value": "1"
+     "value": "2"
     }
    ]
   },
   "loosened": {
-   "stem": "How many 4-digit numbers divisible by 6 can be formed using the digits, with no digit used more than once in a number? A number cannot begin with 0.",
-   "removed": "0 to 5"
+   "stem": "How many 4-digit numbers divisible by 6 can be formed using the digits 0 to 5? A number cannot begin with 0. (The answer is a number.)",
+   "removed": "The condition that no digit may be used more than once in a number (repetition now neither allowed nor forbidden).",
+   "other": "180"
   }
  },
  {
   "id": "qa-43",
-  "reworded": "Nine people form a pool, and two of them, Asha and Bimal, must never sit together on a panel. How many distinct four-person panels can be picked from the pool without placing both of those two on one panel?",
+  "reworded": "Nine people belong to a society, and two of them, Asha and Bimal, will not sit together on a panel. Count the four-person panels that can be formed from the society's membership if the panel must not contain both of those two people.",
   "retold": {
-   "stem": "A question bank holds {pool} questions, including two, Q-alpha and Q-beta, that cannot appear together on the same test paper. In how many ways can a test paper of {selection} questions be drawn from the bank so that Q-alpha and Q-beta are not both on it?",
+   "stem": "A workshop stocks 10 pipes, including two, P and Q, that must never be fitted into the same manifold. In how many ways can a manifold of 3 pipes be selected from the stock so that P and Q are not both in it? (The answer is a number, in ways.)",
    "values": [
     {
-     "name": "pool",
-     "value": "12"
+     "name": "n",
+     "value": "10"
     },
     {
-     "name": "selection",
-     "value": "5"
+     "name": "k",
+     "value": "3"
     }
    ]
   },
   "loosened": {
-   "stem": "A club has 9 members, including Asha and Bimal, who refuse to serve on the same committee. In how many ways can a committee of some members be chosen from the club so that Asha and Bimal are not both on it?",
-   "removed": "The committee size of 4 members, replaced with the vague phrase 'some members'."
+   "stem": "A club has 9 members, including Asha and Bimal, who refuse to serve on the same committee. In how many ways can a committee be chosen from the club so that Asha and Bimal are not both on it? (The answer is a number, in ways.)",
+   "removed": "The committee size (k = 4): 'of 4 members' was taken out, so the number of members on the committee is not stated.",
+   "other": "77 (for a committee of 3: C(9,3) - C(7,1) = 84 - 7 = 77; the original size of 4 gives 105)"
   }
  },
  {
   "id": "qa-44",
-  "reworded": "Distribute 22 indistinguishable notebooks among four separate units, W, X, Y and Z, leaving none unallocated. Unit W must receive a minimum of 4 notebooks; unit X may receive no more than 5; units Y and Z are unrestricted, and zero is an acceptable allotment. How many distinct allocations are possible? (Reply with a count of allocations, as a plain number.)",
+  "reworded": "Placeholder",
   "retold": {
-   "stem": "31 identical pipe segments are to be delivered to five different pumping stations, P, Q, R, S and T. Station P must receive at least 3 segments, station Q at most 6, and stations R, S and T may receive any number, including none. In how many ways can all the segments be delivered? (The answer is a number, in ways.)",
-   "values": [
-    {
-     "name": "n",
-     "value": "31"
-    },
-    {
-     "name": "a",
-     "value": "3"
-    },
-    {
-     "name": "u",
-     "value": "6"
-    },
-    {
-     "name": "groups",
-     "value": "5"
-    }
-   ]
+   "stem": "",
+   "values": []
   },
   "loosened": {
-   "stem": "Identical laptops are to be given to four different departments, A, B, C and D. A must get at least 4 laptops, B must get at most 5 laptops, and C and D may get any number, including none. In how many ways can all the laptops be given out? (The answer is a number, in ways.)",
-   "removed": "The total number 22 (the count of laptops), which was the leading word of the original sentence, so the stem no longer states how many laptops there are."
+   "stem": "",
+   "removed": "",
+   "other": ""
   }
  },
  {
   "id": "qa-45",
-  "reworded": "Among 100 learners, 20 cannot converse in English, 25 cannot converse in Hindi, and 30 cannot converse in Marathi. What is the minimum conceivable head count of learners able to converse in all three tongues? (Give the result as a count of learners.)",
+  "reworded": "Out of 100 individuals, 20 cannot converse in English, 25 are unable to use Hindi, and 30 know no Marathi. What is the minimum count of individuals who are fluent in all three tongues? (The answer is a number, in people.)",
   "retold": {
-   "stem": "In a class of {N} pupils, {x} did not pass Physics, {y} did not pass Chemistry and {z} did not pass Biology. What is the least possible number of pupils who passed all three subjects? (The answer is a number, in pupils.)",
+   "stem": "A batch of 80 pipes is tested. 10 pipes fail the pressure test, 12 fail the leak test and 18 fail the heat test. What is the least possible number of pipes that pass all three tests? (The answer is a number, in pipes.)",
    "values": [
     {
      "name": "N",
-     "value": "150"
+     "value": "80"
     },
     {
      "name": "x",
-     "value": "40"
+     "value": "10"
     },
     {
      "name": "y",
-     "value": "45"
+     "value": "12"
     },
     {
      "name": "z",
-     "value": "50"
+     "value": "18"
     }
    ]
   },
   "loosened": {
-   "stem": "In a group of people, 20 do not speak English, 25 do not speak Hindi and 30 do not speak Marathi. What is the least possible number of people who speak all three languages? (The answer is a number, in people.)",
-   "removed": "The total group size of 100 (the number N), so the phrase now reads \"In a group of people\" with no count given."
+   "stem": "In a group of 100 people, 20 do not speak English, 25 do not speak Hindi and 30 do not speak Marathi. What is the number of people who speak all three languages? (The answer is a number, in people.)",
+   "removed": "The words \"least possible\" were removed, so the question no longer asks for the minimum; the number who speak all three languages is not fixed by the data and can range from 25 to 70.",
+   "other": "70"
   }
  },
  {
   "id": "qa-46",
-  "reworded": "Eighty pupils each enrolled in one or more of three societies: Quiz, Drama, and Music. Adding up every society enrollment yields 120. Pupils who belong to precisely two societies number twice as many as those who belong to all three. How many pupils belong to just a single society? Respond with a count of pupils.",
+  "reworded": "Eighty pupils each belong to one or more of the Quiz, Drama and Music societies, and when every society's roster is counted separately the total comes to 120 places. Pupils who belong to precisely two societies are twice as numerous as pupils who belong to all three. Find how many pupils belong to just one society. (Give a number of pupils.)",
   "retold": {
-   "stem": "Each of {n} water pipes feeds at least one of three reservoirs: North, South and East. The reservoir connections add up to {s}. The number of pipes feeding exactly two reservoirs is {k} times the number feeding all three. How many pipes feed exactly one reservoir? (The answer is a number, in pipes.)",
+   "stem": "Each of 70 candidates passed at least one of three papers: Algebra, Geometry and Calculus. The pass counts of the three papers add up to 100. The number of candidates who passed exactly two papers is 3 times the number who passed all three. How many candidates passed exactly one paper? (The answer is a number, in candidates.)",
    "values": [
     {
      "name": "n",
-     "value": "60"
+     "value": "70"
     },
     {
      "name": "s",
-     "value": "90"
+     "value": "100"
     },
     {
      "name": "k",
@@ -1155,7 +1196,8 @@
   },
   "loosened": {
    "stem": "Each of 80 students joined at least one of three clubs: Quiz, Drama and Music. The club memberships add up to 120. How many students are in exactly one club? (The answer is a number, in students.)",
-   "removed": "The number of students in exactly two clubs is 2 times the number in all three clubs."
+   "removed": "The condition that the number of students in exactly two clubs is 2 times the number in all three clubs.",
+   "other": "45 (e.g. 5 students in all three clubs, 30 in exactly two, 45 in exactly one; the original data gives 50)"
   }
  }
 ]

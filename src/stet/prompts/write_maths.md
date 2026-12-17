@@ -19,7 +19,7 @@ Do not repeat the idea of any of these, even with a new story or new numbers.
 {avoid}
 
 WHAT MAKES IT A CAT QUESTION
-- Short. The stem is usually 25 to 70 words. Every sentence carries a condition or asks the question.
+- Short. The stem is usually 25 to 70 words and never more than 85. Every sentence carries a condition or asks the question.
 - The difficulty is in the thinking, never in the arithmetic. Numbers come out clean and nobody needs a calculator.
 - One reading only. Say "distinct", "positive integers", "inclusive", "of the original price" wherever leaving it out would allow a second answer.
 - Plain Indian settings when there is a story: shops, trains, exams, tanks, loans. Rupees, kilometres, litres. Ordinary names if you need any. Keep it possible: nobody cycles for fifteen hours or sells a pen for Rs 9,000.

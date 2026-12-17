@@ -750,6 +750,455 @@
   ]
  },
  {
+  "brief": "qa-18",
+  "attempt": 1,
+  "question": {
+   "id": "qa-18",
+   "section": "QA",
+   "topic": "time-speed-distance",
+   "skill": "a person walks part of the way and is met by a vehicle that set out earlier than usual, so they reach home early",
+   "lod": 3,
+   "format": "mcq",
+   "stem": "Every day Mohan's train reaches the station at a fixed time. His driver leaves home, arrives at the station at exactly that time and drives him straight home. One day the train arrived [[e]] minutes early and Mohan started walking home along the road. That day the driver left home [[c]] minutes earlier than usual, met Mohan on the way and drove him home. They reached home [[s]] minutes earlier than usual. All speeds are constant and turning the car round takes no time. The car's speed is how many times Mohan's walking speed?",
+   "params": {
+    "e": 60,
+    "c": 10,
+    "s": 40
+   },
+   "let": [
+    [
+     "d",
+     "(s - c) / 2"
+    ],
+    [
+     "w",
+     "e - c - d"
+    ]
+   ],
+   "answer": "w / d",
+   "unit": "times",
+   "options": [
+    {
+     "text": "$[[s / (2 * (e - s / 2))|frac]]$",
+     "expr": "(e - s / 2) / (s / 2)",
+     "slip": "use the usual rule that the time saved is twice the car's one-way saving and ignore the driver's early start"
+    },
+    {
+     "text": "$[[(e - c - s / 2) / (s / 2)|frac]]$",
+     "expr": "(e - c - s / 2) / (s / 2)",
+     "slip": "allow for the early start when placing the meeting but not when splitting the time saved"
+    },
+    {
+     "text": "$[[(e - d) / d|frac]]$",
+     "expr": "(e - d) / d",
+     "slip": "find the car's saving correctly but measure the meeting from the usual arrival time, forgetting the car was running early"
+    },
+    {
+     "text": "$[[answer|frac]]$",
+     "expr": "answer"
+    }
+   ],
+   "key": "D",
+   "proof": "def answer(e, c, s):\n    fits = set()\n    for p in range(1, 41):\n        for q in range(1, 41):\n            u = Fraction(p, q)\n            for D in range(1, 301):\n                t = -(c + u * e) / (1 + u)\n                x = -t - c\n                if t < -e or x < 0 or x > D:\n                    continue\n                home = D + 2 * t + c\n                if D - home == s:\n                    fits.add(1 / u)\n    return sorted(fits)",
+   "proof_note": "Puts the car's speed at 1 and tries every walking speed p/q up to 40/40 and every usual drive time up to 300 minutes. For each one it runs the day minute by minute in algebra: where they meet and when they get home. It keeps the speed ratios that give exactly the stated early arrival.",
+   "solution": {
+    "idea": "Track only the car. Compared with a normal day, it gains [[c]] minutes from leaving early, and it gains twice the drive between the meeting point and the station, because it skips that stretch both ways. The distance and the two speeds never have to be found.",
+    "steps": [
+     {
+      "say": "Say the car saves $d$ minutes each way by turning back at the meeting point instead of at the station. It also started [[c]] minutes early. The two gains add up to the time saved.",
+      "tex": "[[s]] = [[c]] + 2d",
+      "where": {
+       "d": "d"
+      }
+     },
+     {
+      "say": "So the stretch between the station and the meeting point takes the car [[d]] minutes.",
+      "tex": "d = \\frac{[[s]] - [[c]]}{2} = [[d]]",
+      "where": {
+       "d": "d"
+      }
+     },
+     {
+      "say": "Leaving [[c]] minutes early, the car would have reached the station [[c]] minutes before the usual time. It met Mohan [[d]] minutes before that. Mohan had been walking since [[e]] minutes before the usual time.",
+      "tex": "w = [[e]] - [[c]] - [[d]] = [[w]]",
+      "where": {
+       "w": "w"
+      }
+     },
+     {
+      "say": "Mohan walked that stretch in [[w]] minutes and the car drives it in [[d]] minutes. Over the same distance, speed is inversely proportional to time.",
+      "tex": "\\frac{\\text{car speed}}{\\text{walking speed}} = \\frac{[[w]]}{[[d]]} = [[answer|frac]]"
+     },
+     {
+      "say": "The car is [[answer|frac]] times as fast as Mohan walks.",
+      "tex": ""
+     }
+    ],
+    "shortcut": "Take the head start away from the time saved and halve what is left: ([[s]] − [[c]])/2 = [[d]] minutes of driving. Mohan's walk = [[e]] − [[c]] − [[d]] = [[w]] minutes. The ratio is [[w]] : [[d]].",
+    "remember": "In pickup questions, the time saved is twice the one-way saving only when the car leaves at its usual time. Take any head start out first, and remember that the car would also have reached the station early."
+   },
+   "cards": [
+    "tsd-relative"
+   ],
+   "seconds": 200,
+   "evidence": {
+    "readers": [
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "7/3",
+      "agrees": true,
+      "level": 2,
+      "seconds": 150
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "answer": "7/3",
+      "agrees": true,
+      "level": 2,
+      "seconds": 120
+     }
+    ],
+    "level": {
+     "rated": 2,
+     "ratings": [
+      2,
+      2
+     ]
+    },
+    "second_proof": {
+     "model": "claude-sonnet-5-5",
+     "proof": "def answer():\n    res = set()\n    # usual one-way driving time d (minutes), car speed 1 so distance = d\n    for d in range(1, 301):\n        # car drives total 2d - 30 (left 10 early, home 40 early)\n        drive = 2*d - 30\n        if drive < 0:\n            continue\n        x = Fraction(drive, 2)  # car distance from home to meeting point\n        if x > d:\n            continue\n        # driver leaves at -d-10 (usual arrival at station = 0), meets at -d-10+x\n        meet = -d - 10 + x\n        walk_time = meet - (-60)\n        walk_dist = d - x\n        if walk_time <= 0 or walk_dist < 0:\n            continue\n        if walk_dist == 0:\n            continue\n        w = walk_dist / walk_time\n        res.add(1 / w)\n    return sorted(res)",
+     "open": "Nothing: the usual one-way driving time is not given but cancels; the ratio is the same for every value.",
+     "found": [
+      "7/3"
+     ],
+     "count": 1,
+     "agrees": true
+    }
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 7/3 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "7/3"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "pass",
+    "note": "Two readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "7/3",
+       "agrees": true,
+       "level": 2,
+       "seconds": 150
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "7/3",
+       "agrees": true,
+       "level": 2,
+       "seconds": 120
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "Only option D matches. A second program, written by another model from the printed words alone, agrees.",
+    "risk": 0.0,
+    "evidence": {
+     "right": [
+      "D"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "None of the phrases that usually cause trouble are here.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of A, B, C is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 6 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 6,
+     "unread": 1
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 44 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 44
+    }
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 3, but it reads easier: 2.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 2,
+     "ratings": [
+      2,
+      2
+     ]
+    }
+   }
+  ],
+  "verdict": "stands",
+  "risk": 0.12,
+  "because": [
+   "level"
+  ]
+ },
+ {
+  "brief": "qa-18",
+  "attempt": 2,
+  "question": {
+   "id": "qa-18",
+   "section": "QA",
+   "topic": "time-speed-distance",
+   "skill": "a person walks part of the way and is met by a vehicle that set out earlier than usual, so they reach home early",
+   "lod": 3,
+   "format": "mcq",
+   "stem": "Every day Mohan's train reaches the station at a fixed time. His driver leaves home at a fixed time, reaches the station at exactly that moment and drives him straight home. On Monday the train arrived [[e1]] minutes early. The driver left at the usual time. Mohan started walking home along the road, met the car on the way and reached home [[s1]] minutes earlier than usual. On Tuesday the train arrived [[e2]] minutes early, and again Mohan started walking home at once. This time the driver had left home some minutes earlier than usual. He met Mohan on the road and they reached home [[s2]] minutes earlier than usual. All speeds are constant, and turning the car round takes no time. How many minutes earlier than usual did the driver leave home on Tuesday?",
+   "params": {
+    "e1": 60,
+    "s1": 40,
+    "e2": 30,
+    "s2": 26
+   },
+   "let": [
+    [
+     "h",
+     "s1 / 2"
+    ],
+    [
+     "k",
+     "(e1 - h) / h"
+    ],
+    [
+     "c",
+     "(s2 * (k + 1) - 2 * e2) / (k - 1)"
+    ],
+    [
+     "d",
+     "(e2 - c) / (k + 1)"
+    ],
+    [
+     "w",
+     "e2 - c - d"
+    ]
+   ],
+   "answer": "c",
+   "unit": "minutes",
+   "options": [
+    {
+     "text": "$[[s2 - 2 * e2 / (k + 1)|frac]]$",
+     "expr": "s2 - 2 * e2 / (k + 1)",
+     "slip": "count the head start in the time saved, but put the meeting point where it would be if the car had left on time (Mohan walks e2 − d minutes)"
+    },
+    {
+     "text": "$[[(s2 * (k + 1) - 2 * e2) / (2 * k)|frac]]$",
+     "expr": "(s2 * (k + 1) - 2 * e2) / (2 * k)",
+     "slip": "double the head start as well, as if leaving early saved time both ways"
+    },
+    {
+     "text": "$[[(s2 * (k + 1) - e2) / k|frac]]$",
+     "expr": "(s2 * (k + 1) - e2) / k",
+     "slip": "place the meeting correctly but count the car's saving on the meeting stretch only once, not for both the trip out and the trip back"
+    },
+    {
+     "text": "$[[c|frac]]$",
+     "expr": "answer"
+    }
+   ],
+   "key": "D",
+   "proof": "def saving(D, u, e, c):\n    # home at 0, station at D; car speed 1 unit/min; usual: car leaves at -D, at station at 0, home at D\n    # Mohan leaves station at time -e walking toward home at speed u; car leaves home at -D - c\n    # car position t + D + c, Mohan position D - u(t + e); meeting when equal\n    t = -(c + u * e) / (1 + u)\n    if t < -e or t > -c:          # must meet after Mohan starts and before the car reaches the station\n        return None\n    if t + D + c < 0:             # car must already be on the road\n        return None\n    home = t + (t + D + c)\n    return D - home\n\ndef answer(e1, s1, e2, s2):\n    fits = set()\n    for p in range(1, 31):\n        for q in range(1, 31):\n            u = Fraction(p, q)\n            for D in range(1, 151):\n                if saving(D, u, e1, 0) != s1:\n                    continue\n                for c2 in range(1, 2 * e2 + 1):\n                    c = Fraction(c2, 2)\n                    if saving(D, u, e2, c) == s2:\n                        fits.add(c)\n    return sorted(fits)",
+   "proof_note": "The proof simulates both days on a number line. It searches over walking speed, road length and head start in steps of half a minute, and it rejects any meeting that falls before Mohan starts walking, after the car would have reached the station, or before the car has left home. Only a head start of 18 fits both days.",
+   "solution": {
+    "idea": "Follow only the car's minutes. On Monday the time saved is twice the car's one-way saving, and that gives the speed ratio. On Tuesday the head start counts twice: it is part of the time saved, and it also moves the meeting point, because the car would reach the station early. Leave it out of either place and you get a wrong answer.",
+    "steps": [
+     {
+      "say": "Monday: the car left on time, so the [[s1]] minutes saved is the stretch between the meeting point and the station, driven both ways. That stretch takes the car [[h]] minutes. The car would have reached the station at the usual time, so it met Mohan [[h]] minutes before that. Mohan had been walking for [[e1]] − [[h]] = [[e1 - h]] minutes.",
+      "tex": "\\frac{\\text{car speed}}{\\text{walking speed}} = \\frac{[[e1 - h]]}{[[h]]} = [[k|frac]]",
+      "where": {
+       "h": "s1 / 2"
+      }
+     },
+     {
+      "say": "Tuesday: let the driver leave c minutes early, and let the car turn back d minutes before it would have reached the station. Leaving early saves c minutes, and skipping the stretch both ways saves 2d minutes.",
+      "tex": "[[s2]] = c + 2d",
+      "where": {
+       "c": "head start",
+       "d": "car's minutes from meeting point to station"
+      }
+     },
+     {
+      "say": "The car would have reached the station c minutes before the usual time. It met Mohan d minutes before that. Mohan started walking [[e2]] minutes before the usual time, so he walked for [[e2]] − c − d minutes. The car is [[k|frac]] times as fast, so it covers that stretch in d minutes.",
+      "tex": "[[e2]] - c - d = [[k|frac]]d \\Rightarrow d = \\frac{[[e2]] - c}{[[k + 1]]}"
+     },
+     {
+      "say": "Substitute d into the first equation and multiply through by [[k + 1]].",
+      "tex": "[[k + 1]] \\times [[s2]] = [[k + 1]]c + 2([[e2]] - c) \\Rightarrow c = [[c|frac]]"
+     },
+     {
+      "say": "Check: d = [[d|frac]] and Mohan walks [[w|frac]] minutes, which is [[k|frac]] × [[d|frac]]. The time saved is [[c|frac]] + 2 × [[d|frac]] = [[s2]]. The head start, [[c|frac]], is less than [[e2]], so the car was not at the station when the train came in, and Mohan did walk.",
+      "tex": "[[c|frac]] + 2 \\times [[d|frac]] = [[s2]]"
+     }
+    ],
+    "shortcut": "Monday gives the speed ratio: Mohan walks [[e1 - h]] minutes while the car drives [[h]] minutes, so the car is [[k|frac]] times as fast. On Tuesday, [[s2]] = c + 2d and [[e2]] − c − d = [[k|frac]]d. From the second equation, d = ([[e2]] − c)/[[k + 1]]. Putting this into the first gives c = [[c|frac]].",
+    "remember": "If the car leaves early, the head start affects two things. It adds once to the time saved, and it moves the meeting point, because the car would have reached the station early. Count it in both places, and count it once in the time saved, not twice."
+   },
+   "cards": [
+    "Pickup with the car leaving on time: the time saved is twice the car's one-way saving.",
+    "Car leaves c minutes early: time saved = c + 2d, where d is the car's driving time from the meeting point to the station.",
+    "A car that leaves early would reach the station c minutes early, so measure Mohan's walk from that earlier time, not from the usual time.",
+    "Same stretch of road: speed ratio = inverse of time ratio."
+   ],
+   "seconds": 180
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 18 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "18"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "blank",
+    "note": "Nobody has read this one yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "Only option D matches.",
+    "risk": 0.0,
+    "evidence": {
+     "right": [
+      "D"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "query",
+    "note": "“135 words”: Most Quant stems in CAT are under 80 words.",
+    "risk": 0.08,
+    "evidence": {
+     "notes": [
+      {
+       "code": "long-stem",
+       "phrase": "135 words",
+       "why": "Most Quant stems in CAT are under 80 words."
+      }
+     ]
+    }
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of A, B, C is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "fail",
+    "note": "Step 2 uses a letter whose value cannot be worked out: not valid Python: invalid syntax.",
+    "risk": 1.0,
+    "evidence": {
+     "step": 2
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 44 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 44
+    }
+   },
+   {
+    "box": "level",
+    "status": "blank",
+    "note": "Nobody has rated it yet.",
+    "risk": 0.0
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "working"
+  ]
+ },
+ {
   "brief": "qa-23",
   "attempt": 1,
   "question": {
@@ -2125,6 +2574,415 @@
   ]
  },
  {
+  "brief": "qa-30",
+  "attempt": 1,
+  "question": {
+   "id": "qa-30",
+   "section": "QA",
+   "topic": "functions-graphs-and-statistics",
+   "skill": "a function defined by a rule that links f(n) to earlier values and comes back to where it started",
+   "lod": 3,
+   "format": "tita",
+   "stem": "A function $f$ on the positive integers satisfies $f(n) = f(n-1) - f(n-2)$ for every $n \\ge 3$. The sum $f(1) + f(2) + \\cdots + f([[n1]])$ is [[P]], and the sum $f(1) + f(2) + \\cdots + f([[n2]])$ is [[Q]]. Find $f(1) + f(2) + \\cdots + f([[n3]])$.",
+   "params": {
+    "n1": 100,
+    "n2": 200,
+    "n3": 2027,
+    "P": 46,
+    "Q": 29
+   },
+   "let": [
+    [
+     "b",
+     "(P + Q) / 3"
+    ],
+    [
+     "a",
+     "Q - b"
+    ],
+    [
+     "q1",
+     "n1 // 6"
+    ],
+    [
+     "q2",
+     "n2 // 6"
+    ],
+    [
+     "q3",
+     "n3 // 6"
+    ]
+   ],
+   "answer": "b - a",
+   "unit": "",
+   "slips": [
+    {
+     "text": "[[-b]]",
+     "expr": "-b",
+     "slip": "give the [[n3]]th term itself, not the sum up to it"
+    },
+    {
+     "text": "[[2 * b]]",
+     "expr": "2 * b",
+     "slip": "take [[n3]] as leaving remainder 3 when divided by 6"
+    },
+    {
+     "text": "[[a + b]]",
+     "expr": "a + b",
+     "slip": "think the terms repeat every 3 steps instead of every 6"
+    }
+   ],
+   "proof": "def answer(n1, n2, n3, P, Q):\n    # track each partial sum as (coefficient of f(1), coefficient of f(2))\n    terms = [(1, 0), (0, 1)]\n    while len(terms) < max(n1, n2, n3):\n        x, y = terms[-1], terms[-2]\n        terms.append((x[0] - y[0], x[1] - y[1]))\n    def total(n):\n        return (sum(t[0] for t in terms[:n]), sum(t[1] for t in terms[:n]))\n    s1, s2, s3 = total(n1), total(n2), total(n3)\n    fits = []\n    for a in range(-300, 301):\n        for b in range(-300, 301):\n            if s1[0] * a + s1[1] * b == P and s2[0] * a + s2[1] * b == Q:\n                fits.append(s3[0] * a + s3[1] * b)\n    return fits",
+   "proof_note": "Builds every term from the rule in terms of f(1) and f(2), then tries every integer pair f(1), f(2) from -300 to 300 and keeps the pairs that give both stated sums.",
+   "solution": {
+    "idea": "Don't try to find a formula for f(n). Write out the first few terms using f(1) = a and f(2) = b. They come back to a, b after 6 steps, and each block of 6 adds to zero, so every long sum shrinks to a short one.",
+    "steps": [
+     {
+      "say": "Put $f(1) = a$ and $f(2) = b$. The rule gives $b - a$, $-a$, $-b$, $a - b$, and then $a$, $b$ again. The terms repeat every 6, and one full block adds to zero.",
+      "tex": "a + b + (b - a) + (-a) + (-b) + (a - b) = 0",
+      "where": {
+       "a": "a",
+       "b": "b"
+      }
+     },
+     {
+      "say": "Since [[n1]] = 6 × [[q1]] + 4, the full blocks give nothing and only the first 4 terms are left.",
+      "tex": "a + b + (b - a) + (-a) = 2b - a = [[P]]",
+      "where": {
+       "a": "a",
+       "b": "b"
+      }
+     },
+     {
+      "say": "Since [[n2]] = 6 × [[q2]] + 2, only the first 2 terms are left.",
+      "tex": "a + b = [[Q]]",
+      "where": {
+       "a": "a",
+       "b": "b"
+      }
+     },
+     {
+      "say": "Add the two equations to get rid of $a$. That gives $b$, and then $a$.",
+      "tex": "3b = [[P + Q]] \\implies b = [[b]],\\ a = [[a]]",
+      "where": {
+       "a": "a",
+       "b": "b"
+      }
+     },
+     {
+      "say": "Since [[n3]] = 6 × [[q3]] + 5, the sum is the sum of the first 5 terms, which is $b - a$ = [[answer]].",
+      "tex": "a + b + (b - a) + (-a) + (-b) = b - a = [[answer]]",
+      "where": {
+       "a": "a",
+       "b": "b"
+      }
+     }
+    ],
+    "shortcut": "For n = 1 to 6, the sum of the first n terms is a, a + b, 2b, 2b − a, b − a, 0. Learn this row once. Each given sum then becomes a short equation, picked by the remainder when you divide by 6.",
+    "remember": "If a rule builds f(n) from earlier values, write out terms until the first pair comes back. After that, every far value or long sum depends only on the remainder."
+   },
+   "cards": [
+    "fn-cycle"
+   ],
+   "seconds": 200,
+   "evidence": {
+    "readers": [
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "21",
+      "agrees": true,
+      "level": 2,
+      "seconds": 120
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "answer": "21",
+      "agrees": true,
+      "level": 2,
+      "seconds": 100
+     }
+    ],
+    "level": {
+     "rated": 2,
+     "ratings": [
+      2,
+      2
+     ]
+    },
+    "second_proof": {
+     "model": "claude-sonnet-5-5",
+     "proof": "def seq(a, b, n):\n    f = [a, b]\n    while len(f) < n:\n        f.append(f[-1] - f[-2])\n    return f\n\ndef S(a, b, n):\n    return sum(seq(a, b, n)[:n])\n\ndef answer():\n    # sums are linear in (a,b): S = p*a + q*b ; get coefficients by simulation\n    p1 = S(1, 0, 100); q1 = S(0, 1, 100)\n    p2 = S(1, 0, 200); q2 = S(0, 1, 200)\n    det = p1 * q2 - p2 * q1\n    res = []\n    if det != 0:\n        a = Fraction(46 * q2 - 29 * q1, det)\n        b = Fraction(p1 * 29 - p2 * 46, det)\n        assert S(a, b, 100) == 46 and S(a, b, 200) == 29\n        res.append(S(a, b, 2027))\n    return sorted(set(res))",
+     "open": "",
+     "problem": "Refused: Assert is not allowed here"
+    }
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 21 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "21"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "pass",
+    "note": "Two readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "21",
+       "agrees": true,
+       "level": 2,
+       "seconds": 120
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "21",
+       "agrees": true,
+       "level": 2,
+       "seconds": 100
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "One value fits, and it is typed in, so there are no options to clash.",
+    "risk": 0.0
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "None of the phrases that usually cause trouble are here.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "blank",
+    "note": "Typed answer, so there are no options.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 7 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 7,
+     "unread": 2
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 44 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 44
+    }
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 3, but it reads easier: 2.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 2,
+     "ratings": [
+      2,
+      2
+     ]
+    }
+   }
+  ],
+  "verdict": "stands",
+  "risk": 0.12,
+  "because": [
+   "level"
+  ]
+ },
+ {
+  "brief": "qa-30",
+  "attempt": 2,
+  "question": {
+   "id": "qa-30",
+   "section": "QA",
+   "topic": "functions-graphs-and-statistics",
+   "skill": "a function defined by a rule that links f(n) to earlier values and comes back to where it started",
+   "lod": 3,
+   "format": "tita",
+   "stem": "A function $f$ is defined on the positive integers. $f(1)$ and $f(2)$ are positive integers, and for every $n \\ge 3$, $f(n) = \\dfrac{1 + f(n-1)}{f(n-2)}$. Every value $f(n)$ is an integer. What is the largest possible value of $f(1) + f(2) + \\cdots + f([[N]])$?",
+   "params": {
+    "N": 2027
+   },
+   "let": [
+    [
+     "q",
+     "N // 5"
+    ],
+    [
+     "r",
+     "N % 5"
+    ]
+   ],
+   "answer": "9 * q + 5",
+   "unit": "",
+   "slips": [
+    {
+     "text": "[[9 * q + 2]]",
+     "expr": "9 * q + 2",
+     "slip": "take f(1) = f(2) = 1 as the only possible start, so the 2 leftover terms add to 2 and not to the largest possible 5"
+    },
+    {
+     "text": "[[9 * q]]",
+     "expr": "9 * q",
+     "slip": "count the [[q]] full blocks of 5 and forget the 2 terms left over"
+    },
+    {
+     "text": "[[9 * (q + 1)]]",
+     "expr": "9 * (q + 1)",
+     "slip": "round [[N]]/5 up and count [[q + 1]] full blocks, so the sum runs past term [[N]]"
+    }
+   ],
+   "proof": "def answer(N):\n    # brute force: try every start (a, b) up to 60 and run the rule directly\n    best = None\n    for a in range(1, 61):\n        for b in range(1, 61):\n            x, y = Fraction(a), Fraction(b)\n            s = a + b\n            ok = True\n            for n in range(3, N + 1):\n                x, y = y, (1 + y) / x\n                if y.denominator != 1:\n                    ok = False\n                    break\n                s += y\n            if ok:\n                best = s if best is None else max(best, s)\n    return int(best)",
+   "proof_note": "The proof does not use the cycle or any divisibility argument. It runs the rule with exact fractions for every start up to 60, throws out any start that gives a non-integer, and takes the largest sum. Only 5 starts survive, all with values 3 or less, so the bound of 60 is safe.",
+   "solution": {
+    "idea": "Don't try to find which starts work by testing numbers. Write the terms in terms of a = f(1) and b = f(2), and the rule comes back to a, b after 5 steps. Requiring whole numbers leaves only a few starts. These turn out to be one cycle, 1, 1, 2, 3, 2, started at different places. All that is left is to pick the best starting place.",
+    "steps": [
+     {
+      "say": "Put $f(1) = a$ and $f(2) = b$. Apply the rule step by step. The 6th and 7th terms come back to $a$ and $b$, so the values repeat every 5.",
+      "tex": "a,\\ b,\\ \\frac{1+b}{a},\\ \\frac{1+a+b}{ab},\\ \\frac{1+a}{b},\\ a,\\ b,\\ \\dots",
+      "where": {
+       "a": "f(1)",
+       "b": "f(2)"
+      }
+     },
+     {
+      "say": "Every term must be a whole number, so $a$ divides $b+1$ and $b$ divides $a+1$. These two force the 4th term to be whole as well, because $a$ and $b$ have no common factor. If $a = b$, then $a$ divides $a+1$, so $a = 1$. If $a < b$, then $b$ divides $a+1$ and $a+1 \\le b$, so $b = a+1$. Then $a$ divides $a+2$, so $a$ divides 2.",
+      "tex": "(a, b) \\in \\{(1,1), (1,2), (2,1), (2,3), (3,2)\\}",
+      "where": {
+       "a": "f(1)",
+       "b": "f(2)"
+      }
+     },
+     {
+      "say": "Each of these starts gives the same cycle $1, 1, 2, 3, 2$, just entered at a different point. So every block of 5 terms adds to 9.",
+      "tex": "1 + 1 + 2 + 3 + 2 = 9"
+     },
+     {
+      "say": "Since [[N]] = 5 × [[q]] + [[r]], the sum is [[q]] full blocks plus the first two terms. Those two terms are largest, at 5, when the start is (2, 3) or (3, 2).",
+      "tex": "9 \\times [[q]] + 5 = [[9 * q + 5]]"
+     }
+    ],
+    "shortcut": "Try f(1) = f(2) = 1. You get 1, 1, 2, 3, 2, 1, 1, so the cycle has length 5 and adds to 9. Every allowed start is a rotation of this cycle. So the answer is 9 × (number of full blocks) + the largest sum of the leftover terms, taken over the rotations.",
+    "remember": "If a rule builds f(n) from earlier values, write the terms in terms of the starting values until the first pair comes back. A whole-number condition then usually leaves only a few starts, often one cycle entered at different points."
+   },
+   "cards": [
+    "f(n) = (1 + f(n−1)) / f(n−2) repeats every 5: a, b, (1+b)/a, (1+a+b)/(ab), (1+a)/b.",
+    "f(n) = f(n−1) − f(n−2) repeats every 6, and each block of 6 adds to 0.",
+    "When a cycle has to stay whole, find the allowed starts first. They are often just rotations of one cycle.",
+    "A sum up to N is (number of full cycles) × (cycle sum) + the leftover terms, and the leftover terms depend on where the cycle starts."
+   ],
+   "seconds": 210
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 3650 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "3650"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "blank",
+    "note": "Nobody has read this one yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "One value fits, and it is typed in, so there are no options to clash.",
+    "risk": 0.0
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "None of the phrases that usually cause trouble are here.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "blank",
+    "note": "Typed answer, so there are no options.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "fail",
+    "note": "Step 1 uses a letter whose value cannot be worked out: name 'f' is not defined.",
+    "risk": 1.0,
+    "evidence": {
+     "step": 1
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 44 questions. The closest scores 0.07.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-25",
+       "layer": "words",
+       "score": 0.0741,
+       "text": "Positive real numbers $x$, $y$ and $z$ satisfy $x + y + z = 12$ and $x \\ge y$. What is the largest possible value of $x\\,y^2 z^3$?"
+      }
+     ],
+     "compared": 44
+    }
+   },
+   {
+    "box": "level",
+    "status": "blank",
+    "note": "Nobody has rated it yet.",
+    "risk": 0.0
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "working"
+  ]
+ },
+ {
   "brief": "qa-32",
   "attempt": 1,
   "question": {
@@ -3451,6 +4309,449 @@
   "risk": 1.0,
   "because": [
    "key"
+  ]
+ },
+ {
+  "brief": "qa-44",
+  "attempt": 1,
+  "question": {
+   "id": "qa-44",
+   "section": "QA",
+   "topic": "probability-combinatorics",
+   "skill": "identical things shared among distinct people with a lower limit for one and an upper limit for another",
+   "lod": 3,
+   "format": "mcq",
+   "stem": "[[n]] identical chocolates are to be shared among four children: Arun, Bela, Chetan and Diya. Arun must get at least [[lo]] and Bela at most [[hi]]. Chetan and Diya must each get an odd number. Any child may get none unless a condition above says otherwise. In how many ways can the chocolates be shared?",
+   "params": {
+    "n": 12,
+    "lo": 3,
+    "hi": 2
+   },
+   "let": [
+    [
+     "R",
+     "n - lo - 2"
+    ],
+    [
+     "m0",
+     "R // 2"
+    ],
+    [
+     "t0",
+     "(m0 + 1) * (m0 + 2) // 2"
+    ],
+    [
+     "m1",
+     "(R - 1) // 2"
+    ],
+    [
+     "t1",
+     "(m1 + 1) * (m1 + 2) // 2"
+    ],
+    [
+     "m2",
+     "(R - 2) // 2"
+    ],
+    [
+     "t2",
+     "(m2 + 1) * (m2 + 2) // 2"
+    ]
+   ],
+   "answer": "t0 + t1 + t2",
+   "unit": "ways",
+   "options": [
+    {
+     "text": "[[(m0 + 1) + (m1 + 1) + (m2 + 1)]]",
+     "expr": "(m0 + 1) + (m1 + 1) + (m2 + 1)",
+     "slip": "fix the total of Chetan and Diya's extra pairs but forget to count the ways to split it between them"
+    },
+    {
+     "text": "[[sum((s + 1) * (R - 2 * s + 1) for s in range(R // 2 + 1))]]",
+     "expr": "sum((s + 1) * (R - 2 * s + 1) for s in range(R // 2 + 1))",
+     "slip": "drop Bela's upper limit and let her take any number"
+    },
+    {
+     "text": "[[t0 + t1]]",
+     "expr": "t0 + t1",
+     "slip": "read 'at most 2' as 'fewer than 2' and leave out the case where Bela gets exactly 2"
+    },
+    {
+     "text": "[[answer]]",
+     "expr": "answer"
+    }
+   ],
+   "key": "D",
+   "proof": "def answer(n, lo, hi):\n    ways = 0\n    for a in range(n + 1):\n        for b in range(n + 1):\n            for c in range(n + 1):\n                d = n - a - b - c\n                if d < 0:\n                    continue\n                if a >= lo and b <= hi and c % 2 == 1 and d % 2 == 1:\n                    ways += 1\n    return [ways]",
+   "proof_note": "Tries every possible split of the chocolates among the four children and counts the ones where Arun has at least the minimum, Bela has at most the maximum, and Chetan and Diya both have odd amounts.",
+   "solution": {
+    "idea": "The odd condition breaks the usual stars-and-bars formula. Write each odd share as 1 plus a pair, so Chetan and Diya only receive whole pairs. Bela can take just [[hi + 1]] values, so take a case for each value of Bela's share. Each case is then a quick count.",
+    "steps": [
+     {
+      "say": "Give Arun his [[lo]] first, and give Chetan and Diya 1 each. Write Arun's share as $[[lo]] + x$, Chetan's as $2p + 1$ and Diya's as $2q + 1$, where $x, p, q \\ge 0$. If Bela gets $b$, what is left must satisfy $x + b + 2(p + q) = [[R]]$, with $0 \\le b \\le [[hi]]$.",
+      "tex": "[[n]] - [[lo]] - 1 - 1 = [[R]]"
+     },
+     {
+      "say": "Let $s = p + q$. Once $b$ and $s$ are fixed, $x$ is fixed too, so we only need $x \\ge 0$. A given $s$ can be split between Chetan and Diya in $s + 1$ ways. So each value of $b$ gives $1 + 2 + \\dots + (m + 1)$ ways, where $m$ is the largest $s$ that still fits.",
+      "tex": ""
+     },
+     {
+      "say": "When $b = 0$: $2s \\le [[R]]$, so $s$ runs from 0 to [[m0]].",
+      "tex": "\\frac{([[m0]] + 1)([[m0]] + 2)}{2} = [[t0]]"
+     },
+     {
+      "say": "When $b = 1$: $2s \\le [[R - 1]]$, so $s$ runs from 0 to [[m1]].",
+      "tex": "\\frac{([[m1]] + 1)([[m1]] + 2)}{2} = [[t1]]"
+     },
+     {
+      "say": "When $b = 2$: $2s \\le [[R - 2]]$, so $s$ runs from 0 to [[m2]].",
+      "tex": "\\frac{([[m2]] + 1)([[m2]] + 2)}{2} = [[t2]]"
+     },
+     {
+      "say": "Add the three cases. The chocolates can be shared in [[answer]] ways.",
+      "tex": "[[t0]] + [[t1]] + [[t2]] = [[answer]]"
+     }
+    ],
+    "shortcut": "After the substitution the equation is $x + b + 2s = [[R]]$. Each case comes to a triangular number, $T_{m+1}$, where $m = \\\\lfloor ([[R]] - b)/2 \\\\rfloor$. So the answer is $T_{[[m0 + 1]]} + T_{[[m1 + 1]]} + T_{[[m2 + 1]]}$.",
+    "remember": "To handle an odd share, write it as 1 plus a number of pairs. When one person has an upper limit with only a few values, take a case for each value. Do not try to subtract the forbidden cases."
+   },
+   "cards": [
+    "cnt-share"
+   ],
+   "seconds": 200,
+   "evidence": {
+    "readers": [
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "26",
+      "agrees": true,
+      "level": 2,
+      "seconds": 150
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "answer": "26",
+      "agrees": true,
+      "level": 2,
+      "seconds": 120
+     }
+    ],
+    "level": {
+     "rated": 2,
+     "ratings": [
+      2,
+      2
+     ]
+    },
+    "second_proof": {
+     "model": "claude-sonnet-5-5",
+     "proof": "def answer():\n    n = 0\n    for a in range(0, 13):\n        for b in range(0, 13):\n            for c in range(0, 13):\n                d = 12 - a - b - c\n                if d < 0:\n                    continue\n                if a >= 3 and b <= 2 and c % 2 == 1 and d % 2 == 1:\n                    n += 1\n    return [n]",
+     "open": "",
+     "found": [
+      "26"
+     ],
+     "count": 1,
+     "agrees": true
+    }
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 26 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "26"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "pass",
+    "note": "Two readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "26",
+       "agrees": true,
+       "level": 2,
+       "seconds": 150
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "26",
+       "agrees": true,
+       "level": 2,
+       "seconds": 120
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "Only option D matches. A second program, written by another model from the printed words alone, agrees.",
+    "risk": 0.0,
+    "evidence": {
+     "right": [
+      "D"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "None of the phrases that usually cause trouble are here.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of A, B, C is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 5 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 5,
+     "unread": 0
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 44 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 44
+    }
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 3, but it reads easier: 2.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 2,
+     "ratings": [
+      2,
+      2
+     ]
+    }
+   }
+  ],
+  "verdict": "stands",
+  "risk": 0.12,
+  "because": [
+   "level"
+  ]
+ },
+ {
+  "brief": "qa-44",
+  "attempt": 3,
+  "question": {
+   "id": "qa-44",
+   "section": "QA",
+   "topic": "probability-combinatorics",
+   "skill": "identical things shared among distinct people with a lower limit for one and an upper limit for another",
+   "lod": 3,
+   "format": "mcq",
+   "stem": "[[n]] identical chocolates are to be shared among four children: Arun, Bela, Chetan and Diya. All the chocolates must be given out. Arun must get at least [[lo]], Bela must get at most [[hi]], and Bela must get more chocolates than Arun. Chetan and Diya must each get at least one. In how many ways can the chocolates be shared?",
+   "params": {
+    "n": 14,
+    "lo": 3,
+    "hi": 8
+   },
+   "let": [
+    [
+     "blind",
+     "sum((n - a - b - 1) for a in range(lo, hi + 1) for b in range(a + 1, hi + 1))"
+    ],
+    [
+     "nohi",
+     "sum(max(0, n - a - b - 1) for a in range(lo, n + 1) for b in range(a + 1, n + 1))"
+    ],
+    [
+     "eq",
+     "sum(max(0, n - a - b - 1) for a in range(lo, hi + 1) for b in range(a, hi + 1))"
+    ]
+   ],
+   "answer": "sum(max(0, n - a - b - 1) for a in range(lo, hi + 1) for b in range(a + 1, hi + 1))",
+   "unit": "ways",
+   "options": [
+    {
+     "text": "[[eq]]",
+     "expr": "eq",
+     "slip": "read 'more than Arun' as 'at least as many as Arun', which also counts the pairs where Arun and Bela get equal shares"
+    },
+    {
+     "text": "[[blind]]",
+     "expr": "blind",
+     "slip": "find the pairs correctly but add n - 1 - a - b for every pair, including pairs that leave too few chocolates for Chetan and Diya. Those pairs give negative values instead of zero"
+    },
+    {
+     "text": "[[nohi]]",
+     "expr": "nohi",
+     "slip": "assume Bela's upper limit makes no difference because the chocolates run out anyway. This lets in the pair (3, 9), which still leaves one way"
+    },
+    {
+     "text": "[[answer]]",
+     "expr": "answer"
+    }
+   ],
+   "key": "D",
+   "proof": "def answer(n, lo, hi):\n    ways = 0\n    for a in range(n + 1):\n        for b in range(n + 1 - a):\n            for c in range(n + 1 - a - b):\n                d = n - a - b - c\n                if a >= lo and b <= hi and b > a and c >= 1 and d >= 1:\n                    ways += 1\n    return [ways]",
+   "proof_note": "A brute-force search over every possible share for Arun, Bela and Chetan, with Diya taking what is left. It tests the stem's conditions directly. It does not list the (a, b) pairs and does not use the n - 1 - a - b formula.",
+   "solution": {
+    "idea": "The usual stars-and-bars substitution, b = a + 1 + x, turns Bela's upper limit into a limit on a sum and runs long. Instead, put the three conditions together: Arun is at least [[lo]], Bela is at most [[hi]], and Bela is more than Arun. Both shares are trapped in the short range from [[lo]] to [[hi]], so only a few pairs (a, b) are possible. For each pair, Chetan and Diya share what is left, each getting at least one. Pairs that leave fewer than 2 chocolates give no ways at all. Do not let the formula go negative.",
+    "steps": [
+     {
+      "say": "Combine the three conditions on Arun and Bela. They squeeze both shares into one short range.",
+      "tex": "[[lo]] \\le a < b \\le [[hi]]",
+      "where": {
+       "a": "Arun's share",
+       "b": "Bela's share"
+      }
+     },
+     {
+      "say": "For a fixed pair, Chetan and Diya share what is left, and each gets at least one. If m chocolates are left, there are m - 1 ways when m is at least 2, and none otherwise. So a pair counts only if a + b is at most [[n - 2]].",
+      "tex": "c + d = [[n]] - a - b, \\quad \\text{ways} = [[n - 1]] - a - b \\ \\text{ if } a + b \\le [[n - 2]]",
+      "where": {
+       "c": "Chetan's share",
+       "d": "Diya's share"
+      }
+     },
+     {
+      "say": "Go through Arun's share. For a = 3, b runs from 4 to 8. For a = 4, b runs from 5 to 8. For a = 5, only b = 6 and b = 7 leave enough. From a = 6 onward, every pair leaves at most one chocolate, so it gives nothing.",
+      "tex": "(6+5+4+3+2) + (4+3+2+1) + (2+1) = 20 + 10 + 3"
+     },
+     {
+      "say": "Add the cases. The chocolates can be shared in [[answer]] ways.",
+      "tex": "20 + 10 + 3 = [[answer]]"
+     }
+    ],
+    "shortcut": "Here are the 15 pairs with 3 ≤ a < b ≤ 8. Each pair leaves 13 - a - b ways. The pairs (5,8) and (6,7) give 0, and (6,8) and (7,8) would give -1 and -2 if you used the formula blindly. Adding all 15 blindly gives 30, so the true count is 30 + 1 + 2 = 33. As a check, Bela's limit does matter: without it, (3,9) would add 1 more way.",
+    "remember": "When a lower limit, an upper limit and a 'more than' condition act on two people, they often trap both shares in a short range. List those pairs instead of substituting. Then check each pair against what is left. A count like m - 1 means zero when m is too small, never a negative number."
+   },
+   "cards": [
+    "Lower limit on A, upper limit on B, and B > A: then lo ≤ a < b ≤ hi, a short list of pairs.",
+    "Two people each getting at least one share m identical items in m - 1 ways, but only when m ≥ 2.",
+    "A per-case formula can go negative for impossible cases. Set those cases to zero; do not add the negative values.",
+    "Check whether a stated limit actually binds before dropping it: here b ≤ 8 removes the pair (3, 9)."
+   ],
+   "seconds": 150
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 33 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "33"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "blank",
+    "note": "Nobody has read this one yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "Only option D matches.",
+    "risk": 0.0,
+    "evidence": {
+     "right": [
+      "D"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "None of the phrases that usually cause trouble are here.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of A, B, C is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "fail",
+    "note": "Step 1 uses a letter whose value cannot be worked out: not valid Python: unterminated string literal (detected at line 1).",
+    "risk": 1.0,
+    "evidence": {
+     "step": 1
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 44 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 44
+    }
+   },
+   {
+    "box": "level",
+    "status": "blank",
+    "note": "Nobody has rated it yet.",
+    "risk": 0.0
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "working"
   ]
  }
 ]

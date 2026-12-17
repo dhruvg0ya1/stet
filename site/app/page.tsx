@@ -19,6 +19,7 @@ export default function Home() {
   const leaky = rows.filter(([, r]) => r.k < r.n).sort((a, b) => a[1].share - b[1].share);
   const { verdicts, questions } = site.counts;
 
+  const guess = results.guessing.rows as { k: number; n: number }[];
   return (
     <>
       <section id="top" data-mark="The question" className="wrap pt-9 md:pt-12">
@@ -27,7 +28,8 @@ export default function Home() {
           <p className="lead">The model drafts a question. A separate program works out the answer without seeing the key, and seven more checks go over the rest. One failure and the question is struck.</p>
           <p className="flex flex-wrap gap-3">
             <Link className="btn" href="/bank">Open the bank</Link>
-            <Link className="btn line" href="/results">See what gets past it</Link>
+            <Link className="btn line" href="/mock">Sit a short paper</Link>
+            <Link className="self-center px-3 font-semibold" href="/results">See what gets past it</Link>
           </p>
         </div>
         <Hero item={hero} boxes={site.boxes} tampers={tampers} optionHtml={hero.options.map((o) => rich(o.text))} />
@@ -115,7 +117,7 @@ export default function Home() {
         <h2 className="max-w-[16em]">What it cannot tell you</h2>
         <div className="mt-8 grid max-w-[78rem] gap-x-16 gap-y-7 text-[1.12rem] md:grid-cols-2">
           <p><b>How hard a question is for a student.</b> The models that read these find almost everything easy, and they rate {results.level?.lower ?? "most"} questions below the level that was asked for. Real levels need real attempts.</p>
-          <p><b>Whether a reading question can be guessed.</b> It can measure it, and the news is mixed: without seeing the passage, a model still picked the key on several of the reading questions. Those are the ones waiting for a person.</p>
+          <p><b>How to write a reading question nobody can guess.</b> It can measure the leak. In the first batch a small model picked the key {guess[0].k} times in {guess[0].n} without seeing the passage. Now it is {guess[1].k} in {guess[1].n}, where chance would be {Math.round(guess[1].n / 4)}. The ones it nearly always gets wait for a person.</p>
           <p><b>Whether a question is any good.</b> All {questions} have been read by models and none has been signed by a teacher yet. The desk for that is built and empty.</p>
           <p><b>What it has never been shown.</b> The wording check knows the traps it was given. A new kind of ambiguity gets caught only if a blind reader trips on it, and {Math.round((1 - (f.faults.loosened?.share ?? 1)) * 100)}% of the time nobody did.</p>
         </div>

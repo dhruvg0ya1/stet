@@ -104,6 +104,16 @@
      1,
      1
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    p = Fraction(125, 100)\n    ok = []\n    for k in range(0, 10001):\n        c = Fraction(k, 100)\n        q = 1 - c / 100\n        if p * q <= Fraction(110, 100):\n            ok.append(c)\n    m = min(ok)\n    return [m]",
+    "open": "",
+    "found": [
+     "12"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -400,6 +410,16 @@
      3,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = []\n    for n in range(1, 3000):\n        ok = False\n        for g in range(1, n):\n            b = n - g\n            if (45*g) % 100 == 0 and (24*b) % 100 == 0 and (32*n) % 100 == 0:\n                if 45*g + 24*b == 32*n:\n                    ok = True\n                    break\n        if ok:\n            res.append(n)\n    return [min(res)]",
+    "open": "Nothing is left open; the class must have both girls and boys, and the minimum is 525.",
+    "found": [
+     "525"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -631,6 +651,16 @@
      2,
      1
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = []\n    for F in range(1, 5001):\n        P = Fraction(36, 100) * F + 14\n        if Fraction(44, 100) * F == P + 10:\n            res.append(F)\n    return res",
+    "open": "",
+    "found": [
+     "300"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -889,6 +919,16 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = set()\n    for M in range(1, 101):\n        for O in range(1, 401):\n            wm = Fraction(9, 10) * M\n            wo = Fraction(4, 10) * O\n            if wm.denominator != 1 or wo.denominator != 1:\n                continue\n            if wm + wo == Fraction(1, 2) * (M + O):\n                res.add(wm / (wm + wo) * 100)\n    return sorted(res)",
+    "open": "",
+    "found": [
+     "36"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -1165,6 +1205,16 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = set()\n    for S in range(1, 20001):\n        c1 = Fraction(S) / Fraction(5, 4)\n        c2 = Fraction(S) / Fraction(4, 5)\n        if c1 + c2 - 2 * S == 60:\n            res.add(c2)\n    return sorted(res)",
+    "open": "",
+    "found": [
+     "1500"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -1438,6 +1488,16 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    F = Fraction\n    best = None\n    res = set()\n    cands = [F(i, 10) for i in range(0, 601)]\n    for s in cands:\n        actual = s * F(4, 5)\n        if actual < 8:\n            continue\n        price = 40 * F(5, 4)\n        pay = s * price\n        if s >= 12:\n            pay = pay * F(4, 5)\n        profit = pay - 40 * actual\n        if best is None or pay < best:\n            best = pay\n            res = {profit}\n        elif pay == best:\n            res.add(profit)\n    return sorted(res)",
+    "open": "Nothing material is left open. It could be read as 8 kg shown on the scale instead of 8 kg actually received, but the printed words say Ravi needs the rice itself.",
+    "found": [
+     "96"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -1716,6 +1776,16 @@
      2,
      1
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    total_cost = 200 * 80\n    good = 200 - Fraction(10, 100) * 200\n    first = 30 * 80 * (1 - Fraction(25, 100))\n    target = total_cost * (1 + Fraction(20, 100))\n    rest = good - 30\n    return [(target - first) / rest]",
+    "open": "",
+    "found": [
+     "116"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -1964,6 +2034,16 @@
      2,
      1
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = []\n    for k in range(-5000, 5001):\n        if k == 0:\n            continue\n        r = Fraction(k, 1000)\n        P = Fraction(500) / (r * r)\n        ci2 = P * ((1 + r) ** 2 - 1)\n        si2 = P * 2 * r\n        ci3 = P * ((1 + r) ** 3 - 1)\n        si3 = P * 3 * r\n        if ci2 - si2 == 500 and ci3 - si3 == 1600:\n            res.append(r * 100)\n    return res",
+    "open": "",
+    "found": [
+     "20"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -2209,6 +2289,16 @@
      1,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    r = Fraction(11, 10)\n    res = []\n    # P*r + 2P = 31000*r^2  (value at end of year 2)\n    P = Fraction(31000) * r * r / (r + 2)\n    # verify clears the loan\n    bal = 31000 * r - P\n    bal = bal * r - 2 * P\n    if bal == 0:\n        res.append(2 * P)\n    return sorted(set(res))",
+    "open": "",
+    "found": [
+     "24200"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -2443,6 +2533,16 @@
      1,
      1
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = set()\n    total = 8 * 40\n    for f in range(24, 121):\n        rest = total - f\n        if rest < 0:\n            continue\n        d = f - 24\n        res.add(Fraction(rest + d, 8))\n    return sorted(res)",
+    "open": "",
+    "found": [
+     "37"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -2685,6 +2785,16 @@
      1,
      1
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    total = 80\n    milk = Fraction(80)\n    for d in (20, 40):\n        milk = milk - milk * Fraction(d, total)\n    return [total - milk]",
+    "open": "",
+    "found": [
+     "50"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -2985,6 +3095,16 @@
      3,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    c = 0\n    for x in range(1, 90):\n        for y in range(1, 90):\n            z = 90 - x - y\n            if z < 1:\n                continue\n            if Fraction(20, 100)*x + Fraction(35, 100)*y + Fraction(60, 100)*z == Fraction(40, 100)*90:\n                c += 1\n    return [c]",
+    "open": "",
+    "found": [
+     "8"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -3239,6 +3359,16 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = set()\n    # incomes 4k, 3k ; expenses 3m, 2m\n    # Ravi savings = Sunil expenses: 4k - 3m = 2m -> k = 5m/4\n    for m in range(1, 20001):\n        k = Fraction(5 * m, 4)\n        if 3 * k - 2 * m == 5600:\n            res.add(4 * k)\n    return sorted(res)",
+    "open": "",
+    "found": [
+     "16000"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -3524,6 +3654,16 @@
      3,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = []\n    for T in range(1, 5000):\n        if T % 9 or T % 7 or T % 11:\n            continue\n        a0 = T * 4 // 9\n        a1 = T * 3 // 7\n        a2 = T * 5 // 11\n        if a0 - a1 > 15 and a0 - a1 > 0 and a2 - a1 > 0:\n            res.append(T)\n    return [min(res)]",
+    "open": "Nothing material is left open. The number of coins in Bina's gift is not given, but the ratios fix it.",
+    "found": [
+     "1386"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -3774,6 +3914,16 @@
      1,
      1
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    a = Fraction(1, 12)\n    b = Fraction(1, 24)\n    done = 4 * (a + b)\n    rest = 1 - done\n    return [4 + rest / a]",
+    "open": "",
+    "found": [
+     "10"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -4040,6 +4190,16 @@
      3,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = []\n    # unknowns: leak rate r, water above the hole d (litres). Hole at 150-d litres.\n    # 1 pipe: 24 = (150-d)/10 + d/(10-r)  ->  d*r = 90*(10-r)\n    # 2 pipes: 9 = (150-d)/20 + d/(20-r)  ->  d*r = 30*(20-r)\n    # subtract to get r linearly\n    r = Fraction(90*10 - 30*20, 90 - 30)\n    d = Fraction(30) * (20 - r) / r\n    if 0 < r < 10 and 0 < d <= 150:\n        if (150 - d) / 10 + d / (10 - r) == 24 and (150 - d) / 20 + d / (20 - r) == 9:\n            res.append(d / r)\n    return sorted(set(res))",
+    "open": "",
+    "found": [
+     "18"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -4306,6 +4466,16 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    total = 15 * 30\n    done = 0\n    n = 0\n    while done < total:\n        n += 1\n        done += 8 + 2 * (n - 1)\n    return [n]",
+    "open": "",
+    "found": [
+     "18"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -4456,93 +4626,125 @@
   "skill": "a person walks part of the way and is met by a vehicle that set out earlier than usual, so they reach home early",
   "lod": 3,
   "format": "mcq",
-  "stem": "Every evening Mohan's train reaches Nandpur station at 6:00 pm. His driver leaves home in time to be there then, picks him up and drives straight back. The drive one way takes [[D]] minutes. One day the train comes [[E]] minutes early and Mohan starts walking home at once. For another reason the driver leaves home [[L]] minutes earlier than usual. They meet on the road, turn at once, and reach home [[S]] minutes earlier than usual. All speeds are constant. For how many minutes did Mohan walk?",
+  "stem": "Mohan's train reaches the station at a fixed time daily. His driver arrives at that moment and drives him straight home. On Monday the train came [[e1]] minutes early. Mohan walked towards home, met the car, which had left at the usual time, and reached home [[s1]] minutes early. On Tuesday the train came [[e2]] minutes early. Mohan again walked, but the driver had left home early. They reached home [[s2]] minutes early. Speeds are constant and turning takes no time. How many minutes early did the driver leave on Tuesday?",
   "params": {
-   "D": 40,
-   "E": 60,
-   "L": 10,
-   "S": 20
+   "e1": 60,
+   "s1": 40,
+   "e2": 30,
+   "s2": 26
   },
   "let": [
    [
-    "save",
-    "(S - L) / 2"
+    "h",
+    "s1 / 2"
    ],
    [
-    "meet",
-    "(S + L) / 2"
+    "k",
+    "(e1 - h) / h"
+   ],
+   [
+    "c",
+    "(s2 * (k + 1) - 2 * e2) / (k - 1)"
+   ],
+   [
+    "d",
+    "(e2 - c) / (k + 1)"
+   ],
+   [
+    "w",
+    "e2 - c - d"
    ]
   ],
-  "answer": "E - meet",
+  "answer": "c",
   "unit": "minutes",
   "options": [
    {
-    "text": "[[E - S / 2]]",
-    "expr": "E - S / 2",
-    "slip": "ignore the driver's early start and halve only the time saved"
+    "text": "$[[s2 - 2 * e2 / (k + 1)|frac]]$",
+    "expr": "s2 - 2 * e2 / (k + 1)",
+    "slip": "counts the head start in the time saved but puts the meeting point where it would be if the car had left on time, so Mohan walks e2 − d minutes"
    },
    {
-    "text": "[[E - S / 2 - L]]",
-    "expr": "E - S / 2 - L",
-    "slip": "halve the saving and then take off the early start a second time"
+    "text": "$[[(s2 * (k + 1) - e2) / k|frac]]$",
+    "expr": "(s2 * (k + 1) - e2) / k",
+    "slip": "places the meeting point correctly but counts the skipped stretch only once, not for both the trip out and the trip back"
    },
    {
-    "text": "[[E - (S - L) / 2]]",
-    "expr": "E - (S - L) / 2",
-    "slip": "take the meeting point as the saving from the shortened trip, forgetting that the car would reach the station early anyway"
+    "text": "$[[(s2 * (k + 1) - 2 * e2) / (2 * k)|frac]]$",
+    "expr": "(s2 * (k + 1) - 2 * e2) / (2 * k)",
+    "slip": "doubles the head start too, as if leaving early saved time on both the trip out and the trip back"
    },
    {
-    "text": "[[answer]]",
+    "text": "$[[c|frac]]$",
     "expr": "answer"
    }
   ],
   "key": "D",
-  "proof": "def answer(D, E, L, S):\n    found = set()\n    for k in range(0, 2 * E + 1):\n        t = Fraction(k, 2)\n        m = t - E\n        car = m + D + L\n        if car < 0 or car > D:\n            continue\n        for i in range(1, 11):\n            for j in range(1, 31):\n                r = Fraction(i, j)\n                if D - r * t != car:\n                    continue\n                if m + car == D - S:\n                    found.add(t)\n    return sorted(found)",
-  "proof_note": "Tries every walking time in half-minute steps and several walking speeds, keeping those where the car and Mohan meet at one point and reach home [[S]] minutes early.",
+  "proof": "def saving(D, u, e, c):\n    # home at 0, station at D; car speed 1 unit/min; usual: car leaves at -D, at station at 0, home at D\n    # Mohan leaves station at time -e walking toward home at speed u; car leaves home at -D - c\n    # car position t + D + c, Mohan position D - u(t + e); meeting when equal\n    t = -(c + u * e) / (1 + u)\n    if t < -e or t > -c:          # must meet after Mohan starts and before the car reaches the station\n        return None\n    if t + D + c < 0:             # car must already be on the road\n        return None\n    home = t + (t + D + c)\n    return D - home\n\ndef answer(e1, s1, e2, s2):\n    fits = set()\n    for p in range(1, 31):\n        for q in range(1, 31):\n            u = Fraction(p, q)\n            for D in range(1, 151):\n                if saving(D, u, e1, 0) != s1:\n                    continue\n                for c2 in range(1, 2 * e2 + 1):\n                    c = Fraction(c2, 2)\n                    if saving(D, u, e2, c) == s2:\n                        fits.add(c)\n    return sorted(fits)",
+  "proof_note": "The proof runs a brute-force simulation on a number line. It tries walking speeds, road lengths and half-minute head starts, finds where Mohan and the car meet, and keeps every head start that gives both days' savings. It never uses the speed-ratio algebra from the solution. The only value it returns is 18.",
   "solution": {
-   "idea": "Measure every time from 6:00 pm, when the car usually reaches the station. The car's whole journey is shifted early, so first see what the shift alone does, then what the meeting adds.",
+   "idea": "Count only the car's minutes. On Monday the time saved is the car's one-way saving counted twice, and that gives the speed ratio. On Tuesday the head start counts in two places. It adds once to the time saved, and it moves the meeting point, because the car would have reached the station early.",
    "steps": [
     {
-     "say": "Leaving [[L]] minutes early, the car would reach the station [[L]] minutes before 6:00 and be home [[L]] minutes early, even with no meeting.",
-     "tex": ""
+     "say": "Monday: the car left on time, so the [[s1]] minutes saved is the stretch between the meeting point and the station, driven both ways. That is [[h]] minutes each way. The car met Mohan [[h]] minutes before the usual time, so he had walked [[e1]] − [[h]] = [[e1 - h]] minutes.",
+     "tex": "\\frac{\\text{car speed}}{\\text{walking speed}} = \\frac{[[e1 - h]]}{[[h]]} = [[k|frac]]",
+     "where": {
+      "h": "s1 / 2"
+     }
     },
     {
-     "say": "The meeting must give the remaining saving. That is [[S]] minus [[L]] minutes, and it is saved equally on the way out and the way back.",
-     "tex": "\\frac{[[S]]-[[L]]}{2} = [[save]]"
+     "say": "Tuesday: let the driver leave c minutes early, and let the car turn back d minutes before it would have reached the station. Leaving early saves c minutes, and skipping the stretch both ways saves 2d.",
+     "tex": "[[s2]] = c + 2d",
+     "where": {
+      "c": "c",
+      "d": "d"
+     }
     },
     {
-     "say": "So the car meets Mohan [[save]] minutes of driving before the station. The car passes the station at [[L]] minutes before 6:00, so the meeting is at this time before 6:00.",
-     "tex": "[[L]] + [[save]] = [[meet]]"
+     "say": "The car would have reached the station c minutes before the usual time, and it met Mohan d minutes before that. Mohan started [[e2]] minutes before the usual time, so he walked [[e2]] − c − d minutes. The car covers that stretch in d minutes, and it is [[k|frac]] times as fast.",
+     "tex": "[[e2]] - c - d = [[k|frac]]d \\Rightarrow d = \\frac{[[e2]] - c}{[[k + 1]]}",
+     "where": {
+      "d": "(e2 - c) / (k + 1)"
+     }
     },
     {
-     "say": "Mohan began walking [[E]] minutes before 6:00. He walked from then until the meeting.",
-     "tex": "[[E]] - [[meet]] = [[answer]]"
+     "say": "Put d into the first equation and multiply through by [[k + 1]].",
+     "tex": "[[k + 1]] \\times [[s2]] = [[k + 1]]c + 2([[e2]] - c) \\Rightarrow c = [[c|frac]]",
+     "where": {
+      "c": "c"
+     }
     },
     {
-     "say": "Mohan walked [[answer]] minutes.",
-     "tex": ""
+     "say": "Check: d = [[d|frac]], and Mohan walks [[w|frac]] minutes, which is [[k|frac]] × [[d|frac]]. The time saved is [[c|frac]] + 2 × [[d|frac]] = [[s2]]. The head start is less than [[e2]], so Mohan really did walk.",
+     "tex": "[[c|frac]] + 2 \\times [[d|frac]] = [[s2]]",
+     "where": {
+      "d": "d"
+     }
     }
    ],
-   "shortcut": "The meeting happens (S + L)/2 minutes before 6:00. Subtract that from the early arrival E.",
-   "remember": "When a vehicle meets a walker and turns back, the time saved is split equally between the two legs. Count any early start separately before you split."
+   "shortcut": "From Monday, the car is [[k|frac]] times as fast as Mohan. On Tuesday, [[s2]] = c + 2d and [[e2]] − c − d = [[k|frac]]d, so d = ([[e2]] − c)/[[k + 1]] and c = [[c|frac]].",
+   "remember": "When the car leaves early, its head start counts twice. It is part of the time saved, and it moves the meeting point closer to home. Count it once in each place."
   },
-  "cards": [],
-  "seconds": 200,
+  "cards": [
+   "When the car leaves on time and meets the walker, time saved = 2 × (car's minutes from the meeting point to the station).",
+   "The car meets the walker (time saved)/2 minutes before the usual arrival time. The walker's minutes ÷ the car's minutes for the same stretch = car speed ÷ walking speed.",
+   "With a head start c: time saved = c + 2d, and the walker walks (early arrival − c − d) minutes."
+  ],
+  "seconds": 150,
   "evidence": {
    "readers": [
     {
      "model": "claude-haiku-5-5",
-     "answer": "45",
+     "answer": "18",
      "agrees": true,
      "level": 2,
-     "seconds": 120
+     "seconds": 150
     },
     {
      "model": "claude-sonnet-5-5",
-     "answer": "45",
+     "answer": "18",
      "agrees": true,
      "level": 2,
-     "seconds": 100
+     "seconds": 150
     }
    ],
    "level": {
@@ -4551,22 +4753,28 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = set()\n    # d0 = usual one-way driving time (minutes); walker/car speed ratio r from Monday\n    for k in range(1, 4001):\n        d0 = Fraction(k, 20)\n        # Monday: car leaves T-d0, home at T-40, meets walker who started at T-60\n        h = (d0 - 40) / 2          # car one-way time to meeting\n        if h < 0:\n            continue\n        walk = 60 - d0 + h         # walker time from T-60 to meeting time T-d0+h\n        if walk < 0:\n            continue\n        # distance: r*walk + h = d0 (units of v=1)\n        if walk == 0:\n            continue\n        r = (d0 - h) / walk\n        if r <= 0:\n            continue\n        # Tuesday: driver leaves x early, x>0; home at T-26\n        # case meeting on the road: car one-way time t=(d0+x-26)/2, walk time = 30 - (d0+x) + t...\n        # solve linear in x by two-point evaluation\n        def f(x):\n            t = (d0 + x - 26) / 2\n            wt = 30 - (d0 + x) + t\n            return r * wt + t - d0\n        f0 = f(Fraction(0)); f1 = f(Fraction(1))\n        slope = f1 - f0\n        if slope == 0:\n            continue\n        x = -f0 / slope\n        t = (d0 + x - 26) / 2\n        wt = 30 - (d0 + x) + t\n        if x > 0 and t >= 0 and wt >= 0:\n            res.add(x)\n        # case driver waits at station: meet at station, home at T-30+d0\n        if x > 30 and d0 - 30 == -26:\n            res.add(x)\n    return sorted(res)",
+    "open": "Nothing is left open numerically; the conditions are inconsistent, so no value of the early departure fits (the usual drive time and walking speed are unknown but get fixed or ruled out).",
+    "found": [],
+    "count": 0,
+    "agrees": false
    }
   },
   "marks": [
    {
     "box": "key",
     "status": "pass",
-    "note": "A search through every candidate leaves 45 and nothing else.",
+    "note": "A search through every candidate leaves 18 and nothing else.",
     "risk": 0.0,
     "evidence": {
      "found": [
-      "45"
+      "18"
      ],
      "how": "search",
-     "stuck": [
-      "D"
-     ]
+     "stuck": []
     }
    },
    {
@@ -4578,17 +4786,17 @@
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "45",
+       "answer": "18",
        "agrees": true,
        "level": 2,
-       "seconds": 120
+       "seconds": 150
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "45",
+       "answer": "18",
        "agrees": true,
        "level": 2,
-       "seconds": 100
+       "seconds": 150
       }
      ],
      "closed_book": null
@@ -4607,23 +4815,9 @@
    },
    {
     "box": "wording",
-    "status": "query",
-    "note": "“6”: This number is typed into the sentence, so the proof does not know about it. (1 more)",
-    "risk": 0.16,
-    "evidence": {
-     "notes": [
-      {
-       "code": "loose-number",
-       "phrase": "6",
-       "why": "This number is typed into the sentence, so the proof does not know about it."
-      },
-      {
-       "code": "loose-number",
-       "phrase": "00",
-       "why": "This number is typed into the sentence, so the proof does not know about it."
-      }
-     ]
-    }
+    "status": "pass",
+    "note": "None of the phrases that usually cause trouble are here.",
+    "risk": 0.0
    },
    {
     "box": "options",
@@ -4641,17 +4835,17 @@
    {
     "box": "working",
     "status": "pass",
-    "note": "All 3 printed equations hold when they are worked out as printed.",
+    "note": "All 7 printed equations hold when they are worked out as printed.",
     "risk": 0.0,
     "evidence": {
-     "read": 3,
-     "unread": 0
+     "read": 7,
+     "unread": 1
     }
    },
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.66.",
+    "note": "Nothing like it among 44 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -4660,15 +4854,9 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      },
-      {
-       "other": "qa-19",
-       "layer": "meaning",
-       "score": 0.6595,
-       "text": "A car covers a journey of 240 km. The first half of the distance is covered at 30 km/h. The second half of the distance is covered in two parts of equal time, the first at 40 km/h and the second at 80 km/h. What is the average speed for the whole journey, in km/h?"
       }
      ],
-     "compared": 79
+     "compared": 44
     }
    },
    {
@@ -4686,15 +4874,14 @@
    }
   ],
   "verdict": "stands",
-  "risk": 0.261,
+  "risk": 0.12,
   "because": [
-   "wording",
    "level"
   ],
-  "attempts": 1,
+  "attempts": 3,
   "made": {
    "version": "2026-12-17",
-   "writer": "claude-sonnet-5-5",
+   "writer": "claude-opus-5-5",
    "readers": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
@@ -4702,15 +4889,15 @@
    "shelf": [
     "tsd-meet-root",
     "tsd-escalator",
-    "tsd-train-length",
+    "tsd-relative",
     "tsd-average"
    ],
-   "calls": 3,
-   "in": 10402,
-   "out": 7942,
-   "usd": 0.090948,
-   "s": 67.476452,
-   "tape": "9df9745ced4071380edd6a1a"
+   "tape": "ce2eeec2c8443632af738a5e",
+   "calls": 9,
+   "in": 27946,
+   "out": 27591,
+   "usd": 0.536097,
+   "s": 245.86469
   }
  },
  {
@@ -4825,6 +5012,16 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    D = 240\n    half = Fraction(D, 2)\n    t1 = half / 30\n    res = set()\n    # second half: two parts of equal time t, speeds 40 and 80\n    # search t in quarter-hour steps up to 10 h, keep those covering the half distance\n    for k in range(1, 401):\n        t = Fraction(k, 40)\n        if 40 * t + 80 * t == half:\n            res.add(Fraction(D) / (t1 + 2 * t))\n    return sorted(res)",
+    "open": "",
+    "found": [
+     "40"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -5069,6 +5266,16 @@
      2,
      1
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    # laps per second\n    v1 = Fraction(1, 40)\n    v2 = Fraction(1, 56)\n    pts = set()\n    # meet when (v1+v2)*t = k (opposite directions), k = 0,1,2,...\n    for k in range(0, 2000):\n        t = Fraction(k) / (v1 + v2)\n        x = v1 * t\n        pts.add(x - floor(x))\n    return [len(pts)]",
+    "open": "",
+    "found": [
+     "12"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -5335,6 +5542,16 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = set()\n    for p in range(0, 100):\n        for n in range(0, 100):\n            if 15*p + 20*n == 230 and n > p and p >= 5:\n                res.add(p + n)\n    return sorted(res)",
+    "open": "",
+    "found": [
+     "13"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -5590,6 +5807,16 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    ks = set()\n    for p in range(-200, 201):\n        for q in range(p, 201):\n            k = p + q\n            if p * q == 6 * k:\n                ks.add(k)\n    return [len(ks)]",
+    "open": "",
+    "found": [
+     "10"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -5836,6 +6063,16 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = []\n    for n in range(-600, 601):\n        k = Fraction(n, 6)\n        c = k*k - 6*k + 5\n        if k == 1:\n            continue  # equations identical in roots: both common\n        x = -c/(3*k - 3)\n        if x*x + k*x + c == 0 and 2*x*x + (3-k)*x + c == 0:\n            o1 = -k - x\n            o2 = -(3-k)/2 - x\n            if o1 != o2:\n                res.append(k)\n    return [sum(res)]",
+    "open": "Common root may be complex; nothing else left open (k=1 gives both roots common, excluded)",
+    "found": [
+     "7"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -6085,6 +6322,16 @@
      1,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    c = [x for x in range(-1000, 1001) if abs(x-3)+abs(x+4) <= 11]\n    return [len(c)]",
+    "open": "",
+    "found": [
+     "12"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -6352,6 +6599,16 @@
      3,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    best = None\n    for a in range(1, 240):\n        for b in range(1, 240):\n            x = Fraction(a, 20)\n            y = Fraction(b, 20)\n            z = 12 - x - y\n            if z > 0 and x >= y:\n                v = x * y * y * z * z * z\n                if best is None or v > best:\n                    best = v\n    return [best]",
+    "open": "",
+    "found": [
+     "5832"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -6604,6 +6861,16 @@
      2,
      1
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    sols = []\n    for n in range(-2000, 2001):\n        x = Fraction(n, 4)\n        # log_x 2 needs x>0, x!=1; log2(x+12) needs x+12>0\n        if x > 0 and x != 1 and x + 12 > 0:\n            # log2(x+12)/log2(x) = 2  <=>  x+12 = x^2\n            if x + 12 == x * x:\n                sols.append(x)\n    return [sum(sols)]",
+    "open": "",
+    "found": [
+     "4"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -6845,6 +7112,16 @@
      2,
      1
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = set()\n    for m in range(-30, 31):\n        for n in range(-30, 31):\n            p = 3 - m\n            q = 5 - n\n            # condition p*ln2 + q*ln3 == 0  <=>  2^p * 3^q == 1\n            if Fraction(2) ** p * Fraction(3) ** q == 1:\n                res.add(2 * m + n)\n    return sorted(res)",
+    "open": "",
+    "found": [
+     "11"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -7105,6 +7382,16 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    return [sum(Fraction(k, k**4 + k**2 + 1) for k in range(1, 11))]",
+    "open": "",
+    "found": [
+     "55/111"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -7251,126 +7538,114 @@
   "skill": "a function defined by a rule that links f(n) to earlier values and comes back to where it started",
   "lod": 3,
   "format": "tita",
-  "stem": "A function on positive integers satisfies f(n) = f(n − 1) − f(n − 2) for every n ≥ 3, where f(1) and f(2) are real numbers. The sum f(1) + f(2) + … + f([[k1]]) equals [[P]], and the sum of the first [[k2]] terms equals [[Q]]. Find the sum of the first [[N]] terms, f(1) + f(2) + … + f([[N]]).",
+  "stem": "A function $f$ is defined on the positive integers. $f(1)$ and $f(2)$ are positive integers, and for every $n \\ge 3$, $f(n) = \\dfrac{1 + f(n-1)}{f(n-2)}$. Every value $f(n)$ is an integer. What is the largest possible value of $f(1) + f(2) + \\cdots + f([[N]])$?",
   "params": {
-   "k1": 20,
-   "P": 10,
-   "k2": 35,
-   "Q": 4,
-   "N": 2026
+   "N": 2027
   },
   "let": [
    [
-    "u",
-    "(P - Q) / 2"
+    "q",
+    "N // 5"
    ],
    [
-    "v",
-    "(P + Q) / 2"
+    "r",
+    "N % 5"
    ]
   ],
-  "answer": "2 * v - u",
+  "answer": "9 * q + 5",
   "unit": "",
   "slips": [
    {
-    "text": "[[-u]]",
-    "expr": "-u",
-    "slip": "find the single term f(N) instead of the sum of N terms"
+    "text": "[[9 * q + 2]]",
+    "expr": "9 * q + 2",
+    "slip": "take f(1) = f(2) = 1 as the only possible start, so the 2 leftover terms add to 2 and not to the largest possible 5"
    },
    {
-    "text": "[[v - u]]",
-    "expr": "v - u",
-    "slip": "count the leftover terms as 5 instead of 4 when reducing N modulo 6"
+    "text": "[[9 * q]]",
+    "expr": "9 * q",
+    "slip": "count the [[q]] full blocks of 5 and forget the 2 terms left over"
    },
    {
-    "text": "[[2 * u - v]]",
-    "expr": "2 * u - v",
-    "slip": "swap f(1) and f(2) when solving the two sum equations"
+    "text": "[[9 * (q + 1)]]",
+    "expr": "9 * (q + 1)",
+    "slip": "round [[N]]/5 up and count [[q + 1]] full blocks, so the sum runs past term [[N]]"
    }
   ],
-  "proof": "def answer(k1, P, k2, Q, N):\n    res = []\n    for a in range(-100, 101):\n        for b in range(-100, 101):\n            seq = [a, b]\n            while len(seq) < k2:\n                seq.append(seq[-1] - seq[-2])\n            if sum(seq[:k1]) == P and sum(seq[:k2]) == Q:\n                full = [a, b]\n                while len(full) < N:\n                    full.append(full[-1] - full[-2])\n                res.append(sum(full[:N]))\n    return res",
-  "proof_note": "Tries every whole-number pair for f(1) and f(2) from -100 to 100, keeps those matching both given sums, and adds up the first N terms for each.",
+  "proof": "def answer(N):\n\n    # brute force: try every start (a, b) up to 60 and run the rule directly\n    best = None\n    for a in range(1, 61):\n        for b in range(1, 61):\n            x, y = Fraction(a), Fraction(b)\n            s = a + b\n            ok = True\n            for n in range(3, N + 1):\n                x, y = y, (1 + y) / x\n                if y.denominator != 1:\n                    ok = False\n                    break\n                s += y\n            if ok:\n                best = s if best is None else max(best, s)\n    return int(best)",
+  "proof_note": "Direct search over every start (a, b) with 1 ≤ a, b ≤ 60. It runs the rule with exact fractions, drops any start that gives a non-integer, and keeps the largest sum. It does not use the period-5 algebra. The algebra shows no valid start has a value above 3, so the range of 60 covers every case.",
   "solution": {
-   "idea": "Write out the first few terms in terms of f(1) and f(2). The sequence comes back to its start after 6 terms, and those 6 terms add to zero. So only the leftover terms matter in each sum.",
+   "idea": "Don't test numbers to find which starts work. Write the terms using a = f(1) and b = f(2), and you'll see the rule comes back to a, b after 5 steps. Asking for whole numbers leaves only a few starts. All of them are the same cycle, 1, 1, 2, 3, 2, entered at different points. All you have to do is pick the best entry point.",
    "steps": [
     {
-     "say": "Call f(1) = x and f(2) = y. The next terms follow from the rule and the list repeats after six terms. The six terms of one cycle add to zero.",
-     "tex": "x,\\ y,\\ y-x,\\ -x,\\ -y,\\ x-y,\\ x,\\ y,\\ \\dots \\qquad x + y + (y-x) + (-x) + (-y) + (x-y) = 0"
+     "say": "Call $f(1) = a$ and $f(2) = b$. Apply the rule step by step. The 6th and 7th terms come back to $a$ and $b$, so the values repeat every 5 terms.",
+     "tex": "a,\\ b,\\ \\frac{1+b}{a},\\ \\frac{1+a+b}{ab},\\ \\frac{1+a}{b},\\ a,\\ b,\\ \\dots"
     },
     {
-     "say": "Full cycles add nothing, so each sum depends only on the remainder when the number of terms is divided by 6.",
-     "tex": "[[k1]] = 6\\cdot[[k1 // 6]] + [[k1 % 6]],\\quad [[k2]] = 6\\cdot[[k2 // 6]] + [[k2 % 6]],\\quad [[N]] = 6\\cdot[[N // 6]] + [[N % 6]]"
+     "say": "Every term must be a whole number, so $a$ divides $b+1$ and $b$ divides $a+1$. So $a$ and $b$ have no common factor, and both divide $1+a+b$. That makes the 4th term whole too. If $a = b$, then $a$ divides $a+1$, so $a = 1$. If $a < b$, then $b$ divides $a+1$ and $a+1 \\le b$, so $b = a+1$. Then $a$ divides $a+2$, so $a$ divides 2. The case $a > b$ is the same with $a$ and $b$ swapped.",
+     "tex": "(a, b) \\in \\{(1,1), (1,2), (2,1), (2,3), (3,2)\\}"
     },
     {
-     "say": "So the first [[k1]] terms add like the first [[k1 % 6]] terms, and the first [[k2]] terms add like the first [[k2 % 6]] terms.",
-     "tex": "x + y = [[P]], \\qquad x + y + (y-x) + (-x) + (-y) = y - x = [[Q]]",
-     "where": {
-      "x": "u",
-      "y": "v"
-     }
+     "say": "Each of these starts gives the same cycle $1, 1, 2, 3, 2$, entered at a different point. So every block of 5 terms adds to 9.",
+     "tex": "1 + 1 + 2 + 3 + 2 = 9"
     },
     {
-     "say": "Solve the two equations for x and y.",
-     "tex": "x = [[u]], \\quad y = [[v]]",
-     "where": {
-      "x": "u",
-      "y": "v"
-     }
-    },
-    {
-     "say": "The first [[N]] terms add like the first [[N % 6]] terms. Add those four terms and put in the values.",
-     "tex": "x + y + (y-x) + (-x) = 2y - x = [[2 * v - u]]",
-     "where": {
-      "x": "u",
-      "y": "v"
-     }
-    },
-    {
-     "say": "The required sum is [[answer]].",
-     "tex": ""
+     "say": "Since [[N]] = 5 × [[q]] + [[r]], the sum is [[q]] full blocks plus the first two terms of the cycle you started with. Two terms next to each other in the cycle add to at most 3 + 2 = 5. You get 5 when the start is (2, 3) or (3, 2).",
+     "tex": "9 \\times [[q]] + 5 = [[9 * q + 5]]"
     }
    ],
-   "shortcut": "Work with prefix sums. After 6 terms the sum is 0, so S_n depends only on n mod 6. S_2 = x + y, S_5 = y − x, S_4 = 2y − x = (3·S_2 + S_5 ... ) written in S_2 and S_5 as (S_2 + 3·S_5)/2.",
-   "remember": "When a rule uses the two earlier terms, list terms until the pair repeats. Then reduce every position modulo the period, and check whether a full cycle adds to zero."
+   "shortcut": "Try f(1) = f(2) = 1. You get 1, 1, 2, 3, 2, 1, 1, so the cycle has length 5 and adds to 9. Every allowed start is the same cycle entered at a different point. So the answer is 9 × (number of full blocks) + the largest possible sum of the leftover terms.",
+   "remember": "When a rule builds f(n) from earlier values, write the terms using the starting values until the first pair comes back. A whole-number condition usually leaves only a few starts, and often they are one cycle entered at different points."
   },
   "cards": [
-   "fn-cycle"
+   "f(n) = (1 + f(n−1))/f(n−2) repeats every 5 terms for any start: a, b, (1+b)/a, (1+a+b)/(ab), (1+a)/b.",
+   "For all terms to be whole, the start must be (1,1), (1,2), (2,1), (2,3) or (3,2). These are all the same cycle 1, 1, 2, 3, 2, and each block of 5 adds to 9.",
+   "Sum of N terms = 9 × ⌊N/5⌋ + the best sum of the leftover terms, chosen over the entry points of the cycle."
   ],
-  "seconds": 200,
+  "seconds": 150,
   "evidence": {
    "readers": [
     {
      "model": "claude-haiku-5-5",
-     "answer": "11",
+     "answer": "3650",
      "agrees": true,
-     "level": 2,
-     "seconds": 120
+     "level": 3,
+     "seconds": 180
     },
     {
      "model": "claude-sonnet-5-5",
-     "answer": "11",
+     "answer": "3650",
      "agrees": true,
-     "level": 2,
-     "seconds": 100
+     "level": 3,
+     "seconds": 240
     }
    ],
    "level": {
-    "rated": 2,
+    "rated": 3,
     "ratings": [
-     2,
-     2
+     3,
+     3
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    best = None\n    N = 2027\n    for a in range(1, 301):\n        for b in range(1, 301):\n            x, y = a, b\n            s = a + b\n            ok = True\n            for n in range(3, N + 1):\n                if (1 + y) % x != 0:\n                    ok = False\n                    break\n                z = (1 + y) // x\n                if z <= 0:\n                    ok = False\n                    break\n                s += z\n                x, y = y, z\n            if ok and (best is None or s > best):\n                best = s\n    return [best]",
+    "open": "",
+    "found": [
+     "3650"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
    {
     "box": "key",
     "status": "pass",
-    "note": "A search through every candidate leaves 11 and nothing else.",
+    "note": "A search through every candidate leaves 3650 and nothing else.",
     "risk": 0.0,
     "evidence": {
      "found": [
-      "11"
+      "3650"
      ],
      "how": "search",
      "stuck": []
@@ -7385,17 +7660,17 @@
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "11",
+       "answer": "3650",
        "agrees": true,
-       "level": 2,
-       "seconds": 120
+       "level": 3,
+       "seconds": 180
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "11",
+       "answer": "3650",
        "agrees": true,
-       "level": 2,
-       "seconds": 100
+       "level": 3,
+       "seconds": 240
       }
      ],
      "closed_book": null
@@ -7404,23 +7679,14 @@
    {
     "box": "single",
     "status": "pass",
-    "note": "One value fits, and it is typed in, so there are no options to clash.",
+    "note": "One value fits, and it is typed in, so there are no options to clash. A second program, written by another model from the printed words alone, agrees.",
     "risk": 0.0
    },
    {
     "box": "wording",
-    "status": "query",
-    "note": "“3,”: This number is typed into the sentence, so the proof does not know about it.",
-    "risk": 0.08,
-    "evidence": {
-     "notes": [
-      {
-       "code": "loose-number",
-       "phrase": "3,",
-       "why": "This number is typed into the sentence, so the proof does not know about it."
-      }
-     ]
-    }
+    "status": "pass",
+    "note": "None of the phrases that usually cause trouble are here.",
+    "risk": 0.0
    },
    {
     "box": "options",
@@ -7431,76 +7697,67 @@
    {
     "box": "working",
     "status": "pass",
-    "note": "All 10 printed equations hold when they are worked out as printed.",
+    "note": "All 2 printed equations hold when they are worked out as printed.",
     "risk": 0.0,
     "evidence": {
-     "read": 10,
-     "unread": 1
+     "read": 2,
+     "unread": 0
     }
    },
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.77.",
+    "note": "Nothing like it among 44 questions. The closest scores 0.07.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-01",
+       "other": "qa-25",
        "layer": "words",
-       "score": 0.0,
-       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      },
-      {
-       "other": "qa-31",
-       "layer": "meaning",
-       "score": 0.7745,
-       "text": "A function $f$ is not zero everywhere and satisfies $f(x+y) = f(x)\\,f(y)$ for all real $x$ and $y$. If $f(4) = 16$, what is $f(10)$?"
+       "score": 0.0741,
+       "text": "Positive real numbers $x$, $y$ and $z$ satisfy $x + y + z = 12$ and $x \\ge y$. What is the largest possible value of $x\\,y^2 z^3$?"
       }
      ],
-     "compared": 79
+     "compared": 44
     }
    },
    {
     "box": "level",
-    "status": "query",
-    "note": "Asked for level 3, but it reads easier: 2.",
-    "risk": 0.12,
+    "status": "pass",
+    "note": "Asked for level 3, and that is what it was called by readers who were not told.",
+    "risk": 0.0,
     "evidence": {
-     "rated": 2,
+     "rated": 3,
      "ratings": [
-      2,
-      2
+      3,
+      3
      ]
     }
    }
   ],
   "verdict": "stands",
-  "risk": 0.19,
-  "because": [
-   "wording",
-   "level"
-  ],
-  "attempts": 1,
+  "risk": 0,
+  "because": [],
+  "attempts": 3,
   "made": {
    "version": "2026-12-17",
-   "writer": "claude-sonnet-5-5",
+   "writer": "claude-opus-5-5",
    "readers": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
    ],
    "shelf": [
     "fn-cycle",
-    "fn-symmetry",
     "fn-additive",
-    "va-jumble-links"
+    "fn-symmetry",
+    "series-telescope"
    ],
-   "calls": 3,
-   "in": 10170,
-   "out": 6362,
-   "usd": 0.080678,
-   "s": 49.142272,
-   "tape": "0371ac54e58c7ab68f02895b"
+   "tape": "92769f3e34cd3ae79b89e728",
+   "calls": 9,
+   "in": 26938,
+   "out": 20777,
+   "usd": 0.425694,
+   "s": 172.73628
   }
  },
  {
@@ -7606,6 +7863,16 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = set()\n    # f(2)=a, f(4)=a*a=16; f(2)=f(1)^2 must be a square of a real, so a>=0\n    for a in range(-100, 101):\n        if a*a == 16 and a >= 0:\n            # f(10)=f(2)^5\n            res.add(a**5)\n    return sorted(res)",
+    "open": "",
+    "found": [
+     "1024"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -7887,6 +8154,16 @@
      3,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    for p in permutations([9,8,7,6,5,4,3,2,1,0]):\n        n = 0\n        for d in p:\n            n = n*10 + d\n        if n % 11 == 0:\n            return [n]\n    return []",
+    "open": "",
+    "found": [
+     "9,87,65,24,130"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -8131,6 +8408,16 @@
      1,
      1
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    return [pow(8, 1018) % 10]",
+    "open": "",
+    "found": [
+     "4"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -8369,6 +8656,16 @@
      2,
      1
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    N = 2**6 * 3**4 * 5**2\n    c = 0\n    for d in divisors(N):\n        if d % 12 == 0 and d % 18 != 0:\n            c += 1\n    return [c]",
+    "open": "",
+    "found": [
+     "15"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -8624,6 +8921,16 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = []\n    for n in range(100, 1000):\n        d = digits(n)\n        r = 0\n        for x in reversed(list(d)):\n            r = r * 10 + x\n        if n - r == 297 and sum(d) == 15 and n % 11 == 0:\n            res.append(n)\n    return res",
+    "open": "",
+    "found": [
+     "825"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -8866,6 +9173,16 @@
      3,
      3
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = set()\n    for x in range(1, 2000):\n        if x <= 6:\n            continue\n        k = Fraction(6, x)  # PF/PC = PBF/PBC\n        if not (0 < k < 1):\n            continue\n        T = Fraction(6) * (1 + k) / (k * (1 - k))\n        y = T - 12 - x\n        if y > 0 and y == int(y):\n            res.add(T)\n    return [min(res)]",
+    "open": "Nothing material is left open; the area comes out the same for any shape of triangle ABC.",
+    "found": [
+     "35"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -9121,6 +9438,16 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    r = 2\n    R = 5\n    c = 2 * R\n    s = 2 * r + c  # a+b = 2r + c\n    # a*b from (a+b)^2 = c^2 + 2ab\n    p = Fraction(s * s - c * c, 2)\n    d = s * s - 4 * p\n    res = set()\n    if d >= 0:\n        q = sqrt(d)\n        for a in [(s - q) / 2, (s + q) / 2]:\n            b = s - a\n            if a > 0 and b > 0 and a * a + b * b == c * c:\n                # check incircle radius\n                if (a + b - c) / 2 == r:\n                    res.add(min(a, b))\n    return sorted(res)",
+    "open": "",
+    "found": [
+     "6"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -9374,6 +9701,16 @@
      1,
      1
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = set()\n    c = Fraction(9 - 4, 13)  # from n.(B-A) = 9-4 with AB = 9+4\n    s2 = 1 - c * c\n    s = Fraction(isqrt(s2.numerator), isqrt(s2.denominator))\n    A = (Fraction(0), Fraction(0))\n    B = (Fraction(13), Fraction(0))\n    for sg in (s, -s):\n        P = (A[0] + 9 * c, A[1] + 9 * sg)\n        Q = (B[0] + 4 * c, B[1] + 4 * sg)\n        pts = [P, Q, B, A]\n        t = 0\n        for i in range(4):\n            x1, y1 = pts[i]\n            x2, y2 = pts[(i + 1) % 4]\n            t += x1 * y2 - x2 * y1\n        res.add(abs(t) / 2)\n    return sorted(res)",
+    "open": "",
+    "found": [
+     "78"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -9730,6 +10067,16 @@
      2,
      3
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    n = 0\n    for a in range(1, 40):\n        for b in range(a, 40):\n            c = 40 - a - b\n            if c < b:\n                continue\n            if a + b > c and a*a + b*b < c*c:\n                n += 1\n    return [n]",
+    "open": "",
+    "found": [
+     "18"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -9978,6 +10325,16 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    R = 12\n    H = 24\n    h = 12\n    # cone stands on base, apex up; water is a frustum from height 0 to 12\n    # volumes in units of pi\n    full = Fraction(1, 3) * R * R * H\n    r_top = Fraction(R * (H - h), H)\n    empty_top = Fraction(1, 3) * r_top * r_top * (H - h)\n    water = full - empty_top\n    rc = 6\n    return [water / (rc * rc)]",
+    "open": "",
+    "found": [
+     "28"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -10223,6 +10580,16 @@
      2,
      1
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    # region: |3x-3|+|2y+4| <= 12 is a diamond; vertices found from axes through center (1,-2)\n    # x-extreme: y=-2 -> |3x-3|<=12 -> x in [-3,5]; y-extreme: x=1 -> |2y+4|<=12 -> y in [-8,4]\n    pts = [(5, -2), (1, 4), (-3, -2), (1, -8)]\n    # verify vertices lie on boundary\n    assert all(abs(3*x-3)+abs(2*y+4) == 12 for x, y in pts)\n    s = 0\n    n = len(pts)\n    for i in range(n):\n        x1, y1 = pts[i]\n        x2, y2 = pts[(i+1) % n]\n        s += x1*y2 - x2*y1\n    return [abs(Fraction(s, 2))]",
+    "open": "",
+    "found": [
+     "48"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -10501,6 +10868,16 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    c = 0\n    for p in permutations(range(6), 4):\n        if p[0] == 0:\n            continue\n        n = p[0]*1000 + p[1]*100 + p[2]*10 + p[3]\n        if n % 6 == 0:\n            c += 1\n    return [c]",
+    "open": "",
+    "found": [
+     "52"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -10745,6 +11122,16 @@
      1,
      1
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    members = range(9)\n    # members 0 = Asha, 1 = Bimal\n    res = set()\n    count = 0\n    for c in combinations(members, 4):\n        if not (0 in c and 1 in c):\n            count += 1\n    res.add(count)\n    return sorted(res)",
+    "open": "",
+    "found": [
+     "105"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -10895,47 +11282,47 @@
   "skill": "identical things shared among distinct people with a lower limit for one and an upper limit for another",
   "lod": 3,
   "format": "mcq",
-  "stem": "[[n]] identical laptops are to be given to four different departments, A, B, C and D. A must get at least [[a]] laptops, B must get at most [[u]] laptops, and C and D may get any number, including none. In how many ways can all the laptops be given out?",
+  "stem": "[[n]] identical chocolates are to be shared among four children: Arun, Bela, Chetan and Diya. Arun must get at least [[lo]], Bela must get at most [[hi]], and Arun must get more chocolates than Bela. Chetan and Diya may get any number, including none, and Bela may get none. In how many ways can the chocolates be shared?",
   "params": {
-   "n": 22,
-   "a": 4,
-   "u": 5
+   "n": 12,
+   "lo": 3,
+   "hi": 5
   },
   "let": [
    [
-    "m",
-    "n - a"
+    "T",
+    "(n - lo + 3) * (n - lo + 2) * (n - lo + 1) // 6"
    ],
    [
-    "total",
-    "comb(m + 3, 3)"
-   ],
-   [
-    "m2",
-    "m - (u + 1)"
+    "O",
+    "(n - lo - hi + 2) * (n - lo - hi + 1) * (n - lo - hi) // 6"
    ],
    [
     "bad",
-    "comb(m2 + 3, 3)"
+    "sum((n - a - b + 1) for a in range(lo, hi + 1) for b in range(a, hi + 1))"
+   ],
+   [
+    "badlt",
+    "sum((n - a - b + 1) for a in range(lo, hi + 1) for b in range(a + 1, hi + 1))"
    ]
   ],
-  "answer": "total - bad",
+  "answer": "T - O - bad",
   "unit": "ways",
   "options": [
    {
-    "text": "[[comb(n + 3, 3) - comb(n - (u + 1) + 3, 3)]]",
-    "expr": "comb(n + 3, 3) - comb(n - (u + 1) + 3, 3)",
-    "slip": "handle the limit on B but forget to give A its [[a]] laptops first"
+    "text": "[[sum((n - 2*b + 1) * (n - 2*b) // 2 for b in range(hi + 1))]]",
+    "expr": "sum((n - 2*b + 1) * (n - 2*b) // 2 for b in range(hi + 1))",
+    "slip": "assume 'more than Bela' already covers Arun's lower limit, so use a >= b + 1 for every b, even when b + 1 is less than the lower limit"
    },
    {
-    "text": "[[total]]",
-    "expr": "total",
-    "slip": "deal with the lower limit on A but ignore the upper limit on B"
+    "text": "[[T - O]]",
+    "expr": "T - O",
+    "slip": "apply the two limits correctly but forget the condition that Arun gets more than Bela"
    },
    {
-    "text": "[[total - comb(m - u + 3, 3)]]",
-    "expr": "total - comb(m - u + 3, 3)",
-    "slip": "remove the cases where B gets [[u]] or more, instead of [[u + 1]] or more"
+    "text": "[[T - O - badlt]]",
+    "expr": "T - O - badlt",
+    "slip": "read 'more than Bela' as 'at least as many as Bela' and keep the cases where they get equal shares"
    },
    {
     "text": "[[answer]]",
@@ -10943,54 +11330,53 @@
    }
   ],
   "key": "D",
-  "proof": "def answer(n, a, u):\n    count = 0\n    for A in range(a, n + 1):\n        for B in range(0, u + 1):\n            for C in range(0, n + 1):\n                D = n - A - B - C\n                if D >= 0:\n                    count += 1\n    return count",
-  "proof_note": "Tries every A from the minimum up, every B up to its limit and every C, then D is whatever is left, and counts the valid sets.",
+  "proof": "def answer(n, lo, hi):\n    ways = 0\n    for a in range(n + 1):\n        for b in range(n + 1 - a):\n            for c in range(n + 1 - a - b):\n                d = n - a - b - c\n                if a >= lo and b <= hi and a > b:\n                    ways += 1\n    return [ways]",
+  "proof_note": "Brute force over every split (a, b, c, d) with a + b + c + d = n. It checks the three conditions directly and does not use the subtraction from the solution.",
   "solution": {
-   "idea": "Handle the lower limit first by giving A its share up front. Then count all ways with no upper limit and take away the ways that break the limit on B.",
+   "idea": "Counting case by case on Bela's share takes [[hi + 1]] cases, and the rule that fixes Arun's minimum changes partway through. Turn it round. First count with only the two limits, then remove the cases where Arun gets no more than Bela. In those cases Arun is at least [[lo]] and Bela is at most [[hi]], so both shares lie between [[lo]] and [[hi]]. Only a few pairs are possible.",
    "steps": [
     {
-     "say": "Give A its [[a]] laptops at once. Now [[m]] laptops remain, and A may get any number more, including none.",
-     "tex": "a' + b + c + d = [[m]], \\quad a',c,d \\ge 0,\\ b \\le [[u]]"
+     "say": "First ignore the condition that Arun gets more than Bela. Give Arun his [[lo]] first. That leaves [[n - lo]] chocolates to share freely among the four children.",
+     "tex": "\\binom{[[n - lo + 3]]}{3} = [[T]]"
     },
     {
-     "say": "Ignore the limit on B for now. Sharing [[m]] identical laptops among 4 people with none allowed gives this count.",
-     "tex": "\\binom{[[m]]+3}{3} = [[total]]"
+     "say": "Remove the cases where Bela gets [[hi + 1]] or more. Give her [[hi + 1]] first, and [[n - lo - hi - 1]] chocolates are left to share among the four.",
+     "tex": "\\binom{[[n - lo - hi + 2]]}{3} = [[O]]"
     },
     {
-     "say": "Now remove the bad cases, where B gets at least [[u + 1]]. Give B [[u + 1]] laptops first. Then [[m2]] remain to be shared freely among 4.",
-     "tex": "\\binom{[[m2]]+3}{3} = [[bad]]"
+     "say": "So [[T - O]] ways meet both limits. Now remove the ones where Arun gets no more than Bela. Arun has at least [[lo]] and Bela has at most [[hi]], so in such a case $[[lo]] \\le a \\le b \\le [[hi]]$. For each such pair $(a, b)$, Chetan and Diya share $[[n]] - a - b$ chocolates, which can be done in $[[n + 1]] - a - b$ ways.",
+     "tex": "\\sum_{[[lo]] \\le a \\le b \\le [[hi]]} ([[n + 1]] - a - b) = [[bad]]"
     },
     {
-     "say": "Subtract the bad cases from the total.",
-     "tex": "[[total]] - [[bad]] = [[answer]]"
-    },
-    {
-     "say": "So the laptops can be given out in [[answer]] ways.",
-     "tex": ""
+     "say": "Subtract. The chocolates can be shared in [[answer]] ways.",
+     "tex": "[[T - O]] - [[bad]] = [[answer]]"
     }
    ],
-   "shortcut": "Lower limit: subtract it from n. Upper limit u: subtract the cases with u + 1 or more. Both are one binomial each.",
-   "remember": "A lower limit is removed by giving the minimum first. An upper limit of u is removed by subtracting the cases that start from u + 1."
+   "shortcut": "Here the bad pairs are (3,3), (3,4), (3,5), (4,4), (4,5) and (5,5). They give 7 + 6 + 5 + 5 + 4 + 3 = 30, so the answer is 200 - 30 = 170. To check: fix Bela's share b. Arun then needs at least max([[lo]], b + 1), and the rest is stars and bars over Arun, Chetan and Diya. The cases give 55 + 45 + 36 + 21 + 10 + 3 = 170.",
+   "remember": "If two limits trap a forbidden comparison inside a small range, count the forbidden cases and subtract them. Look for a point where one lower limit stops mattering and another one takes over."
   },
   "cards": [
-   "cnt-share"
+   "Lower limit k for one person: give them k first, then use stars and bars on what is left.",
+   "Upper limit u: subtract the cases where that person gets at least u + 1.",
+   "Condition 'A gets more than B' with A >= lo and B <= hi: the bad cases need lo <= a <= b <= hi. That is a small range, so list the pairs.",
+   "Splitting r identical things between two people, either of whom may get none: r + 1 ways."
   ],
-  "seconds": 180,
+  "seconds": 150,
   "evidence": {
    "readers": [
     {
      "model": "claude-haiku-5-5",
-     "answer": "875",
+     "answer": "170",
      "agrees": true,
      "level": 2,
-     "seconds": 120
+     "seconds": 150
     },
     {
      "model": "claude-sonnet-5-5",
-     "answer": "875",
+     "answer": "170",
      "agrees": true,
      "level": 2,
-     "seconds": 120
+     "seconds": 150
     }
    ],
    "level": {
@@ -10999,17 +11385,27 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    n = 0\n    for a in range(13):\n        for b in range(13):\n            for c in range(13):\n                d = 12 - a - b - c\n                if d < 0:\n                    continue\n                if a >= 3 and b <= 5 and a > b:\n                    n += 1\n    return [n]",
+    "open": "Nothing material is left open. Assumes all 12 chocolates are given out, and each child gets a whole number.",
+    "found": [
+     "170"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
    {
     "box": "key",
     "status": "pass",
-    "note": "A search through every candidate leaves 875 and nothing else.",
+    "note": "A search through every candidate leaves 170 and nothing else.",
     "risk": 0.0,
     "evidence": {
      "found": [
-      "875"
+      "170"
      ],
      "how": "search",
      "stuck": []
@@ -11024,17 +11420,17 @@
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "875",
+       "answer": "170",
        "agrees": true,
        "level": 2,
-       "seconds": 120
+       "seconds": 150
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "875",
+       "answer": "170",
        "agrees": true,
        "level": 2,
-       "seconds": 120
+       "seconds": 150
       }
      ],
      "closed_book": null
@@ -11043,7 +11439,7 @@
    {
     "box": "single",
     "status": "pass",
-    "note": "Only option D matches.",
+    "note": "Only option D matches. A second program, written by another model from the printed words alone, agrees.",
     "risk": 0.0,
     "evidence": {
      "right": [
@@ -11077,30 +11473,24 @@
     "risk": 0.0,
     "evidence": {
      "read": 3,
-     "unread": 3
+     "unread": 4
     }
    },
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.63.",
+    "note": "Nothing like it among 44 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "dilr-03-2",
+       "other": "qa-01",
        "layer": "words",
-       "score": 0.0137,
-       "text": "Which of the following must be true?"
-      },
-      {
-       "other": "qa-46",
-       "layer": "meaning",
-       "score": 0.6272,
-       "text": "Each of 80 students joined at least one of three clubs: Quiz, Drama and Music. The club memberships add up to 120. The number of students in exactly two clubs is 2 times the number in all three clubs. How many students are in exactly one club?"
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 79
+     "compared": 44
     }
    },
    {
@@ -11122,10 +11512,10 @@
   "because": [
    "level"
   ],
-  "attempts": 1,
+  "attempts": 2,
   "made": {
    "version": "2026-12-17",
-   "writer": "claude-sonnet-5-5",
+   "writer": "claude-opus-5-5",
    "readers": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
@@ -11133,15 +11523,15 @@
    "shelf": [
     "cnt-share",
     "cnt-gaps",
-    "cnt-repeats",
-    "prob-at-least"
+    "prob-at-least",
+    "prob-equal"
    ],
-   "calls": 3,
-   "in": 10115,
-   "out": 4284,
-   "usd": 0.061787,
-   "s": 35.247051,
-   "tape": "9f2d01f98b4cbcf77009fe2d"
+   "tape": "7fa57de9656107c723138d3c",
+   "calls": 9,
+   "in": 27530,
+   "out": 25861,
+   "usd": 0.551015,
+   "s": 233.357627
   }
  },
  {
@@ -11253,6 +11643,16 @@
      2,
      1
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    N=100; nE=20; nH=25; nM=30\n    res=set()\n    for a in range(0,21):      # non-English and non-Hindi only\n        for b in range(0,21):  # non-English and non-Marathi only\n            for c in range(0,26):  # non-Hindi and non-Marathi only\n                for d in range(0,21):  # none of the three spoken\n                    e=nE-a-b-d\n                    h=nH-a-c-d\n                    m=nM-b-c-d\n                    if e<0 or h<0 or m<0:\n                        continue\n                    union=a+b+c+d+e+h+m\n                    if union>N:\n                        continue\n                    res.add(N-union)\n    return [min(res)]",
+    "open": "",
+    "found": [
+     "25"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [
@@ -11516,6 +11916,16 @@
      2,
      2
     ]
+   },
+   "second_proof": {
+    "model": "claude-sonnet-5-5",
+    "proof": "def answer():\n    res = set()\n    for c in range(81):\n        for b in range(81):\n            for a in range(81):\n                if a + b + c == 80 and a + 2*b + 3*c == 120 and b == 2*c:\n                    res.add(a)\n    return sorted(res)",
+    "open": "",
+    "found": [
+     "50"
+    ],
+    "count": 1,
+    "agrees": true
    }
   },
   "marks": [

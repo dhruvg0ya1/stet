@@ -1,48 +1,48 @@
 {
- "questions": 85,
- "asked_of_panel": 79,
+ "questions": 87,
+ "asked_of_panel": 81,
  "verdicts": {
-  "stands": 74,
-  "waits": 11,
+  "stands": 80,
+  "waits": 7,
   "struck": 0
  },
  "cost": {
-  "qa_usd": 0.0832,
-  "qa_rupees": 7.9,
-  "qa_median_s": 40,
+  "qa_usd": 0.1791,
+  "qa_rupees": 17.0,
+  "qa_median_s": 45,
   "first_try": {
-   "k": 38,
-   "n": 43,
-   "share": 0.8837,
-   "low": 0.7552,
-   "high": 0.9493
+   "k": 36,
+   "n": 45,
+   "share": 0.8,
+   "low": 0.6618,
+   "high": 0.891
   },
   "set_usd": 0.0819,
   "set_rupees": 7.8,
   "reading_usd": 0.183,
   "reading_rupees": 17.4,
-  "tokens_out": 6393,
+  "tokens_out": 9573,
   "rate": 95
  },
  "level": {
-  "n": 85,
+  "n": 87,
   "same": {
-   "k": 50,
-   "n": 85,
-   "share": 0.5882,
-   "low": 0.482,
-   "high": 0.6868
+   "k": 56,
+   "n": 87,
+   "share": 0.6437,
+   "low": 0.5389,
+   "high": 0.7363
   },
   "within_one": {
-   "k": 80,
-   "n": 85,
-   "share": 0.9412,
-   "low": 0.8696,
-   "high": 0.9746
+   "k": 82,
+   "n": 87,
+   "share": 0.9425,
+   "low": 0.8724,
+   "high": 0.9752
   },
-  "lower_n": 29,
+  "lower_n": 25,
   "higher_n": 6,
-  "kappa": 0.3172,
+  "kappa": 0.4059,
   "table": [
    [
     5,
@@ -56,8 +56,8 @@
    ],
    [
     5,
-    16,
-    11
+    12,
+    17
    ]
   ],
   "solved_by_asked": {
@@ -92,16 +92,29 @@
   "rho_rated": null,
   "panel_n": 0
  },
+ "second_proof": {
+  "k": 45,
+  "n": 45,
+  "share": 1.0,
+  "low": 0.9213,
+  "high": 1.0
+ },
  "keys": {
   "A": 16,
   "B": 15,
   "C": 14,
-  "D": 13
+  "D": 15
  },
  "closed_book": {
   "n": 12,
   "right": 53,
   "of": 60,
   "always": 10
+ },
+ "level_three": {
+  "questions": 14,
+  "rated_3": 9,
+  "rated_2": 5,
+  "rated_1": 0
  }
 }

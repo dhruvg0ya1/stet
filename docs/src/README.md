@@ -21,7 +21,9 @@ I built this as the screening assignment for AI Engineer, Retrieval and Evaluati
 | What was measured | Result |
 |---|---|
 | Faults planted in good questions and stopped | {{f.k}} of {{f.n}} ({{f.pct}}, range {{f.lo}} to {{f.hi}}) |
+| Faulty questions found in {{audit.drawn}} from a public test set | {{audit.count}}, and all {{audit.count}} are faulty |
 | Weakest spot: a condition was taken out | {{f.loosened.k}} of {{f.loosened.n}} noticed |
+| A second program, written by another model from the printed words alone, reaches the same key | {{two.k}} of {{two.n}} |
 {{acc.rows}}
 | Copies with a new story and new numbers, caught by embeddings alone | {{c.emb}} of {{c.n}} |
 | The same copies, caught by feeding both questions the same numbers | {{c.beh}} of {{c.n}} |
@@ -29,7 +31,7 @@ I built this as the screening assignment for AI Engineer, Retrieval and Evaluati
 | Level asked for and level rated agree | {{l.k}} of {{l.n}} |
 | Model cost of one finished Quant question | about ₹{{cost.qa}} |
 
-The last two rows deserve a second look. Models find nearly everything easy, so the level is the mark I trust least. [docs/ERRORS.md](docs/ERRORS.md) goes through what went wrong and what I would change.
+The level row is the one I trust least. Models find nearly everything easy, and only real attempts will settle it. [docs/ERRORS.md](docs/ERRORS.md) goes through what went wrong and what I would change.
 
 ## Try it
 
@@ -52,6 +54,12 @@ To write new questions you need a model. Any of these will do:
 export ANTHROPIC_API_KEY=...             # or OPENAI_API_KEY, GOOGLE_API_KEY
 stet write --topic percentages --level 3 --skill "a hidden whole-number condition" --model anthropic:claude-sonnet-5-5
 stet write --topic geometry --level 2 --model ollama:qwen3.5:9b    # local, free
+```
+
+To look for faulty questions in a bank you already have, give it a CSV with the columns `question`, `A`, `B`, `C`, `D` and `key`, and two models:
+
+```bash
+stet audit old-bank.csv --model anthropic:claude-sonnet-5-5 --model gemini:gemini-3.5-flash
 ```
 
 ## One question, in and out
@@ -82,7 +90,7 @@ The full shape is in [schema/question.schema.json](schema/question.schema.json).
 |---|---|---|
 | Answer key | Does the key survive a calculation that never saw it? | A proof in a sandbox, or the logic solver, or numbered lines of the passage |
 | Second reader | Does someone who sees only the question get the same answer? | Two models, blind |
-| One answer | Is there exactly one right answer? | The same search, which returns every answer that fits |
+| One answer | Is there exactly one right answer? | The same search, and a second program that another model writes from the printed words alone |
 | Wording | Could a careful student read it another way? | Pattern checks and the blind readers |
 | Wrong options | Does each come from a mistake a student would make? | The mistake is stored as a calculation and run |
 | Working | Does every line of the solution hold? | Each printed equation is evaluated as printed; each deduction is tried against only the clues it quotes |

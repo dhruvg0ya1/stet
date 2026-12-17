@@ -207,7 +207,10 @@ def plant(live: bool) -> None:
     def one(q: dict[str, Any]) -> dict[str, Any]:
         p = params(q)
         r = model.ask(render("plant.md", question=as_exam(q), numbers="\n".join(f"- {k} = {exact.show(v)}" for k, v in p.items())), VARIANTS, "You edit exam questions exactly as asked.")
-        return {"id": q["id"], **plain(r.data)}
+        d = plain(r.data)
+        if not d["loosened"]["stem"].strip() or not d["retold"]["stem"].strip():
+            print(q["id"], "came back incomplete")
+        return {"id": q["id"], **d}
 
     with ThreadPoolExecutor(5) as ex:
         rows = list(ex.map(one, read(BANK / "qa.json")))
@@ -250,7 +253,8 @@ def run(live: bool) -> None:
             note("retold", q["id"], "QA", "repeat", [repeat_mark(e, bank)], [])
         b = copy.deepcopy(q)
         b["stem"] = alt["loosened"]["stem"]
-        loose.append((q, b))
+        if b["stem"].strip():
+            loose.append((q, b))
 
     def reread(pair: tuple[dict[str, Any], dict[str, Any]]) -> None:
         q, b = pair

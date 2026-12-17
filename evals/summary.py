@@ -84,6 +84,8 @@ def main() -> None:
     out = {"questions": len(bank), "asked_of_panel": len(items), "verdicts": {v: sum(q["verdict"] == v for q in bank) for v in ("stands", "waits", "struck")}, "cost": cost(bank), "level": level(panel, bank)}
     if panel:
         out["accuracy"] = accuracy(panel, bank)
+    two = [(q.get("evidence") or {}).get("second_proof") or {} for q in bank if q["section"] == "QA"]
+    out["second_proof"] = share(sum(bool(t.get("agrees") and t.get("count") == 1) for t in two), len(two))
     keys = [q["key"] for q in bank if q.get("key")]
     out["keys"] = {x: keys.count(x) for x in "ABCD"}
     closed = [q["evidence"]["closed_book"] for q in bank if (q.get("evidence") or {}).get("closed_book")]

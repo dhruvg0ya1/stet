@@ -273,7 +273,7 @@ def main() -> None:
             struck.append({"brief": s["brief"], "attempt": s["attempt"], "stem": p["stem"], "key": p.get("key") or p.get("answer_text"), "box": fails[0]["box"], "note": fails[0]["note"], "verdict": s["verdict"]})
     raw = {n: read(ROOT / "evals" / "results" / f"{n}.json") for n in ("faults", "retrieval", "baseline", "explanations", "fresh", "summary")}
     results = {k: {a: b for a, b in v.items() if a != "rows"} for k, v in raw.items() if v and k not in ("fresh", "summary")}
-    results.update({k: v for k, v in (("level", story.level(raw["summary"])), ("cost", story.cost(raw["summary"], raw["fresh"])), ("accuracy", story.accuracy(raw["summary"])), ("audit", story.audit()), ("missing", story.missing())) if v})
+    results.update({k: v for k, v in (("level", story.level(raw["summary"])), ("cost", story.cost(raw["summary"], raw["fresh"])), ("accuracy", story.accuracy(raw["summary"])), ("audit", story.audit()), ("missing", story.missing()), ("guessing", story.guessing(raw["summary"]))) if v})
     data = {
         "boxes": [{"id": b, "name": n, "asks": a} for b, n, a in BOXES], "items": items, "sets": sets, "passages": passages,
         "hero": {"id": hero["id"], "tampers": tampers(hero, bank, altered, loose)}, "twins": twins, "struck": struck,

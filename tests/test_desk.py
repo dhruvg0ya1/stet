@@ -1,8 +1,9 @@
 """The loop around the model, tried with a model that reads from a script."""
 
 from stet.checks import CLUMSY, Mark, _plain, maths_single
-from stet.desk import Brief, Draft, Outcome, second_proof, settle, tempting
+from stet.desk import Brief, Draft, Outcome, code, second_proof, settle, tempting
 from stet.llm import Reply
+from stet.sandbox import call
 
 
 class Script:
@@ -76,3 +77,9 @@ def test_a_second_program_finds_what_the_print_leaves_out():
     assert maths_single(q, [9]).status == "pass"
     q["evidence"]["second_proof"] = {"proof": "", "problem": "it crashed"}
     assert maths_single(q, [9]).status == "pass", "a program that does not run says nothing about the question"
+
+
+def test_harmless_imports_are_dropped_and_their_nicknames_kept():
+    src = code("from fractions import Fraction as F, Fraction\nimport math as m\nimport itertools\ndef answer():\n    assert F(1, 2) == Fraction(1, 2)\n    return F(m.floor(F(7, 2)), 2) + len(list(itertools.permutations([1, 2])))")
+    assert "import" not in src
+    assert call(src, {}) == call("def answer():\n    return Fraction(7, 2)", {})
