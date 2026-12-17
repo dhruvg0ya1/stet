@@ -36,7 +36,7 @@ def level(s: dict[str, Any]) -> dict[str, Any]:
     v = s["level"]
     out = {
         "lead": f"The writer was asked for a level. Two readers who were not told it gave one of their own. They agree on {v['same']['k']} of {v['n']} questions, and when they differ the readers usually say easier.",
-        "table": v["table"],
+        "table": v["table"], "lower": v["lower_n"], "higher": v["higher_n"],
         "notes": ["Strong models find everything easy, so their ratings run low. They can flag a question, but I would not let them set a level on their own."],
     }
     sh = v["solved_by_asked"]

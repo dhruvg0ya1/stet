@@ -22,7 +22,7 @@ export default function Page() {
   return (
     <section className="wrap pt-10">
       <h1>Sign-off desk</h1>
-      <p className="lead mb-9 mt-5">The riskiest questions come first. Each shows what the checks were unsure about, so a reviewer spends their time on the doubt and not on arithmetic. Sign it in green or send it back with a reason. J and K move through the pile.</p>
+      <p className="lead mb-9 mt-5">The riskiest questions come first. Each shows what the checks were unsure about, so a reviewer spends their time on the doubt and not on arithmetic. Sign it in green or send it back with a reason.<span className="pointer-coarse:hidden"> J and K move through the pile.</span></p>
       <Desk jobs={jobs} />
     </section>
   );

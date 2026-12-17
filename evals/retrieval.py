@@ -117,7 +117,7 @@ def run() -> None:
             r = order.index(at[q["card"]]) + 1
             ranks[q["kind"]].append(r)
             if how == "meaning":
-                in_use.append(min(r, 99))
+                in_use.append(r if r <= 10 else 99)
             if how == "meaning" and r > 5:
                 misses.append({"asked": q["text"], "wanted": q["card"], "rank": r, "got": [cards[i].id for i in order[:3]]})
         table[how] = {"all": score(ranks["doubt"] + ranks["problem"]), "doubt": score(ranks["doubt"]), "problem": score(ranks["problem"])}

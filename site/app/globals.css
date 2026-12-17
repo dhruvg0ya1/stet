@@ -110,6 +110,7 @@
   .num { font-variant-numeric: tabular-nums; }
   .tbl th { text-align: left; font-weight: 600; color: var(--color-label); padding: 8px 14px 8px 0; border-bottom: 1.5px solid var(--color-rule); vertical-align: bottom; line-height: 1.15; }
   .tbl td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--color-form-deep); vertical-align: top; }
+  .tbl th[scope="row"] { padding: 10px 24px 10px 0; border-bottom: 1px solid var(--color-form-deep); vertical-align: top; line-height: inherit; }
   .scroll-x { overflow-x: auto; overscroll-behavior-x: contain; }
   input[type="text"], input[type="number"], input[type="password"], textarea, select { font: inherit; font-size: 1.05rem; background: #fff; border: 1.6px solid var(--color-rule); border-radius: 2px; padding: 9px 12px; min-height: 46px; color: var(--color-print); }
   input[type="range"] { accent-color: var(--color-print); width: 100%; height: 32px; }
