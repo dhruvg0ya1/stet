@@ -32,8 +32,15 @@ ASK = {
 def ollama(model: str, prompt: str, seed: int, think: bool, limit: int, host: str) -> dict[str, Any]:
     body = {"model": model, "stream": False, "think": think, "messages": [{"role": "user", "content": prompt}], "options": {"temperature": 0.6, "seed": seed, "num_predict": limit, "num_ctx": limit + 3000}}
     req = urllib.request.Request(f"{host}/api/chat", json.dumps(body).encode(), {"content-type": "application/json"})
-    with urllib.request.urlopen(req, timeout=3600) as r:
+    with urllib.request.urlopen(req, timeout=3 * 3600) as r:  # a long answer on a slow runner takes over an hour
         return json.loads(r.read())
+
+
+def settled(r: dict[str, Any], limit: int) -> bool:
+    """True when asking again would add nothing: the answer was finished, or it was cut off with at least as much room as now."""
+    if r.get("error"):
+        return False
+    return r.get("stopped") != "length" or r.get("limit", 0) >= limit
 
 
 def verdict(text: str, item: dict[str, Any]) -> tuple[str, bool]:
@@ -63,7 +70,7 @@ def main() -> None:
     a = ap.parse_args()
     k, n = map(int, a.shard.split("/"))
     items = read(ROOT / a.items) if a.items else exam_items()
-    known = {(r["id"], r["try"], r.get("q")) for r in read(RESULTS / f"open-panel-{a.tag}.json") if r["model"] == a.model and r.get("limit") == a.limit and r.get("answer")} if a.tag else set()
+    known = {(r["id"], r["try"], r.get("q")) for r in read(RESULTS / f"open-panel-{a.tag}.json") if r["model"] == a.model and settled(r, a.limit)} if a.tag else set()
     todo = [x for x in items if any((x["id"], t, stamp(x)) not in known for t in range(a.times))]
     mine = [x for i, x in enumerate(todo) if i % n == k - 1]
     print(len(todo), "to do,", len(mine), "here", flush=True)

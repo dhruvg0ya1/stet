@@ -43,6 +43,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q -e . sympy
+      - name: More swap, for a model about the size of the runner's memory
+        run: sudo fallocate -l 12G /mnt/more && sudo chmod 600 /mnt/more && sudo mkswap -q /mnt/more && sudo swapon /mnt/more && free -g
       - run: curl -fsSL https://ollama.com/install.sh | sh
       - env:
           MODEL: ${{ matrix.cell.model }}
@@ -70,19 +72,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -e .
       - uses: actions/download-artifact@v4
         with: { path: parts, pattern: panel-*, merge-multiple: true }
-      - env:
+      - name: Add the answers to the ones already in, and try again if another run got there first
+        env:
           TAG: ${{ inputs.tag }}
+          ITEMS: ${{ inputs.items }}
         run: |
-          python3 - <<'PY'
-          import glob, json, os, pathlib
-          rows = [r for f in sorted(glob.glob("parts/*.json")) for r in json.load(open(f))]
-          out = pathlib.Path(f"evals/results/open-panel-{os.environ['TAG']}.json"); out.parent.mkdir(parents=True, exist_ok=True)
-          old = json.loads(out.read_text()) if out.exists() else []
-          new = {(r["id"], r["model"], r["try"]): r for r in [*old, *rows]}
-          out.write_text(json.dumps(sorted(new.values(), key=lambda r: (r["model"], r["id"], r["try"])), ensure_ascii=False, indent=1) + "\n")
-          print(len(rows), "answers")
-          PY
+          mv parts "$RUNNER_TEMP/parts"
           git config user.name "Dhruv Goyal"; git config user.email "dhruvg096@gmail.com"
-          git add evals/results && git commit -qm "Open panel: results for ${{ inputs.tag }} [skip ci]" && git pull -q --rebase && git push -q
+          for n in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python evals/gather.py "$RUNNER_TEMP/parts" --tag "$TAG" --items "$ITEMS"
+            git add evals/results
+            git diff --cached --quiet && exit 0
+            git commit -qm "Open panel: results for $TAG [skip ci]"
+            git push -q origin HEAD:main && exit 0
+          done
+          exit 1
