@@ -23,7 +23,7 @@ I built this as the screening assignment for AI Engineer, Retrieval and Evaluati
 | Faults planted in good questions and stopped | {{f.k}} of {{f.n}} ({{f.pct}}, range {{f.lo}} to {{f.hi}}) |
 | Faulty questions found in {{audit.drawn}} from a public test set | {{audit.count}}, and all {{audit.count}} are faulty |
 | Weakest spot: a condition was taken out | {{f.loosened.k}} of {{f.loosened.n}} noticed |
-| A second program, written by another model from the printed words alone, reaches the same key | {{two.k}} of {{two.n}} |
+| A second program, written by another model from the printed words alone, reaches the same key | {{two.k}} of {{two.n}} |{{third.row}}
 {{acc.rows}}
 | Copies with a new story and new numbers, caught by embeddings alone | {{c.emb}} of {{c.n}} |
 | The same copies, caught by feeding both questions the same numbers | {{c.beh}} of {{c.n}} |

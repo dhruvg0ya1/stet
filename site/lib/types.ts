@@ -2,6 +2,7 @@ export type Status = "pass" | "query" | "fail" | "blank";
 export type Verdict = "stands" | "waits" | "struck";
 export type Mark = { box: string; status: Status; note: string };
 export type Box = { id: string; name: string; asks: string };
+export type Proof = { model: string; code: string; found: string[]; alone: boolean; open: string };
 export type Reader = { model: string; answer: string; agrees: boolean; level?: number; seconds?: number; doubt: string };
 export type Option = { label: string; text: string; slip?: string | null; why?: string; stance?: string; lines?: number[]; case?: string | null };
 export type Step = { say: string; tex: string; uses?: number[]; claim?: string };
@@ -39,7 +40,8 @@ export type Item = {
   readers: Reader[];
   rated: number[];
   closedBook?: { right: number; of: number } | null;
-  second?: { model: string; code: string; found: string[]; alone: boolean; open: string } | null;
+  second?: Proof | null;
+  third?: Proof | null;
   cut?: { lines: number[]; still_chosen: number; of: number; still_right: boolean } | null;
   writer: string;
   seconds?: number;

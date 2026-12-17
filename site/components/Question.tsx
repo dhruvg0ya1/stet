@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { Box, Item, LogicSet, Passage } from "@/lib/types";
+import type { Box, Item, LogicSet, Passage, Proof } from "@/lib/types";
 import { Boxes } from "./Boxes";
 import { Verdict } from "./Hero";
 import { Bubble, Loop, Stroke } from "./ink";
@@ -238,13 +238,8 @@ function Marks({ item, html, boxes }: { item: Item; html: Html; boxes: Box[] }) 
           <h2 className="!text-[1.5rem]">The proof</h2>
           <p className="mb-4 mt-1.5 max-w-[40em]">{item.proof.note}</p>
           <pre className="scroll-x border-[1.5px] border-rule bg-[#fffafb] p-4 text-[0.92rem] leading-[1.55]" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen"><code>{item.proof.code}</code></pre>
-          {item.second && (
-            <details className="mt-5">
-              <summary className="cursor-pointer font-semibold">A second proof, by a model that saw only the printed words</summary>
-              <p className="my-3 max-w-[40em]">{item.second.alone ? `It knew neither the key nor the first proof. Its program returns ${item.second.found[0]} and nothing else, so no condition is missing from the print.` : `It knew neither the key nor the first proof. Its program returns ${item.second.found.join(", ")}.`}{item.second.open ? ` It also noted: ${item.second.open}` : ""}</p>
-              <pre className="scroll-x border-[1.5px] border-rule bg-[#fffafb] p-4 text-[0.92rem] leading-[1.55]" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen"><code>{item.second.code}</code></pre>
-            </details>
-          )}
+          <Again p={item.second} name="A second proof, by a model that saw only the printed words" />
+          <Again p={item.third} name={`A third proof, by ${item.third?.model}, a model from another lab`} />
           <p className="mt-4"><Link href={`/bench?q=${item.id}`}>Change the numbers and run it yourself</Link></p>
         </div>
       )}
@@ -265,5 +260,17 @@ function Marks({ item, html, boxes }: { item: Item; html: Html; boxes: Box[] }) 
         )}
       </div>
     </div>
+  );
+}
+
+/** Somebody else's program for the same question, written from the print alone. */
+function Again({ p, name }: { p?: Proof | null; name: string }) {
+  if (!p) return null;
+  return (
+    <details className="mt-5">
+      <summary className="cursor-pointer font-semibold">{name}</summary>
+      <p className="my-3 max-w-[40em]">{p.alone ? `It knew neither the key nor the first proof. Its program returns ${p.found[0]} and nothing else, so no condition is missing from the print.` : `It knew neither the key nor the first proof. Its program returns ${p.found.join(", ") || "nothing"}.`}{p.open ? ` It also noted: ${p.open}` : ""}</p>
+      <pre className="scroll-x border-[1.5px] border-rule bg-[#fffafb] p-4 text-[0.92rem] leading-[1.55]" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen"><code>{p.code}</code></pre>
+    </details>
   );
 }

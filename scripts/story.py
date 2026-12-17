@@ -79,8 +79,20 @@ def accuracy(s: dict[str, Any]) -> dict[str, Any]:
     inside = f"For each Quant question another model wrote its own program, from the printed words alone. {two['k']} of {two['n']} reached the key and nothing else."
     if two["k"] < two["n"]:
         inside += " " + (read("notes.json") or {}).get("second_proof", "")
+    third = s.get("outside_proof")
     outside = "The authors of both programs belong to one family of models, though, and a family can share a blind spot. So open-weights models from other labs sat the whole paper on free GitHub machines. They saw the question and the options and nothing else. Nothing they said changed a question or a key. How often the small ones failed was used once, to settle the levels."
+    if third:
+        outside = outside.replace("So open-weights models from other labs sat the whole paper", "So open-weights models from other labs were brought in. " + third_proof(third) + " Then they sat the whole paper")
     return {"models": a.get("models") or [], "note": missed(a.get("models") or []), "inside": inside, "outside": outside}
+
+
+def third_proof(v: dict[str, Any]) -> str:
+    """How many keys the program from another lab reached, and what happened with the others."""
+    name, idle, other = FAMILY[v["model"]], v["n"] - v["ran"], len(v["other"])
+    out = f"{name} wrote a third program for every Quant question, again from the printed words alone, and {v['k']} of {v['n']} reached the key and nothing else."
+    bits = ([f"{words(other)} found something else"] if other else []) + ([f"{words(idle)} would not run"] if idle else [])
+    note = ((read("notes.json") or {}).get("outside_proof") or "").strip()
+    return out + (f" {' and '.join(bits).capitalize()}." if bits else "") + (f" {note}" if note else "")
 
 
 WAYS = {"words": "Words (BM25)", "meaning": "Meaning (bge-small)", "both": "Both, joined by rank"}

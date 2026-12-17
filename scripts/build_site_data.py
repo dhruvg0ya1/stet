@@ -40,6 +40,9 @@ def read(p: Path) -> Any:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
 
 
+OUTSIDE = {r["id"]: r for r in read(ROOT / "evals" / "results" / "outside-proofs.json")}
+
+
 def marked(text: str, env: dict[str, Any]) -> str:
     """The printed sentence with every number the proof knows about wrapped in ⟦ ⟧, so the page can put the dots under it."""
     out = []
@@ -59,6 +62,12 @@ def level(q: dict[str, Any], asked: int) -> int:
     return ((q.get("evidence") or {}).get("level") or {}).get("final") or asked
 
 
+def third(i: str) -> dict[str, Any] | None:
+    """The program a model from another lab wrote for this question, if it ran."""
+    r = OUTSIDE.get(i)
+    return {"model": story.FAMILY[r["model"]], "code": r["proof"], "found": r["found"], "alone": r["agrees"] and r["count"] == 1, "open": ""} if r and not r["problem"] else None
+
+
 def second(p: dict[str, Any] | None) -> dict[str, Any] | None:
     return {"model": model_name(p["model"]), "code": p["proof"], "found": p.get("found") or [], "alone": bool(p.get("agrees") and p.get("count") == 1), "open": p.get("open") or ""} if p and p.get("found") else None
 
@@ -69,7 +78,7 @@ def common(q: dict[str, Any], made: dict[str, Any], asked: int) -> dict[str, Any
         "verdict": q["verdict"], "risk": q["risk"], "because": q["because"], "asked": asked, "lod": level(q, asked),
         "marks": [{k: m[k] for k in ("box", "status", "note")} for m in q["marks"]],
         "readers": [{"model": model_name(r["model"]), "answer": r["answer"], "agrees": r["agrees"], "level": r.get("level"), "seconds": r.get("seconds"), "doubt": r.get("missing") or r.get("other_reading") or r.get("rival_why") or ""} for r in ev.get("readers") or []],
-        "rated": (ev.get("level") or {}).get("ratings") or [], "closedBook": ev.get("closed_book"), "cut": q.get("cut"), "second": second(ev.get("second_proof")),
+        "rated": (ev.get("level") or {}).get("ratings") or [], "closedBook": ev.get("closed_book"), "cut": q.get("cut"), "second": second(ev.get("second_proof")), "third": third(q["id"]),
         "writer": model_name((made or {}).get("writer", "")), "seconds": q.get("seconds"),
     }  # fmt: skip
 
