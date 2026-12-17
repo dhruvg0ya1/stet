@@ -3,7 +3,7 @@
   missing   the questions with a needed phrase cut out, and the same questions whole. Does it notice, and does it cry wolf?
   guess     the reading questions without their passage. Can it guess the key?
 
-    python evals/second_family.py make     writes evals/results/second-family-items.json
+    python evals/second_family.py make [missing|guess]     writes evals/results/second-family-items.json
     gh workflow run open-panel.yml -f items=evals/results/second-family-items.json -f tag=second-family -f models='[...]'
     python evals/second_family.py score    reads what came back
 """
@@ -35,7 +35,7 @@ Do not explain. Finish with one line in exactly this form:
 ANSWER: <letter>"""
 
 
-def make() -> None:
+def make(which: str = "") -> None:
     altered = {r["id"]: r for r in read(RESULTS / "altered.json")}
     out = []
     for q in read(BANK / "qa.json"):
@@ -45,6 +45,7 @@ def make() -> None:
     for s in read(BANK / "varc.json"):
         for n, q in enumerate(s["questions"], 1):
             out += [{"id": f"guess/{k}/{q['id']}", "ask": GUESS.format(question=rc_question(q, n)) + f"\n(Sheet {k})", "key": q["key"], "options": [], "text": ""} for k in range(1, 6)]
+    out = [x for x in out if x["id"].startswith(which)]
     save(ITEMS, out)
     print(len(out), "items")
 
@@ -72,4 +73,4 @@ def score() -> None:
 
 
 if __name__ == "__main__":
-    {"make": make, "score": score}[sys.argv[1]]()
+    {"make": make, "score": score}[sys.argv[1]](*sys.argv[2:])

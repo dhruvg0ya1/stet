@@ -503,32 +503,32 @@
  },
  {
   "id": "qa-18",
-  "reworded": "A chauffeur normally plans the journey so that he pulls up at the station at the very moment Ravi's train is scheduled to arrive, and then takes Ravi directly back to the house. For the past month, though, he has set out from the house 20 minutes sooner than that. Whenever Ravi's train pulls in before the car has reached the station, Ravi immediately begins to walk home by the same road, and the car collects him at the spot where the two meet. Whenever the car is already waiting, the two depart immediately. Each speed stays fixed, and turning round or stopping takes no time. On one day the train pulled in 50 minutes ahead of schedule, and the pair got home 32 minutes sooner than the normal arrival time (the time of arrival at home when the train is punctual). On a different day they got home 18 minutes sooner than the normal arrival time. By how many minutes was the train early on that day?\n(The answer is a number, in minutes.)",
+  "reworded": "Mohan's train normally pulls into Nandpur station at 6:00 pm, and his driver sets out from the house at a time that gets him to the station exactly then. The driver collects Mohan and takes him straight home. The trip in one direction lasts 40 minutes. On a particular day the train arrives an hour ahead of schedule, and Mohan immediately starts to walk toward his house. The driver, for an unrelated reason, sets off 10 minutes sooner than he normally does. The car and Mohan run into each other on the road, the car reverses direction immediately, and they arrive at the house 20 minutes sooner than on an ordinary day. Everyone moves at a steady speed. How long, in minutes, was Mohan walking? (The answer is a number, in minutes.)",
   "retold": {
-   "stem": "A warehouse shuttle robot is normally timed to reach the packing bay exactly when a worker's shift ends, and it then carries the worker straight back to the dispatch office. Since the new rota began, the robot leaves the dispatch office 30 minutes earlier than this. If the worker finishes the shift early and the robot has not yet reached the bay, the worker at once starts walking back to the office along the same corridor, and the robot picks the worker up where they meet. If the robot is already at the bay, they leave at once. Both speeds are constant, and no time is lost in turning or stopping. One day the shift ended 60 minutes early, and they reached the office 45 minutes before the usual time (the time they reach the office when the shift ends on schedule). On another day they reached the office 24 minutes before the usual time. How many minutes early did the shift end on that day? (The answer is a number, in minutes.)",
+   "stem": "Every day a hiker finishes the trail at the Pine Gate at 4:00 pm. The park shuttle leaves the lodge in time to be there then, picks her up and drives straight back. The drive one way takes {D} minutes. One day she finishes {E} minutes early and starts walking to the lodge at once. For another reason the shuttle leaves the lodge {L} minutes earlier than usual. They meet on the path, the shuttle turns at once, and they reach the lodge {S} minutes earlier than usual. All speeds are constant. For how many minutes did the hiker walk? (The answer is a number, in minutes.)",
    "values": [
     {
-     "name": "d",
+     "name": "D",
      "value": "30"
     },
     {
-     "name": "T1",
-     "value": "60"
+     "name": "E",
+     "value": "50"
     },
     {
-     "name": "e1",
-     "value": "45"
+     "name": "L",
+     "value": "8"
     },
     {
-     "name": "e2",
-     "value": "24"
+     "name": "S",
+     "value": "14"
     }
    ]
   },
   "loosened": {
-   "stem": "Ravi's driver usually times his trip to reach the station just as Ravi's train is due, and then drives him straight home. Since last month the driver leaves home earlier than this. If the car is not at the station when Ravi's train comes in, Ravi at once starts walking home along the same road, and the car picks him up where they meet. If the car is already there, they set off at once. Both speeds are constant, and no time is lost in turning or stopping. One day the train came in 50 minutes early, and they reached home 32 minutes before the usual time (the time they reach home when the train is on time). On another day they reached home 18 minutes before the usual time. How many minutes early did the train come in on that day?\n(The answer is a number, in minutes.)",
-   "removed": "The amount of the driver's earlier departure (the 20 minutes) was removed, so it is unknown how much earlier he leaves.",
-   "other": "22 (this results if the driver leaves 14 minutes earlier; the original value of 20 minutes gives 18)"
+   "stem": "Every evening Mohan's train reaches Nandpur station at 6:00 pm. His driver leaves home in time to be there then, picks him up and drives straight back. The drive one way takes 40 minutes. One day the train comes 60 minutes early and Mohan starts walking home at once. For another reason the driver leaves home 10 minutes earlier than usual. They meet on the road, turn at once, and reach home earlier than usual. All speeds are constant. For how many minutes did Mohan walk? (The answer is a number, in minutes.)",
+   "removed": "The amount by which they reach home earlier than usual (the 20 minutes) was removed, leaving only 'earlier than usual'.",
+   "other": "38 minutes (if they reach home 14 minutes earlier than usual instead of 20; the original value gives 45)"
   }
  },
  {
@@ -1133,15 +1133,28 @@
  },
  {
   "id": "qa-44",
-  "reworded": "Placeholder",
+  "reworded": "Twelve chocolates, all of the same kind, are to be divided between four kids named Arun, Bela, Chetan and Diya. Arun's share has to be no fewer than 3, Bela's share can be no more than 5, and Arun has to end up with a larger share than Bela. Chetan and Diya can each receive any amount, even zero, and Bela's share can also be zero. How many different divisions are possible?\n(The answer is a number, in ways.)",
   "retold": {
-   "stem": "",
-   "values": []
+   "stem": "A library receives 15 identical books to be placed on four shelves called P, Q, R and S. Shelf P must hold at least 2 books, shelf Q must hold at most 4 books, and shelf P must hold more books than shelf Q. Shelves R and S may hold any number, including none, and shelf Q may hold none. In how many ways can the books be placed on the shelves?\n(The answer is a number, in ways.)",
+   "values": [
+    {
+     "name": "n",
+     "value": "15"
+    },
+    {
+     "name": "lo",
+     "value": "2"
+    },
+    {
+     "name": "hi",
+     "value": "4"
+    }
+   ]
   },
   "loosened": {
-   "stem": "",
-   "removed": "",
-   "other": ""
+   "stem": "12 identical chocolates are to be shared among four children: Arun, Bela, Chetan and Diya. Arun must get at least 3, Bela must get at most 5, and Arun must get more chocolates than Bela. Chetan and Diya may get any number, including none. In how many ways can the chocolates be shared?\n(The answer is a number, in ways.)",
+   "removed": "The statement that Bela may get none (\", and Bela may get none\"), so it is unclear whether Bela can receive 0 chocolates.",
+   "other": "115 (if Bela must get at least 1; the original allowing Bela 0 gives 170)"
   }
  },
  {
