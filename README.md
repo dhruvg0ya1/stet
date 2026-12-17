@@ -133,7 +133,7 @@ One failure strikes the question. Doubts add up to a risk, and above 0.30 the qu
 |---|---|
 | A working prototype | [The site](https://dhruvg0ya1.github.io/stet/), and `stet write` on your machine |
 | A short demonstration | [A screen recording](https://dhruvg0ya1.github.io/stet/demo.mp4), about a minute and a half |
-| 20 or more questions with solutions | [All 87 on paper (PDF)](docs/Stet-questions.pdf), or as data in [bank/](bank) |
+| 20 or more questions with solutions | [All 87 on paper (PDF)](docs/Stet-questions.pdf), as a [spreadsheet](https://dhruvg0ya1.github.io/stet/stet-bank.csv), or as data in [bank/](bank) |
 | A structured output format | [schema/question.schema.json](schema/question.schema.json) |
 | Validation and retrieval architecture | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | An evaluation rubric and test results | [docs/RUBRIC.md](docs/RUBRIC.md), and the raw files in [evals/results/](evals/results) |

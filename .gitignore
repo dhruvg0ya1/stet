@@ -16,3 +16,4 @@ site/public/py/
 runs/tmp/
 site/data/
 .hypothesis/
+site/public/stet-bank.*

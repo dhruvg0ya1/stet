@@ -6,6 +6,7 @@ Everything the site shows about a question was computed here by the same engine,
 from __future__ import annotations
 
 import copy
+import csv
 import itertools
 import json
 import re
@@ -230,6 +231,33 @@ def tampers(q: dict[str, Any], bank: Bank, altered: dict[str, Any], loose: dict[
     return out
 
 
+def take_away(items: list[dict[str, Any]], sets: list[dict[str, Any]], passages: list[dict[str, Any]]) -> None:
+    """The whole bank as one flat table, for a spreadsheet or another system. Maths stays as TeX between dollar signs."""
+    shared = {s["id"]: s["setup"] + "\n" + "\n".join(f"{n}. {c['text']}" for n, c in enumerate(s["clues"], 1)) for s in sets}
+    shared |= {p["id"]: " ".join(p["sentences"]) for p in passages}
+    bare = lambda t: t.replace("⟦", "").replace("⟧", "")  # noqa: E731
+    rows = []
+    for x in items:
+        own = "\n".join(f"{n}. {s}" for n, s in enumerate(x.get("sentences") or [], 1)) or x.get("paragraph") or ""
+        sol = x["solution"]
+        rows.append(
+            {
+                "number": x["n"], "id": x["id"], "section": x["section"], "topic": x["topicName"], "level": x["lod"], "format": "options" if x["options"] else "typed",
+                "shared_text": shared.get(x.get("set") or x.get("passage") or "", own), "question": bare(x["stem"]), **{o["label"]: bare(o["text"]) for o in x["options"]}, "key": x["key"],
+                "why_wrong": " | ".join(f"{o['label']}: {o.get('slip') or o.get('why') or o.get('case')}" for o in x["options"] if o["label"] != x["key"] and (o.get("slip") or o.get("why") or o.get("case"))),
+                "working": "\n".join(v for v in [sol["idea"], *[f"{s['say']} {'$' + s['tex'] + '$' if s.get('tex') else ''}".strip() for s in sol["steps"]], sol["remember"]] if v),
+                "verdict": x["verdict"], "risk": x["risk"], "doubts": " | ".join(m["note"] for m in x["marks"] if m["status"] in ("query", "fail")),
+            }
+        )  # fmt: skip
+    public = ROOT / "site" / "public"
+    (public / "stet-bank.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    cols = ["number", "id", "section", "topic", "level", "format", "shared_text", "question", "A", "B", "C", "D", "key", "why_wrong", "working", "verdict", "risk", "doubts"]
+    with (public / "stet-bank.csv").open("w", encoding="utf-8-sig", newline="") as f:
+        t = csv.DictWriter(f, cols)
+        t.writeheader()
+        t.writerows(rows)
+
+
 def telling(struck: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """A few struck drafts worth reading: one for each question, no two for the same reason more than twice, no mere typing slips."""
     dull = ("invalid syntax", "unterminated", "not defined", "refused", "worked out")
@@ -306,6 +334,7 @@ def main() -> None:
         "topics": [(t, TOPICS[t]) for t in maths], "cards": {t: "\n".join(c.brief() for c in cards.values() if c.topic == t) for t in maths},
     }  # fmt: skip
     (OUT / "bench.json").write_text(json.dumps(bench, ensure_ascii=False), encoding="utf-8")
+    take_away(json.loads(numbered(json.dumps(items, ensure_ascii=False), number)), sets, passages)
     (OUT / "results.json").write_text(json.dumps(results, ensure_ascii=False), encoding="utf-8")
     print({k: len(v) if isinstance(v, list) else v for k, v in data["counts"].items()}, "tampers", [(t["id"], t["verdict"]) for t in data["hero"]["tampers"]], "struck", len(struck), f"{(OUT / 'site.json').stat().st_size // 1024} KB")
 
