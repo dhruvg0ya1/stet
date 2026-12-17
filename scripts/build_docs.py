@@ -206,9 +206,9 @@ CSS = """
 *{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;font:400 10.4pt/1.49 'STIX Two Text',serif;color:#17171c}
 h1,h2,h3{font-family:'Anek Latin';font-stretch:88%;letter-spacing:-.02em;line-height:1.02;break-after:avoid}
-h1{font-size:29pt;margin:0 0 7mm;break-before:page}h1.on{break-before:auto;margin-top:17mm;padding-top:6mm;border-top:1.6pt solid #d9738f}h2{font-size:16.5pt;margin:7.5mm 0 2.2mm}h3{font-size:12.5pt;margin:6mm 0 1.5mm;letter-spacing:-.01em}
+h1{font-size:29pt;margin:0 0 7mm;break-before:page}h1.on{break-before:auto;margin:11mm 0 5mm;padding-top:5mm;border-top:1.6pt solid #d9738f}h2{font-size:16.5pt;margin:6.6mm 0 2mm}h3{font-size:12.5pt;margin:6mm 0 1.5mm;letter-spacing:-.01em}
 p{margin:0 0 2.6mm;text-wrap:pretty}a{color:#1b34b4;text-decoration:none}ul,ol{margin:0 0 3mm;padding-left:5.5mm}li{margin:0 0 1.2mm}
-table{width:100%;border-collapse:collapse;font:400 8.9pt/1.34 'Anek Latin';margin:2.5mm 0 4.5mm;break-inside:avoid}table.long{break-inside:avoid;break-before:auto}tr{break-inside:avoid}
+table{width:100%;border-collapse:collapse;font:400 8.9pt/1.34 'Anek Latin';margin:2.5mm 0 4.5mm;break-inside:avoid}table.long,table:has(tbody tr:nth-child(12)){break-inside:auto}tr{break-inside:avoid}tbody tr:nth-child(-n+3),tbody tr:nth-last-child(-n+3):not(:last-child){break-after:avoid}
 th{text-align:left;color:#a42c50;font-weight:600;border-bottom:1.2pt solid #d9738f;padding:1.6mm 3mm 1.4mm 0;vertical-align:bottom}td{border-bottom:.6pt solid #f2c4d0;padding:1.6mm 3mm 1.6mm 0;vertical-align:top}
 code{font:400 .86em 'Red Hat Mono'}pre{background:#fff6f8;border:1pt solid #f2c4d0;padding:3mm 4mm;font:400 8.2pt/1.5 'Red Hat Mono';white-space:pre-wrap;break-inside:avoid;margin:2mm 0 4mm}pre code{font:inherit}p:has(+pre),p:has(+table){break-after:avoid}.small pre{font-size:7.3pt;line-height:1.42}
 .cover{page:cover;height:297mm;background:#f8dde4;padding:20mm 20mm 14mm 27mm;position:relative;break-after:page;display:flex;flex-direction:column}
