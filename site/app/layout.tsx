@@ -55,6 +55,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </p>
             <ul className="grid content-start gap-1">
               <li><a href={REPO}>Code and question bank on GitHub</a></li>
+              <li><a href={`${process.env.NEXT_PUBLIC_BASE ?? ""}/demo.mp4`}>A short demo (video)</a></li>
               <li><a href={`${REPO}/blob/main/docs/Stet.pdf`}>The write-up (PDF)</a></li>
               <li><a href={`${REPO}/blob/main/docs/Stet-questions.pdf`}>Every question on paper (PDF)</a></li>
               <li><a href="https://linkedin.com/in/dhruvg0yal">Dhruv on LinkedIn</a></li>
