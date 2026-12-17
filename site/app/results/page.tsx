@@ -186,7 +186,7 @@ export default function Page() {
           <div className="grid items-start gap-x-14 gap-y-7 lg:grid-cols-[auto_minmax(0,1fr)]">
             <div className="sheet px-6 py-5">
               <table className="num text-center"><thead><tr><th className="label px-4 py-2 text-left font-semibold">Asked for</th>{[1, 2, 3].map((x) => <th key={x} className="label px-5 py-2 font-semibold">rated {x}</th>)}</tr></thead><tbody>
-                {[1, 2, 3].map((x) => <tr key={x}><th className="px-4 py-2 text-left">Level {x}</th>{[1, 2, 3].map((y) => { const v = level.table[x - 1][y - 1]; return <td key={y} className="size-16 border border-form-deep text-[1.2rem] font-semibold" style={{ background: v ? `color-mix(in oklab, #cf1530 ${Math.min(96, 8 + v * 4)}%, white)` : undefined, color: v > 15 ? "#fff" : undefined }}>{v}</td>; })}</tr>)}
+                {[1, 2, 3].map((x) => <tr key={x}><th className="px-4 py-2 text-left">Level {x}</th>{[1, 2, 3].map((y) => { const v = level.table[x - 1][y - 1]; return <td key={y} className="size-16 border border-form-deep text-[1.2rem] font-bold" style={{ background: v ? `color-mix(in oklab, #cf1530 ${Math.min(96, 8 + v * 4)}%, white)` : undefined, color: v > 15 ? "#fff" : undefined }}>{v}</td>; })}</tr>)}
               </tbody></table>
             </div>
             <div className="grid max-w-[40em] gap-4 text-[1.08rem]">{level.notes.map((n: string, i: number) => <p key={i} dangerouslySetInnerHTML={{ __html: rich(n) }} />)}</div>

@@ -62,7 +62,7 @@ Every key in the bank is reached by a proof, or it would not be here. For each Q
 | Either of them | 42 of 45 | - |
 | Gemma 4 E4B, asked if anything is missing | 24 of 45 | 1 of 44 |
 
-The three that got by are the mildest cuts, such as the word “positive” in front of “divisors”. A student would still reach one answer, so whether they are faults at all is a matter for a teacher. A small open model from another lab noticed about half, and nothing the other two had missed.
+The three that got by are the mildest cuts, such as the word "positive" in front of "divisors". A student would still reach one answer, so whether they are faults at all is a matter for a teacher. A small open model from another lab noticed about half, and nothing the other two had missed.
 
 ### What if you just ask the model?
 
