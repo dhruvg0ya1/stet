@@ -1,0 +1,51 @@
+name: outside proofs
+# A model from another lab writes its own program for every Quant question, from the printed words alone. No key is needed.
+on:
+  workflow_dispatch:
+permissions: { contents: write }
+env: { PYTHONPATH: "src:scripts:evals" }
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: { k: [1, 2, 3, 4, 5] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -e . sympy
+      - name: More swap, because the model is about the size of the runner's memory
+        run: sudo fallocate -l 12G /mnt/more && sudo chmod 600 /mnt/more && sudo mkswap -q /mnt/more && sudo swapon /mnt/more && free -g
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: |
+          (ollama serve > ollama.log 2>&1 &) ; timeout 60 bash -c 'until curl -sf localhost:11434/api/version; do read -t 1 < /dev/zero || true; done'
+          ollama pull gpt-oss:20b
+      - run: python evals/outside_proof.py ask --shard ${{ matrix.k }}/5 --out proofs-${{ matrix.k }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "proofs-${{ matrix.k }}", path: "proofs-*.json" }
+  gather:
+    needs: write
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -e . sympy
+      - uses: actions/download-artifact@v4
+        with: { path: parts, pattern: proofs-*, merge-multiple: true }
+      - run: |
+          mv parts "$RUNNER_TEMP/parts"
+          git config user.name "Dhruv Goyal"; git config user.email "dhruvg096@gmail.com"
+          for n in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python evals/outside_proof.py score "$RUNNER_TEMP/parts"
+            git add evals/results
+            git diff --cached --quiet && exit 0
+            git commit -qm "A third proof for every Quant question, from another lab's model [skip ci]"
+            git push -q origin HEAD:main && exit 0
+          done
+          exit 1
