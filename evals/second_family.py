@@ -57,14 +57,14 @@ def score() -> None:
     for m in sorted({r["model"] for r in rows}):
         mine = [r for r in rows if r["model"] == m and r["answer"] and not r.get("error")]
         cut = {r["id"].split("/")[2]: r["right"] for r in mine if r["id"].startswith("missing/cut")}
-        whole = {r["id"].split("/")[2]: r["right"] for r in mine if r["id"].startswith("missing/whole")}
+        whole = {r["id"].split("/")[2]: r["answer"].lower().startswith("missing") for r in mine if r["id"].startswith("missing/whole")}
         both = [i for i in cut if i in ours]
         by: dict[str, list[bool]] = defaultdict(list)
         for r in mine:
             if r["id"].startswith("guess/"):
                 by[r["id"].split("/")[2]].append(r["right"])
         out[m] = {
-            "caught": share(sum(cut.values()), len(cut)), "cried_wolf": share(sum(not v for v in whole.values()), len(whole)),
+            "caught": share(sum(cut.values()), len(cut)), "cried_wolf": share(sum(whole.values()), len(whole)),
             "ours": share(sum(ours[i] for i in both), len(both)), "either": share(sum(ours[i] or cut[i] for i in both), len(both)),
             "guess": {"right": sum(map(sum, by.values())), "of": sum(map(len, by.values())), "always": sum(all(v) for v in by.values()), "questions": len(by)},
         }  # fmt: skip

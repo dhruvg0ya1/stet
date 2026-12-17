@@ -44,6 +44,10 @@ Wrong options are not on this scale, because code already checks that each one i
 
 {{exp.text}}
 
+## Results: can it be answered without reading?
+
+{{guess.text}}
+
 ## Results: level
 
 {{level.text}}

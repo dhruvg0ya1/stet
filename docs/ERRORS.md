@@ -14,7 +14,7 @@
 
 ## Where the checks fail
 
-**A missing condition.** Three of 45 questions with a phrase removed got through. The three that got by are the mildest cuts, such as the word “positive” in front of “divisors”. A student would still reach one answer, so whether they are faults at all is a matter for a teacher.
+**A missing condition.** Three of 45 questions with a phrase removed got through. The three that got by are the mildest cuts, such as the word “positive” in front of “divisors”. A student would still reach one answer, so whether they are faults at all is a matter for a teacher. A small open model from another lab noticed about half, and nothing the other two had missed.
 
 **A copy with a new story.** Eight of 40 slipped past. The eight copies that got away are of two kinds. Three have six or seven numbers in them, which is too many to try in every order. The other five work their answer out in steps that only make sense near the question's own numbers, so the test numbers leave nothing to compare. *Change:* draw the test numbers from a range that each question declares for itself.
 

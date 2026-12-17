@@ -60,8 +60,9 @@ Every key in the bank is reached by a proof, or it would not be here. For each Q
 | One small model reads it blind | 40 of 45 | - |
 | Another model writes a program from the print alone | 37 of 45 | - |
 | Either of them | 42 of 45 | - |
+| Gemma 4 E4B, asked if anything is missing | 24 of 45 | 1 of 44 |
 
-The three that got by are the mildest cuts, such as the word “positive” in front of “divisors”. A student would still reach one answer, so whether they are faults at all is a matter for a teacher.
+The three that got by are the mildest cuts, such as the word “positive” in front of “divisors”. A student would still reach one answer, so whether they are faults at all is a matter for a teacher. A small open model from another lab noticed about half, and nothing the other two had missed.
 
 ### What if you just ask the model?
 
@@ -91,6 +92,22 @@ To see if the coach's scores mean anything, it also scored thinned copies of 30 
 It also found two false statements that the code had passed: a line that holds only at the answer, and a sentence of explanation that was wrong. Code works out each printed line at the numbers of the question and does not read the prose around it. Both were written again.
 
 None of this shows that a model's 4 is a teacher's 4. Nobody has checked that yet.
+
+## Results: can it be answered without reading?
+
+Every reading question was put to a model that had lost the passage. Chance is one in four.
+
+| Batch | Who guessed | Picked the key |
+|---|---|---|
+| First batch, written with no thought of guessing | Haiku 5.5 | 53 of 60 |
+| Second batch, wrong options chosen to fool Haiku | Haiku 5.5 | 35 of 60 |
+|  | Sonnet 5.5, not consulted | 33 of 36 |
+| Third batch, wrong options chosen to fool Sonnet | Sonnet 5.5 | 43 of 60 |
+|  | Haiku 5.5, not consulted | 42 of 60 |
+| In the bank now: the better question of the two, guessed again | Haiku 5.5 | 32 of 60 |
+|  | Sonnet 5.5 | 46 of 60 |
+
+The writer now sends six wrong options and two wordings of the right one. A model that has lost the passage ranks them, and the ones it finds most convincing are printed. If it still picks the key, it says what gave it away and the question is written again. Each round helped against the model it was written for and did little against the other, so the options are only as hard as the reader they were written against. The bank keeps the better question from the two later rounds. What is still guessed nearly every time waits for a person.
 
 ## Results: level
 

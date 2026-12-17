@@ -67,6 +67,8 @@ def tokens() -> dict[str, Any]:
     }  # fmt: skip
     for part in (accuracy_text(s), level_text(s), cost_text(s), errors_text(s, struck, qa), fresh(qa), sample(qa)):
         t.update(part)
+    g = story.guessing(s)
+    t["guess.text"] = "Every reading question was put to a model that had lost the passage. Chance is one in four.\n\n" + table(["Batch", "Who guessed", "Picked the key"], [[b["name"] if i == 0 else "", r["who"], f"{r['k']} of {r['n']}"] for b in g["batches"] for i, r in enumerate(b["rows"])]) + f"\n\n{g['note']}"
     al = story.alone()
     t["base.text"] = "" if not al else (
         f"### What if you just ask the model?\n\n{al['lead']}\n\n"
@@ -199,7 +201,7 @@ body{margin:0;font:400 10.4pt/1.49 'STIX Two Text',serif;color:#17171c}
 h1,h2,h3{font-family:'Anek Latin';font-stretch:88%;letter-spacing:-.02em;line-height:1.02;break-after:avoid}
 h1{font-size:29pt;margin:0 0 7mm;break-before:page}h1.on{break-before:auto;margin-top:17mm;padding-top:6mm;border-top:1.6pt solid #d9738f}h2{font-size:16.5pt;margin:7.5mm 0 2.2mm}h3{font-size:12.5pt;margin:6mm 0 1.5mm;letter-spacing:-.01em}
 p{margin:0 0 2.6mm;text-wrap:pretty}a{color:#1b34b4;text-decoration:none}ul,ol{margin:0 0 3mm;padding-left:5.5mm}li{margin:0 0 1.2mm}
-table{width:100%;border-collapse:collapse;font:400 8.9pt/1.34 'Anek Latin';margin:2.5mm 0 4.5mm;break-inside:avoid}table.long{break-inside:auto}tr{break-inside:avoid}
+table{width:100%;border-collapse:collapse;font:400 8.9pt/1.34 'Anek Latin';margin:2.5mm 0 4.5mm;break-inside:avoid}table.long{break-inside:avoid;break-before:auto}tr{break-inside:avoid}
 th{text-align:left;color:#a42c50;font-weight:600;border-bottom:1.2pt solid #d9738f;padding:1.6mm 3mm 1.4mm 0;vertical-align:bottom}td{border-bottom:.6pt solid #f2c4d0;padding:1.6mm 3mm 1.6mm 0;vertical-align:top}
 code{font:400 .86em 'Red Hat Mono'}pre{background:#fff6f8;border:1pt solid #f2c4d0;padding:3mm 4mm;font:400 8.2pt/1.5 'Red Hat Mono';white-space:pre-wrap;break-inside:avoid;margin:2mm 0 4mm}pre code{font:inherit}p:has(+pre),p:has(+table){break-after:avoid}.small pre{font-size:7.3pt;line-height:1.42}
 .cover{page:cover;height:297mm;background:#f8dde4;padding:20mm 20mm 14mm 27mm;position:relative;break-after:page;display:flex;flex-direction:column}
@@ -254,7 +256,7 @@ def pdf(t: dict[str, Any]) -> None:
         text = fill((SRC / f"{name}.md").read_text(encoding="utf-8"), t, name)
         if name == "RUBRIC":
             text = text.replace(t["f.table"], "@@MATRIX@@")
-        parts.append(md.render(text).replace("<p>@@MATRIX@@</p>", matrix()))
+        parts.append(re.sub(r'href="([A-Z]+\.md)"', r'href="https://github.com/dhruvg0ya1/stet/blob/main/docs/\1"', md.render(text).replace("<p>@@MATRIX@@</p>", matrix())))
         if name == "ARCHITECTURE":
             parts[-1] = re.sub(r"<p><img src=\"img/path.png\"[^>]*></p>", lambda _: "<div class=fig>" + (DOCS / "img/path.svg").read_text(encoding="utf-8") + "</div>", parts[-1])
             parts[-1] = parts[-1].replace("<h2>Three kinds of proof</h2>", "<div class=fig><img src='img/question.png'><p>A question in the bank. Blue is what the model wrote, red is what the checks found, and each wrong option says which mistake leads to it.</p></div><h2>Three kinds of proof</h2>")
