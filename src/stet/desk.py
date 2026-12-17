@@ -11,6 +11,7 @@ The writer never sees a pass mark before it earns one, and it cannot overrule a 
 from __future__ import annotations
 
 import ast
+import copy
 import json
 import random
 import re
@@ -27,6 +28,7 @@ from stet.clones import Bank
 from stet.llm import Model, ModelError, plain
 from stet.puzzle import Puzzle, worth
 from stet.question import LABELS, Question, option_values, printed, values
+from stet.sandbox import call
 
 VERSION = "2026-12-17"
 
@@ -222,6 +224,32 @@ def read_by_all(q: Question, readers: list[Model], spend: Callable[[Any], None] 
     q["evidence"] = {"readers": rows, "level": settle(levels)}
 
 
+PROVE = obj({"proof": S, "open": S})
+
+
+def second_proof(q: Question, prover: Model, spend: Callable[[Any], None] | None = None) -> dict[str, Any]:
+    """Another model writes its own program from the printed words alone. It has seen neither the first proof nor the key.
+
+    The first proof was written by someone who knew what the question was meant to say. This one only knows what it says. If a
+    condition is missing from the print, this is the program that finds two answers.
+    """
+    r = prover.ask(render("prove_again.md", question=as_exam(q)), PROVE, "You turn exam questions into programs, word for word.")
+    if spend:
+        spend(r)
+    d = plain(r.data)
+    out: dict[str, Any] = {"model": r.model, "proof": code(d["proof"]), "open": d["open"].strip()}
+    try:
+        got = call(out["proof"], {}, seconds=8.0)
+    except Exception as e:  # noqa: BLE001 - a program that does not run tells us nothing about the question
+        return {**out, "problem": f"{type(e).__name__}: {e}"[:160]}
+    found: list[Any] = []
+    for v in got if isinstance(got, list) else [got]:
+        if v is not None and not any(exact.same(v, u) for u in found):
+            found.append(v)
+    key = values(q)["answer"]
+    return {**out, "found": [exact.show(v) for v in found[:8]], "count": len(found), "agrees": any(exact.same(v, key) for v in found)}
+
+
 def complaints(marks: list[Mark]) -> str:
     names = {b[0]: b[1] for b in BOXES}
     rows = [f"- {names[m.box]} ({m.status}): {m.note}" for m in marks if m.status in ("fail", "query")]
@@ -245,6 +273,7 @@ def write_maths(b: Brief, writer: Model, readers: list[Model], bank: Bank | None
         marks = check_maths(q, bank)
         if not any(m.status == "fail" for m in marks):  # blind readers cost money, so broken drafts never reach them
             read_by_all(q, readers, out.spend)
+            q["evidence"]["second_proof"] = second_proof(q, readers[-1], out.spend)
             marks = check_maths(q, bank)
         v = verdict(marks)
         out.attempts.append(Draft(q, marks, v, r.key))
@@ -466,7 +495,7 @@ READING = obj(
     }
 )
 READ_RC = obj({"answers": arr({"number": INT, "answer": S, "rival": S, "rival_why": S, "level": INT, "seconds": INT})})
-GUESS = obj({"answers": arr({"number": INT, "answer": S})})
+GUESS = obj({"answers": arr({"number": INT, "answer": S, "why": S})})
 ORDER = obj({"answers": arr({"number": INT, "first": S, "second": S, "third": S})})
 ONE = obj({"answer": S})
 
@@ -573,12 +602,14 @@ def read_passage(item: Question, readers: list[Model], guesser: Model, spend: Ca
                     row["rival"], row["rival_why"] = x["rival"].strip()[:1].upper(), x["rival_why"]
                 votes[x["number"] - 1].append(row)
     hits = [0] * len(qs)
+    told: list[list[str]] = [[] for _ in qs]
     for k in range(guesses):
         r = guesser.ask(render("closed_book.md", questions=sheet) + f"\n\n(Sheet {k + 1})", GUESS, "You are guessing from the wording alone.")
         spend(r)
         for x in r.data["answers"]:
             if 1 <= x["number"] <= len(qs) and x["answer"].strip()[:1].upper() == qs[x["number"] - 1]["key"]:
                 hits[x["number"] - 1] += 1
+                told[x["number"] - 1].append(plain(x["why"]))
     other = [0] * len(qs)
     for k in range(3 if len(readers) > 1 else 0):  # a model that had no part in choosing the options
         r = readers[-1].ask(render("closed_book.md", questions=sheet) + f"\n\n(Sheet {k + 1})", GUESS, "You are guessing from the wording alone.")
@@ -586,9 +617,10 @@ def read_passage(item: Question, readers: list[Model], guesser: Model, spend: Ca
         for x in r.data["answers"]:
             if 1 <= x["number"] <= len(qs) and x["answer"].strip()[:1].upper() == qs[x["number"] - 1]["key"]:
                 other[x["number"] - 1] += 1
+                told[x["number"] - 1].insert(0, plain(x["why"]))
     for n, (q, v) in enumerate(zip(qs, votes, strict=True)):
         levels = [x["level"] for x in v]
-        q["evidence"] = {"readers": v, "closed_book": {"right": hits[n], "of": guesses}, **({"closed_book_other": {"model": readers[-1].name, "right": other[n], "of": 3}} if len(readers) > 1 else {}), "level": settle(levels)}
+        q["evidence"] = {"readers": v, "closed_book": {"right": hits[n], "of": guesses}, **({"closed_book_other": {"model": readers[-1].name, "right": other[n], "of": 3}} if len(readers) > 1 else {}), "level": settle(levels), "gave_away": told[n][:4]}
         if q["kind"] in ("main", "weaken"):
             continue  # the whole passage carries these, so cutting a few lines proves nothing
         lines = set(q["options"][LABELS.index(q["key"])]["lines"])
@@ -602,38 +634,65 @@ def read_passage(item: Question, readers: list[Model], guesser: Model, spend: Ca
         q["cut"] = {"lines": sorted(lines), "still_chosen": kept, "of": 3, "still_right": kept >= 2}
 
 
-def write_reading(b: Brief, source: dict[str, Any], writer: Model, readers: list[Model], guesser: Model, bank: Bank | None = None, cards: str = "", tries: int = 3, n: int = 4, letters: str = "ABCD") -> tuple[list[SetDraft], dict[str, float], str]:
+def leak(q: Question) -> float:
+    """How often somebody without the passage picks the key. 0.25 is chance."""
+    both = [(q.get("evidence") or {}).get(k) or {} for k in ("closed_book", "closed_book_other")]
+    of = sum(x.get("of", 0) for x in both)
+    return sum(x.get("right", 0) for x in both) / of if of else 1.0
+
+
+def write_reading(b: Brief, source: dict[str, Any], writer: Model, readers: list[Model], guesser: Model, bank: Bank | None = None, cards: str = "", tries: int = 3, n: int = 4, letters: str = "ABCD", sents: list[str] | None = None, paras: list[int] | None = None) -> tuple[list[SetDraft], dict[str, float], str]:
+    """Questions on a passage. Each place in the set keeps the best question it has had, and the finished set is read afresh.
+
+    The guessing that chooses between drafts and the guessing that is reported are therefore different guesses.
+    """
     o = Outcome(b)
     drafts: list[SetDraft] = []
-    sents, paras = trim(source["paragraphs"], writer, o.spend)
+    if not sents or paras is None:
+        sents, paras = trim(source["paragraphs"], writer, o.spend)
     shell: Question = {"sentences": sents, "paras": paras}
     base = render("write_reading.md", n=n, passage=passage_text(shell, numbered=True), lod=b.lod, levels=prompt("levels.md"), cards=cards or "(nothing)")
     ask = base
+    rank = {"stands": 2, "waits": 1, "struck": 0}
+    best: dict[int, tuple[tuple[Any, ...], Question]] = {}
+    item: Question = {}
     for k in range(tries):
         try:
             r = writer.ask(ask, READING, prompt("system_write.md"))
             o.spend(r)
             kept = tempting(r.data, guesser, o.spend)
             item = assemble_reading(b, source, sents, paras, r.data, letters, kept)
-            item["kept"] = [{"right": x["right"], "wrong": x["wrong"]} for x in kept]
         except (ModelError, KeyError, TypeError, IndexError, ValueError) as e:
             o.problem = f"{type(e).__name__}: {e}"[:300]
             continue
+        for q, pick in zip(item["questions"], kept, strict=True):
+            q["from"] = {"tape": r.key, "right": pick["right"], "wrong": pick["wrong"]}
         rows = check_reading(item, bank)
         if not any(m.status == "fail" for row in rows for m in row):
             read_passage(item, readers, guesser, o.spend)
             rows = check_reading(item, bank)
         verdicts = [verdict(row) for row in rows]
         drafts.append(SetDraft(item, rows, verdicts, r.key))
-        if all(v["verdict"] == "stands" for v in verdicts) or k == tries - 1:
-            break
         notes = []
-        for i, (q, row) in enumerate(zip(item["questions"], rows, strict=True), 1):
-            if any(m.status in ("fail", "query") for m in row):
-                rivals = [f"- A blind reader would also defend {v['rival']}: {v['rival_why']}" for v in q.get("evidence", {}).get("readers", []) if v.get("rival")]
-                notes.append(f"Question {i}:\n{complaints(row)}" + ("\n" + "\n".join(rivals) if rivals else ""))
-        sent = json.dumps([{"stem": q["stem"], "key": q["key"], "options": q["options"]} for q in item["questions"]], ensure_ascii=False)
-        ask = base + f"\n\nYOU HAVE ALREADY TRIED ONCE\n{sent}\n\nWHAT THE CHECKS FOUND\n" + "\n".join(notes) + "\n\nKeep the questions that had no marks against them, word for word. Rewrite the others, or replace them."
+        for i, (q, row, v) in enumerate(zip(item["questions"], rows, verdicts, strict=True)):
+            score = (rank[v["verdict"]], -leak(q), -v["risk"])
+            if i not in best or score > best[i][0]:
+                best[i] = (score, q)
+            if best[i][0][0] == 2 and leak(best[i][1]) < 0.7:
+                continue
+            rivals = [f"- A blind reader would also defend {x['rival']}: {x['rival_why']}" for x in q.get("evidence", {}).get("readers", []) if x.get("rival")]
+            told = [x for x in (q.get("evidence") or {}).get("gave_away") or [] if x]
+            guessed = [f"- People who never saw the passage picked your key {leak(q):.0%} of the time. What gave it away, in their words: " + " / ".join(told[:3])] if leak(q) >= 0.7 else []
+            notes.append("\n".join([f"Question {i + 1} ({q['kind']}):", complaints(row), *rivals, *guessed]))
+        if not notes or k == tries - 1:
+            break
+        sent = json.dumps([{"stem": q["stem"], "key": q["key"], "options": [x["text"] for x in q["options"]]} for q in item["questions"]], ensure_ascii=False)
+        ask = base + f"\n\nYOU HAVE TRIED BEFORE. THIS IS WHAT WAS PRINTED\n{sent}\n\nWHAT CAME BACK\n" + "\n".join(notes) + "\n\nSend all the questions again in the same order and of the same kinds. Those not listed above can stay as they are. For the listed ones, write a new question on a different part of the passage. Start from what a stranger would assume and make that a wrong option."
+    if best:
+        final: Question = {**item, "questions": [copy.deepcopy(best[i][1]) for i in sorted(best)]}
+        read_passage(final, readers, guesser, o.spend)
+        rows = check_reading(final, bank)
+        drafts.append(SetDraft(final, rows, [verdict(row) for row in rows]))
     return drafts, o.usage, o.problem
 
 

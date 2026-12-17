@@ -254,131 +254,150 @@
   "skill": "a whole-number argument hidden inside percentages: the smallest possible size of a group when two different shares of it must both be whole people",
   "lod": 3,
   "format": "tita",
-  "stem": "In a school, [[g]]% of the students are girls. Exactly [[c]]% of the girls and exactly [[b]]% of the boys are in the choir. Every one of these counts is a whole number of students. What is the smallest possible number of students in the school?",
+  "stem": "In a class, exactly [[p]]% of the girls wear glasses and exactly [[r]]% of the boys wear glasses. Taking the whole class together, exactly [[t]]% of the students wear glasses. What is the smallest possible number of students in the class?",
   "params": {
-   "g": 44,
-   "c": 25,
-   "b": 35
+   "p": 45,
+   "r": 24,
+   "t": 32
   },
   "let": [
    [
+    "h",
+    "gcd(p - t, t - r)"
+   ],
+   [
+    "gr",
+    "(t - r) / h"
+   ],
+   [
+    "br",
+    "(p - t) / h"
+   ],
+   [
+    "u",
+    "gr + br"
+   ],
+   [
+    "sg",
+    "100 / gcd(gr * p, 100)"
+   ],
+   [
+    "sb",
+    "100 / gcd(br * r, 100)"
+   ],
+   [
     "step",
-    "100 / gcd(g, 100)"
+    "sg * sb / gcd(sg, sb)"
    ],
    [
-    "kk",
-    "20"
+    "dp",
+    "100 / gcd(p, 100)"
    ],
    [
-    "total",
-    "step * kk"
+    "dr",
+    "100 / gcd(r, 100)"
    ],
    [
-    "girls",
-    "g * total / 100"
+    "dt",
+    "100 / gcd(t, 100)"
    ],
    [
-    "boys",
-    "total - girls"
+    "l1",
+    "dp * dr / gcd(dp, dr)"
    ],
    [
-    "gc",
-    "girls * c / 100"
-   ],
-   [
-    "bc",
-    "boys * b / 100"
+    "naive",
+    "l1 * dt / gcd(l1, dt)"
    ]
   ],
-  "answer": "total",
+  "answer": "u * step",
   "unit": "students",
   "slips": [
    {
-    "text": "100",
-    "expr": "total / 5",
-    "slip": "check each percentage only against the whole school and ignore that the choir shares are taken of girls and of boys separately"
+    "text": "[[naive]]",
+    "expr": "naive",
+    "slip": "takes the LCM of the denominators of 45%, 24% and 32% (20, 25 and 25), as if every percentage were a share of the whole class"
    },
    {
-    "text": "250",
-    "expr": "total / 2",
-    "slip": "make the girls and the choir share whole but miss that the boys' choir count must also be whole"
+    "text": "[[u]]",
+    "expr": "u",
+    "slip": "finds the girls-to-boys ratio 8 : 13 and stops there, without checking that the glasses counts are whole"
    },
    {
-    "text": "25",
-    "expr": "step",
-    "slip": "stop after making the number of girls a whole number"
+    "text": "[[u * sg]]",
+    "expr": "u * sg",
+    "slip": "makes the girls with glasses a whole number but forgets to check the boys with glasses"
    }
   ],
-  "proof": "def answer(g, c, b):\n    fits = []\n    for n in range(1, 20001):\n        girls = Fraction(n * g, 100)\n        if not whole(girls):\n            continue\n        boys = n - girls\n        if whole(girls * c / 100) and whole(boys * b / 100):\n            fits.append(n)\n    return [min(fits)]",
-  "proof_note": "Tries every school size up to 20,000 and keeps the sizes where girls, boys and both choir counts are whole, then takes the smallest.",
+  "proof": "def whole(x):\n    return Fraction(x).denominator == 1\n\ndef answer(p, r, t):\n    best = None\n    for n in range(2, 5001):\n        for g in range(1, n):\n            b = n - g\n            gg = Fraction(g * p, 100)\n            bg = Fraction(b * r, 100)\n            if whole(gg) and whole(bg) and gg + bg == Fraction(n * t, 100):\n                best = n\n                break\n        if best is not None:\n            break\n    return [best] if best is not None else []",
+  "proof_note": "Plain search. For each class size n, from smallest up, it tries every split into g girls and b boys. It keeps the split only if both glasses counts are whole and they add up to exactly t% of n. It never uses the ratio or the LCM argument from the solution.",
   "solution": {
-   "idea": "The choir shares are taken of girls and of boys, not of the whole school. So each group size must be whole first, and then each choir count. Write the school size as a multiple of the first step and push the conditions onto that multiplier.",
+   "idea": "The question never tells you how many of the class are girls, but the three percentages fix it. The class average of 32% lies between 45% and 24%, so the girls-to-boys ratio is forced. Once you have that ratio, the only real condition is that the girls with glasses and the boys with glasses are both whole people. If you take the LCM of the three denominators, you get 100, and that cannot be the answer.",
    "steps": [
     {
-     "say": "Girls are [[g]]% of the school, which is $\\frac{[[g]]}{100}N$. This is whole only if $N$ is a multiple of [[step]]. Write $N = [[step]]k$.",
-     "tex": "N = [[step]]k",
+     "say": "Let there be G girls and B boys. Write the glasses count two ways: girls with glasses plus boys with glasses, and [[t]]% of the whole class. Multiply by 100 and collect terms.",
+     "tex": "[[p]]G + [[r]]B = [[t]](G + B) \\;\\Rightarrow\\; [[p - t]]G = [[t - r]]B"
+    },
+    {
+     "say": "So girls and boys are in the ratio [[gr]] : [[br]]. Write G = [[gr]]m and B = [[br]]m for a whole number m. The class has [[u]]m students.",
+     "tex": "G = [[gr]]m,\\quad B = [[br]]m,\\quad N = [[u]]m",
      "where": {
-      "k": "kk"
+      "N": "u * step",
+      "m": "step"
      }
     },
     {
-     "say": "Then girls and boys are both multiples of $k$.",
-     "tex": "\\text{girls} = [[g / 4]]k, \\quad \\text{boys} = [[(100 - g) / 4]]k",
+     "say": "Girls with glasses: [[p]]% of [[gr]]m has to be a whole number, so m must be a multiple of [[sg]].",
+     "tex": "\\frac{[[p]]}{100}\\times [[gr]]m = \\frac{[[gr * p / gcd(gr * p, 100)]]m}{[[sg]]}",
      "where": {
-      "k": "kk"
+      "m": "step"
      }
     },
     {
-     "say": "[[c]]% is one quarter. So the girls' number [[g / 4]]k must be a multiple of 4. [[g / 4]] is odd, so $k$ must be a multiple of 4.",
-     "tex": "\\frac{[[c]]}{100}\\times [[g / 4]]k \\text{ whole} \\implies 4 \\mid k",
+     "say": "Boys with glasses: [[r]]% of [[br]]m has to be a whole number too. This condition is stronger: m must be a multiple of [[sb]].",
+     "tex": "\\frac{[[r]]}{100}\\times [[br]]m = \\frac{[[br * r / gcd(br * r, 100)]]m}{[[sb]]}",
      "where": {
-      "k": "kk"
+      "m": "step"
      }
     },
     {
-     "say": "[[b]]% is $\\frac{7}{20}$. So the boys' number [[(100 - g) / 4]]k must be a multiple of 20. That is $7k$ a multiple of 10, so $k$ must be a multiple of 10.",
-     "tex": "\\frac{7}{20}\\times [[(100 - g) / 4]]k \\text{ whole} \\implies 10 \\mid k",
+     "say": "The smallest m is [[step]]. That gives [[gr * step]] girls, of whom [[gr * step * p / 100]] wear glasses, and [[br * step]] boys, of whom [[br * step * r / 100]] wear glasses. The total with glasses is [[t]]% of the class, as the stem requires.",
+     "tex": "N = [[u]]\\times[[step]] = [[u * step]],\\qquad [[gr * step * p / 100]] + [[br * step * r / 100]] = [[u * step * t / 100]] = \\frac{[[t]]}{100}\\times[[u * step]]",
      "where": {
-      "k": "kk"
+      "N": "u * step"
      }
-    },
-    {
-     "say": "The smallest $k$ that is a multiple of both 4 and 10 is [[kk]]. So the school has [[total]] students.",
-     "tex": "N = [[step]] \\times [[kk]] = [[total]]"
-    },
-    {
-     "say": "Check. Girls are [[girls]], with [[gc]] in the choir. Boys are [[boys]], with [[bc]] in the choir. All whole.",
-     "tex": ""
     }
    ],
-   "shortcut": "Reduce each percentage to a fraction in lowest terms. Each group size must be a multiple of the denominator. Girls must be a multiple of 4 and boys a multiple of 20.",
-   "remember": "When a percentage is taken of a part of the whole, the part must be whole first. Then the condition passes down to the part's own size."
+   "shortcut": "Use alligation. 45 is 13 above 32 and 24 is 8 below it, so girls : boys = 8 : 13. Boys with glasses are 24% of 13m = 78m/25, so 25 must divide m. With m = 25, girls with glasses are 45% of 200 = 90, a whole number. The class has 21 × 25 = 525 students.",
+   "remember": "Sometimes a percentage of the whole is given along with percentages of the parts. Use alligation first: it gives the ratio of the parts. Then check each part's percentage against that part alone. Taking the LCM of all the denominators will not give the answer."
   },
   "cards": [
-   "pct-whole-count"
+   "If the overall percentage lies between the two group percentages, alligation fixes the ratio of the group sizes.",
+   "A percentage of a subgroup puts a whole-number condition only on that subgroup, not on the whole group.",
+   "Write each group as a multiple of m (here G = 8m and B = 13m), then find the smallest m that makes every count whole."
   ],
-  "seconds": 200,
+  "seconds": 150,
   "evidence": {
    "readers": [
     {
      "model": "claude-haiku-5-5",
-     "answer": "500",
+     "answer": "525",
      "agrees": true,
-     "level": 2,
-     "seconds": 150
+     "level": 3,
+     "seconds": 180
     },
     {
      "model": "claude-sonnet-5-5",
-     "answer": "500",
+     "answer": "525",
      "agrees": true,
      "level": 2,
-     "seconds": 100
+     "seconds": 120
     }
    ],
    "level": {
-    "rated": 2,
+    "rated": 3,
     "ratings": [
-     2,
+     3,
      2
     ]
    }
@@ -387,11 +406,11 @@
    {
     "box": "key",
     "status": "pass",
-    "note": "A search through every candidate leaves 500 and nothing else.",
+    "note": "A search through every candidate leaves 525 and nothing else.",
     "risk": 0.0,
     "evidence": {
      "found": [
-      "500"
+      "525"
      ],
      "how": "search",
      "stuck": []
@@ -406,17 +425,17 @@
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "500",
+       "answer": "525",
        "agrees": true,
-       "level": 2,
-       "seconds": 150
+       "level": 3,
+       "seconds": 180
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "500",
+       "answer": "525",
        "agrees": true,
        "level": 2,
-       "seconds": 100
+       "seconds": 120
       }
      ],
      "closed_book": null
@@ -443,17 +462,17 @@
    {
     "box": "working",
     "status": "pass",
-    "note": "The printed equation holds when it is worked out as printed.",
+    "note": "All 7 printed equations hold when they are worked out as printed.",
     "risk": 0.0,
     "evidence": {
-     "read": 1,
+     "read": 7,
      "unread": 4
     }
    },
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.73.",
+    "note": "Nothing like it among 42 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -462,40 +481,32 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      },
-      {
-       "other": "qa-46",
-       "layer": "meaning",
-       "score": 0.73,
-       "text": "Each of 80 students joined at least one of three clubs: Quiz, Drama and Music. The club memberships add up to 120. The number of students in exactly two clubs is 2 times the number in all three clubs. How many students are in exactly one club?"
       }
      ],
-     "compared": 79
+     "compared": 42
     }
    },
    {
     "box": "level",
-    "status": "query",
-    "note": "Asked for level 3, but it reads easier: 2.",
-    "risk": 0.12,
+    "status": "pass",
+    "note": "Asked for level 3. Two readers who were not told split between 2 and 3, and the harder one counts.",
+    "risk": 0.0,
     "evidence": {
-     "rated": 2,
+     "rated": 3,
      "ratings": [
-      2,
+      3,
       2
      ]
     }
    }
   ],
   "verdict": "stands",
-  "risk": 0.12,
-  "because": [
-   "level"
-  ],
-  "attempts": 1,
+  "risk": 0,
+  "because": [],
+  "attempts": 2,
   "made": {
    "version": "2026-12-17",
-   "writer": "claude-sonnet-5-5",
+   "writer": "claude-opus-5-5",
    "readers": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
@@ -504,14 +515,14 @@
     "pct-one-base",
     "pct-whole-count",
     "pct-change",
-    "set-least-overlap"
+    "pct-successive"
    ],
-   "calls": 3,
-   "in": 10011,
-   "out": 5221,
-   "usd": 0.069,
-   "s": 42.65533,
-   "tape": "598d0c16cf260c1f0a34a024"
+   "tape": "818bc390bcd61fd50143b22a",
+   "calls": 6,
+   "in": 18627,
+   "out": 13388,
+   "usd": 0.306063,
+   "s": 122.891539
   }
  },
  {
@@ -1028,116 +1039,124 @@
   "skill": "two items sold at the same price, one at a gain and one at a loss of different per cents, with the overall result in rupees known",
   "lod": 2,
   "format": "mcq",
-  "stem": "A shopkeeper sells two watches at the same selling price. On one he gains [[a]]% and on the other he loses [[b]]%. Overall he makes a profit of Rs [[p]]. What is the selling price of each watch, in rupees?",
+  "stem": "A shopkeeper sold two mixer grinders for the same price each. He made a profit of [[g]]% on one and a loss of [[l]]% on the other, both measured on cost price. On the whole deal he lost Rs [[L]]. What was the cost price, in rupees, of the grinder sold at a loss?",
   "params": {
-   "a": 20,
-   "b": 10,
-   "p": 100
+   "g": 25,
+   "l": 20,
+   "L": 60
   },
   "let": [
    [
     "c1",
-    "100 / (100 + a)"
+    "100 / (100 + g)"
    ],
    [
     "c2",
-    "100 / (100 - b)"
+    "100 / (100 - l)"
    ],
    [
-    "f",
-    "2 - c1 - c2"
+    "k",
+    "c1 + c2 - 2"
    ],
    [
-    "inv",
-    "1 / f"
+    "S",
+    "L / k"
+   ],
+   [
+    "A",
+    "S * c1"
    ]
   ],
-  "answer": "p / f",
+  "answer": "S * c2",
   "unit": "rupees",
   "options": [
    {
-    "text": "Rs [[p * 100 / (a - b)]]",
-    "expr": "p * 100 / (a - b)",
-    "slip": "take both per cents on the selling price and subtract them, so the net gain is the difference of the two per cents of the selling price"
+    "text": "Rs [[S]]",
+    "expr": "S",
+    "slip": "stop at the selling price and report it as the cost"
    },
    {
     "text": "Rs [[answer]]",
     "expr": "answer"
    },
    {
-    "text": "Rs [[(p / f) * (c1 + c2)]]",
-    "expr": "(p / f) * (c1 + c2)",
-    "slip": "find the total cost price of the two watches instead of the selling price"
+    "text": "Rs [[A]]",
+    "expr": "A",
+    "slip": "give the cost of the grinder sold at a profit"
    },
    {
-    "text": "Rs [[2 * p / f]]",
-    "expr": "2 * p / f",
-    "slip": "find the total selling price of both watches instead of the price of one"
+    "text": "Rs [[S * (100 + l) / 100]]",
+    "expr": "S * (100 + l) / 100",
+    "slip": "take the loss per cent on the selling price and add it back"
    }
   ],
   "key": "B",
-  "proof": "def answer(a, b, p):\n    fits = []\n    for s in range(1, 20001):\n        cost1 = Fraction(s * 100, 100 + a)\n        cost2 = Fraction(s * 100, 100 - b)\n        if 2 * s - cost1 - cost2 == p:\n            fits.append(s)\n    return fits",
-  "proof_note": "Tries every whole-rupee selling price up to 20,000, works out both costs, and keeps the prices that give a net profit of exactly the stated amount.",
+  "proof": "def answer(g, l, L):\n    fits = []\n    for b in range(1, 50001):\n        s = Fraction(b * (100 - l), 100)\n        a = s * 100 / (100 + g)\n        if a + b - 2 * s == L:\n            fits.append(b)\n    return fits",
+  "proof_note": "Tries every whole-rupee cost up to Rs 50,000 for the loss-making grinder, works out the shared selling price and the other grinder's cost, and keeps the costs where the total loss is exactly Rs [[L]].",
   "solution": {
-   "idea": "Call the common selling price S, because it is the same for both watches. Each cost is then S divided by a multiplier, and the profit is a single multiple of S.",
+   "idea": "The common selling price is the only link between the two items, so call it S. Write both cost prices in terms of S, then set total cost minus total sale equal to the loss.",
    "steps": [
     {
-     "say": "Let each watch be sold for Rs $S$. Profit per cent is on cost, so a gain of [[a]]% means the selling price is [[100 + a]]% of cost.",
-     "tex": "C_1 = \\frac{100}{[[100 + a]]}S"
-    },
-    {
-     "say": "A loss of [[b]]% means the selling price is [[100 - b]]% of cost.",
-     "tex": "C_2 = \\frac{100}{[[100 - b]]}S"
-    },
-    {
-     "say": "Total money received is $2S$. Total cost is $C_1 + C_2$. Their difference is the profit of Rs [[p]].",
-     "tex": "2S - \\left(\\frac{100}{[[100 + a]]} + \\frac{100}{[[100 - b]]}\\right)S = [[p]]",
+     "say": "Let each grinder sell for $S$. The profitable one sold at [[100 + g]]% of its cost, so its cost $A$ is found by dividing, not by subtracting [[g]]%.",
+     "tex": "A = \\frac{100}{[[100 + g]]}S",
      "where": {
-      "S": "answer"
+      "A": "A",
+      "S": "S"
      }
     },
     {
-     "say": "Simplify the bracket. The profit is a small fraction of $S$.",
-     "tex": "\\frac{S}{[[inv]]} = [[p]]",
+     "say": "The loss-making one sold at [[100 - l]]% of its cost $B$.",
+     "tex": "B = \\frac{100}{[[100 - l]]}S",
      "where": {
-      "S": "answer"
+      "B": "answer",
+      "S": "S"
      }
     },
     {
-     "say": "So each watch is sold for Rs [[answer]].",
-     "tex": "S = [[p]] \\times [[inv]] = [[answer]]",
+     "say": "Total cost minus total sale is the overall loss.",
+     "tex": "\\frac{100}{[[100 + g]]}S + \\frac{100}{[[100 - l]]}S - 2S = [[L]]",
      "where": {
-      "S": "answer"
+      "S": "S"
+     }
+    },
+    {
+     "say": "The bracket works out to a small fraction of $S$, which gives the common selling price.",
+     "tex": "S = [[S]]",
+     "where": {
+      "S": "S"
+     }
+    },
+    {
+     "say": "So the grinder sold at a loss cost Rs [[answer]].",
+     "tex": "B = \\frac{100}{[[100 - l]]}\\times [[S]] = [[answer]]",
+     "where": {
+      "B": "answer"
      }
     }
    ],
-   "shortcut": "Pick a selling price that makes both costs whole, such as Rs 1,800 here. Costs are 1,500 and 2,000, so the profit is 3,600 - 3,500 = 100, which matches the given profit directly.",
-   "remember": "When selling prices are equal, call the selling price x and write each cost as x divided by its multiplier. Never add per cents of different bases."
+   "shortcut": "Take each selling price as 100 units. The costs are then [[100 * c1]] and [[100 * c2]] units, so the loss is [[100 * k]] units. [[100 * k]] units are Rs [[L]], so the loss-making grinder cost [[100 * c2]] units, which is Rs [[answer]].",
+   "remember": "When the selling prices are equal, divide by (100 + gain)% and (100 − loss)% to get each cost. Never take the per cent off the selling price."
   },
   "cards": [
-   "pl-same-sp",
-   "pl-basics"
+   "pl-basics",
+   "pl-same-sp"
   ],
-  "seconds": 110,
+  "seconds": 100,
   "evidence": {
    "readers": [
     {
      "model": "claude-haiku-5-5",
-     "answer": "1800",
+     "answer": "1500",
      "agrees": true,
      "level": 2,
      "seconds": 120
     },
     {
      "model": "claude-sonnet-5-5",
-     "answer": "1800",
+     "answer": "1500",
      "agrees": true,
      "level": 2,
-     "seconds": 90,
-     "missing": "Nothing essential is missing. The question doesn't say the percentages are on cost price, but that is the standard convention.",
-     "other_reading": "The 20% gain and 10% loss are taken on the selling price instead of the cost price. Then the costs are 0.8S and 1.1S, and the profit is 0.1S = 100.",
-     "other_answer": "1000",
-     "other_option": "A"
+     "seconds": 90
     }
    ],
    "level": {
@@ -1152,11 +1171,11 @@
    {
     "box": "key",
     "status": "pass",
-    "note": "A search through every candidate leaves 1800 and nothing else.",
+    "note": "A search through every candidate leaves 1500 and nothing else.",
     "risk": 0.0,
     "evidence": {
      "found": [
-      "1800"
+      "1500"
      ],
      "how": "search",
      "stuck": []
@@ -1171,21 +1190,17 @@
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "1800",
+       "answer": "1500",
        "agrees": true,
        "level": 2,
        "seconds": 120
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "1800",
+       "answer": "1500",
        "agrees": true,
        "level": 2,
-       "seconds": 90,
-       "missing": "Nothing essential is missing. The question doesn't say the percentages are on cost price, but that is the standard convention.",
-       "other_reading": "The 20% gain and 10% loss are taken on the selling price instead of the cost price. Then the costs are 0.8S and 1.1S, and the profit is 0.1S = 100.",
-       "other_answer": "1000",
-       "other_option": "A"
+       "seconds": 90
       }
      ],
      "closed_book": null
@@ -1224,18 +1239,18 @@
    {
     "box": "working",
     "status": "pass",
-    "note": "All 4 printed equations hold when they are worked out as printed.",
+    "note": "All 6 printed equations hold when they are worked out as printed.",
     "risk": 0.0,
     "evidence": {
-     "read": 4,
-     "unread": 2
+     "read": 6,
+     "unread": 0
     }
    },
    {
     "box": "repeat",
-    "status": "query",
-    "note": "This reads a lot like qa-07. Their meaning is 80% alike.",
-    "risk": 0.35,
+    "status": "pass",
+    "note": "Nothing like it among 42 questions. The closest scores 0.00.",
+    "risk": 0.0,
     "evidence": {
      "nearest": [
       {
@@ -1243,15 +1258,9 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      },
-      {
-       "other": "qa-07",
-       "layer": "meaning",
-       "score": 0.8036,
-       "text": "A trader buys 200 kg of rice at Rs 40 per kg. 20% of it gets spoilt and is sold at Rs 10 per kg. At what price per kg, in rupees, must he sell the rest so that his overall profit on the whole purchase is 25% of the total cost?"
       }
      ],
-     "compared": 79
+     "compared": 42
     }
    },
    {
@@ -1268,15 +1277,13 @@
     }
    }
   ],
-  "verdict": "waits",
-  "risk": 0.35,
-  "because": [
-   "repeat"
-  ],
+  "verdict": "stands",
+  "risk": 0,
+  "because": [],
   "attempts": 1,
   "made": {
    "version": "2026-12-17",
-   "writer": "claude-sonnet-5-5",
+   "writer": "claude-opus-5-5",
    "readers": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
@@ -1285,14 +1292,295 @@
     "pl-same-sp",
     "pl-cost-equals-sale",
     "pl-basics",
-    "pl-false-weight"
+    "pl-markup-discount"
    ],
+   "tape": "39464483198f11dd8bf44c1e",
    "calls": 3,
-   "in": 10033,
-   "out": 4532,
-   "usd": 0.062833,
-   "s": 36.808394,
-   "tape": "e55b2f50e7c043969d09e796"
+   "in": 10089,
+   "out": 4355,
+   "usd": 0.118746,
+   "s": 43.350865
+  }
+ },
+ {
+  "id": "qa-06",
+  "section": "QA",
+  "topic": "profit-and-loss",
+  "skill": "a shopkeeper who marks up, discounts and also gives short weight",
+  "lod": 3,
+  "format": "mcq",
+  "stem": "A shopkeeper buys rice at Rs [[c]] per kg and marks it [[m]]% above cost. On any single bill for [[T]] kg or more, he gives [[d]]% off the marked price. His scale is rigged: whenever it shows 1 kg, it holds only [[g]] g, and he bills by what the scale shows. Ravi knows this. He needs at least [[N]] kg of rice, buys it in one bill and pays the least amount possible. What is the shopkeeper's profit, in rupees, on this sale?",
+  "params": {
+   "c": 40,
+   "m": 25,
+   "T": 12,
+   "d": 20,
+   "g": 800,
+   "N": 8
+  },
+  "let": [
+   [
+    "price",
+    "c * (100 + m) / 100"
+   ],
+   [
+    "need",
+    "N * 1000 / g"
+   ],
+   [
+    "plain",
+    "need * price"
+   ],
+   [
+    "disc",
+    "T * price * (100 - d) / 100"
+   ],
+   [
+    "actual",
+    "T * g / 1000"
+   ],
+   [
+    "cost",
+    "actual * c"
+   ]
+  ],
+  "answer": "disc - cost",
+  "unit": "rupees",
+  "options": [
+   {
+    "text": "Rs [[N * price - N * g / 1000 * c]]",
+    "expr": "N * price - N * g / 1000 * c",
+    "slip": "let Ravi ask for only the amount he needs, forgetting he must make up the short weight"
+   },
+   {
+    "text": "Rs [[plain - N * c]]",
+    "expr": "plain - N * c",
+    "slip": "buy exactly the quantity needed and miss that crossing the bulk limit is cheaper"
+   },
+   {
+    "text": "Rs [[N * price - N * c]]",
+    "expr": "N * price - N * c",
+    "slip": "ignore the rigged scale altogether"
+   },
+   {
+    "text": "Rs [[answer]]",
+    "expr": "answer"
+   }
+  ],
+  "key": "D",
+  "proof": "def answer(c, m, d, T, g, N):\n    best = None\n    fits = []\n    rate0 = Fraction(c * (100 + m), 100)\n    for k in range(1, 5001):\n        q = Fraction(k, 100)\n        if q * g / 1000 < N:\n            continue\n        rate = rate0 * Fraction(100 - d, 100) if q >= T else rate0\n        bill = q * rate\n        profit = bill - q * g / 1000 * c\n        if best is None or bill < best:\n            best = bill\n            fits = [profit]\n        elif bill == best:\n            fits.append(profit)\n    return fits",
+  "proof_note": "Tries every amount the scale could show, in steps of 10 g up to 50 kg. It keeps the ones that give Ravi enough real rice, finds the cheapest bill and reports the shopkeeper's profit on it.",
+  "solution": {
+   "idea": "Ravi pays for what the scale shows, so first turn his real need into a shown weight. Then compare two bills: the smallest amount that is enough, and the bulk amount that gets the discount. The bigger order turns out cheaper, and the profit is worked out on that order.",
+   "steps": [
+    {
+     "say": "Each shown kilogram gives Ravi only [[g]] g. To get [[N]] kg of real rice, the scale must show at least $q$ kg.",
+     "tex": "q = \\frac{1000 \\times [[N]]}{[[g]]} = [[need]]",
+     "where": {
+      "q": "need"
+     }
+    },
+    {
+     "say": "The marked price is [[m]]% above cost. Without the discount, the smallest order that is enough costs this much.",
+     "tex": "\\frac{[[100 + m]]}{100} \\times [[c]] = [[price]], \\quad [[need]] \\times [[price]] = [[plain]]"
+    },
+    {
+     "say": "Now try an order exactly at the bulk limit. It gets [[d]]% off and costs less, even though Ravi takes home more rice.",
+     "tex": "[[T]] \\times [[price]] \\times \\frac{[[100 - d]]}{100} = [[disc]]"
+    },
+    {
+     "say": "Any shown weight from [[need]] kg up to just under [[T]] kg costs at least Rs [[plain]]. Anything above [[T]] kg costs more than Rs [[disc]]. So Ravi asks for [[T]] kg on the scale.",
+     "tex": ""
+    },
+    {
+     "say": "The scale shows [[T]] kg but holds less. The shopkeeper's cost is for the rice he actually hands over.",
+     "tex": "[[T]] \\times \\frac{[[g]]}{1000} = [[actual]], \\quad [[actual]] \\times [[c]] = [[cost]]"
+    },
+    {
+     "say": "Profit is what Ravi pays minus what that rice cost. The answer is Rs [[answer]].",
+     "tex": "[[disc]] - [[cost]] = [[answer]]"
+    }
+   ],
+   "shortcut": "With the discount, each shown kg sells for [[price * (100 - d) / 100]] and costs the shopkeeper [[g * c / 1000]]. That is Rs [[price * (100 - d) / 100 - g * c / 1000]] profit per shown kg, so [[T]] shown kg give Rs [[answer]]. Just confirm first that [[T]] kg at the discount beats [[need]] kg at full price.",
+   "remember": "When a discount starts at a set quantity, check whether buying up to that quantity is cheaper than buying just what you need. Work out the cost on the goods actually handed over, not on the weight that was billed."
+  },
+  "cards": [
+   "pl-markup-discount",
+   "pl-basics"
+  ],
+  "seconds": 180,
+  "evidence": {
+   "readers": [
+    {
+     "model": "claude-haiku-5-5",
+     "answer": "96",
+     "agrees": true,
+     "level": 2,
+     "seconds": 120,
+     "other_reading": "The 12 kg discount threshold applies to the rice actually delivered rather than the weight shown on the bill, so Ravi would need 15 shown kg to qualify and the cheapest option becomes a 10 kg bill at Rs 500 for 8 kg actual.",
+     "other_answer": "180",
+     "other_option": "B"
+    },
+    {
+     "model": "claude-sonnet-5-5",
+     "answer": "96",
+     "agrees": true,
+     "level": 2,
+     "seconds": 120,
+     "other_reading": "Ravi needs 8 kg as shown on the scale, not real weight. He pays 8 × 50 = 400 and gets 6.4 kg that cost the shopkeeper 256.",
+     "other_answer": "144",
+     "other_option": "A"
+    }
+   ],
+   "level": {
+    "rated": 2,
+    "ratings": [
+     2,
+     2
+    ]
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 96 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "96"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "pass",
+    "note": "Two readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "96",
+       "agrees": true,
+       "level": 2,
+       "seconds": 120,
+       "other_reading": "The 12 kg discount threshold applies to the rice actually delivered rather than the weight shown on the bill, so Ravi would need 15 shown kg to qualify and the cheapest option becomes a 10 kg bill at Rs 500 for 8 kg actual.",
+       "other_answer": "180",
+       "other_option": "B"
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "96",
+       "agrees": true,
+       "level": 2,
+       "seconds": 120,
+       "other_reading": "Ravi needs 8 kg as shown on the scale, not real weight. He pays 8 × 50 = 400 and gets 6.4 kg that cost the shopkeeper 256.",
+       "other_answer": "144",
+       "other_option": "A"
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "Only option D matches.",
+    "risk": 0.0,
+    "evidence": {
+     "right": [
+      "D"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "None of the phrases that usually cause trouble are here.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of A, B, C is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 8 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 8,
+     "unread": 0
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 43 questions. The closest scores 0.05.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-07",
+       "layer": "words",
+       "score": 0.0526,
+       "text": "A trader buys 200 kg of rice at Rs 40 per kg. 20% of it gets spoilt and is sold at Rs 10 per kg. At what price per kg, in rupees, must he sell the rest so that his overall profit on the whole purchase is 25% of the total cost?"
+      }
+     ],
+     "compared": 43
+    }
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 3, but it reads easier: 2.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 2,
+     "ratings": [
+      2,
+      2
+     ]
+    }
+   }
+  ],
+  "verdict": "stands",
+  "risk": 0.12,
+  "because": [
+   "level"
+  ],
+  "attempts": 1,
+  "made": {
+   "version": "2026-12-17",
+   "writer": "claude-opus-5-5",
+   "readers": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "shelf": [
+    "pl-markup-discount",
+    "pl-basics",
+    "pl-same-sp",
+    "pl-cost-equals-sale"
+   ],
+   "tape": "bce71387fcd11b023cf60232",
+   "calls": 7,
+   "in": 24678,
+   "out": 33027,
+   "usd": 0.668572,
+   "s": 299.841101
   }
  },
  {
@@ -1302,93 +1590,102 @@
   "skill": "part of a stock is damaged or sold off cheaply, and the price of the rest is set to reach a target profit",
   "lod": 2,
   "format": "tita",
-  "stem": "A trader buys [[q]] kg of rice at Rs [[c]] per kg. [[d]]% of it gets spoilt and is sold at Rs [[s]] per kg. At what price per kg, in rupees, must he sell the rest so that his overall profit on the whole purchase is [[p]]% of the total cost?",
+  "stem": "A fruit seller buys [[n]] kg of apples at Rs [[c]] per kg. [[d]]% of the apples rot and are thrown away. He sells [[s]] kg of the good apples at a loss of [[l]]% on the cost price. At what price, in rupees per kg, must he sell all the remaining apples to make an overall profit of [[r]]% on his total cost?",
   "params": {
-   "q": 200,
-   "c": 40,
-   "d": 20,
-   "s": 10,
-   "p": 25
+   "n": 200,
+   "c": 80,
+   "d": 10,
+   "s": 30,
+   "l": 25,
+   "r": 20
   },
   "let": [
    [
     "cost",
-    "q * c"
+    "n * c"
    ],
    [
     "target",
-    "cost * (100 + p) / 100"
+    "cost * (100 + r) / 100"
    ],
    [
-    "bad",
-    "q * d / 100"
+    "cheapprice",
+    "c * (100 - l) / 100"
    ],
    [
-    "good",
-    "q - bad"
+    "cheap",
+    "s * cheapprice"
    ],
    [
-    "back",
-    "bad * s"
+    "rotten",
+    "n * d / 100"
+   ],
+   [
+    "rest",
+    "n - rotten - s"
+   ],
+   [
+    "need",
+    "target - cheap"
    ]
   ],
-  "answer": "(target - back) / good",
+  "answer": "need / rest",
   "unit": "rupees per kg",
   "slips": [
    {
-    "text": "[[target / q]]",
-    "expr": "target / q",
-    "slip": "spread the target over all the rice and ignore that part of it sells cheaply"
+    "text": "[[c * (100 + r) / 100]]",
+    "expr": "c * (100 + r) / 100",
+    "slip": "add the profit only to the cost of each kg and ignore the rotten apples and the cheap sale"
    },
    {
-    "text": "[[(target - back) / q]]",
-    "expr": "(target - back) / q",
-    "slip": "subtract the money from the spoilt rice but divide by all the rice instead of the good rice"
+    "text": "[[target / rest]]",
+    "expr": "target / rest",
+    "slip": "forget the money already received from the cheap sale"
    },
    {
-    "text": "[[(target + back) / good]]",
-    "expr": "(target + back) / good",
-    "slip": "add the money from the spoilt rice instead of taking it away"
+    "text": "[[(cost + cheap) / rest]]",
+    "expr": "(cost + cheap) / rest",
+    "slip": "aim to recover only the cost and add the cheap sale money to it instead of subtracting it"
    }
   ],
-  "proof": "def answer(q, c, d, s, p):\n    fits = []\n    cost = q * c\n    bad = Fraction(q * d, 100)\n    good = q - bad\n    for k in range(1, 100001):\n        x = Fraction(k, 100)\n        revenue = bad * s + good * x\n        if revenue - cost == Fraction(cost * p, 100):\n            fits.append(x)\n    return fits",
-  "proof_note": "Tries every price per kg from one paisa up to Rs 1,000 and keeps those where total sales exceed total cost by exactly the target profit.",
+  "proof": "def answer(n, c, d, s, l, r):\n    fits = []\n    good = n - n * d / 100\n    left = good - s\n    for p in range(1, 5001):\n        income = s * Fraction(c * (100 - l), 100) + left * p\n        profit_pct = (income - n * c) * 100 / Fraction(n * c)\n        if profit_pct == r:\n            fits.append(p)\n    return fits",
+  "proof_note": "Tries every whole price from Rs 1 to Rs 5000 per kg, works out the total income and the profit per cent on cost, and keeps the prices that give exactly the target profit.",
   "solution": {
-   "idea": "Work with total money, not per kg. The profit is fixed on the whole purchase, so find the total he must receive, take off what the spoilt rice brings, and share the rest over the good rice only.",
+   "idea": "Work in total rupees, not per kg. Fix the total income the seller needs, take away what the cheap sale brings in, and share what is left over the kilograms still unsold.",
    "steps": [
     {
-     "say": "Find the total cost of the whole purchase.",
-     "tex": "[[q]] \\times [[c]] = [[cost]]"
+     "say": "The total cost covers all [[n]] kg, rotten ones included.",
+     "tex": "C = [[n]] \\times [[c]] = [[cost]]"
     },
     {
-     "say": "He wants [[p]]% profit on this cost, so the total he must receive is [[100 + p]]% of it.",
-     "tex": "[[cost]] \\times \\frac{[[100 + p]]}{100} = [[target]]"
+     "say": "A [[r]]% profit on this cost means the total income has to be:",
+     "tex": "T = [[cost]] \\times \\frac{[[100 + r]]}{100} = [[target]]"
     },
     {
-     "say": "The spoilt rice is [[d]]% of [[q]] kg. The rest is good rice.",
-     "tex": "\\frac{[[d]]}{100} \\times [[q]] = [[bad]], \\quad [[q]] - [[bad]] = [[good]]"
+     "say": "The cheap sale is at [[l]]% below cost, so Rs [[cheapprice]] per kg, which brings in:",
+     "tex": "[[s]] \\times [[cheapprice]] = [[cheap]]"
     },
     {
-     "say": "The spoilt rice brings in a small sum at Rs [[s]] per kg.",
-     "tex": "[[bad]] \\times [[s]] = [[back]]"
+     "say": "[[rotten]] kg rot, so after the cheap sale this many kg are left to sell:",
+     "tex": "[[n]] - [[rotten]] - [[s]] = [[rest]]"
     },
     {
-     "say": "Let $x$ be the price per kg of the good rice. The two sales must add up to the target.",
-     "tex": "[[back]] + [[good]]x = [[target]]",
+     "say": "These [[rest]] kg must bring in the remaining Rs [[need]]. Call the price per kg $p$.",
+     "tex": "[[rest]]\\,p = [[target]] - [[cheap]] = [[need]]",
      "where": {
-      "x": "answer"
+      "p": "need / rest"
      }
     },
     {
-     "say": "So the good rice is sold at Rs [[answer]] per kg.",
-     "tex": "x = \\frac{[[target - back]]}{[[good]]} = [[answer]]",
+     "say": "So the remaining apples must be sold at Rs [[answer]] per kg.",
+     "tex": "p = \\frac{[[need]]}{[[rest]]} = [[answer]]",
      "where": {
-      "x": "answer"
+      "p": "need / rest"
      }
     }
    ],
-   "shortcut": "Target total minus the salvage money, divided by the kilograms of good rice. Do not go through per kg profit.",
-   "remember": "When part of the stock sells differently, set the profit on total cost, then solve in total rupees."
+   "shortcut": "Per kg of the original stock: income needed is [[c * (100 + r) / 100]]. The cheap sale gives [[cheap / n]] per original kg. So the price is [[n]] × ([[c * (100 + r) / 100]] − [[cheap / n]]) ÷ [[rest]] = [[answer]].",
+   "remember": "Take the target profit on the whole cost, rotten stock included. Then subtract what has already come in and divide by what is still left to sell."
   },
   "cards": [
    "pl-basics"
@@ -1398,17 +1695,19 @@
    "readers": [
     {
      "model": "claude-haiku-5-5",
-     "answer": "60",
+     "answer": "116",
      "agrees": true,
      "level": 2,
-     "seconds": 100
+     "seconds": 120,
+     "other_reading": "The cost price per kg of good apples is taken as total cost ÷ 180 kg (absorbing the rotten apples' cost into the good ones), so the 25% loss is applied to that higher per-kg cost.",
+     "other_answer": "344/3"
     },
     {
      "model": "claude-sonnet-5-5",
-     "answer": "60",
+     "answer": "116",
      "agrees": true,
      "level": 1,
-     "seconds": 60
+     "seconds": 75
     }
    ],
    "level": {
@@ -1423,16 +1722,14 @@
    {
     "box": "key",
     "status": "pass",
-    "note": "A search through every candidate leaves 60 and nothing else.",
+    "note": "A search through every candidate leaves 116 and nothing else.",
     "risk": 0.0,
     "evidence": {
      "found": [
-      "60"
+      "116"
      ],
      "how": "search",
-     "stuck": [
-      "q"
-     ]
+     "stuck": []
     }
    },
    {
@@ -1444,17 +1741,19 @@
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "60",
+       "answer": "116",
        "agrees": true,
        "level": 2,
-       "seconds": 100
+       "seconds": 120,
+       "other_reading": "The cost price per kg of good apples is taken as total cost ÷ 180 kg (absorbing the rotten apples' cost into the good ones), so the 25% loss is applied to that higher per-kg cost.",
+       "other_answer": "344/3"
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "60",
+       "answer": "116",
        "agrees": true,
        "level": 1,
-       "seconds": 60
+       "seconds": 75
       }
      ],
      "closed_book": null
@@ -1485,14 +1784,14 @@
     "risk": 0.0,
     "evidence": {
      "read": 8,
-     "unread": 0
+     "unread": 2
     }
    },
    {
     "box": "repeat",
-    "status": "query",
-    "note": "This reads a lot like qa-05. Their meaning is 80% alike.",
-    "risk": 0.35,
+    "status": "pass",
+    "note": "Nothing like it among 42 questions. The closest scores 0.00.",
+    "risk": 0.0,
     "evidence": {
      "nearest": [
       {
@@ -1500,15 +1799,9 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      },
-      {
-       "other": "qa-05",
-       "layer": "meaning",
-       "score": 0.8036,
-       "text": "A shopkeeper sells two watches at the same selling price. On one he gains 20% and on the other he loses 10%. Overall he makes a profit of Rs 100. What is the selling price of each watch, in rupees?"
       }
      ],
-     "compared": 79
+     "compared": 42
     }
    },
    {
@@ -1525,31 +1818,29 @@
     }
    }
   ],
-  "verdict": "waits",
-  "risk": 0.35,
-  "because": [
-   "repeat"
-  ],
+  "verdict": "stands",
+  "risk": 0,
+  "because": [],
   "attempts": 1,
   "made": {
    "version": "2026-12-17",
-   "writer": "claude-sonnet-5-5",
+   "writer": "claude-opus-5-5",
    "readers": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
    ],
    "shelf": [
     "pl-basics",
-    "pl-same-sp",
     "pl-cost-equals-sale",
+    "pl-same-sp",
     "pl-markup-discount"
    ],
+   "tape": "78b54987b9f58d3d4b5d2252",
    "calls": 3,
-   "in": 10072,
-   "out": 4057,
-   "usd": 0.060297,
-   "s": 34.098449,
-   "tape": "cb5a75a91e42411e424b0a9b"
+   "in": 10132,
+   "out": 4849,
+   "usd": 0.126273,
+   "s": 46.293229
   }
  },
  {
@@ -2832,90 +3123,96 @@
   "skill": "ratio of incomes and ratio of spending with savings related in an unusual way",
   "lod": 2,
   "format": "mcq",
-  "stem": "The monthly incomes of Anil and Bina are in the ratio [[ia]]:[[ib]], and their monthly expenditures are in the ratio [[ea]]:[[eb]]. Anil's monthly saving is exactly equal to Bina's monthly expenditure. Bina saves Rs [[sb]] a month. What is Anil's monthly income?",
+  "stem": "The monthly incomes of Ravi and Sunil are in the ratio [[a]] : [[b]], and their monthly expenses are in the ratio [[p]] : [[q]]. Each month, Ravi's savings (income minus expenses) are exactly equal to Sunil's expenses. If Sunil saves Rs [[s]] a month, what is Ravi's monthly income?",
   "params": {
-   "ia": 5,
-   "ib": 7,
-   "ea": 3,
-   "eb": 2,
-   "sb": 10000
+   "a": 4,
+   "b": 3,
+   "p": 3,
+   "q": 2,
+   "s": 5600
   },
   "let": [
    [
-    "s",
-    "ea + eb"
-   ],
-   [
-    "r",
-    "ia / s"
-   ],
-   [
-    "bs",
-    "ib - eb * r"
+    "t",
+    "s / (b * (p + q) - q * a)"
    ],
    [
     "k",
-    "sb / bs"
+    "(p + q) * t"
    ],
    [
     "m",
-    "r * k"
+    "a * t"
    ]
   ],
-  "answer": "ia * k",
-  "unit": "Rs",
+  "answer": "a * k",
+  "unit": "rupees",
   "options": [
    {
-    "text": "Rs [[ia * k - ea * m]]",
-    "expr": "ia * k - ea * m",
-    "slip": "give Anil's saving instead of his income"
+    "text": "Rs [[p * m]]",
+    "expr": "p * m",
+    "slip": "answer with Ravi's expenses instead of his income"
    },
    {
-    "text": "Rs [[ib * k]]",
-    "expr": "ib * k",
-    "slip": "give Bina's income instead of Anil's"
+    "text": "Rs [[b * k]]",
+    "expr": "b * k",
+    "slip": "find Sunil's income instead of Ravi's"
    },
    {
     "text": "Rs [[answer]]",
     "expr": "answer"
    },
    {
-    "text": "Rs [[ea * m]]",
-    "expr": "ea * m",
-    "slip": "stop at Anil's expenditure"
+    "text": "Rs [[a * s / (b - q)]]",
+    "expr": "a * s / (b - q)",
+    "slip": "use the same multiplier x for the income ratio and the expense ratio"
    }
   ],
   "key": "C",
-  "proof": "def answer(ia, ib, ea, eb, sb):\n    fits = []\n    for k in range(1, 20001):\n        m = Fraction(ib * k - sb, eb)\n        if m <= 0 or not whole(m):\n            continue\n        if ia * k - ea * m == eb * m:\n            fits.append(ia * k)\n    return fits",
-  "proof_note": "Tries every income unit k, finds the spending unit from Bina's saving, and keeps those where Anil's saving equals Bina's spending.",
+  "proof": "def answer(a, b, p, q, s):\n    fits = []\n    for ra in range(1, 200001):\n        su = Fraction(ra * b, a)\n        # Ravi's expense e must satisfy ra - e == e*q/p (his savings = Sunil's expense)\n        for e in [Fraction(ra * p, p + q)]:\n            se = e * q / p\n            if e > 0 and se > 0 and ra - e == se and su - se == s and ra - e > 0:\n                fits.append(ra)\n    return fits",
+  "proof_note": "Tries every whole-rupee income for Ravi up to 2,00,000, fixes Ravi's expense so his savings equal Sunil's expense, and keeps the incomes where Sunil's savings come to exactly Rs [[s]].",
   "solution": {
-   "idea": "Give incomes and expenditures their own units, k for income and m for spending. The saving condition links k and m, and Bina's saving then fixes both.",
+   "idea": "The two ratios need different multipliers, because nothing says the incomes and the expenses are scaled the same way. The odd condition, Ravi's savings equal to Sunil's expenses, is what links the two multipliers.",
    "steps": [
     {
-     "say": "Let incomes be [[ia]]k and [[ib]]k, and expenditures [[ea]]m and [[eb]]m. The two ratios have different units, so use two letters.",
-     "tex": "\\text{Anil: } [[ia]]k - [[ea]]m \\qquad \\text{Bina: } [[ib]]k - [[eb]]m"
+     "say": "Take the incomes as [[a]]k and [[b]]k, and the expenses as [[p]]m and [[q]]m. Ravi's savings equal Sunil's expenses.",
+     "tex": "[[a]]k - [[p]]m = [[q]]m",
+     "where": {
+      "k": "k",
+      "m": "m"
+     }
     },
     {
-     "say": "Anil's saving equals Bina's expenditure. This links m to k.",
-     "tex": "[[ia]]k - [[ea]]m = [[eb]]m \\implies m = \\frac{[[ia]]}{[[s]]}k"
+     "say": "So [[a]]k = [[p + q]]m, which means k : m = [[p + q]] : [[a]]. Write both in terms of one unit t.",
+     "tex": "k = [[p + q]]t,\\quad m = [[a]]t",
+     "where": {
+      "k": "k",
+      "m": "m",
+      "t": "t"
+     }
     },
     {
-     "say": "Put this into Bina's saving. It becomes a multiple of k.",
-     "tex": "[[ib]]k - [[eb]]\\cdot\\frac{[[ia]]}{[[s]]}k = [[bs]]k"
+     "say": "Sunil's savings are his income minus his expenses, and these are Rs [[s]].",
+     "tex": "[[b]]k - [[q]]m = [[b * (p + q)]]t - [[q * a]]t = [[s]]",
+     "where": {
+      "k": "k",
+      "m": "m",
+      "t": "t"
+     }
     },
     {
-     "say": "Bina saves Rs [[sb]], so find k.",
-     "tex": "[[bs]]k = [[sb]] \\implies k = [[k]]"
-    },
-    {
-     "say": "Anil's income is [[ia]]k.",
-     "tex": "[[ia]]k = [[ia]] \\times [[k]] = [[answer]]"
+     "say": "That gives t = [[t]]. Ravi's income is [[a]]k = [[a * (p + q)]]t, so it is Rs [[answer]].",
+     "tex": "[[a]]k = [[a * (p + q)]] \\times [[t]] = [[answer]]",
+     "where": {
+      "k": "k"
+     }
     }
    ],
-   "shortcut": "Since [[ia]] = [[ea]] + [[eb]], the saving condition gives m = k at once. Bina's saving is [[ib]]k - [[eb]]k = [[bs]]k.",
-   "remember": "When income and spending ratios are both given, use separate units for each and let the saving condition connect them."
+   "shortcut": "Write the incomes as [[a * (p + q)]] and [[b * (p + q)]] and the expenses as [[p * a]] and [[q * a]]. Ravi saves [[a * (p + q) - p * a]], which equals Sunil's [[q * a]] expenses. Sunil saves [[b * (p + q) - q * a]] units = Rs [[s]], so one unit is Rs [[t]].",
+   "remember": "Two separate ratios get two separate multipliers. Use the extra condition to connect them before you plug in any amount."
   },
   "cards": [
+   "ratio-chain",
    "ratio-parts"
   ],
   "seconds": 120,
@@ -2923,17 +3220,17 @@
    "readers": [
     {
      "model": "claude-haiku-5-5",
-     "answer": "10000",
+     "answer": "16000",
      "agrees": true,
      "level": 2,
      "seconds": 120
     },
     {
      "model": "claude-sonnet-5-5",
-     "answer": "10000",
+     "answer": "16000",
      "agrees": true,
      "level": 2,
-     "seconds": 100
+     "seconds": 120
     }
    ],
    "level": {
@@ -2948,11 +3245,11 @@
    {
     "box": "key",
     "status": "pass",
-    "note": "A search through every candidate leaves 10000 and nothing else.",
+    "note": "A search through every candidate leaves 16000 and nothing else.",
     "risk": 0.0,
     "evidence": {
      "found": [
-      "10000"
+      "16000"
      ],
      "how": "search",
      "stuck": []
@@ -2967,17 +3264,17 @@
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "10000",
+       "answer": "16000",
        "agrees": true,
        "level": 2,
        "seconds": 120
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "10000",
+       "answer": "16000",
        "agrees": true,
        "level": 2,
-       "seconds": 100
+       "seconds": 120
       }
      ],
      "closed_book": null
@@ -3015,9 +3312,9 @@
    },
    {
     "box": "working",
-    "status": "query",
-    "note": "Every line holds, but step 2 prints 5/5, which nobody would write by hand.",
-    "risk": 0.1,
+    "status": "pass",
+    "note": "All 7 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
     "evidence": {
      "read": 7,
      "unread": 0
@@ -3026,24 +3323,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.67.",
+    "note": "Nothing like it among 42 questions. The closest scores 0.01.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
        "other": "qa-14",
        "layer": "words",
-       "score": 0.0152,
-       "text": "Amit and Bina together hold some coins, and the total never changes. At first Amit and Bina have coins in the ratio 4:5. Amit gives Bina some coins, and the ratio becomes 3:4. Bina then gives Amit some coins, and the ratio becomes 5:6. Amit's first gift was more than 15 coins. What is the least possible total number of coins?"
-      },
-      {
-       "other": "qa-14",
-       "layer": "meaning",
-       "score": 0.6711,
+       "score": 0.0149,
        "text": "Amit and Bina together hold some coins, and the total never changes. At first Amit and Bina have coins in the ratio 4:5. Amit gives Bina some coins, and the ratio becomes 3:4. Bina then gives Amit some coins, and the ratio becomes 5:6. Amit's first gift was more than 15 coins. What is the least possible total number of coins?"
       }
      ],
-     "compared": 79
+     "compared": 42
     }
    },
    {
@@ -3061,30 +3352,28 @@
    }
   ],
   "verdict": "stands",
-  "risk": 0.1,
-  "because": [
-   "working"
-  ],
+  "risk": 0,
+  "because": [],
   "attempts": 1,
   "made": {
    "version": "2026-12-17",
-   "writer": "claude-sonnet-5-5",
+   "writer": "claude-opus-5-5",
    "readers": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
    ],
    "shelf": [
-    "ratio-shift",
     "ratio-parts",
+    "ratio-capital",
     "ratio-chain",
-    "ratio-capital"
+    "avg-alligation"
    ],
+   "tape": "13e0d764770f91a2ecae4389",
    "calls": 3,
-   "in": 10078,
-   "out": 5152,
-   "usd": 0.070893,
-   "s": 40.882286,
-   "tape": "582680f4e9bc952e8ba0810d"
+   "in": 10108,
+   "out": 5136,
+   "usd": 0.125117,
+   "s": 49.145542
   }
  },
  {
@@ -3614,6 +3903,278 @@
    "usd": 0.053567,
    "s": 27.302755,
    "tape": "ee7709d8919345ff9f56d9d2"
+  }
+ },
+ {
+  "id": "qa-16",
+  "section": "QA",
+  "topic": "time-and-work",
+  "skill": "a pipe with a leak that only works above a certain height of the tank",
+  "lod": 3,
+  "format": "mcq",
+  "stem": "An empty tank holds [[C]] litres. A pipe fills it at [[p]] litres a minute. A small hole in the side lets water out at a steady rate, but only while the water level is above the hole. With one pipe running, the tank is full in [[T1]] minutes. With two such pipes running, it is full in [[T2]] minutes. The full tank is then left with all pipes shut. For how many minutes does water keep leaking out?",
+  "params": {
+   "C": 150,
+   "p": 10,
+   "T1": 24,
+   "T2": 9
+  },
+  "let": [
+   [
+    "E1",
+    "T1 - C / p"
+   ],
+   [
+    "E2",
+    "T2 - C / (2 * p)"
+   ],
+   [
+    "leak",
+    "p * (4 * E2 - E1) / (2 * E2 - E1)"
+   ],
+   [
+    "K",
+    "E1 * p * (p - leak)"
+   ],
+   [
+    "above",
+    "K / leak"
+   ]
+  ],
+  "answer": "above / leak",
+  "unit": "minutes",
+  "options": [
+   {
+    "text": "[[C / (2 * p - C / T2)]]",
+    "expr": "C / (2 * p - C / T2)",
+    "slip": "treat the hole as if it were at the bottom and use only the two-pipe time"
+   },
+   {
+    "text": "[[C / (p - C / T1)]]",
+    "expr": "C / (p - C / T1)",
+    "slip": "treat the hole as if it were at the bottom and use only the one-pipe time"
+   },
+   {
+    "text": "[[C / leak]]",
+    "expr": "C / leak",
+    "slip": "find the leak rate correctly but let it drain the whole tank, forgetting the water below the hole stays"
+   },
+   {
+    "text": "[[answer]]",
+    "expr": "answer"
+   }
+  ],
+  "key": "D",
+  "proof": "def answer(C, p, T1, T2):\n    fits = set()\n    for i in range(1, 20 * p):\n        L = Fraction(i, 20)\n        for j in range(0, 2 * C + 1):\n            u = Fraction(j, 2)\n            if L >= p:\n                continue\n            t1 = (C - u) / Fraction(p) + u / (p - L)\n            t2 = (C - u) / Fraction(2 * p) + u / (2 * p - L)\n            if t1 == T1 and t2 == T2:\n                fits.add(u / L)\n    return sorted(fits)",
+  "proof_note": "Tries every leak rate in steps of 1/20 litre a minute and every amount of tank above the hole in half litres, keeps the pairs that give both filling times exactly, and reports how long the water above the hole takes to drain.",
+  "solution": {
+   "idea": "The hole only matters for the part of the tank above it. Compare each filling time with the time it would take with no hole. In both cases the delay comes out as the product (litres above the hole) × (leak rate), so you can set the two equal. The equation is then linear in the leak rate, and the drain time follows without solving any quadratic.",
+   "steps": [
+    {
+     "say": "Let $u$ litres of the tank lie above the hole and let the hole leak $L$ litres a minute. Below the hole the pipe works at full speed. Above it the water rises at $[[p]] - L$. Compared with a tank that has no hole, the only extra time is spent filling the top $u$ litres.",
+     "tex": "[[T1]] - \\frac{[[C]]}{[[p]]} = \\frac{u}{[[p]]-L} - \\frac{u}{[[p]]} = \\frac{uL}{[[p]]([[p]]-L)} = [[E1]]",
+     "where": {
+      "u": "above",
+      "L": "leak"
+     }
+    },
+    {
+     "say": "With two pipes the inflow is [[2*p]] litres a minute. The delay has the same form.",
+     "tex": "[[T2]] - \\frac{[[C]]}{[[2*p]]} = \\frac{uL}{[[2*p]]([[2*p]]-L)} = [[E2]]",
+     "where": {
+      "u": "above",
+      "L": "leak"
+     }
+    },
+    {
+     "say": "You cannot find $u$ or $L$ from one equation alone. Both equations contain the same product $uL$, though, so set the two expressions for it equal. This gives a linear equation in $L$.",
+     "tex": "[[E1]]\\cdot[[p]]([[p]]-L) = [[E2]]\\cdot[[2*p]]([[2*p]]-L) \\implies L = [[leak]]",
+     "where": {
+      "L": "leak"
+     }
+    },
+    {
+     "say": "Put this value back into either equation to get the product, and from it the litres above the hole.",
+     "tex": "uL = [[K]] \\implies u = \\frac{[[K]]}{[[leak]]} = [[above]]",
+     "where": {
+      "u": "above",
+      "L": "leak"
+     }
+    },
+    {
+     "say": "Once the pipes are shut, only the water above the hole runs out, at a steady [[leak]] litres a minute. It stops when the level reaches the hole.",
+     "tex": "\\frac{u}{L} = \\frac{[[above]]}{[[leak]]} = [[answer]]",
+     "where": {
+      "u": "above",
+      "L": "leak"
+     }
+    }
+   ],
+   "shortcut": "Find the delays first: [[E1]] and [[E2]] minutes. The delay is $\\frac{uL}{r(r-L)}$ when the inflow is $r$, so the ratio of the two delays is $\\frac{2([[2*p]]-L)}{[[p]]-L} = \\frac{[[E1]]}{[[E2]]}$. This gives $L = [[leak]]$ at once.",
+   "remember": "When a leak acts on only part of a tank, measure the extra time compared with a tank that has no leak. That cuts the part below the hole out of the problem, and the unknowns often show up only as a product."
+  },
+  "cards": [
+   "work-leak"
+  ],
+  "seconds": 200,
+  "evidence": {
+   "readers": [
+    {
+     "model": "claude-haiku-5-5",
+     "answer": "18",
+     "agrees": true,
+     "level": 3,
+     "seconds": 240
+    },
+    {
+     "model": "claude-sonnet-5-5",
+     "answer": "18",
+     "agrees": true,
+     "level": 2,
+     "seconds": 150
+    }
+   ],
+   "level": {
+    "rated": 3,
+    "ratings": [
+     3,
+     2
+    ]
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 18 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "18"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "pass",
+    "note": "Two readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "18",
+       "agrees": true,
+       "level": 3,
+       "seconds": 240
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "18",
+       "agrees": true,
+       "level": 2,
+       "seconds": 150
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "Only option D matches.",
+    "risk": 0.0,
+    "evidence": {
+     "right": [
+      "D"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "None of the phrases that usually cause trouble are here.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of A, B, C is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 12 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 12,
+     "unread": 0
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 43 questions. The closest scores 0.01.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-11",
+       "layer": "words",
+       "score": 0.0139,
+       "text": "A vessel holds 80 litres of pure milk. 20 litres are drawn off and replaced by water. After thorough mixing, 40 litres of the mixture are drawn off and again replaced by water. How many litres of water are in the vessel now?"
+      }
+     ],
+     "compared": 43
+    }
+   },
+   {
+    "box": "level",
+    "status": "pass",
+    "note": "Asked for level 3. Two readers who were not told split between 2 and 3, and the harder one counts.",
+    "risk": 0.0,
+    "evidence": {
+     "rated": 3,
+     "ratings": [
+      3,
+      2
+     ]
+    }
+   }
+  ],
+  "verdict": "stands",
+  "risk": 0,
+  "because": [],
+  "attempts": 1,
+  "made": {
+   "version": "2026-12-17",
+   "writer": "claude-opus-5-5",
+   "readers": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "shelf": [
+    "work-leak",
+    "work-together",
+    "work-turns",
+    "work-man-days"
+   ],
+   "tape": "78f952fa6ff5bf13138cca3c",
+   "calls": 3,
+   "in": 10429,
+   "out": 10041,
+   "usd": 0.190759,
+   "s": 85.096156
   }
  },
  {
@@ -4912,86 +5473,97 @@
   "skill": "how many whole values of a coefficient make both roots whole numbers",
   "lod": 2,
   "format": "mcq",
-  "stem": "For how many integer values of $k$ are both roots of $x^2 - kx + [[m]]k = 0$ integers?",
+  "stem": "For how many integer values of $k$ does the equation $x^2 - kx + [[p*q]]k = 0$ have both its roots as integers? (The two roots may be equal.)",
   "params": {
-   "m": 2
+   "p": 2,
+   "q": 3
   },
   "let": [
    [
-    "k1",
-    "2*m + 1 + m*m"
+    "m",
+    "p * q"
    ],
    [
-    "k2",
-    "2*m + m + m"
+    "N",
+    "m * m"
    ],
    [
-    "k3",
-    "2*m - 1 - m*m"
+    "tau",
+    "(2 + 1) * (2 + 1)"
    ],
    [
-    "k4",
-    "2*m - m - m"
+    "pos",
+    "(tau + 1) / 2"
    ]
   ],
-  "answer": "len(set([k1, k2, k3, k4]))",
-  "unit": "",
+  "answer": "2 * pos",
+  "unit": "values",
   "options": [
    {
     "text": "[[answer]]",
     "expr": "answer"
    },
    {
-    "text": "[[2]]",
-    "expr": "2",
-    "slip": "use only positive factor pairs and miss the negative ones"
+    "text": "[[pos]]",
+    "expr": "pos",
+    "slip": "use only the positive factor pairs of the square and forget the negative ones"
    },
    {
-    "text": "[[3]]",
-    "expr": "3",
-    "slip": "drop k = 0 because both roots are then zero"
+    "text": "[[2 * tau]]",
+    "expr": "2 * tau",
+    "slip": "count ordered pairs, so that swapping the two roots gives a new k"
    },
    {
-    "text": "[[6]]",
-    "expr": "6",
-    "slip": "count ordered pairs of roots, so (3, 6) and (6, 3) give two values of k"
+    "text": "[[2 * pos - 2]]",
+    "expr": "2 * pos - 2",
+    "slip": "leave out the pairs where both factors are equal, which give a repeated root"
    }
   ],
   "key": "A",
-  "proof": "def answer(m):\n    fits = []\n    for k in range(-500, 501):\n        D = k*k - 4*m*k\n        if D >= 0 and is_square(D):\n            s = isqrt(D)\n            if (k + s) % 2 == 0:\n                fits.append(k)\n    return len(fits)",
-  "proof_note": "Tries every integer k from -500 to 500 and keeps those where the discriminant is a perfect square and the roots come out as whole numbers.",
+  "proof": "def answer(p, q):\n    m = p * q\n    fits = []\n    for k in range(-5000, 5001):\n        D = k * k - 4 * m * k\n        if D < 0 or not is_square(D):\n            continue\n        r = isqrt(D)\n        if (k + r) % 2 == 0 and (k - r) % 2 == 0:\n            fits.append(k)\n    return len(fits)",
+  "proof_note": "The program tries every integer k from -5000 to 5000, keeps those where the discriminant is a perfect square and both roots come out as integers, and counts them.",
   "solution": {
-   "idea": "Call the roots p and q. The sum and product both involve k, so eliminate k. That leaves an equation in p and q alone, and it factors.",
+   "idea": "Do not work with the discriminant. Call the roots $r$ and $s$, then use the sum and product to remove $k$. The condition becomes a product of two integers equal to a fixed square, and you only need to count its factor pairs.",
    "steps": [
     {
-     "say": "Let the roots be $p$ and $q$. The sum is $k$ and the product is [[m]]$k$.",
-     "tex": ""
+     "say": "Let the integer roots be $r$ and $s$. The coefficient of $x^2$ is 1, so the sum of the roots is $k$ and the product is [[m]]$k$.",
+     "tex": "r + s = k,\\quad rs = [[m]]k",
+     "where": {
+      "r": "m + 1",
+      "s": "m + N",
+      "k": "2 * m + 1 + N"
+     }
     },
     {
-     "say": "Since the product is [[m]] times the sum, $pq = [[m]](p+q)$. Move everything to one side and add [[m*m]] to factor.",
-     "tex": ""
+     "say": "Put $k = r + s$ into the product and complete the rectangle by adding [[N]] to both sides.",
+     "tex": "rs - [[m]]r - [[m]]s + [[N]] = [[N]] \\implies (r - [[m]])(s - [[m]]) = [[N]]",
+     "where": {
+      "r": "m + 1",
+      "s": "m + N"
+     }
     },
     {
-     "say": "This gives $(p-[[m]])(q-[[m]]) = [[m*m]]$. Both brackets are integers, so list the pairs of integers with product [[m*m]], ignoring order: $(1,4)$, $(2,2)$, $(-1,-4)$, $(-2,-2)$.",
-     "tex": ""
+     "say": "So $r - [[m]]$ and $s - [[m]]$ are two integers whose product is [[N]]. Since [[N]] is $[[p]]^2 \\times [[q]]^2$, it has [[tau]] positive divisors. Swapping $r$ and $s$ gives the same $k$, so count unordered pairs: [[pos]] positive pairs, with $[[m]] \\times [[m]]$ as the one pair of equal factors.",
+     "tex": "(2+1)(2+1) = [[tau]],\\quad \\frac{[[tau]] + 1}{2} = [[pos]]"
     },
     {
-     "say": "Add [[m]] to each factor to get the roots, then add the roots to get $k$. Pair $(1,4)$ gives roots [[m+1]] and [[m+m*m]].",
-     "tex": "[[m+1]] + [[m+m*m]] = [[k1]]"
+     "say": "Both factors can also be negative, which gives another [[pos]] pairs. If one factor is $d$, then $k = 2\\cdot[[m]] + d + [[N]]/d$. This is at least [[2*m + 2*m]] for positive pairs and at most 0 for negative ones, and it is different for different pairs. So no value of $k$ is counted twice.",
+     "tex": "k = 2\\cdot[[m]] + d + \\frac{[[N]]}{d}",
+     "where": {
+      "d": "1",
+      "k": "2 * m + 1 + N"
+     }
     },
     {
-     "say": "Pair $(2,2)$ gives roots [[2*m]] and [[2*m]]. Pair $(-1,-4)$ gives roots [[m-1]] and [[m-m*m]].",
-     "tex": "[[2*m]] + [[2*m]] = [[k2]], \\quad [[m-1]] + ([[m-m*m]]) = [[k3]]"
-    },
-    {
-     "say": "Pair $(-2,-2)$ gives roots 0 and 0, so $k = [[k4]]$. The four values of $k$ are all different, so the count is [[answer]].",
-     "tex": ""
+     "say": "Add the positive and the negative pairs.",
+     "tex": "[[pos]] + [[pos]] = [[answer]]"
     }
    ],
-   "shortcut": "",
-   "remember": "When k sits in both the sum and the product of roots, eliminate it to get a factorable equation in the roots, and include negative factor pairs."
+   "shortcut": "For $x^2 - kx + mk = 0$, the number of integer $k$ is $\\tau(m^2) + 1$: half of $\\tau(m^2)+1$ for the positive pairs, and the same again for the negative ones. Here $\\tau([[N]]) + 1 = [[answer]]$.",
+   "remember": "When a parameter appears in both the sum and the product of the roots, remove it and factorise. The question then becomes counting factor pairs, and you must include the negative pairs."
   },
   "cards": [
+   "quad-vieta",
    "quad-whole-roots"
   ],
   "seconds": 120,
@@ -4999,23 +5571,17 @@
    "readers": [
     {
      "model": "claude-haiku-5-5",
-     "answer": "4",
+     "answer": "10",
      "agrees": true,
      "level": 2,
-     "seconds": 120,
-     "other_reading": "\"Both roots\" read as two distinct roots, which excludes the repeated-root cases k = 8 and k = 0.",
-     "other_answer": "2",
-     "other_option": "B"
+     "seconds": 150
     },
     {
      "model": "claude-sonnet-5-5",
-     "answer": "4",
+     "answer": "10",
      "agrees": true,
      "level": 2,
-     "seconds": 100,
-     "other_reading": "\"Both roots\" is taken to mean two distinct integer roots, which excludes the repeated roots at k=8 and k=0.",
-     "other_answer": "2",
-     "other_option": "B"
+     "seconds": 120
     }
    ],
    "level": {
@@ -5030,11 +5596,11 @@
    {
     "box": "key",
     "status": "pass",
-    "note": "A search through every candidate leaves 4 and nothing else.",
+    "note": "A search through every candidate leaves 10 and nothing else.",
     "risk": 0.0,
     "evidence": {
      "found": [
-      "4"
+      "10"
      ],
      "how": "search",
      "stuck": []
@@ -5049,23 +5615,17 @@
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "4",
+       "answer": "10",
        "agrees": true,
        "level": 2,
-       "seconds": 120,
-       "other_reading": "\"Both roots\" read as two distinct roots, which excludes the repeated-root cases k = 8 and k = 0.",
-       "other_answer": "2",
-       "other_option": "B"
+       "seconds": 150
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "4",
+       "answer": "10",
        "agrees": true,
        "level": 2,
-       "seconds": 100,
-       "other_reading": "\"Both roots\" is taken to mean two distinct integer roots, which excludes the repeated roots at k=8 and k=0.",
-       "other_answer": "2",
-       "other_option": "B"
+       "seconds": 120
       }
      ],
      "closed_book": null
@@ -5104,18 +5664,18 @@
    {
     "box": "working",
     "status": "pass",
-    "note": "All 3 printed equations hold when they are worked out as printed.",
+    "note": "All 8 printed equations hold when they are worked out as printed.",
     "risk": 0.0,
     "evidence": {
-     "read": 3,
+     "read": 8,
      "unread": 0
     }
    },
    {
     "box": "repeat",
-    "status": "query",
-    "note": "This reads a lot like qa-23. Their meaning is 82% alike.",
-    "risk": 0.35,
+    "status": "pass",
+    "note": "Nothing like it among 42 questions. The closest scores 0.00.",
+    "risk": 0.0,
     "evidence": {
      "nearest": [
       {
@@ -5123,15 +5683,9 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      },
-      {
-       "other": "qa-23",
-       "layer": "meaning",
-       "score": 0.824,
-       "text": "Find the sum of all real values of $k$ for which the equations $x^2+kx+2=0$ and $x^2+2x+k=0$ have a common real root."
       }
      ],
-     "compared": 79
+     "compared": 42
     }
    },
    {
@@ -5148,15 +5702,13 @@
     }
    }
   ],
-  "verdict": "waits",
-  "risk": 0.35,
-  "because": [
-   "repeat"
-  ],
+  "verdict": "stands",
+  "risk": 0,
+  "because": [],
   "attempts": 1,
   "made": {
    "version": "2026-12-17",
-   "writer": "claude-sonnet-5-5",
+   "writer": "claude-opus-5-5",
    "readers": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
@@ -5164,15 +5716,15 @@
    "shelf": [
     "quad-whole-roots",
     "quad-common-root",
-    "quad-vertex",
+    "quad-vieta",
     "quad-discriminant"
    ],
+   "tape": "2c84bdc635004cf34b661e21",
    "calls": 3,
-   "in": 10129,
-   "out": 5402,
-   "usd": 0.069846,
-   "s": 42.505455,
-   "tape": "210d0e3de651563f31c92523"
+   "in": 10146,
+   "out": 5410,
+   "usd": 0.127141,
+   "s": 45.506616
   }
  },
  {
@@ -5182,107 +5734,100 @@
   "skill": "two quadratics with one root in common",
   "lod": 3,
   "format": "mcq",
-  "stem": "Find the sum of all real values of $k$ for which the equations $x^2+kx+[[c]]=0$ and $x^2+[[c]]x+k=0$ have a common real root.",
+  "stem": "Find the sum of all real values of $k$ for which the equations $x^2 + kx + (k^2 - [[n+u]]k + [[n*u]]) = 0$ and $2x^2 + ([[3*n]] - k)x + (k^2 - [[n+u]]k + [[n*u]]) = 0$ have exactly one common root, that is, they share one root but not both.",
   "params": {
-   "c": 2
+   "n": 1,
+   "u": 5
   },
   "let": [
    [
-    "k1",
-    "-(1 + c)"
-   ],
-   [
-    "D0",
-    "c**2 - 4*c"
-   ],
-   [
-    "r2",
-    "-c"
+    "k2",
+    "(9*n + u)/7"
    ]
   ],
-  "answer": "k1",
+  "answer": "u + k2",
   "unit": "",
   "options": [
    {
-    "text": "$[[1 + c]]$",
-    "expr": "1 + c",
-    "slip": "put x = 1 in the equation but make a sign slip, solving 1 - k + [[c]] = 0"
+    "text": "$[[n + k2]]$",
+    "expr": "n + k2",
+    "slip": "divide by x and lose the common-root-0 case, and also keep k = [[n]] from 7(k − [[n]])(k − [[k2]]) = 0 without checking it"
    },
    {
-    "text": "$[[c + k1]]$",
-    "expr": "c + k1",
-    "slip": "include k = [[c]] without checking that the identical equations have real roots"
+    "text": "$[[u + k2 + n]]$",
+    "expr": "u + k2 + n",
+    "slip": "count k = [[n]] as well, without noticing that the second equation is then exactly twice the first, so the two share both roots"
    },
    {
     "text": "$[[answer]]$",
     "expr": "answer"
    },
    {
-    "text": "$[[c]]$",
-    "expr": "c",
-    "slip": "take only the case where the two equations are identical"
+    "text": "$[[k2]]$",
+    "expr": "k2",
+    "slip": "divide x(x − 2k + [[3*n]]) = 0 by x and lose the case where the common root is 0 (which gives k = [[u]]), then correctly drop k = [[n]]"
    }
   ],
   "key": "C",
-  "proof": "def answer(c):\n    ks = set()\n    for x in arange(-40, 40, Fraction(1, 2)):\n        if x == 0:\n            continue\n        k = -(x*x + c) / x\n        if x*x + c*x + k == 0:\n            ks.add(k)\n    return [sum(ks)]",
-  "proof_note": "Tries every common root x from -40 to 40 in steps of one half, finds the k that makes it a root of the first equation, keeps those that also fit the second, and adds them up.",
+  "proof": "def answer(n, u):\n\n    def rem(a, b):\n        a = a[:]\n        while a and len(a) >= len(b):\n            c = a[0] / b[0]\n            for i in range(len(b)):\n                a[i] -= c * b[i]\n            a.pop(0)\n        while a and a[0] == 0:\n            a.pop(0)\n        return a\n    def gcd_deg(a, b):\n        while b:\n            a, b = b, rem(a, b)\n        return len(a) - 1\n    total = Fraction(0)\n    for j in range(-2400, 2401):\n        k = Fraction(j, 12)\n        c = k*k - (n + u)*k + n*u\n        f = [Fraction(1), k, c]\n        g = [Fraction(2), Fraction(3*n) - k, c]\n        while f and f[0] == 0:\n            f.pop(0)\n        while g and g[0] == 0:\n            g.pop(0)\n        if gcd_deg(f, g) == 1:\n            total += k\n    return total",
+  "proof_note": "For every k = j/12 in [−200, 200] the proof builds both polynomials exactly with Fractions and finds the degree of their GCD using the Euclidean algorithm. Degree 1 means exactly one common root. It adds up those k. It never uses the subtraction or the case split from the solution.",
   "solution": {
-   "idea": "Subtract the two equations. The x² terms cancel and the difference factorises, which splits the problem into two cases. Check each case for a real common root.",
+   "idea": "The constant terms are equal, so subtracting the equations removes the constant, not the x² term. What is left factors as x(x − 2k + [[3*n]]) = 0, which gives two cases. Common root 0 is easy to lose if you divide by x. Both cases produce k = [[n]], and there the equations are proportional, so they share both roots and k = [[n]] is out.",
    "steps": [
     {
-     "say": "Subtract the second equation from the first. The x² terms cancel and the rest factorises.",
-     "tex": "(k-[[c]])x-(k-[[c]])=0 \\implies (k-[[c]])(x-1)=0",
-     "where": {
-      "k": "k1",
-      "x": "1"
-     }
+     "say": "Subtract the second equation from the first. The constant terms cancel and the rest factors.",
+     "tex": "-x^2 + (2k - [[3*n]])x = -x\\,(x - 2k + [[3*n]]) = 0"
     },
     {
-     "say": "So either $k=[[c]]$ or the common root is $x=1$. Take $k=[[c]]$ first. The two equations are then the same, so they share roots only if that equation has real roots. Check the discriminant.",
-     "tex": "D=[[c]]^2-4\\cdot[[c]]=[[D0]]"
+     "say": "Case 1: the common root is 0. Then the constant term must be zero.",
+     "tex": "k^2 - [[n+u]]k + [[n*u]] = (k-[[n]])(k-[[u]]) = 0"
     },
     {
-     "say": "The discriminant is negative, so there is no real root. The case $k=[[c]]$ is rejected.",
-     "tex": ""
+     "say": "At k = [[n]] the second equation is exactly twice the first, so they share both roots. This value is out.",
+     "tex": "k=[[n]]:\\; 2x^2 + [[2*n]]x = 2(x^2 + [[n]]x)"
     },
     {
-     "say": "Now take $x=1$ as the common root and put it in the first equation.",
-     "tex": "1+k+[[c]]=0 \\implies k=[[k1]]",
-     "where": {
-      "k": "k1"
-     }
+     "say": "At k = [[u]] the roots are 0, −[[u]] and 0, [[(u-3*n)/2]]. Only 0 is shared, so k = [[u]] counts.",
+     "tex": "x^2 + [[u]]x = x(x+[[u]]),\\quad 2x^2 - [[u-3*n]]x = 2x(x - [[(u-3*n)/2]])"
     },
     {
-     "say": "Check in the second equation. Both equations have the root 1, so $k=[[k1]]$ is valid and it is the only value. The sum is [[answer]].",
-     "tex": "1+[[c]]+k=0",
-     "where": {
-      "k": "k1"
-     }
+     "say": "Case 2: the common root is x = 2k − [[3*n]]. Put it into the first equation.",
+     "tex": "(2k-[[3*n]])^2 + k(2k-[[3*n]]) + k^2 - [[n+u]]k + [[n*u]] = 7k^2 - [[16*n+u]]k + [[9*n*n+n*u]] = 7(k-[[n]])(k-[[k2]])"
+    },
+    {
+     "say": "k = [[n]] is already out. At k = [[k2]] the common root is [[2*k2-3*n]], and the other roots are different, so k = [[k2]] counts.",
+     "tex": "x^2 + [[k2]]x - [[(k2-n)*(u-k2)]] = (x-[[2*k2-3*n]])(x+[[3*k2-3*n]]),\\quad 2x^2 + [[3*n-k2]]x - [[(k2-n)*(u-k2)]] = (x-[[2*k2-3*n]])(2x+[[(u-k2)*(k2-n)/(2*k2-3*n)]])"
+    },
+    {
+     "say": "Two values work. Add them.",
+     "tex": "[[u]] + [[k2]] = [[answer]]"
     }
    ],
-   "shortcut": "Swapping the roles of the coefficients always gives the common root x = 1 unless the two equations are identical. So 1 + k + [[c]] = 0 at once. Then only test the identical case k = [[c]] for real roots.",
-   "remember": "When you subtract two quadratics to find a common root, the factor you divide by is a case of its own. Check that case separately, and check whether its roots are real."
+   "shortcut": "Subtracting gives x(x − 2k + [[3*n]]) = 0. The common root 0 needs (k − [[n]])(k − [[u]]) = 0. The common root 2k − [[3*n]] needs 7(k − [[n]])(k − [[k2]]) = 0. At k = [[n]] the equations are proportional, so drop it. The answer is [[u]] + [[k2]] = [[answer]].",
+   "remember": "Subtract to cancel whichever terms match, and when the constants are equal, cancel the constants. Never divide by x, because a common root of 0 is a real case. Any value of k that turns up in every case should be checked: the equations may have become proportional, and then they share both roots."
   },
   "cards": [
-   "quad-common-root",
-   "quad-discriminant"
+   "Two quadratics with the same constant term: subtract them and x factors out, so the common root is 0 or comes from the linear factor.",
+   "A common root of 0 needs both constant terms to be 0. Do not divide it away.",
+   "Exactly one common root fails when the equations are proportional, because then they share both roots.",
+   "If a value of k comes up in every case, test it for proportional equations before counting it."
   ],
-  "seconds": 200,
+  "seconds": 150,
   "evidence": {
    "readers": [
     {
      "model": "claude-haiku-5-5",
-     "answer": "-3",
+     "answer": "7",
      "agrees": true,
      "level": 2,
      "seconds": 120
     },
     {
      "model": "claude-sonnet-5-5",
-     "answer": "-3",
+     "answer": "7",
      "agrees": true,
      "level": 2,
-     "seconds": 75
+     "seconds": 150
     }
    ],
    "level": {
@@ -5297,11 +5842,11 @@
    {
     "box": "key",
     "status": "pass",
-    "note": "A search through every candidate leaves -3 and nothing else.",
+    "note": "A search through every candidate leaves 7 and nothing else.",
     "risk": 0.0,
     "evidence": {
      "found": [
-      "-3"
+      "7"
      ],
      "how": "search",
      "stuck": []
@@ -5316,17 +5861,17 @@
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "-3",
+       "answer": "7",
        "agrees": true,
        "level": 2,
        "seconds": 120
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "-3",
+       "answer": "7",
        "agrees": true,
        "level": 2,
-       "seconds": 75
+       "seconds": 150
       }
      ],
      "closed_book": null
@@ -5364,19 +5909,19 @@
    },
    {
     "box": "working",
-    "status": "pass",
-    "note": "All 6 printed equations hold when they are worked out as printed.",
-    "risk": 0.0,
+    "status": "query",
+    "note": "Every line holds, but step 3 prints 1x, which nobody would write by hand.",
+    "risk": 0.1,
     "evidence": {
-     "read": 6,
-     "unread": 1
+     "read": 1,
+     "unread": 12
     }
    },
    {
     "box": "repeat",
-    "status": "query",
-    "note": "This reads a lot like qa-22. Their meaning is 82% alike.",
-    "risk": 0.35,
+    "status": "pass",
+    "note": "Nothing like it among 43 questions. The closest scores 0.00.",
+    "risk": 0.0,
     "evidence": {
      "nearest": [
       {
@@ -5384,15 +5929,9 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      },
-      {
-       "other": "qa-22",
-       "layer": "meaning",
-       "score": 0.824,
-       "text": "For how many integer values of $k$ are both roots of $x^2 - kx + 2k = 0$ integers?"
       }
      ],
-     "compared": 79
+     "compared": 43
     }
    },
    {
@@ -5409,32 +5948,32 @@
     }
    }
   ],
-  "verdict": "waits",
-  "risk": 0.428,
+  "verdict": "stands",
+  "risk": 0.208,
   "because": [
-   "repeat",
+   "working",
    "level"
   ],
-  "attempts": 1,
+  "attempts": 3,
   "made": {
    "version": "2026-12-17",
-   "writer": "claude-sonnet-5-5",
+   "writer": "claude-opus-5-5",
    "readers": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
    ],
    "shelf": [
     "quad-common-root",
-    "quad-vertex",
-    "quad-discriminant",
-    "quad-vieta"
+    "quad-whole-roots",
+    "quad-vieta",
+    "quad-discriminant"
    ],
-   "calls": 3,
-   "in": 10143,
-   "out": 5229,
-   "usd": 0.070259,
-   "s": 41.949221,
-   "tape": "6e5b18d3bba4ec44c4c5ab38"
+   "tape": "c34b8e1018ab5a2603d748ec",
+   "calls": 9,
+   "in": 31391,
+   "out": 45987,
+   "usd": 1.124436,
+   "s": 722.109958
   }
  },
  {
@@ -5696,31 +6235,25 @@
   "skill": "largest or smallest value of an expression in positive numbers with a fixed sum, where the weights are unequal",
   "lod": 3,
   "format": "mcq",
-  "stem": "Positive real numbers $x$, $y$, $z$ satisfy $[[p]]x + [[q]]y + z = [[S]]$. What is the greatest possible value of $x\\,y^2 z^3$?",
+  "stem": "Positive real numbers $x$, $y$ and $z$ satisfy $x + y + z = [[s]]$ and $x \\ge y$. What is the largest possible value of $x\\,y^2 z^3$?",
   "params": {
-   "p": 2,
-   "q": 3,
-   "S": 36
+   "s": 12
   },
   "let": [
    [
     "t",
-    "S/6"
+    "s / 4"
    ],
    [
-    "xo",
-    "t/p"
+    "zz",
+    "s / 2"
    ],
    [
-    "yo",
-    "2*t/q"
-   ],
-   [
-    "zo",
-    "3*t"
+    "m",
+    "s * s / 8"
    ]
   ],
-  "answer": "xo*yo**2*zo**3",
+  "answer": "m ** 3",
   "unit": "",
   "options": [
    {
@@ -5728,96 +6261,95 @@
     "expr": "answer"
    },
    {
-    "text": "[[t*(2*t)**2*(3*t)**3]]",
-    "expr": "t*(2*t)**2*(3*t)**3",
-    "slip": "find the best split of the terms but forget to divide by the coefficients, using [[p]]x, [[q]]y, z as if they were x, y, z"
+    "text": "[[(s/2)**6]]",
+    "expr": "(s/2)**6",
+    "slip": "put x = y = t but write the sum as t + z, counting t only once"
    },
    {
-    "text": "[[(3*S/6/p)*(2*S/6/q)**2*(S/6)**3]]",
-    "expr": "(3*S/6/p)*(2*S/6/q)**2*(S/6)**3",
-    "slip": "give the terms shares 3 : 2 : 1 instead of 1 : 2 : 3, so the biggest share goes to the wrong term"
+    "text": "[[(s/3)**6]]",
+    "expr": "(s/3)**6",
+    "slip": "make x, y and z equal, as if all the powers were the same"
    },
    {
-    "text": "[[(S/3/p)*(S/3/q)**2*(S/3)**3]]",
-    "expr": "(S/3/p)*(S/3/q)**2*(S/3)**3",
-    "slip": "make the three terms [[p]]x, [[q]]y and z equal, ignoring the powers"
+    "text": "[[(s/6) * (s/3)**2 * (s/2)**3]]",
+    "expr": "(s/6) * (s/3)**2 * (s/2)**3",
+    "slip": "use weighted AM-GM and ignore the condition x ≥ y"
    }
   ],
   "key": "A",
-  "proof": "def answer(p, q, S):\n    best = None\n    for i in range(1, 4 * S):\n        x = Fraction(i, 4)\n        for j in range(1, 4 * S):\n            y = Fraction(j, 4)\n            z = S - p * x - q * y\n            if z <= 0:\n                break\n            v = x * y * y * z * z * z\n            if best is None or v > best:\n                best = v\n    return best",
-  "proof_note": "Tries every x and y on a grid of quarters, takes z from the condition, and keeps the largest value of x y^2 z^3.",
+  "proof": "def answer(s):\n    best = None\n    n = 10 * s\n    for i in range(1, n):\n        for j in range(1, n - i):\n            x = Fraction(i, 10)\n            y = Fraction(j, 10)\n            z = s - x - y\n            if z <= 0 or x < y:\n                continue\n            v = x * y * y * z ** 3\n            if best is None or v > best:\n                best = v\n    return [best]",
+  "proof_note": "Tries every x and y in steps of 0.1 with z = s − x − y positive and x ≥ y, and keeps the largest value of x·y²·z³.",
   "solution": {
-   "idea": "Break the sum into six positive pieces that are meant to be equal, so that their product is exactly the expression times a constant. Then AM-GM gives the bound and the equality case.",
+   "idea": "Weighted AM-GM puts the maximum at a point where x is less than y, so that point is not allowed. The best allowed point must lie on the edge x = y. Once you set x = y, the product becomes a perfect cube and a single AM-GM step finishes it.",
    "steps": [
     {
-     "say": "The powers are 1, 2, 3, so use six pieces: one copy of $[[p]]x$, two copies of $\\frac{[[q]]y}{2}$, three copies of $\\frac{z}{3}$. Their sum is still [[S]].",
-     "tex": "[[p]]x + \\frac{[[q]]y}{2} + \\frac{[[q]]y}{2} + \\frac z3 + \\frac z3 + \\frac z3 = [[S]]",
+     "say": "Without the condition, weighted AM-GM splits the sum in the ratio of the powers, 1 : 2 : 3. That gives x smaller than y, so this point breaks x ≥ y and is ruled out.",
+     "tex": "\\frac{x}{1} = \\frac{y}{2} = \\frac{z}{3} = \\frac{[[s]]}{6}",
      "where": {
-      "x": "xo",
-      "y": "yo",
-      "z": "zo"
+      "x": "s/6",
+      "y": "s/3",
+      "z": "s/2"
      }
     },
     {
-     "say": "By AM-GM, the product of six positive numbers with sum [[S]] is at most $([[S]]/6)^6$. Equality needs all six pieces equal.",
-     "tex": "[[p]]x\\cdot\\frac{[[q]]^2y^2}{4}\\cdot\\frac{z^3}{27} \\le [[t]]^6",
+     "say": "The log of the product, ln x + 2 ln y + 3 ln z, is concave. So from any allowed point with x > y, a small move towards the ruled-out peak raises the value and still keeps x ≥ y. That means the best allowed point is not inside the region. It sits on the edge x = y.",
+     "tex": ""
+    },
+    {
+     "say": "Put x = y = t. Now the product is a perfect cube, and the sum condition becomes 2t + z = [[s]].",
+     "tex": "x\\,y^2 z^3 = t^3 z^3 = (tz)^3",
      "where": {
-      "x": "xo",
-      "y": "yo",
-      "z": "zo"
+      "x": "t",
+      "y": "t",
+      "t": "t",
+      "z": "zz"
      }
     },
     {
-     "say": "Each piece must be [[t]]. That gives the values of $x$, $y$, $z$, and they are all positive, so equality is allowed.",
-     "tex": "[[p]]x = \\frac{[[q]]y}{2} = \\frac z3 = [[t]]",
+     "say": "To make tz as large as possible, use AM-GM on the two parts 2t and z, which add up to [[s]].",
+     "tex": "2t \\cdot z \\le \\left(\\frac{[[s]]}{2}\\right)^2 = [[s*s/4]]",
      "where": {
-      "x": "xo",
-      "y": "yo",
-      "z": "zo"
+      "t": "t",
+      "z": "zz"
      }
     },
     {
-     "say": "Solve for the variables.",
-     "tex": "x=[[xo]],\\quad y=[[yo]],\\quad z=[[zo]]"
-    },
-    {
-     "say": "The product in step 2 equals $\\frac{[[p]]\\cdot[[q]]^2}{4\\cdot 27}\\,x y^2 z^3$. Divide the bound by that constant. The greatest value is [[answer]].",
-     "tex": "x y^2 z^3 \\le \\frac{108\\cdot[[t]]^6}{[[p*q**2]]} = [[answer]]",
+     "say": "Equality holds when 2t = z, so t = [[t]] and z = [[zz]]. Then tz = [[m]], and the largest value is [[answer]].",
+     "tex": "(tz)^3 = [[m]]^3 = [[answer]]",
      "where": {
-      "x": "xo",
-      "y": "yo",
-      "z": "zo"
+      "t": "t",
+      "z": "zz"
      }
     }
    ],
-   "shortcut": "Split the total [[S]] among the terms $[[p]]x$, $[[q]]y$, $z$ in the ratio of their powers 1 : 2 : 3. That gives [[t]], [[2*t]], [[3*t]] at once. Divide by the coefficients to get $x$, $y$, $z$.",
-   "remember": "With unequal powers, give each term a share of the sum in proportion to its power, and divide by the coefficient to get the variable."
+   "shortcut": "If the free maximum breaks x ≥ y, go straight to x = y. Then x y² z³ = (xz)³, and you only need the largest xz when 2x + z = [[s]]. That happens at 2x = z.",
+   "remember": "Always check the AM-GM point against every condition. If it breaks one, the maximum sits on that condition's edge, so turn the inequality into an equation and optimise again."
   },
   "cards": [
    "ineq-am-gm"
   ],
-  "seconds": 200,
+  "seconds": 190,
   "evidence": {
    "readers": [
     {
      "model": "claude-haiku-5-5",
-     "answer": "279936",
+     "answer": "5832",
      "agrees": true,
-     "level": 2,
-     "seconds": 120
+     "level": 3,
+     "seconds": 180
     },
     {
      "model": "claude-sonnet-5-5",
-     "answer": "279936",
+     "answer": "5832",
      "agrees": true,
      "level": 2,
-     "seconds": 90
+     "seconds": 120
     }
    ],
    "level": {
-    "rated": 2,
+    "rated": 3,
     "ratings": [
-     2,
+     3,
      2
     ]
    }
@@ -5826,11 +6358,11 @@
    {
     "box": "key",
     "status": "pass",
-    "note": "A search through every candidate leaves 2,79,936 and nothing else.",
+    "note": "A search through every candidate leaves 5832 and nothing else.",
     "risk": 0.0,
     "evidence": {
      "found": [
-      "2,79,936"
+      "5832"
      ],
      "how": "search",
      "stuck": []
@@ -5845,17 +6377,17 @@
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "279936",
+       "answer": "5832",
        "agrees": true,
-       "level": 2,
-       "seconds": 120
+       "level": 3,
+       "seconds": 180
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "279936",
+       "answer": "5832",
        "agrees": true,
        "level": 2,
-       "seconds": 90
+       "seconds": 120
       }
      ],
      "closed_book": null
@@ -5894,75 +6426,67 @@
    {
     "box": "working",
     "status": "pass",
-    "note": "All 7 printed equations hold when they are worked out as printed.",
+    "note": "All 9 printed equations hold when they are worked out as printed.",
     "risk": 0.0,
     "evidence": {
-     "read": 7,
-     "unread": 3
+     "read": 9,
+     "unread": 0
     }
    },
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.78.",
+    "note": "Nothing like it among 43 questions. The closest scores 0.20.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
        "other": "qa-27",
        "layer": "words",
-       "score": 0.2105,
-       "text": "Positive numbers $a$, $b$, $c$ satisfy $2^a = 3^b = 1944^c$. It is known that $\\dfrac{1}{c} = \\dfrac{m}{a} + \\dfrac{n}{b}$ for some whole numbers $m$ and $n$. What is the value of $2m+n$?"
-      },
-      {
-       "other": "qa-27",
-       "layer": "meaning",
-       "score": 0.7848,
+       "score": 0.2,
        "text": "Positive numbers $a$, $b$, $c$ satisfy $2^a = 3^b = 1944^c$. It is known that $\\dfrac{1}{c} = \\dfrac{m}{a} + \\dfrac{n}{b}$ for some whole numbers $m$ and $n$. What is the value of $2m+n$?"
       }
      ],
-     "compared": 79
+     "compared": 43
     }
    },
    {
     "box": "level",
-    "status": "query",
-    "note": "Asked for level 3, but it reads easier: 2.",
-    "risk": 0.12,
+    "status": "pass",
+    "note": "Asked for level 3. Two readers who were not told split between 2 and 3, and the harder one counts.",
+    "risk": 0.0,
     "evidence": {
-     "rated": 2,
+     "rated": 3,
      "ratings": [
-      2,
+      3,
       2
      ]
     }
    }
   ],
   "verdict": "stands",
-  "risk": 0.12,
-  "because": [
-   "level"
-  ],
+  "risk": 0,
+  "because": [],
   "attempts": 1,
   "made": {
    "version": "2026-12-17",
-   "writer": "claude-sonnet-5-5",
+   "writer": "claude-opus-5-5",
    "readers": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
    ],
    "shelf": [
     "ineq-am-gm",
+    "ineq-modulus-sum",
     "ineq-flip",
-    "ineq-signs",
-    "quad-vertex"
+    "set-least-overlap"
    ],
+   "tape": "85dc661624c9596af40014cc",
    "calls": 3,
-   "in": 10164,
-   "out": 7028,
-   "usd": 0.090179,
-   "s": 53.990326,
-   "tape": "8c7bbfcbbaafc89df60b8cbd"
+   "in": 10422,
+   "out": 8981,
+   "usd": 0.188536,
+   "s": 79.310187
   }
  },
  {
@@ -5972,54 +6496,37 @@
   "skill": "an equation in logs where one root has to be thrown away because of the domain",
   "lod": 2,
   "format": "mcq",
-  "stem": "Find the real value of $x$ satisfying $\\log_2(x+[[a]]) = 1 + \\log_4(x+[[k]])$.",
+  "stem": "Find the sum of all real values of $x$ that satisfy $\\log_2(x+[[c]])\\cdot\\log_x 2 = 2$.",
   "params": {
-   "a": 4,
-   "k": 7
+   "c": 12
   },
   "let": [
    [
-    "b",
-    "2*a - 4"
+    "p",
+    "(1 + sqrt(1 + 4*c)) / 2"
    ],
    [
-    "c",
-    "a*a - 4*k"
-   ],
-   [
-    "r1",
-    "(-b + sqrt(b*b - 4*c))/2"
-   ],
-   [
-    "r2",
-    "(-b - sqrt(b*b - 4*c))/2"
-   ],
-   [
-    "s",
-    "r1 + r2"
-   ],
-   [
-    "lazy",
-    "(4*k - a)/(1 - 4)"
+    "q",
+    "(1 - sqrt(1 + 4*c)) / 2"
    ]
   ],
-  "answer": "r1",
+  "answer": "p",
   "unit": "",
   "options": [
    {
-    "text": "$[[r2]]$",
-    "expr": "r2",
-    "slip": "keep the root that makes x + 4 negative and never test the domain"
+    "text": "$[[p + q]]$",
+    "expr": "p + q",
+    "slip": "keep both roots of the quadratic and add them, forgetting that a log base must be positive"
    },
    {
-    "text": "$[[s]]$",
-    "expr": "s",
-    "slip": "give the sum of the two roots of the quadratic instead of the valid root"
+    "text": "$[[c]]$",
+    "expr": "c",
+    "slip": "treat 2 log_2 x as log_2(2x) and solve x + c = 2x"
    },
    {
-    "text": "$[[lazy]]$",
-    "expr": "lazy",
-    "slip": "drop the square and equate x + 4 with 4(x + 7) directly"
+    "text": "$[[p + c]]$",
+    "expr": "p + c",
+    "slip": "solve correctly but report the argument x + c (that is, x squared) instead of x"
    },
    {
     "text": "$[[answer]]$",
@@ -6027,66 +6534,75 @@
    }
   ],
   "key": "D",
-  "proof": "def answer(a, k):\n    fits = []\n    for x in range(-500, 501):\n        if x + a > 0 and x + k > 0 and (x + a) ** 2 == 4 * (x + k):\n            fits.append(x)\n    return fits",
-  "proof_note": "Tries every integer from -500 to 500 and keeps those where both arguments are positive and the square of x+4 equals 4 times x+7, which is the equation rewritten.",
+  "proof": "def answer(c):\n    fits = []\n    for x in range(-500, 501):\n        if x <= 0 or x == 1 or x + c <= 0:\n            continue\n        if x * x == x + c:\n            fits.append(x)\n    return sum(fits)",
+  "proof_note": "Tries every whole x from -500 to 500, keeps only those where both logs exist (x positive, x not 1, x + c positive) and where x + c equals x squared, then adds them.",
   "solution": {
-   "idea": "Bring both logs to base 2 so they can be joined. Squaring will give a quadratic with two roots, so test each root against every argument in the original equation.",
+   "idea": "The product $\\log_2(\\cdot)\\cdot\\log_x 2$ is really $\\log_x(x+[[c]])$, because $\\log_x 2 = 1/\\log_2 x$. That turns it into a quadratic. Then check the base. The argument stays positive for both roots, so the base is the only thing that rules one out.",
    "steps": [
     {
-     "say": "Change $\\log_4$ to base 2. Since $4=2^2$, $\\log_4 y = \\frac12\\log_2 y$.",
-     "tex": "\\log_2(x+[[a]]) = 1 + \\tfrac12\\log_2(x+[[k]])"
+     "say": "Write down the domain first. The base $x$ must be positive and not 1, and the argument $x+[[c]]$ must be positive.",
+     "tex": "x>0,\\quad x\\ne 1,\\quad x+[[c]]>0",
+     "where": {
+      "x": "p"
+     }
     },
     {
-     "say": "Multiply by 2 and write $2=\\log_2 4$. Then join the logs.",
-     "tex": "\\log_2 (x+[[a]])^2 = \\log_2 \\big(4(x+[[k]])\\big)"
+     "say": "Change base: $\\log_x 2 = \\dfrac{1}{\\log_2 x}$. Multiply across, so the equation reads $\\log_2(x+[[c]]) = 2\\log_2 x$.",
+     "tex": "\\log_2(x+[[c]]) = 2\\log_2 x = \\log_2 x^2",
+     "where": {
+      "x": "p"
+     }
     },
     {
-     "say": "Equal logs of the same base mean equal arguments. Expand and collect terms.",
-     "tex": "(x+[[a]])^2 = 4(x+[[k]]) \\implies x^2 + [[b]]x + [[c]] = 0"
+     "say": "Both sides are logs to base 2, so set the arguments equal and factorise.",
+     "tex": "x^2 - x - [[c]] = (x - [[p]])(x + [[-q]]) = 0",
+     "where": {
+      "x": "p"
+     }
     },
     {
-     "say": "Solve the quadratic.",
-     "tex": "x = [[r1]] \\text{ or } x = [[r2]]"
+     "say": "The roots are $[[p]]$ and $[[q]]$. At $x=[[q]]$ the argument is still positive, which is why many students keep it. But the base would be $[[q]]$, and a log cannot have a negative base. Reject it.",
+     "tex": "[[q]] + [[c]] = [[q + c]] > 0 \\text{ but base } [[q]] < 0"
     },
     {
-     "say": "Test each root in the original equation. For $x=[[r2]]$, $x+[[a]]$ is negative, so $\\log_2(x+[[a]])$ does not exist. Squaring hid this. Reject it.",
-     "tex": "[[r2]] + [[a]] = [[r2 + a]] < 0"
-    },
-    {
-     "say": "For $x=[[r1]]$ both arguments are positive and the equation holds. So $x=[[r1]]$.",
-     "tex": "\\log_2 [[r1 + a]] = 1 + \\log_4 [[r1 + k]]"
+     "say": "Only $x=[[p]]$ survives, so the sum of all valid values is $[[answer]]$.",
+     "tex": "x = [[answer]]",
+     "where": {
+      "x": "p"
+     }
     }
    ],
-   "shortcut": "Write the equation as $(x+[[a]])^2 = 4(x+[[k]])$ at once and factorise. Then check which root keeps $x+[[a]]$ positive.",
-   "remember": "Squaring a log equation can bring in a root that the original argument rejects. Test every root in every log of the original equation."
+   "shortcut": "Read the left side as $\\log_x(x+[[c]])=2$ straight away, so $x^2=x+[[c]]$. The base must be positive, so keep only the positive root.",
+   "remember": "Check the base as well as the argument. A root can make every argument positive and still fail because it makes the base negative or 1."
   },
   "cards": [
    "log-domain",
-   "log-base"
+   "log-base",
+   "log-rules"
   ],
-  "seconds": 120,
+  "seconds": 100,
   "evidence": {
    "readers": [
     {
      "model": "claude-haiku-5-5",
-     "answer": "2",
+     "answer": "4",
      "agrees": true,
      "level": 2,
      "seconds": 120
     },
     {
      "model": "claude-sonnet-5-5",
-     "answer": "2",
+     "answer": "4",
      "agrees": true,
-     "level": 2,
-     "seconds": 90
+     "level": 1,
+     "seconds": 60
     }
    ],
    "level": {
     "rated": 2,
     "ratings": [
      2,
-     2
+     1
     ]
    }
   },
@@ -6094,11 +6610,11 @@
    {
     "box": "key",
     "status": "pass",
-    "note": "A search through every candidate leaves 2 and nothing else.",
+    "note": "A search through every candidate leaves 4 and nothing else.",
     "risk": 0.0,
     "evidence": {
      "found": [
-      "2"
+      "4"
      ],
      "how": "search",
      "stuck": []
@@ -6113,17 +6629,17 @@
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "2",
+       "answer": "4",
        "agrees": true,
        "level": 2,
        "seconds": 120
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "2",
+       "answer": "4",
        "agrees": true,
-       "level": 2,
-       "seconds": 90
+       "level": 1,
+       "seconds": 60
       }
      ],
      "closed_book": null
@@ -6161,76 +6677,68 @@
    },
    {
     "box": "working",
-    "status": "query",
-    "note": "Every line holds, but step 3 prints + -1, which nobody would write by hand.",
-    "risk": 0.1,
+    "status": "pass",
+    "note": "All 11 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
     "evidence": {
-     "read": 3,
-     "unread": 6
+     "read": 11,
+     "unread": 0
     }
    },
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.75.",
+    "note": "Nothing like it among 43 questions. The closest scores 0.31.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-01",
+       "other": "qa-23",
        "layer": "words",
-       "score": 0.0,
-       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      },
-      {
-       "other": "qa-25",
-       "layer": "meaning",
-       "score": 0.7488,
-       "text": "Positive real numbers $x$, $y$, $z$ satisfy $2x + 3y + z = 36$. What is the greatest possible value of $x\\,y^2 z^3$?"
+       "score": 0.3077,
+       "text": "Find the sum of all real values of $k$ for which the equations $x^2+kx+2=0$ and $x^2+2x+k=0$ have a common real root."
       }
      ],
-     "compared": 79
+     "compared": 43
     }
    },
    {
     "box": "level",
     "status": "pass",
-    "note": "Asked for level 2, and that is what it was called by readers who were not told.",
+    "note": "Asked for level 2. Two readers who were not told split between 1 and 2, and the harder one counts.",
     "risk": 0.0,
     "evidence": {
      "rated": 2,
      "ratings": [
       2,
-      2
+      1
      ]
     }
    }
   ],
   "verdict": "stands",
-  "risk": 0.1,
-  "because": [
-   "working"
-  ],
+  "risk": 0,
+  "because": [],
   "attempts": 1,
   "made": {
    "version": "2026-12-17",
-   "writer": "claude-sonnet-5-5",
+   "writer": "claude-opus-5-5",
    "readers": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
    ],
    "shelf": [
     "log-domain",
-    "surd-nested",
+    "log-rules",
     "log-base",
-    "quad-common-root"
+    "idx-same-base"
    ],
+   "tape": "64f17e52188e30083d32efe1",
    "calls": 3,
-   "in": 20200,
-   "out": 6710,
-   "usd": 0.103144,
-   "s": 50.712927,
-   "tape": "31d0d671e99168b7ce5d21cc"
+   "in": 9959,
+   "out": 5703,
+   "usd": 0.13539,
+   "s": 54.362726
   }
  },
  {
@@ -6487,41 +6995,41 @@
   "skill": "a sum that telescopes only after the general term is split",
   "lod": 3,
   "format": "mcq",
-  "stem": "Find the value of $\\displaystyle\\sum_{k=1}^{[[n]]}\\frac{k}{k^4+k^2+1}$.",
+  "stem": "What is the value of $\\displaystyle\\sum_{k=1}^{[[n]]}\\frac{k}{k^4+k^2+1}$?",
   "params": {
-   "n": 20
+   "n": 10
   },
   "let": [
    [
-    "last",
+    "f",
     "n*n + n + 1"
    ],
    [
-    "low",
+    "g",
     "n*n - n + 1"
    ],
    [
-    "nxt",
+    "h",
     "(n+1)*(n+1) + (n+1) + 1"
    ]
   ],
-  "answer": "(1 - 1/last) / 2",
+  "answer": "n*(n+1) / (2*f)",
   "unit": "",
   "options": [
    {
-    "text": "$[[(1 - 1/nxt)/2|frac]]$",
-    "expr": "(1 - 1/nxt)/2",
-    "slip": "run the telescoping one term too far"
+    "text": "$[[(1 - 1/h)/2|frac]]$",
+    "expr": "(1 - 1/h)/2",
+    "slip": "run the chain one term too far and leave 1/((n+1)^2 + (n+1) + 1) at the end"
    },
    {
-    "text": "$[[(1 - 1/last)|frac]]$",
-    "expr": "1 - 1/last",
-    "slip": "drop the factor 1/2 after splitting the term"
+    "text": "$[[n*(n+1)/f|frac]]$",
+    "expr": "n*(n+1)/f",
+    "slip": "split the term correctly but drop the factor 1/2 in front"
    },
    {
-    "text": "$[[(1 - 1/low)/2|frac]]$",
-    "expr": "(1 - 1/low)/2",
-    "slip": "take the leftover end piece from the first factor of the last term instead of the second"
+    "text": "$[[(1 - 1/g)/2|frac]]$",
+    "expr": "(1 - 1/g)/2",
+    "slip": "take the leftover at the end as 1/(n^2 - n + 1) instead of 1/(n^2 + n + 1)"
    },
    {
     "text": "$[[answer|frac]]$",
@@ -6529,63 +7037,66 @@
    }
   ],
   "key": "D",
-  "proof": "def answer(n):\n    total = Fraction(0)\n    for k in range(1, n + 1):\n        total += Fraction(k, k**4 + k**2 + 1)\n    return total",
-  "proof_note": "Adds the [[n]] terms one by one as exact fractions.",
+  "proof": "def answer(n):\n    total = Fraction(0)\n    for k in range(1, n + 1):\n        total += Fraction(k, k**4 + k**2 + 1)\n    return [total]",
+  "proof_note": "Adds all the terms one by one as exact fractions, with no splitting, and returns the total.",
   "solution": {
-   "idea": "The denominator looks stubborn, but $k^4+k^2+1$ is a difference of squares in disguise. Factor it, and the term splits into two pieces that cancel down the chain.",
+   "idea": "The denominator looks like it cannot be factored, but $k^4+k^2+1$ is a difference of squares, $(k^2+1)^2-k^2$. Its two factors differ by exactly $2k$, which matches the numerator, so each term splits into a difference that cancels down the chain.",
    "steps": [
     {
-     "say": "Add and subtract $k^2$ to factor the denominator.",
+     "say": "Add $k^2$ and take it away again to turn the denominator into a difference of two squares.",
      "tex": "k^4+k^2+1=(k^2+1)^2-k^2=(k^2-k+1)(k^2+k+1)",
      "where": {
       "k": "n"
      }
     },
     {
-     "say": "The two factors differ by $2k$. So the numerator $k$ is half of that difference, and the term splits.",
+     "say": "The two factors differ by $2k$. The numerator is $k$, so the term is half the difference of the two reciprocals.",
      "tex": "\\frac{k}{k^4+k^2+1}=\\frac12\\left(\\frac1{k^2-k+1}-\\frac1{k^2+k+1}\\right)",
      "where": {
       "k": "n"
      }
     },
     {
-     "say": "Check that it chains. Replace $k$ by $k+1$ in $k^2-k+1$ and you get $k^2+k+1$. So the second piece of each term is the first piece of the next.",
-     "tex": "(k+1)^2-(k+1)+1=k^2+k+1",
+     "say": "Check that it chains. The second factor at $k$ is the first factor at $k+1$, so every middle piece cancels.",
+     "tex": "k^2+k+1=(k+1)^2-(k+1)+1",
      "where": {
       "k": "n"
      }
     },
     {
-     "say": "Write out the sum. Everything in the middle cancels.",
-     "tex": "\\frac12\\left(\\frac11-\\frac13+\\frac13-\\frac17+\\cdots+\\frac1{[[low]]}-\\frac1{[[last]]}\\right)"
+     "say": "Only the first piece at $k=1$, which is $1$, and the last piece at $k=[[n]]$ are left.",
+     "tex": "S=\\frac12\\left(1-\\frac1{[[f]]}\\right)=\\frac{[[n*(n+1)/2]]}{[[f]]}",
+     "where": {
+      "S": "answer"
+     }
     },
     {
-     "say": "Only the first piece of the first term and the second piece of the last term remain.",
-     "tex": "\\frac12\\left(1-\\frac1{[[last]]}\\right)=[[answer|frac]]"
+     "say": "So the sum is $[[answer|frac]]$.",
+     "tex": ""
     }
    ],
-   "shortcut": "For this type the sum to $n$ terms is $\\dfrac{n(n+1)}{2(n^2+n+1)}$. Here that is $\\dfrac{[[n*(n+1)]]}{[[2*last]]}$.",
-   "remember": "When a denominator is a quartic like $k^4+k^2+1$, try to factor it as a difference of squares. The factors often shift into each other when $k$ goes to $k+1$."
+   "shortcut": "For this family, $\\sum_{k=1}^{n}\\frac{k}{k^4+k^2+1}=\\frac{n(n+1)}{2(n^2+n+1)}$. Check it at $n=1$: it gives $\\frac{2}{6}=\\frac13$, which is the first term.",
+   "remember": "When a quartic like $k^4+k^2+1$ sits in the denominator, complete the square to get a difference of squares. Then check whether the two factors differ by a multiple of the numerator."
   },
   "cards": [
    "series-telescope"
   ],
-  "seconds": 200,
+  "seconds": 180,
   "evidence": {
    "readers": [
     {
      "model": "claude-haiku-5-5",
-     "answer": "210/421",
+     "answer": "55/111",
      "agrees": true,
      "level": 2,
      "seconds": 120
     },
     {
      "model": "claude-sonnet-5-5",
-     "answer": "210/421",
+     "answer": "55/111",
      "agrees": true,
      "level": 2,
-     "seconds": 90
+     "seconds": 100
     }
    ],
    "level": {
@@ -6600,11 +7111,11 @@
    {
     "box": "key",
     "status": "pass",
-    "note": "A search through every candidate leaves 210/421 and nothing else.",
+    "note": "A search through every candidate leaves 55/111 and nothing else.",
     "risk": 0.0,
     "evidence": {
      "found": [
-      "210/421"
+      "55/111"
      ],
      "how": "search",
      "stuck": []
@@ -6619,17 +7130,17 @@
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "210/421",
+       "answer": "55/111",
        "agrees": true,
        "level": 2,
        "seconds": 120
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "210/421",
+       "answer": "55/111",
        "agrees": true,
        "level": 2,
-       "seconds": 90
+       "seconds": 100
       }
      ],
      "closed_book": null
@@ -6672,13 +7183,13 @@
     "risk": 0.0,
     "evidence": {
      "read": 3,
-     "unread": 2
+     "unread": 3
     }
    },
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.70.",
+    "note": "Nothing like it among 44 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -6687,15 +7198,9 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      },
-      {
-       "other": "qa-23",
-       "layer": "meaning",
-       "score": 0.6991,
-       "text": "Find the sum of all real values of $k$ for which the equations $x^2+kx+2=0$ and $x^2+2x+k=0$ have a common real root."
       }
      ],
-     "compared": 79
+     "compared": 44
     }
    },
    {
@@ -6720,23 +7225,23 @@
   "attempts": 1,
   "made": {
    "version": "2026-12-17",
-   "writer": "claude-sonnet-5-5",
+   "writer": "claude-opus-5-5",
    "readers": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
    ],
    "shelf": [
-    "series-telescope",
     "gp-forever",
+    "series-telescope",
     "ap-sum",
     "gp-sum"
    ],
-   "calls": 3,
-   "in": 10028,
-   "out": 4055,
-   "usd": 0.060728,
-   "s": 32.415477,
-   "tape": "a1b36963b6a765ad2b45b936"
+   "tape": "030f18d96090b78bcf4af44b",
+   "calls": 7,
+   "in": 34207,
+   "out": 18305,
+   "usd": 0.596108,
+   "s": 424.493198
   }
  },
  {
@@ -8257,115 +8762,109 @@
   "skill": "areas inside a triangle cut by two cevians",
   "lod": 3,
   "format": "tita",
-  "stem": "In triangle ABC, D lies on BC and E lies on AC. The lines AD and BE meet at P. Triangle PBD has area [[u]] square units, triangle PAB has area [[v]] square units, and quadrilateral CDPE has area [[x]] square units. Find the area of triangle ABC in square units.",
+  "stem": "In triangle ABC, F is a point on AB and E is a point on AC. BE and CF meet at P. Triangles PBF and PCE each have an area of [[a]] sq cm. The area of triangle PBC and the area of quadrilateral AFPE, both in sq cm, are whole numbers. What is the smallest possible area of triangle ABC, in sq cm?",
   "params": {
-   "u": 4,
-   "v": 20,
-   "x": 6
+   "a": 6
   },
   "let": [
    [
-    "b",
-    "u + 2*v + x"
+    "s",
+    "2 * a * a"
    ],
    [
-    "k",
-    "x*v**2/u"
+    "t",
+    "floor(sqrt(s))"
    ],
    [
-    "disc",
-    "(u*b)**2 + 4*u*x*v**2"
-   ],
-   [
-    "w",
-    "(-u*b + sqrt(disc))/(2*u)"
-   ],
-   [
-    "other",
-    "b + w"
+    "q",
+    "s / t"
    ]
   ],
-  "answer": "u + v + w + x",
-  "unit": "square units",
+  "answer": "3 * a + t + q",
+  "unit": "sq cm",
   "slips": [
    {
-    "text": "[[u + v + x]]",
-    "expr": "u + v + x",
-    "slip": "add only the three given areas and forget triangle APE"
+    "text": "[[6 * a]]",
+    "expr": "6 * a",
+    "slip": "assume BE and CF are medians, so P is the centroid and all six small pieces are equal"
    },
    {
-    "text": "[[u + 2*v + x]]",
-    "expr": "u + 2*v + x",
-    "slip": "take triangle APE to be equal to triangle PAB"
+    "text": "[[floor(3 * a + 2 * sqrt(s))]]",
+    "expr": "floor(3 * a + 2 * sqrt(s))",
+    "slip": "round the lower bound down, even though the area can never go below it"
    },
    {
-    "text": "[[2*u + v + x]]",
-    "expr": "2*u + v + x",
-    "slip": "take triangle APE to be equal to triangle PBD, treating them as opposite triangles at P"
+    "text": "[[3 * a + t]]",
+    "expr": "3 * a + t",
+    "slip": "add up the three triangles and leave out the quadrilateral"
    }
   ],
-  "proof": "def answer(u, v, x):\n    # Mass-point search: put whole-number masses a, b, c at A, B, C.\n    # Then BD:DC = c:b, AE:EC = c:a and P = (aA + bB + cC)/(a+b+c).\n    # Areas as fractions of triangle ABC (T = a+b+c):\n    #   PAB = c/T, PBD = a*c/(T*(b+c)), CDPE = ab/(T*(b+c)) + ab/(T*(a+c)).\n    # Compare by cross-multiplying, so no fractions are needed.\n    found = set()\n    for a in range(1, 41):\n        for b in range(1, 41):\n            for c in range(1, 41):\n                T = a + b + c\n                if u * (b + c) != v * a:\n                    continue\n                if x * c * (b + c) * (a + c) != v * a * b * (T + c):\n                    continue\n                if (v * T) % c == 0:\n                    found.add(v * T // c)\n    return sorted(found)",
-  "proof_note": "The proof does not use the area equations. It tries whole-number mass triples for the cevian feet, keeps those that give PBD : PAB = [[u]] : [[v]] and CDPE : PAB = [[x]] : [[v]], and scales to the total. It finds only [[answer]].",
+  "proof": "def answer(a):\n    def area(P, Q, R):\n        return abs((Q[0]-P[0])*(R[1]-P[1]) - (R[0]-P[0])*(Q[1]-P[1])) / 2\n    B = (Fraction(0), Fraction(0))\n    C = (Fraction(1), Fraction(0))\n    P = (Fraction(1, 3), Fraction(1))\n    c = a\n    totals = []\n    for b in range(1, 2001):\n        k1 = Fraction(c, b)\n        k2 = Fraction(a, b)\n        E = (P[0] + k1*(P[0]-B[0]), P[1] + k1*(P[1]-B[1]))\n        F = (P[0] + k2*(P[0]-C[0]), P[1] + k2*(P[1]-C[1]))\n        d1 = (F[0]-B[0], F[1]-B[1])\n        d2 = (E[0]-C[0], E[1]-C[1])\n        rx, ry = C[0]-B[0], C[1]-B[1]\n        det = d1[0]*(-d2[1]) - (-d2[0])*d1[1]\n        if det == 0:\n            continue\n        s = (rx*(-d2[1]) - (-d2[0])*ry) / det\n        r = (d1[0]*ry - d1[1]*rx) / det\n        if s <= 1 or r <= 1:\n            continue\n        A = (B[0] + s*d1[0], B[1] + s*d1[1])\n        scale = Fraction(a) / area(P, B, F)\n        if area(P, B, C)*scale != b or area(P, C, E)*scale != c:\n            continue\n        T = area(A, B, C)*scale\n        x = T - a - b - c\n        if x > 0 and whole(x):\n            totals.append(T)\n    return min(totals)",
+  "proof_note": "For every whole-number area of PBC up to 2000, the program builds the figure from coordinates and scales it so that PBF has the given area. It keeps the cases where the quadrilateral also has a whole-number area and returns the smallest total.",
   "solution": {
-   "idea": "Join C to P. Every piece then shares an apex with a neighbour along a cevian, so every ratio of areas is a ratio of bases. Call the missing small triangles by letters and let the ratios tie them together.",
+   "idea": "Call the area of PBC b. Write the quadrilateral's area in terms of b, then add up all four pieces and find the least total. The real-number minimum is not a whole number. Both areas must be whole, so only certain values of b can be used.",
    "steps": [
     {
-     "say": "Join CP. Let triangle APE have area $w$, triangle PEC area $p$ and triangle PDC area $q$. The quadrilateral CDPE is made of PEC and PDC.",
-     "tex": "p + q = [[x]]"
+     "say": "Draw AP. It splits AFPE into APF (area y) and APE (area z). On side AB, triangles APF and BPF share apex P, so y : [[a]] = AF : FB. Triangles ACF and BCF share apex C, so (y + z + [[a]]) : ([[a]] + b) gives the same ratio. Side AC gives z : [[a]] equal to the same fraction. So y = z, and the equation becomes the one below.",
+     "tex": "\\frac{y}{[[a]]} = \\frac{2y + [[a]]}{[[a]] + b}",
+     "where": {
+      "y": "s / (2 * t)",
+      "b": "a + t"
+     }
     },
     {
-     "say": "On BC, the ratio BD : DC can be read from triangles with apex P and also from triangles with apex A. Both must agree.",
-     "tex": "\\frac{[[u]]}{q} = \\frac{[[u + v]]}{w + p + q} \\implies [[u]]w + [[u]]p = [[v]]q"
+     "say": "Cross-multiply. This gives y(b − [[a]]) = [[a*a]], and the quadrilateral is 2y.",
+     "tex": "x = \\frac{2 \\cdot [[a]]^2}{b - [[a]]}",
+     "where": {
+      "x": "q",
+      "b": "a + t"
+     }
     },
     {
-     "say": "On AC, do the same for AE : EC, using apex P and apex B.",
-     "tex": "\\frac{w}{p} = \\frac{[[v]] + w}{[[u]] + q + p} \\implies [[u]]w + wq = [[v]]p"
+     "say": "Put t = b − [[a]]. The whole triangle is [[a]] + [[a]] + b + x. Both b and x are whole, so t is a whole number that divides [[s]].",
+     "tex": "[[3*a]] + t + \\frac{[[s]]}{t} = [[answer]]",
+     "where": {
+      "t": "t"
+     }
     },
     {
-     "say": "Solve the two relations for $p$ and $q$ in terms of $w$, then use $p + q = [[x]]$. This gives one quadratic in $w$.",
-     "tex": "[[u]]w^2 + [[u*b]]w - [[x*v**2]] = 0"
+     "say": "By AM ≥ GM, t + [[s]]/t is at least 2√[[s]], which is just under [[2*t+1]]. So the area is more than [[answer - 1]]. As a whole number it is at least [[answer]].",
+     "tex": "[[3*a]] + 2\\sqrt{[[s]]} > [[answer - 1]]"
     },
     {
-     "say": "Divide by [[u]] and factor. The other root is negative, so an area cannot take it.",
-     "tex": "w^2 + [[b]]w - [[k]] = (w - [[w]])(w + [[other]]) = 0"
-    },
-    {
-     "say": "So triangle APE has area [[w]]. Add all four known parts.",
-     "tex": "[[u]] + [[v]] + [[w]] + [[x]] = [[answer]]"
+     "say": "t = [[t]] divides [[s]] and reaches this bound: PBC = [[a + t]] and AFPE = [[q]]. Medians would give [[6*a]], which is not the least.",
+     "tex": "[[a]] + [[a]] + [[a + t]] + [[q]] = [[answer]]"
     }
    ],
-   "shortcut": "Triangles PAB and PBD have the same apex B and bases AP and PD on one line, so AP : PD = [[v]] : [[u]]. That ties the two cevian ratios together. Try simple whole-number ratios for BD : DC and AE : EC that respect this, and test the quadrilateral. The pair that gives CDPE = [[x]] makes APE = [[w]] and the total [[answer]]. The quadratic shows no other positive value is possible.",
-   "remember": "When two cevians cross, join the third vertex to their meeting point. Each cevian then gives one equation, because two ratios of the same bases must agree."
+   "shortcut": "When the two side triangles are equal (each k), the quadrilateral is 2k²/(b − k). Find two divisors of 2k² whose product is 2k² and that are as close together as possible. Here that is [[t]] × [[q]].",
+   "remember": "If a minimum from AM ≥ GM is not a whole number but the areas must be whole, look at the divisor pairs near the square root. Do not assume the symmetric case (here, medians) is the best one."
   },
   "cards": [
-   "Two cevians crossing: join the third vertex to P.",
-   "Triangles with a common apex and bases on one line have areas in the ratio of the bases.",
-   "Each cevian gives one equation: the same base ratio read from two apexes.",
-   "Check the root: an area cannot be negative."
+   "geo-cevian-area"
   ],
-  "seconds": 240,
+  "seconds": 210,
   "evidence": {
    "readers": [
     {
      "model": "claude-haiku-5-5",
-     "answer": "40",
+     "answer": "35",
      "agrees": true,
-     "level": 2,
-     "seconds": 150
+     "level": 3,
+     "seconds": 240
     },
     {
      "model": "claude-sonnet-5-5",
-     "answer": "40",
+     "answer": "35",
      "agrees": true,
-     "level": 2,
-     "seconds": 150
+     "level": 3,
+     "seconds": 240
     }
    ],
    "level": {
-    "rated": 2,
+    "rated": 3,
     "ratings": [
-     2,
-     2
+     3,
+     3
     ]
    }
   },
@@ -8373,11 +8872,11 @@
    {
     "box": "key",
     "status": "pass",
-    "note": "A search through every candidate leaves 40 and nothing else.",
+    "note": "A search through every candidate leaves 35 and nothing else.",
     "risk": 0.0,
     "evidence": {
      "found": [
-      "40"
+      "35"
      ],
      "how": "search",
      "stuck": []
@@ -8392,17 +8891,17 @@
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "40",
+       "answer": "35",
        "agrees": true,
-       "level": 2,
-       "seconds": 150
+       "level": 3,
+       "seconds": 240
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "40",
+       "answer": "35",
        "agrees": true,
-       "level": 2,
-       "seconds": 150
+       "level": 3,
+       "seconds": 240
       }
      ],
      "closed_book": null
@@ -8429,17 +8928,17 @@
    {
     "box": "working",
     "status": "pass",
-    "note": "All 4 printed equations hold when they are worked out as printed.",
+    "note": "All 5 printed equations hold when they are worked out as printed.",
     "risk": 0.0,
     "evidence": {
-     "read": 4,
-     "unread": 5
+     "read": 5,
+     "unread": 0
     }
    },
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.71.",
+    "note": "Nothing like it among 44 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -8448,40 +8947,32 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      },
-      {
-       "other": "qa-41",
-       "layer": "meaning",
-       "score": 0.7119,
-       "text": "Find the area, in square units, of the region in the xy-plane given by |3x - 3| + |2y + 4| ≤ 12."
       }
      ],
-     "compared": 79
+     "compared": 44
     }
    },
    {
     "box": "level",
-    "status": "query",
-    "note": "Asked for level 3, but it reads easier: 2.",
-    "risk": 0.12,
+    "status": "pass",
+    "note": "Asked for level 3, and that is what it was called by readers who were not told.",
+    "risk": 0.0,
     "evidence": {
-     "rated": 2,
+     "rated": 3,
      "ratings": [
-      2,
-      2
+      3,
+      3
      ]
     }
    }
   ],
   "verdict": "stands",
-  "risk": 0.12,
-  "because": [
-   "level"
-  ],
-  "attempts": 3,
+  "risk": 0,
+  "because": [],
+  "attempts": 1,
   "made": {
    "version": "2026-12-17",
-   "writer": "claude-sonnet-5-5",
+   "writer": "claude-opus-5-5",
    "readers": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
@@ -8489,15 +8980,15 @@
    "shelf": [
     "geo-cevian-area",
     "geo-circumradius",
-    "geo-triangle-sides",
-    "geo-inradius"
+    "geo-inradius",
+    "geo-similar-area"
    ],
-   "calls": 7,
-   "in": 22083,
-   "out": 30722,
-   "usd": 0.304415,
-   "s": 219.248149,
-   "tape": "78153457b1f551a5174b1ccc"
+   "tape": "b15181251652429aad433a14",
+   "calls": 3,
+   "in": 16968,
+   "out": 18944,
+   "usd": 0.383948,
+   "s": 378.466589
   }
  },
  {
@@ -9035,97 +9526,209 @@
   "skill": "how many triangles with whole-number sides meet a condition on the perimeter",
   "lod": 3,
   "format": "tita",
-  "stem": "How many non-congruent triangles are there whose sides are all whole numbers of centimetres, with perimeter [[P]] cm and every side at least [[m]] cm long?",
+  "stem": "How many triangles have integer sides, a perimeter of [[p]] units and one obtuse angle? Count triangles that are congruent to each other only once.",
   "params": {
-   "P": 30,
-   "m": 4
+   "p": 40
   },
   "let": [
    [
-    "maxc",
-    "P/2 - 1"
+    "h",
+    "p/2"
+   ],
+   [
+    "cmin",
+    "floor(p/3) + 1"
+   ],
+   [
+    "c1",
+    "h - 1"
+   ],
+   [
+    "c2",
+    "h - 2"
+   ],
+   [
+    "c3",
+    "h - 3"
+   ],
+   [
+    "c4",
+    "h - 4"
+   ],
+   [
+    "s1",
+    "p - c1"
+   ],
+   [
+    "s2",
+    "p - c2"
+   ],
+   [
+    "s3",
+    "p - c3"
+   ],
+   [
+    "s4",
+    "p - c4"
+   ],
+   [
+    "K1",
+    "p*1"
+   ],
+   [
+    "K2",
+    "p*2"
+   ],
+   [
+    "K3",
+    "p*3"
+   ],
+   [
+    "K4",
+    "p*4"
+   ],
+   [
+    "max4",
+    "(s4/2)*(s4/2)"
+   ],
+   [
+    "r1",
+    "(s1 - sqrt(s1*s1 - 4*K1))/2"
+   ],
+   [
+    "r2",
+    "(s2 - sqrt(s2*s2 - 4*K2))/2"
+   ],
+   [
+    "r3",
+    "(s3 - sqrt(s3*s3 - 4*K3))/2"
+   ],
+   [
+    "a1",
+    "floor(r1) + 1"
+   ],
+   [
+    "a2",
+    "floor(r2) + 1"
+   ],
+   [
+    "a3",
+    "floor(r3) + 1"
+   ],
+   [
+    "u1",
+    "floor(s1/2)"
+   ],
+   [
+    "u2",
+    "floor(s2/2)"
+   ],
+   [
+    "u3",
+    "floor(s3/2)"
+   ],
+   [
+    "k1",
+    "u1 - a1 + 1"
+   ],
+   [
+    "k2",
+    "u2 - a2 + 1"
+   ],
+   [
+    "k3",
+    "u3 - a3 + 1"
    ],
    [
     "total",
-    "floor(P**2/48 + 1/2)"
-   ],
-   [
-    "bad",
-    "m - 2"
+    "floor(p*p/48 + 1/2)"
    ]
   ],
-  "answer": "total - bad",
-  "unit": "triangles",
+  "answer": "k1 + k2 + k3",
+  "unit": "",
   "slips": [
    {
-    "text": "[[total]]",
-    "expr": "total",
-    "slip": "forget the condition on the shortest side and count every integer triangle of that perimeter"
+    "text": "[[k1 + k2 + k3 + 1]]",
+    "expr": "k1 + k2 + k3 + 1",
+    "slip": "use ab ≥ instead of ab >, so the right triangle (8, 15, 17) gets counted as obtuse"
    },
    {
-    "text": "[[total - m]]",
-    "expr": "total - m",
-    "slip": "remove too many triangles, treating the shortest-side bound as removing one triangle per length up to the bound"
+    "text": "[[k1 + k2 + k3 - 1]]",
+    "expr": "k1 + k2 + k3 - 1",
+    "slip": "take sides a < b and leave out the isosceles obtuse triangle (11, 11, 18)"
    },
    {
-    "text": "[[total - 1]]",
-    "expr": "total - 1",
-    "slip": "remove only the triangle with a side of 2 and miss the one with shortest side 3"
+    "text": "[[total - (k1 + k2 + k3) - 1]]",
+    "expr": "total - (k1 + k2 + k3) - 1",
+    "slip": "get the inequality the wrong way round and count the acute triangles instead"
    }
   ],
-  "proof": "def answer(P, m):\n    fits = []\n    for a in range(1, P):\n        for b in range(a, P):\n            c = P - a - b\n            if c >= b and a + b > c and a >= m:\n                fits.append((a, b, c))\n    return len(fits)",
-  "proof_note": "Tries every triple a ≤ b ≤ c adding to the perimeter, keeps those that satisfy the triangle inequality and have shortest side at least the bound, and counts them.",
+  "proof": "def answer(p):\n    count = 0\n    for a in range(1, p):\n        for b in range(a, p):\n            c = p - a - b\n            if c < b:\n                continue\n            if a + b <= c:\n                continue\n            if c * c > a * a + b * b:\n                count += 1\n    return count\n# answer(40) == 18",
+  "proof_note": "Plain search over every a ≤ b ≤ c with a + b + c = p. It checks the triangle rule and c² > a² + b² directly, without the ab bound the solution uses.",
   "solution": {
-   "idea": "Count all integer triangles of the given perimeter first, then throw out the few whose shortest side is too small. The unwanted set is tiny, so this is much shorter than building the wanted set.",
+   "idea": "Listing all [[total]] triangles and checking each one takes too long. Fix the longest side c. Then a + b is fixed too, and the obtuse condition becomes a lower bound on the product ab. Only three values of c are left to check, and one of them hides a right triangle sitting exactly on the boundary.",
    "steps": [
     {
-     "say": "Write the sides as $a \\le b \\le c$. The triangle inequality $a+b>c$ with $a+b+c=[[P]]$ means $c$ is less than half the perimeter, so $c \\le [[maxc]]$.",
-     "tex": "c < \\frac{[[P]]}{2} \\implies c \\le [[maxc]]"
+     "say": "Let the sides be $a \\le b \\le c$ and let $s = a + b = [[p]] - c$. For a triangle, $c < s$, so $c < [[h]]$. Since $c$ is the longest side, $c \\ge [[cmin]]$. The angle opposite $c$ is obtuse exactly when $c^2 > a^2 + b^2$.",
+     "tex": "c^2 > a^2 + b^2 = s^2 - 2ab"
     },
     {
-     "say": "For an even perimeter $P$, the number of integer triangles is the whole number nearest to $P^2/48$. This gives the total with no condition on the shortest side.",
-     "tex": "\\frac{[[P]]^2}{48} \\approx [[P**2/48]] \\implies [[total]] \\text{ triangles}"
+     "say": "Rearrange. Since $s + c = [[p]]$, the obtuse condition becomes a lower bound on the product $ab$.",
+     "tex": "2ab > s^2 - c^2 = (s - c)(s + c) = [[p]]([[p]] - 2c) \\implies ab > \\frac{[[p]]}{2}([[p]] - 2c)"
     },
     {
-     "say": "Now find the triangles with shortest side below [[m]]. A shortest side of 1 forces $b+c=[[P-1]]$ with both at most [[maxc]], which is impossible.",
-     "tex": ""
+     "say": "With $a + b = s$ fixed, $ab$ is largest when $a$ and $b$ are as close as possible, and that largest value is at most $s^2/4$. At $c = [[c4]]$ we have $s = [[s4]]$, so $ab$ is at most [[max4]], but it needs to be more than [[K4]]. Smaller values of $c$ do even worse. So only $c = [[c1]], [[c2]], [[c3]]$ can work.",
+     "tex": "\\left(\\frac{[[s4]]}{2}\\right)^2 = [[max4]] < [[K4]]"
     },
     {
-     "say": "A shortest side of 2 gives only 2, 14, 14. A shortest side of 3 gives only 3, 13, 14. So [[bad]] triangles are unwanted.",
-     "tex": "2+14+14=[[P]], \\quad 3+13+14=[[P]]"
+     "say": "For $c = [[c1]]$: $a + b = [[s1]]$ and we need $ab > [[K1]]$. At $a = 2$, $ab = 2 \\times 19 = 38$, which is too small. At $a = 3$, $ab = 54$, which works. So $a$ runs from [[a1]] to [[u1]], which gives [[k1]] triangles. The condition $b \\le c$ only asks for $a \\ge 2$, so it adds nothing here.",
+     "tex": "a = [[a1]], \\dots, [[u1]] \\;\\Rightarrow\\; [[k1]] \\text{ triangles}"
     },
     {
-     "say": "Subtract the unwanted ones from the total.",
-     "tex": "[[total]] - [[bad]] = [[answer]]"
+     "say": "For $c = [[c2]]$: $a + b = [[s2]]$ and we need $ab > [[K2]]$. At $a = 4$, $ab = 72$, which is too small. At $a = 5$, $ab = 85$, which works. So $a$ runs from [[a2]] to [[u2]], which gives [[k2]] triangles. The last one is the isosceles triangle $(11, 11, 18)$, and it counts.",
+     "tex": "a = [[a2]], \\dots, [[u2]] \\;\\Rightarrow\\; [[k2]] \\text{ triangles}"
+    },
+    {
+     "say": "For $c = [[c3]]$: $a + b = [[s3]]$ and we need $ab > [[K3]]$. At $a = 8$, $ab = 8 \\times 15 = 120$ exactly. That is the right triangle $(8, 15, 17)$, so it is not obtuse. So $a$ runs from [[a3]] to [[u3]], which gives [[k3]] triangles.",
+     "tex": "8 \\times 15 = [[K3]] \\;\\Rightarrow\\; a = [[a3]], \\dots, [[u3]] \\;\\Rightarrow\\; [[k3]] \\text{ triangles}"
+    },
+    {
+     "say": "Add the three cases.",
+     "tex": "[[k1]] + [[k2]] + [[k3]] = [[k1 + k2 + k3]]"
     }
    ],
-   "shortcut": "Complement counting: the bound is small, so only sides 2 and 3 need checking. Both are forced because the other two sides must be near the maximum 14.",
-   "remember": "When a condition removes only a few cases, count everything and subtract the few. The largest side below half the perimeter limits those few cases."
+   "shortcut": "Write $c = [[h]] - j$. The condition becomes $ab > [[p]]j$ with $a + b = [[h]] + j$. When $j = 4$, even the split $12 + 12$ fails, so only $j = 1, 2, 3$ matter. Check the smallest $a$ in each case. Watch for the equality case $8 \\cdot 15 = 120$: it is the right triangle 8-15-17.",
+   "remember": "To test whether a triangle with fixed perimeter p and longest side c is obtuse, check whether ab > (p/2)(p − 2c). Equality means a right angle, so check for Pythagorean triples on the boundary."
   },
-  "cards": [],
-  "seconds": 200,
+  "cards": [
+   "Obtuse at c ⇔ c² > a² + b². With a + b = s and s + c = p, this becomes ab > (p/2)(p − 2c).",
+   "For a fixed sum a + b, the product ab is largest when a and b are equal or as close as possible.",
+   "When you count obtuse or acute triangles, the right triangles fall on neither side. Look for Pythagorean triples such as 8-15-17 with the same perimeter.",
+   "Integer triangles with even perimeter p: there are round(p²/48) of them. For p = 40, that is 33."
+  ],
+  "seconds": 180,
   "evidence": {
    "readers": [
     {
      "model": "claude-haiku-5-5",
-     "answer": "17",
+     "answer": "18",
      "agrees": true,
      "level": 2,
      "seconds": 150
     },
     {
      "model": "claude-sonnet-5-5",
-     "answer": "17",
+     "answer": "18",
      "agrees": true,
-     "level": 2,
-     "seconds": 120
+     "level": 3,
+     "seconds": 200
     }
    ],
    "level": {
-    "rated": 2,
+    "rated": 3,
     "ratings": [
      2,
-     2
+     3
     ]
    }
   },
@@ -9133,11 +9736,11 @@
    {
     "box": "key",
     "status": "pass",
-    "note": "A search through every candidate leaves 17 and nothing else.",
+    "note": "A search through every candidate leaves 18 and nothing else.",
     "risk": 0.0,
     "evidence": {
      "found": [
-      "17"
+      "18"
      ],
      "how": "search",
      "stuck": []
@@ -9152,17 +9755,17 @@
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "17",
+       "answer": "18",
        "agrees": true,
        "level": 2,
        "seconds": 150
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "17",
+       "answer": "18",
        "agrees": true,
-       "level": 2,
-       "seconds": 120
+       "level": 3,
+       "seconds": 200
       }
      ],
      "closed_book": null
@@ -9189,17 +9792,17 @@
    {
     "box": "working",
     "status": "pass",
-    "note": "All 4 printed equations hold when they are worked out as printed.",
+    "note": "All 3 printed equations hold when they are worked out as printed.",
     "risk": 0.0,
     "evidence": {
-     "read": 4,
-     "unread": 2
+     "read": 3,
+     "unread": 10
     }
    },
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 79 questions. The closest scores 0.66.",
+    "note": "Nothing like it among 44 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
@@ -9208,56 +9811,48 @@
        "layer": "words",
        "score": 0.0,
        "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
-      },
-      {
-       "other": "qa-37",
-       "layer": "meaning",
-       "score": 0.6567,
-       "text": "A right-angled triangle has an incircle of radius 2 cm and a circumcircle of radius 5 cm. What is the length of its shorter leg, in cm?"
       }
      ],
-     "compared": 79
+     "compared": 44
     }
    },
    {
     "box": "level",
-    "status": "query",
-    "note": "Asked for level 3, but it reads easier: 2.",
-    "risk": 0.12,
+    "status": "pass",
+    "note": "Asked for level 3. Two readers who were not told split between 2 and 3, and the harder one counts.",
+    "risk": 0.0,
     "evidence": {
-     "rated": 2,
+     "rated": 3,
      "ratings": [
       2,
-      2
+      3
      ]
     }
    }
   ],
   "verdict": "stands",
-  "risk": 0.12,
-  "because": [
-   "level"
-  ],
-  "attempts": 1,
+  "risk": 0,
+  "because": [],
+  "attempts": 2,
   "made": {
    "version": "2026-12-17",
-   "writer": "claude-sonnet-5-5",
+   "writer": "claude-opus-5-5",
    "readers": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
    ],
    "shelf": [
     "geo-similar-area",
+    "geo-triangle-sides",
     "geo-inradius",
-    "geo-cevian-area",
-    "geo-bisector"
+    "geo-circumradius"
    ],
-   "calls": 3,
-   "in": 10006,
-   "out": 6740,
-   "usd": 0.079345,
-   "s": 52.510662,
-   "tape": "5c628e28689cc4e418b68109"
+   "tape": "54c2d2975957646f5f9346d9",
+   "calls": 6,
+   "in": 25072,
+   "out": 23439,
+   "usd": 0.507913,
+   "s": 426.188436
   }
  },
  {

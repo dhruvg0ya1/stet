@@ -111,7 +111,7 @@ def explanations(live: bool) -> None:
     print({k: v for k, v in out.items() if k != "rows"})
 
 
-def audit(live: bool, n: int = 150) -> None:
+def audit(live: bool, n: int = 100) -> None:
     """AQuA-RAT, the test split: 254 questions with keys, Apache 2.0."""
     path = RESULTS / "aqua-sample.json"
     items = read(path)

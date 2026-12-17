@@ -56,6 +56,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <ul className="grid content-start gap-1">
               <li><a href={REPO}>Code and question bank on GitHub</a></li>
               <li><a href={`${REPO}/blob/main/docs/Stet.pdf`}>The write-up (PDF)</a></li>
+              <li><a href={`${REPO}/blob/main/docs/Stet-questions.pdf`}>Every question on paper (PDF)</a></li>
               <li><a href="https://linkedin.com/in/dhruvg0yal">Dhruv on LinkedIn</a></li>
             </ul>
             <p className="text-soft">Code is MIT. Reading passages are by their named authors, from The Public Domain Review, CC BY-SA 4.0. CAT is run by the IIMs, who have nothing to do with this.</p>

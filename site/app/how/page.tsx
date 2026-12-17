@@ -7,17 +7,19 @@ export const metadata: Metadata = { title: "How it works", description: "The pat
 
 const DECISIONS: [string, string][] = [
   ["The writer cannot mark its own paper", "The model that drafts a question supplies evidence, and code decides. A model is asked for an opinion only where code has none to give: reading a question cold, and judging how hard it is."],
-  ["The proof has to take another road", "The worked solution uses algebra. The proof searches: it walks through every candidate and keeps the ones that fit the words of the question. If two fit, the question is ambiguous, and we find out for free."],
+  ["The proof has to take another road", "The worked solution uses algebra. The proof searches: it walks through every candidate and keeps the ones that fit the words of the question. If two fit, the question is ambiguous, and that costs nothing to find out."],
+  ["A second proof, from the print", "The author knows what the question was meant to say. So another model, which has seen neither the key nor the first proof, writes its own program from the printed words alone. If a condition is missing from the print, that program finds two answers."],
+  ["A stranger picks the wrong options", "For a reading question the writer sends six wrong options. A model that has never seen the passage ranks them, and the three it finds most convincing are the ones printed."],
   ["Proofs run in a cage", "A model's code is untrusted. It is read node by node against a short list before it runs: arithmetic, loops, functions. No imports, no files, no network, and a fixed budget of steps so an endless loop stops by itself."],
   ["Only the standard library", "The checks need nothing but Python, which is why the same files run on the command line, in CI and in your browser."],
-  ["No vector database", "The shelf has 117 cards and a full bank would have a few tens of thousands of questions. A plain scan answers in milliseconds at that size. The store sits behind one small class, so pgvector or Upstash can replace it when the bank grows."],
+  ["No vector database", `The shelf has ${site.counts.cards} cards and a full bank would have a few tens of thousands of questions. A plain scan answers in milliseconds at that size. The store sits behind one small class, so pgvector or Upstash can replace it when the bank grows.`],
   ["No agent framework", "The loop is write, check, send back, decide. It is forty lines that anyone can read. A framework would add a layer between the reader and the one part they most need to trust."],
-  ["Everything is on tape", "Each model answer is saved against the exact prompt that asked for it. The whole bank can be rebuilt without a key, and a changed prompt shows up as a changed question."],
+  ["Everything is on tape", "Every reply from a model is saved. On each change to the code the whole bank is put together again from those replies, with no key. If a question had been edited by hand, that test would fail."],
   ["Unsure is a verdict", "A question can stand, be struck, or wait. Forcing a yes or no would hide the cases where a person is worth their time."],
 ];
 
 const REVIEW: [string, string][] = [
-  ["Read every question that waits", "They arrive riskiest first, with the doubt written beside them. Budget three minutes each. At the rate in this bank that is about one question in six."],
+  ["Read every question that waits", `They arrive riskiest first, with the doubt written beside them. Budget three minutes each. In this bank that is ${site.counts.verdicts.waits ?? 0} questions out of ${site.counts.questions}.`],
   ["Pull one clean question in ten", "Checks go soft over time and nobody notices. If 59 sampled questions in a row are sound, you can be 95% sure that fewer than one in twenty of the rest is faulty. One bad key in the sample stops the batch."],
   ["Mark some of them twice", "Give one in five to a second reviewer who cannot see the first decision. Keep an eye on Cohen's kappa. Below about 0.7 the two are working to different standards, and the standard needs writing down."],
   ["Turn every rejection into a test", "A question sent back becomes a planted fault with its reason attached. The next version of the checks has to catch it, so the same mistake is paid for once."],
@@ -46,7 +48,7 @@ export default function Page() {
             <p className="mt-5"><Link className="btn" href="/bench?q=qa-11">Reissue this one</Link></p>
           </div>
           <div className="sheet min-w-0">
-            <pre className="scroll-x blue !font-code p-6 text-[0.9rem] leading-[1.6] sm:p-8">{`stem      "A vessel holds [[V]] litres of pure milk.
+            <pre className="scroll-x blue !font-code p-6 text-[0.9rem] leading-[1.6] sm:p-8" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen">{`stem      "A vessel holds [[V]] litres of pure milk.
            [[a]] litres are drawn off …"
 numbers   V = 80,  a = 20,  b = 40
 answer    V - (V - a) * (V - b) / V
@@ -125,7 +127,7 @@ function Path() {
               {i < steps.length - 1 && <path className="stroke text-print" d="M62 27 C95 24 130 29 178 26 M166 18 C171 21 175 24 180 26 C175 29 171 32 167 36" opacity=".75" />}
             </svg>
             <svg viewBox="0 0 54 52" className="h-[52px] w-[52px] lg:hidden" aria-hidden="true"><path className="stroke" d="M26 4 C10 4 3 14 4 27 C5 42 16 49 28 48 C43 47 50 37 49 25 C48 11 38 3 22 5" /></svg>
-            <div><h3 className="lg:mt-3">{s.name}</h3><p className="mt-1.5 text-print">{s.text}</p></div>
+            <div><h2 className="!text-[1.5rem] lg:mt-3">{s.name}</h2><p className="mt-1.5 text-print">{s.text}</p></div>
           </li>
         ))}
       </ol>

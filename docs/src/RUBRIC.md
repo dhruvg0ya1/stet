@@ -34,6 +34,8 @@ Each question is judged on three things the brief asked for. Anchors are written
 
 {{f.table}}
 
+{{missing.text}}
+
 {{base.text}}
 
 ## Results: explanations

@@ -1,0 +1,3594 @@
+[
+ {
+  "id": "aqua-test-3",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "0.26",
+    "why": "P(neither) = 1 − P(A∪B) = 1 − (1.30 − P(A∩B)), and P(A∩B) can be at most 0.56 (A inside B), so the union is at least 0.74 and P(neither) is at most 0.26.",
+    "proof": {
+     "value": "0.26",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "0.26",
+    "why": "P(neither) = 1 - P(A or B) = 1 - (0.56 + 0.74 - P(A and B)), which is largest when P(A and B) is largest, namely 0.56 (A inside B), giving 1 - 0.74 = 0.26.",
+    "proof": {
+     "value": "0.26",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-7",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "12.5",
+    "why": "Distance is 100×10=1000 miles; first 250 miles take 2.5 h, remaining 750 miles at 75 mph take 10 h, total 12.5 h.",
+    "proof": {
+     "value": "12.5",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "12.5",
+    "why": "The full distance is 100 mph × 10 h = 1000 miles, so the first quarter (250 miles) takes 2.5 h at 100 mph and the remaining 750 miles at 75 mph takes 10 h, giving 12.5 h in total.",
+    "proof": {
+     "value": "12.5",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-9",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "40",
+    "why": "Each $250 sale earns 10% = $25, so reaching $1000 takes 1000/25 = 40 sales (taking salary to be commission only).",
+    "proof": {
+     "value": "40",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "40",
+    "why": "Each $250 sale earns 10% = $25, and since the salary is just the commission (no base pay is mentioned), 1000 / 25 = 40 sales reach exactly $1000, while 39 sales give only $975.",
+    "proof": {
+     "value": "40",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-10",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "240",
+    "why": "Required price is (626400 + 5040*110)/5040 ≈ 234.29, so the smallest listed price that guarantees the profit is 240 (230 gives only 604,800).",
+    "proof": {
+     "value": "240",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "234.29",
+    "why": "Yearly output is 420 × 12 = 5040 units, so profit is 5040 × (p − 110) ≥ 626400, giving p ≥ 234.29; no listed price lies in that range, so the smallest option that guarantees the target is 240 (option C), which is not the minimum.",
+    "proof": {
+     "value": "234.29",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "look"
+ },
+ {
+  "id": "aqua-test-16",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "1",
+    "why": "Total steps N = 20 + 10e = 10 + 20e gives e = 1 step/min (N = 30).",
+    "proof": {
+     "value": "1",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "1",
+    "why": "Let v be the escalator speed in steps/minute and N the fixed number of steps from your start to the bottom: walking 20 steps while the escalator runs for 10 minutes gives N = 20 + 10v, and walking 10 steps for 20 minutes gives N = 10 + 20v, so 10 = 10v and v = 1.",
+    "proof": {
+     "value": "1",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-22",
+  "key": "E",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "32.5125",
+    "why": "Each replacement with plain milk multiplies tea concentration by (1 − fraction removed): 50% × 0.85 × 0.85 × 0.90 = 32.5125% ≈ 32.51%.",
+    "proof": {
+     "value": "32.5125",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "32.51",
+    "why": "Each replacement of a fraction f of the mixture multiplies the tea concentration by (1 - f): 50 × 0.85 × 0.85 × 0.90 = 32.5125%, which rounds to 32.51%, option E.",
+    "proof": {
+     "value": "32.51",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-24",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "3.85",
+    "why": "Windy speed is 15−4=11 mph, and 21 min = 0.35 h, so distance = 11×0.35 = 3.85 miles.",
+    "proof": {
+     "value": "3.85",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "3.85",
+    "why": "On a windy day Bill's speed is 15 - 4 = 11 mph, and 21 minutes is 21/60 = 0.35 hours, so the distance is 11 × 0.35 = 3.85 miles, which is option D.",
+    "proof": {
+     "value": "3.85",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-26",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "620",
+    "why": "Simple interest is 500×6×4/100 = 120, so the amount to repay is 500+120 = 620.",
+    "proof": {
+     "value": "620",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "620",
+    "why": "Simple interest is P×R×T/100 = 500×6×4/100 = Rs. 120, so the amount to repay is principal plus interest, 500 + 120 = Rs. 620, which is option C.",
+    "proof": {
+     "value": "620",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-31",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "800",
+    "why": "20 inches contains 20/(1/4) = 80 quarter-inch units, and each unit is 10 miles, so 80 × 10 = 800 miles.",
+    "proof": {
+     "value": "800",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "800",
+    "why": "Since 1/4 inch represents 10 miles, 20 inches contains 20 ÷ (1/4) = 80 quarter-inch segments, and 80 × 10 = 800 miles.",
+    "proof": {
+     "value": "800",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-33",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "36",
+    "why": "By the multiplication principle, the number of routes is 3×4×1×3 = 36.",
+    "proof": {
+     "value": "36",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "36",
+    "why": "By the multiplication principle, the legs are chosen independently, so the count is 3 × 4 × 1 × 3 = 36.",
+    "proof": {
+     "value": "36",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-34",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "15.8114",
+    "why": "The sphere's diameter equals the box's space diagonal, sqrt(3^2+4^2+15^2)=sqrt(250)≈15.81139, which matches B (15.8113, truncated) and no other option.",
+    "proof": {
+     "value": "5sqrt(10)",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "15.8113",
+    "why": "All eight vertices lie on the sphere, so the body diagonal of the box is a diameter, and that diagonal has length sqrt(3^2 + 4^2 + 15^2) = sqrt(250) ≈ 15.8113, which is option B.",
+    "proof": {
+     "value": "15.8113",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-38",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "20000",
+    "why": "500 + 0.05·x = 1500 gives 0.05·x = 1000, so x = 20000, which is option D.",
+    "proof": {
+     "value": "20000",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "20000",
+    "why": "Solve 500 + 0.05 × sales = 1500, so 0.05 × sales = 1000 and sales = 20000.",
+    "proof": {
+     "value": "20000",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-40",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "10 white, 8 brown",
+    "why": "With brown price p, total = 18p + (number of white) = 100, so white = 100 − 18p, and only p = 5 gives 0 ≤ white ≤ 18, so white = 10 and brown = 8 (10×6 + 8×5 = 100); only option A also sums to 18.",
+    "proof": {
+     "value": "10, 8",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "10 white, 8 brown",
+    "why": "With white price w and brown price w−1, the total cost is 18w − (18 − W) = 100, so 18w = 118 − W, and whole-rupee prices force W = 10, w = 6 (brown costs 5), giving 10 white and 8 brown.",
+    "proof": {
+     "value": "10",
+     "options": [],
+     "found": 2
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-41",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "8",
+    "why": "After A's first 2 hours (1/4 of the pool), the remaining 3/4 takes 3 hours together, so the combined rate is 1/4 per hour; subtracting A's 1/8 leaves B at 1/8 per hour, i.e. 8 hours.",
+    "proof": {
+     "value": "8",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "8",
+    "why": "Hose A fills 1/8 of the pool per hour, so after 2 hours alone it has filled 1/4, leaving 3/4; the two hoses fill 3/4 in 3 hours, a combined rate of 1/4 per hour, so B's rate is 1/4 - 1/8 = 1/8 and B alone needs 8 hours.",
+    "proof": {
+     "value": "8",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-49",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "42.857%",
+    "why": "After a 30% cut the price is 70, and restoring 100 needs a rise of 30/70 = 42.857% ≈ 42.86%.",
+    "proof": {
+     "value": "300/7",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "42.86 (exact value 300/7 ≈ 42.857%)",
+    "why": "After a 30% cut the price is 0.7P, so restoring P needs a factor of 1/0.7 = 10/7, an increase of 3/7 ≈ 42.86% of the reduced price, not 30%.",
+    "proof": {
+     "value": "42.86",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-54",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "11",
+    "why": "Brown does 8/6=4/3 houses, Black does 6/8=3/4, total 25/12, leaving 3-25/12=11/12 of a house, which Blue paints in (11/12)*12 = 11 days.",
+    "proof": {
+     "value": "11",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "11",
+    "why": "Reading the first 8 days as Mr. Brown painting alone (the only reading that leaves work for Blue and matches an option), he paints 8/6 = 4/3 houses, Black then paints 6/8 = 3/4 house, leaving 3 - 4/3 - 3/4 = 11/12 of a house, which Blue finishes in 11/12 x 12 = 11 days.",
+    "proof": {
+     "value": "11",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-55",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "272",
+    "why": "16 and 17 are coprime, so the next simultaneous departure is at lcm(16,17)=16*17=272 minutes.",
+    "proof": {
+     "value": "272",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "272",
+    "why": "Both trains leave together again at the first common multiple of 16 and 17, and since 16 and 17 are coprime that is their product, 16 × 17 = 272 minutes.",
+    "proof": {
+     "value": "272",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-59",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "none",
+    "why": "Five consecutive odd numbers sum to 5n with n odd, so sum/10 = n/2 is never an integer and cannot be a perfect square (the intended \"divided by 5\" would give 47 in 45-53, but that isn't what is worded).",
+    "proof": {
+     "value": "",
+     "options": [],
+     "found": 0
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "none",
+    "why": "Five consecutive odd numbers sum to 5(x+4) with x+4 odd, so the sum is an odd multiple of 5 and never divisible by 10; if the divisor were 5 instead, x+4 would be an odd perfect square giving the run 45, 47, 49, 51, 53, so option A (47) would be the intended answer.",
+    "proof": {
+     "value": "none",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-60",
+  "key": "E",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "1000",
+    "why": "8% + 80% + 10% = 98% are interested in a game, so the other 2% is 20 students, which makes the total 1000.",
+    "proof": {
+     "value": "1000",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "1000",
+    "why": "Assuming each student is in only one group, 8% + 80% + 10% + 20 unaffected students = all N students, so 2% of N = 20 and N = 1000 (check: 80 + 800 + 100 + 20 = 1000).",
+    "proof": {
+     "value": "1000",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-66",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "12.5",
+    "why": "Vitamin A needs x ≥ 1/0.08 = 12.5 g and vitamin E needs x ≥ 1/0.09 ≈ 11.1 g, so the larger requirement, 12.5 g, governs.",
+    "proof": {
+     "value": "12.5",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "12.5",
+    "why": "Each gram supplies 9% of the vitamin E requirement and 8% of the vitamin A requirement, so the vitamin A constraint is binding: 8x ≥ 100 gives x ≥ 12.5 grams, which also gives 9(12.5) = 112.5% of vitamin E, so both minimums are met.",
+    "proof": {
+     "value": "12.5",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-68",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "6",
+    "why": "Since 5+17=22, R lies between S and T; with S=0, T=22, R=5, midpoint U=11, so RU=11-5=6.",
+    "proof": {
+     "value": "6",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "6",
+    "why": "The only collinear order consistent with RS=5, RT=17, ST=22 is S, R, T (since SR + RT = 5 + 17 = 22 = ST), so with S at 0 and T at 22, R sits at 5 and the midpoint U sits at 11, giving RU = 11 - 5 = 6.",
+    "proof": {
+     "value": "6",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-71",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "126",
+    "why": "Bus fare per person is 2T/3, so 6(2T/3)+8T = 12T = 1512, giving T = 126.",
+    "proof": {
+     "value": "126",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "126",
+    "why": "Bus fare for 2 is (4/3) of the train fare T, so each bus ticket is (2/3)T, and 6(2/3)T + 8T = 12T = 1512 gives T = 126.",
+    "proof": {
+     "value": "126",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-72",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "22",
+    "why": "Perimeter of a rectangle is 2×(length+width) = 2×(8+3) = 22 cm, matching option B only.",
+    "proof": {
+     "value": "22",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "22",
+    "why": "A rectangle has two sides of 8 cm and two sides of 3 cm, so the perimeter is 2(8 + 3) = 22 cm, which is option B.",
+    "proof": {
+     "value": "22",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-77",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "0.8",
+    "why": "Taking \"the first train\" as the main-line train (the one starting at 5:00, the other starting 5:02), over a 10-minute cycle with main at 0 and harbor at 2, an arrival in (2,10] (8 of 10 minutes) meets the main train first, so P = 0.8 (harbor would be 0.2, not an option); the wording does not name the train, which is a mild ambiguity.",
+    "proof": {
+     "value": "0.8",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "0.8",
+    "why": "Taking the man's arrival uniformly over one 10-minute cycle from 5:00, the main-line train (5:00, 5:10, ...) is his first train unless he arrives in the 2 minutes before the harbor train at 5:02, so P(main) = 8/10 = 0.8 (and P(harbor) = 0.2).",
+    "proof": {
+     "value": "0.8",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-83",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "56",
+    "why": "Each triangle has area s(s-4)/2=70, so s(s-4)=140 gives s=14 (14×10), and the perimeter is 4×14=56.",
+    "proof": {
+     "value": "56",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "56",
+    "why": "Trimming 4 ft from one edge of a square of side s leaves an s by (s-4) rectangle; each diagonal half has area s(s-4)/2 = 70, so s(s-4) = 140, giving s = 14 and a square perimeter of 4 × 14 = 56.",
+    "proof": {
+     "value": "56",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-86",
+  "key": "E",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "E",
+    "also": "",
+    "state": "no option fits",
+    "answer": "525",
+    "why": "20% and 28% of N both being whole numbers needs N to be a multiple of 25 (28% = 7N/25), so the least N above 501 is 525, which is below the smallest listed option (550).",
+    "proof": {
+     "value": "525",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "525",
+    "why": "20% of N = N/5 and 28% of N = 7N/25 must both be whole numbers, so 25 divides N; the smallest multiple of 25 above 501 is 525, which is not among 550, 570, 600, 700, so the answer is \"none of these\".",
+    "proof": {
+     "value": "525",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "look"
+ },
+ {
+  "id": "aqua-test-89",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "3% profit",
+    "why": "Cost price = 27.50/1.10 = 25, so selling at 25.75 gives a profit of 0.75/25 = 3%.",
+    "proof": {
+     "value": "3",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "3% profit",
+    "why": "Cost price is 27.50 / 1.10 = Rs 25, so selling at Rs 25.75 gives a profit of 0.75 on 25, which is 3%.",
+    "proof": {
+     "value": "3",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-93",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "20",
+    "why": "The overlap can't exceed the smaller set (20 fiction), and making all 20 fiction books hardcover gives a union of 30, which fits within 45 books.",
+    "proof": {
+     "value": "20",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "20",
+    "why": "The overlap cannot exceed either group, so it is at most min(30, 20) = 20, and 20 is achievable because the 15 non-hardcover books can hold the remaining fiction books if the overlap is 20 (all 20 fiction books are hardcover, leaving 10 hardcover non-fiction and 15 non-hardcover non-fiction, which totals 45).",
+    "proof": {
+     "value": "20",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-94",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "15",
+    "why": "With x papers on each of 6 weekdays and 2x on Sunday, cost is 6x + 4(2x) = 14x = 210, so x = 15.",
+    "proof": {
+     "value": "15",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "15",
+    "why": "Let m be the papers bought on each non-Sunday day, so Sunday is 2m at $4 each and the other six days are m each at $1, giving 8m + 6m = 14m = 210, so m = 15.",
+    "proof": {
+     "value": "15",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-98",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "58",
+    "why": "Solving x = 29 + x/2 gives x/2 = 29, so x = 58, and 29 + 58/2 = 58 checks.",
+    "proof": {
+     "value": "58",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "58",
+    "why": "Let Meenu's weight be x; the statement \"29 kg plus half of my weight\" gives x = 29 + x/2, so x/2 = 29 and x = 58, which is option D.",
+    "proof": {
+     "value": "58",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-99",
+  "key": "E",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "60",
+    "why": "The first tablet is taken at time 0, so 5 tablets have 4 gaps of 15 minutes, which is 4×15 = 60 minutes.",
+    "proof": {
+     "value": "60",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "60",
+    "why": "Taking the first tablet at t=0 and one every 15 minutes gives doses at 0, 15, 30, 45 and 60 minutes, so there are 4 gaps of 15 minutes between the first and last tablet, totalling 60 minutes (the naive 5×15=75 counts a gap that never happens).",
+    "proof": {
+     "value": "60",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-101",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "25",
+    "why": "With a=7, d=0.25 years, sum = n/2(14+0.25(n-1)) = 250 gives n(n+55)=2000, so n=25.",
+    "proof": {
+     "value": "25",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "25",
+    "why": "With the youngest at 7 years and a common difference of 0.25 years, the sum 7n + 0.25·n(n−1)/2 = 250 reduces to n² + 55n − 2000 = 0, whose positive root is n = 25; check: 25·7 + 0.25·300 = 175 + 75 = 250.",
+    "proof": {
+     "value": "25",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-104",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "5:45 pm on the same day",
+    "why": "A has a 120 km head start at 2 pm and B gains 32 km/h, so B catches A after 120/32 = 3.75 h, at 5:45 pm the same day, which matches none of A-D.",
+    "proof": {
+     "value": "225",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "5:45 pm on the same day",
+    "why": "Both trains travel the same way, so when B starts at 2 pm, A is already 3 h × 40 = 120 km ahead; B closes that gap at 72 − 40 = 32 kmph, taking 120/32 = 3.75 h, so they meet at 5:45 pm the same day, which none of the options gives.",
+    "proof": {
+     "value": "5:45 pm",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-107",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "y^3/x^2",
+    "why": "Work is proportional to men×hours×days, so x = k·x³ gives k = 1/x², and y men, y hours, y days give y³/x² units.",
+    "proof": {
+     "value": "6.75",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "y^3/x^2 units",
+    "why": "Work is proportional to men × hours × days, so W = k·m·h·d; the first case gives x³k = x, so k = 1/x², and the second case gives y³/x² units.",
+    "proof": {
+     "value": "B",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-109",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "130",
+    "why": "B bisects arc AC so AB=BC=80; BD=BC+CD=150 gives CD=70; the arc A→B→C→D is 230, so minor arc AD = 360−230 = 130.",
+    "proof": {
+     "value": "130",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "130",
+    "why": "B bisects arc AC, so arc AB = arc BC = 80°; the 150° minor arc BD runs from B through C, so CD = 150 − 80 = 70°, and the minor arc AD (the arc not containing B and C) is 360 − (160 + 70) − ... more simply 360 − 230 = 130°.",
+    "proof": {
+     "value": "130",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-111",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "80",
+    "why": "Trapezium area = (1/2)(10+6)·d = 8d = 640, so d = 80.",
+    "proof": {
+     "value": "80",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "80",
+    "why": "A trapezium's area is (top + bottom)/2 × depth, so (10 + 6)/2 × h = 640 gives 8h = 640 and h = 80.",
+    "proof": {
+     "value": "80",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-113",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "3000pi",
+    "why": "300 rev/min for 30 s is 150 revolutions, each 2π·10 = 20π cm, so 150·20π = 3000π cm.",
+    "proof": {
+     "value": "3000",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "3000π cm (coefficient 3000)",
+    "why": "At 300 rpm for 30 s the point makes 300/60 × 30 = 150 revolutions, and each revolution on a 10 cm radius covers 2π(10) = 20π cm, so the total is 150 × 20π = 3000π cm.",
+    "proof": {
+     "value": "3000",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-120",
+  "key": "E",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "168",
+    "why": "Adding x to each gives (64+x)/(40+x)=4/3, so x=32, making 96 boys and 72 girls, a total of 168.",
+    "proof": {
+     "value": "168",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "168",
+    "why": "If x boys and x girls join, (64+x)/(40+x) = 4/3 gives 192+3x = 160+4x, so x = 32, and the group then has 96 boys + 72 girls = 168 members.",
+    "proof": {
+     "value": "168",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-121",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "240",
+    "why": "Time = 48/12 = 4 hours, and 4 × 60 = 240 minutes.",
+    "proof": {
+     "value": "240",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "240",
+    "why": "At 12 mph the cyclist covers 1/5 mile per minute, so 48 miles takes 48 ÷ (12/60) = 240 minutes (4 hours).",
+    "proof": {
+     "value": "240",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-123",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "22.5",
+    "why": "x − 30 = x/3 gives x = 45, since 45 − 30 = 15 = 45/3, so 50% of 45 = 22.5.",
+    "proof": {
+     "value": "22.5",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "22.5",
+    "why": "Subtracting 30 from the number n leaves n/3, so n - 30 = n/3, which gives 2n/3 = 30 and n = 45; then 50% of 45 is 22.5, which is option A.",
+    "proof": {
+     "value": "22.5",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-126",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "D",
+    "state": "more than one fits",
+    "answer": "59:91",
+    "why": "Zinc = 40*6/15 + 60*7/18 = 118/3 and copper = 40*9/15 + 60*11/18 = 182/3, so the ratio is 118:182 = 59:91, which is printed in both B and D.",
+    "proof": {
+     "value": "59",
+     "options": [],
+     "found": 2
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "D",
+    "state": "more than one fits",
+    "answer": "59:91",
+    "why": "Alloy X (6:9, zinc fraction 6/15) gives 16 g zinc and 24 g copper from 40 g, and alloy Y (7:11, zinc fraction 7/18) gives 70/3 g zinc and 110/3 g copper from 60 g, so Z has 118/3 g zinc and 182/3 g copper, a ratio of 118:182 = 59:91; options B and D both print \"59:91\", so the key cannot distinguish them.",
+    "proof": {
+     "value": "59:91",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-129",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "86",
+    "why": "182/211 ≈ 0.8626, which rounds to 86%, and no other option is close.",
+    "proof": {
+     "value": "86",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "86.3 (approximately 86)",
+    "why": "The percent is 182/211 × 100 ≈ 86.3%, which matches option D (86%) and no other option is close.",
+    "proof": {
+     "value": "86",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-133",
+  "key": "E",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "770",
+    "why": "4×140 = 560 for adults plus 3×70 = 210 for children gives 770.",
+    "proof": {
+     "value": "770",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "770",
+    "why": "A child's fare is half the adult fare, so 140/2 = 70, and 4 adults × 140 + 3 children × 70 = 560 + 210 = 770, which is option E.",
+    "proof": {
+     "value": "770",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-136",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "2",
+    "why": "20c+25b=340 reduces to 4c+5b=68; c=0 and c=1 give non-integer b, while c=2 gives b=12.",
+    "proof": {
+     "value": "2",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "2",
+    "why": "The total of 340 cents must equal 20c + 25b, which reduces to 4c + 5b = 68, so b must be a multiple of 4 and the feasible pairs are (c, b) = (17, 0), (12, 4), (7, 8), (2, 12), giving a minimum of 2 copper coins.",
+    "proof": {
+     "value": "2",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-138",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "43",
+    "why": "Car X's speed is 320/8 = 40 km/h and car Y's speed is 415/5 = 83 km/h, so the difference is 83 − 40 = 43 km/h.",
+    "proof": {
+     "value": "43",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "43",
+    "why": "Car X's speed is 320/8 = 40 km/h and car Y's speed is 415/5 = 83 km/h, so the difference is 83 − 40 = 43 km/h, which is option C.",
+    "proof": {
+     "value": "43",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-139",
+  "key": "E",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "10/3",
+    "why": "Total time is d/10 + d/5 = 3d/10 = 1 hour, so d = 10/3 miles, which is not among 9, 6, 4, 3, 2.",
+    "proof": {
+     "value": "10/3",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "10/3 (about 3.33 miles)",
+    "why": "With distance d, the total time is d/10 + d/5 = 3d/10 = 1 hour, so d = 10/3 miles, which matches none of 9, 6, 4, 3, or 2 (D, 3, is only the nearest value, not an exact match).",
+    "proof": {
+     "value": "10/3",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-140",
+  "key": "E",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "360",
+    "why": "80% of 600 is 480 sold, split equally gives 240 white sold, which is all the white balls, so yellow = 600 - 240 = 360.",
+    "proof": {
+     "value": "360",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "360",
+    "why": "The store sold 80% of 600 = 480 balls; since it sold equal numbers of each colour, 240 white and 240 yellow were sold, and since all white balls were sold the store began with 240 white and therefore 600 - 240 = 360 yellow.",
+    "proof": {
+     "value": "360",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-141",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "12.5",
+    "why": "Similar triangles give h = 17.5 × 28.75 / 40.25, and 28.75/40.25 = 5/7, so h = 12.5 m.",
+    "proof": {
+     "value": "12.5",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "12.5",
+    "why": "Under similar conditions the height-to-shadow ratio is constant, so 17.5/40.25 = h/28.75 gives h = 17.5 × 28.75 / 40.25 = 12.5 m, which is option B.",
+    "proof": {
+     "value": "12.5",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-145",
+  "key": "E",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "6",
+    "why": "There are 5 colours, so the worst case is one tie of each colour with 5 ties, and the 6th tie must repeat a colour.",
+    "proof": {
+     "value": "6",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "6",
+    "why": "There are 5 colours, so the worst case is drawing one tie of each colour (5 ties with no pair), and the 6th tie must match one of them (pigeonhole principle).",
+    "proof": {
+     "value": "6",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-146",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "125/12 ≈ 10.4167",
+    "why": "Division and multiplication evaluate left to right, so 25/12*5 = (25/12)*5 = 125/12 ≈ 10.4167, which is not listed; option B (0.4167) only results from the different reading 25/(12*5).",
+    "proof": {
+     "value": "125/12",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "10.4167 (125/12)",
+    "why": "Reading 25/12*5 left to right gives (25/12)*5 = 125/12 ≈ 10.4167, which matches no option; option B (0.4167) equals 25/(12*5) = 25/60, a different grouping that the expression does not state.",
+    "proof": {
+     "value": "10.4167",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-147",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "2",
+    "why": "Read as log base 2 of 4, the value is the exponent x with 2^x = 4, so x = 2.",
+    "proof": {
+     "value": "2",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "2",
+    "why": "log2 4 asks for the exponent x with 2^x = 4, and since 2^2 = 4, the value is 2.",
+    "proof": {
+     "value": "2",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-148",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "50",
+    "why": "Selling price is 90 × 7.50 = 675, so the gain is 675 − 450 = 225, and 225/450 × 100 = 50%.",
+    "proof": {
+     "value": "50",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "50",
+    "why": "Selling revenue is 90 × 7.50 = Rs. 675 against a cost of Rs. 450, so the gain is Rs. 225, and 225 / 450 × 100 = 50% on cost price.",
+    "proof": {
+     "value": "50",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-149",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "56 minutes after 7 am (i.e. 7:56 am)",
+    "why": "By 7 am M has covered half the distance (2 of 4 h), leaving D/2 to close at D/4 + D/3.5 = 15D/28, which takes 14/15 h = 56 min, so they cross at 7:56 am (the options give minutes after 7 am).",
+    "proof": {
+     "value": "56",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "56 min after train N leaves City B (crossing at 7:56 am)",
+    "why": "With distance D, M's speed is D/4 per hour (5am to 9am) and N's is D/3.5 per hour (7am to 10:30am); equating their positions from A, (t-5)/4 = 1 - (2/7)(t-7) gives t = 7 h 56 min, so they meet 56 minutes after N starts. The literal clock time 7:56 am is not an option, so the answer is read as the elapsed time from N's 7am departure, which matches D.",
+    "proof": {
+     "value": "56",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-151",
+  "key": "E",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "960",
+    "why": "The score fraction stays the same, so 504/M = 420/800, which gives M = 504×800/420 = 960.",
+    "proof": {
+     "value": "960",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "960",
+    "why": "Scaling the score proportionally gives 504/M = 420/800, so M = 504 × 800 / 420 = 960, and 504/960 × 800 = 420 checks out.",
+    "proof": {
+     "value": "960",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-152",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "15",
+    "why": "Scaling proportionally, 10 bottles per 8 people is 1.25 bottles per person, so 12 people need 10*12/8 = 15 bottles, which is not among 6, 8, 10, 12, 14.",
+    "proof": {
+     "value": "15",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "15",
+    "why": "Keeping the rate of 10 bottles per 8 people gives 10 × 12 / 8 = 15 bottles for 12 people, and 15 is not among the options (6, 8, 10, 12, 14).",
+    "proof": {
+     "value": "15",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-154",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "4",
+    "why": "Rs.260 at Rs.2/m gives 130 m of paper, which at 0.5 m wide covers 65 sq m. Adding the 15 sq m for doors and windows gives a wall area of 80 sq m. With semi-perimeter s = 2.5h, the wall area is 2h·s = 5h² = 80, so h = 4 m.",
+    "proof": {
+     "value": "4",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "4",
+    "why": "Rs 260 at Rs 2 per metre buys 130 m of paper, which at 0.5 m wide is 65 sq m; with walls of area 2·s·h = 5h² (since s = 5h/2) minus 15 sq m for openings, 5h² − 15 = 65 gives h² = 16, so h = 4 m.",
+    "proof": {
+     "value": "4",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-155",
+  "key": "E",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "102",
+    "why": "The terms -50 through 50 cancel to 0, so adding 51 gives sum 51, so the run is -50..51, which has 102 terms (equivalently k² - 101k - 102 = 0 gives k = 102).",
+    "proof": {
+     "value": "102",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "102",
+    "why": "With least term -50 and k terms, the sum is k(-50) + k(k-1)/2 = 51, which gives k^2 - 101k - 102 = 0, so (k - 102)(k + 1) = 0 and k = 102 (the root k = -1 is rejected); check: -50 through 51 is 102 terms summing to 51.",
+    "proof": {
+     "value": "102",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-156",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "25",
+    "why": "Total selections are 10×5=50, and each student picks 2 songs, so 50/2=25 students.",
+    "proof": {
+     "value": "25",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "25",
+    "why": "Each of the 10 songs was picked 5 times, so there are 50 selections in total, and each student makes exactly 2 selections, so 50 / 2 = 25 students.",
+    "proof": {
+     "value": "25",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-160",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "28",
+    "why": "After the shifts Neha is at position 14 and Radha at n-7 from the left, and 6 children between them gives n-7-14-1=6, so n=28 (the other reading gives n=14, which is not an option).",
+    "proof": {
+     "value": "28",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "28",
+    "why": "With n children, Radha starts at position n-5 and moves to n-7, Neha moves from 12 to 14; they are then 7 positions apart (6 children between), so n-7-14 = 7 gives n = 28, with Neha still left of Radha as in the original order (the other solution n = 14 has Radha already left of Neha and is not among the options).",
+    "proof": {
+     "value": "28",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-162",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "none",
+    "also": "",
+    "state": "cannot be answered",
+    "answer": "none",
+    "why": "The question never says how his expenditure changes when income rises 20%: if the spending amount stays fixed it is 70/1.2 ≈ 58.3% of the new income (option A), but if spending rises with income it stays 70%, which is not an option, so the answer is not determined.",
+    "proof": {
+     "value": "58.3333",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "cannot be answered",
+    "answer": "58.3% if expenditure stays at its original amount (70 of 100), read as a share of the new income of 120; 70% if he keeps spending the same share of income",
+    "why": "The wording does not say whether his spending stays the same in rupees or whether he keeps spending 70% of his income; the only reading that matches an option is fixed spending, 70/120 = 58.3%, while the proportional reading gives 70%, which is not listed.",
+    "proof": {
+     "value": "58.3",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-163",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "14",
+    "why": "The number of bouquets must divide both 28 and 98, so the greatest is gcd(28,98)=14, giving 2 white and 7 red tulips per bouquet.",
+    "proof": {
+     "value": "14",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "14",
+    "why": "Identical bouquets with no flowers left over means the number of bouquets must divide both 28 and 98, so the maximum is gcd(28, 98) = 14, giving 2 white and 7 red tulips per bouquet.",
+    "proof": {
+     "value": "14",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-166",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "100",
+    "why": "Combined rate is 1/2 + 1/2 = 1 page per second, so 100 pages take 100 seconds.",
+    "proof": {
+     "value": "100",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "100",
+    "why": "Together the printers print 1/2 + 1/2 = 1 page per second, so 100 pages take 100 / 1 = 100 seconds.",
+    "proof": {
+     "value": "100",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-171",
+  "key": "E",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "12",
+    "why": "Net zero requires 2h = 3(20−h), so 5h = 60 and h = 12; check: 12×2 = 24 = 8×3.",
+    "proof": {
+     "value": "12",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "12",
+    "why": "With H heads and T = 20 - H tails, Christopher pays 2H and receives 3T, so breaking even requires 2H = 3(20 - H), giving H = 12 (and T = 8).",
+    "proof": {
+     "value": "12",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-172",
+  "key": "E",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "88",
+    "why": "The second meeting is head-on after they have together covered 3D, so t = 3D/132, and the gap (78−54)t = 24·3D/132 = 6D/11 = 48 gives D = 88 km, which is not among the options.",
+    "proof": {
+     "value": "88",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "88",
+    "why": "At the second meeting the two have together covered 3D, so 132t = 3D, and Bob minus Allen is 24t = 48, giving t = 2 h and D = 88 km, which is not among the options (the closest, 84 km, gives a difference of about 45.8 km, not 48).",
+    "proof": {
+     "value": "88",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-177",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "20",
+    "why": "Sachin is 40-10=30 now, so he was 20 ten years ago, Ajay was 20/2=10 then, and Ajay is 10+10=20 now.",
+    "proof": {
+     "value": "20",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "20",
+    "why": "Sachin will be 40 in 10 years, so he is 30 today; 10 years ago he was 20, which is twice Ajay's age then, so Ajay was 10 then and is 20 today.",
+    "proof": {
+     "value": "20",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-180",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "16000",
+    "why": "0.05% = 0.0005, so N = 8/0.0005 = 16000.",
+    "proof": {
+     "value": "16000",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "16000",
+    "why": "Since 0.05% = 1/2000 of the flowers flown by are bypassed, 8 bypassed flowers requires 8 × 2000 = 16000 flowers flown by.",
+    "proof": {
+     "value": "16000",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-182",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "(a+b)(a-b)",
+    "why": "Reading it as (a²−b²)/(a+b)² × ? = (a−b)², ? = (a−b)²(a+b)²/((a−b)(a+b)) = (a+b)(a−b).",
+    "proof": {
+     "value": "A",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "E",
+    "also": "",
+    "state": "no option fits",
+    "answer": "(2a-b)(a+b)^2/b",
+    "why": "Solving a^2 - [b^2/(a+b)^2]·? = (a-b)^2 gives ? = (a^2-(a-b)^2)(a+b)^2/b^2 = (2a-b)(a+b)^2/b, which at a=2, b=1 equals 27, while every listed option gives 0, 1, 9 or 9 there, so none is the required expression.",
+    "proof": {
+     "value": "E",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "look"
+ },
+ {
+  "id": "aqua-test-183",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "61",
+    "why": "Setting x-36 = 86-x gives 2x=122, so x=61, which is option D.",
+    "proof": {
+     "value": "61",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "61",
+    "why": "The condition x - 36 = 86 - x gives 2x = 122, so x = 61, and checking gives 61 - 36 = 25 = 86 - 61.",
+    "proof": {
+     "value": "61",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-184",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "5000p",
+    "why": "Phones = 4 crates × p pallets × 1250 phones per pallet = 5000p, which is not among the options (1000p, 1500p, 2000p, 2500p, 30000).",
+    "proof": {
+     "value": "5000",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "5000p",
+    "why": "Each crate holds p × 1250 = 1250p phones, so 4 crates hold 4 × 1250p = 5000p phones, which matches none of the options A-D (1000p, 1500p, 2000p, 2500p) and E (30000) is a fixed number that equals 5000p only when p = 6.",
+    "proof": {
+     "value": "none",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-186",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "33",
+    "why": "Speed is 1/30 mile/s, so 3 s to enter means the train is 0.1 mile long, and clearing the tunnel needs 1.1 miles, which takes 33 s.",
+    "proof": {
+     "value": "33",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "33",
+    "why": "At 120 mph (1/30 mile per second) the 3 seconds to enter the tunnel means the train is 0.1 mile long, so it must travel 1 + 0.1 = 1.1 miles to clear the tunnel, which takes 1.1 × 30 = 33 seconds.",
+    "proof": {
+     "value": "33",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-189",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "7.5",
+    "why": "Rice is 2 parts = 3 lb, so one part is 1.5 lb, and corn is 5 parts = 7.5 lb.",
+    "proof": {
+     "value": "7.5",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "7.5",
+    "why": "Rice is 2 parts and equals 3 lb, so one part is 1.5 lb, and corn is 5 parts, giving 5 × 1.5 = 7.5 lb.",
+    "proof": {
+     "value": "7.5",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-194",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "12",
+    "why": "The LCM of 36, 40 and 48 is 2^4·3^2·5 = 720 seconds, which is 12 minutes.",
+    "proof": {
+     "value": "12",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "12",
+    "why": "The bells coincide again after the least common multiple of 36, 40 and 48 seconds, which is 720 seconds = 12 minutes.",
+    "proof": {
+     "value": "12",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-195",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "21",
+    "why": "Height is proportional to shadow length, so the tree's height is 14*15/10 = 21 m.",
+    "proof": {
+     "value": "21",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "21",
+    "why": "Under the same sun conditions the height-to-shadow ratio is constant, so h = 14 × 15 / 10 = 21 m.",
+    "proof": {
+     "value": "21",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-198",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "60",
+    "why": "Distance is 20×60=1200 km, so 10 hours needs 120 km/h, and the gain is 120−60=60 km/h, which is not listed (120 is the new speed, not the gain).",
+    "proof": {
+     "value": "60",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "60",
+    "why": "The distance is 60 km/h × 20 h = 1200 km, so covering it in 10 hours needs 120 km/h, and the gain is 120 − 60 = 60 km/h, which is not listed (option C is the required new speed, not the gain).",
+    "proof": {
+     "value": "60",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-199",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "13/45",
+    "why": "Roger is the cheater, so \"correct but not via cheating\" means Roger is wrong and at least one of Alan or Peter is right: (1/3)(1 − (4/5)(1/6)) = (1/3)(13/15) = 13/45.",
+    "proof": {
+     "value": "13/45",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "13/45",
+    "why": "Read \"correct but not via cheating\" as: the question is answered correctly by someone, and Roger (the cheat) is wrong, so P = P(Roger wrong) × P(Alan or Peter correct) = (1/3) × (1 − (4/5)(1/6)) = (1/3)(13/15) = 13/45, which equals P(any correct) − P(Roger correct) = 43/45 − 2/3.",
+    "proof": {
+     "value": "13/45",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-206",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "150",
+    "why": "2x/3 − 10 = 40 + x/3 gives x/3 = 50, so x = 150; check: 100 − 10 = 90 = 40 + 50.",
+    "proof": {
+     "value": "150",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "150",
+    "why": "Writing the statement as (2/3)x - 10 = 40 + (1/3)x and subtracting (1/3)x from both sides gives (1/3)x = 50, so x = 150.",
+    "proof": {
+     "value": "150",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-207",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "6",
+    "why": "Two distinct real roots need 25 - 4k > 0, so k < 6.25, and the largest integer k is 6, which is not among the options.",
+    "proof": {
+     "value": "6",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "6",
+    "why": "Two distinct real roots need discriminant 25 - 4k > 0, so k < 6.25, and the largest integer is k = 6, which is not among the options (9, 7, 3, 8, 12).",
+    "proof": {
+     "value": "6",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-209",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "11",
+    "why": "Riding takes 100/10 = 10 hours, and she rests after 15, 30, 45, 60, 75 and 90 km (6 rests of 10 minutes = 1 hour), with no rest needed at 100 km, so the total is 11 hours.",
+    "proof": {
+     "value": "11",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "11",
+    "why": "Riding 100 km at 10 km/h takes 10 hours, and she rests after 15, 30, 45, 60, 75 and 90 km (six 10-minute stops, 1 hour total), giving 10 + 1 = 11 hours, with no stop needed at the finish.",
+    "proof": {
+     "value": "yes",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-214",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "0.5",
+    "why": "Solving (0.4+x)/(1+x)=0.6 gives x=0.5, and 0.9 gal juice in 1.5 gal total is 60%.",
+    "proof": {
+     "value": "0.5",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "0.5",
+    "why": "Adding x gallons of orange juice gives (0.4 + x) orange juice in (1 + x) gallons, and setting (0.4 + x)/(1 + x) = 0.6 gives 0.4 + x = 0.6 + 0.6x, so 0.4x = 0.2 and x = 0.5.",
+    "proof": {
+     "value": "0.5",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-219",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "97",
+    "why": "Day 8 = 15×90 − 7×87 − 7×92 = 1350 − 609 − 644 = 97.",
+    "proof": {
+     "value": "97",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "97",
+    "why": "The 15-day total is 15 × 90 = 1350, the first 7 days total 7 × 87 = 609, and the last 7 days total 7 × 92 = 644, so the 8th day (the only day outside both blocks) is 1350 − 609 − 644 = 97.",
+    "proof": {
+     "value": "97",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-220",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "33",
+    "why": "With numbers 3k and 5k, (3k-9)/(5k-9)=12/23 gives k=11, so the numbers are 33 and 55 and 24:46 = 12:23.",
+    "proof": {
+     "value": "33",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "33",
+    "why": "Writing the numbers as 3k and 5k, the condition (3k-9)/(5k-9) = 12/23 cross-multiplies to 69k - 207 = 60k - 108, so k = 11 and the smaller number is 33; check: 24 : 46 = 12 : 23.",
+    "proof": {
+     "value": "33",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-222",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "24",
+    "why": "4 books can be arranged in 4! = 24 orders, and at one arrangement per minute that takes 24 minutes.",
+    "proof": {
+     "value": "24",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "23",
+    "why": "Anna has 4! = 24 distinct arrangements, and she starts in one of them, so she needs 24 - 1 = 23 one-book moves (one per minute) to reach all the others; the 24 in option D only fits if the starting arrangement is wrongly counted as a minute.",
+    "proof": {
+     "value": "23",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "look"
+ },
+ {
+  "id": "aqua-test-223",
+  "key": "E",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "36",
+    "why": "Two successive 20% discounts leave 0.8 × 0.8 = 0.64 of the price, so the total discount is 1 − 0.64 = 36%.",
+    "proof": {
+     "value": "36",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "E",
+    "also": "",
+    "state": "sound",
+    "answer": "36",
+    "why": "Successive discounts multiply: paying 80% of the price and then 80% of that leaves 0.8 × 0.8 = 0.64, so the total discount is 36%, not the 40% that simple addition would give.",
+    "proof": {
+     "value": "36",
+     "options": [
+      "E"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-224",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "126",
+    "why": "The unpainted side's opposite side is also 9, so the two other painted sides sum to 37-9=28, each 14, giving area 9×14=126.",
+    "proof": {
+     "value": "126",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "126",
+    "why": "The unpainted side of 9 ft has an opposite side of 9 ft that is painted, and the two remaining painted sides are equal to the width W, so 9 + 2W = 37 gives W = 14 and the area is 9 × 14 = 126.",
+    "proof": {
+     "value": "126",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-227",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "11",
+    "why": "Excluding ball 3 leaves n-1 balls, and C(n-1,2)=45 gives (n-1)(n-2)=90, so n-1=10 and n=11.",
+    "proof": {
+     "value": "11",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "11",
+    "why": "With ball 3 excluded, two balls are chosen from the remaining n-1 balls, giving C(n-1, 2) = 45, and C(10, 2) = 45, so n-1 = 10 and n = 11.",
+    "proof": {
+     "value": "11",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-228",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "II only",
+    "why": "5 is prime, so the number of divisors (e+1)=5 forces Q=p^4; p^2 has 3 divisors and pq has 4 (or p^2 has 3), so only II holds.",
+    "proof": {
+     "value": "no",
+     "options": [],
+     "found": 3
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "II only",
+    "why": "A positive integer with exactly 5 factors must be p^4 for a prime p, so II is always true, while p^2 has 3 factors (I fails) and pq has 4 factors (III fails, e.g. 16 = 2^4 is not a product of two primes).",
+    "proof": {
+     "value": "II only",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-230",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "4",
+    "why": "The membership costs 7+2n and non-membership costs 4n; at n=3 it is 13 vs 12 (not worth it), at n=4 it is 15 vs 16 (worth it).",
+    "proof": {
+     "value": "4",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "4",
+    "why": "Setting 4n = 7 + 2n gives break-even at n = 3.5, so the membership only pays off once you rent 4 or more DVDs (4 rentals cost $16 without it versus $15 with it, while 3 rentals cost $12 versus $13).",
+    "proof": {
+     "value": "4",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-231",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "116",
+    "why": "1 pound = 16 ounces, so 7×16 = 112, and 112 + 4 = 116 ounces.",
+    "proof": {
+     "value": "116",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "116",
+    "why": "Since 1 pound = 16 ounces, 7 pounds is 7 × 16 = 112 ounces, and adding the 4 ounces gives 116 ounces, which is option C.",
+    "proof": {
+     "value": "116",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-232",
+  "key": "E",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "80",
+    "why": "Jill's rate is 0.05*(1/12)=1/240 job/hour, and the remaining 1/3 of the job takes (1/3)/(1/240)=80 hours, which is not among the options.",
+    "proof": {
+     "value": "80",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "80",
+    "why": "Jack's rate is 1/12 of the yacht per hour, so Jill's rate is 0.05 × 1/12 = 1/240 per hour, and the remaining 1/3 of the job takes (1/3) ÷ (1/240) = 80 hours, which is not among the options.",
+    "proof": {
+     "value": "80",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-234",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "5722.5",
+    "why": "Sale price is 80% of the marked price, so marked = 4578/0.8 = 5722.5, which rounds to Rs.5723 (option B); no other option is close.",
+    "proof": {
+     "value": "B",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "5722.5 (Rs.4578 ÷ 0.80, the pre-discount price)",
+    "why": "If Rs.4578 is the price paid after a 20% discount, the original price is 4578 ÷ 0.8 = 5722.5, which is not among the options, and the nearest integers 5722 and 5723 are equally close (each off by Rs.0.40), so B (5723) is only a rounded guess.",
+    "proof": {
+     "value": "5722.5",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "look"
+ },
+ {
+  "id": "aqua-test-235",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "AB/2700",
+    "why": "Cost per bottle is A/27 cents, so B bottles cost AB/27 cents, and dividing by 100 cents per dollar gives AB/2700 dollars.",
+    "proof": {
+     "value": "A",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "AB/2700",
+    "why": "One bottle costs A/27 cents, so B bottles cost AB/27 cents, and dividing by 100 to convert cents to dollars gives AB/2700 dollars, which is option A.",
+    "proof": {
+     "value": "A",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-237",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "68",
+    "why": "Choosing 4 from 8 gives C(8,4)=70, and removing the all-men group (1) and the all-women group (1) leaves 68, which is not among the options.",
+    "proof": {
+     "value": "68",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "68",
+    "why": "There are C(8,4) = 70 ways to choose 4 presenters from 8 people, and removing the 2 all-men and all-women groups leaves 70 - 2 = 68, which matches none of the options (120, 19, 180, 420, 460).",
+    "proof": {
+     "value": "68",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-238",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "200/3",
+    "why": "Boys are 3/5 of the class, so girls = 100 × (2/3) = 200/3 ≈ 66.7, which isn't a whole number and matches no option.",
+    "proof": {
+     "value": "200/3",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "none",
+    "also": "",
+    "state": "no option fits",
+    "answer": "200/3 (about 66.67), which is not a whole number of girls",
+    "why": "If 2/5 of the children are girls then 3/5 are boys, so 100 boys means the class has 500/3 ≈ 166.67 children and 200/3 ≈ 66.67 girls, which is neither a whole number nor any listed option.",
+    "proof": {
+     "value": "200/3",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-239",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "2/5",
+    "why": "Numbers coprime to 1000 = 2^3·5^3 are those not divisible by 2 or 5, so phi(1000)=1000·(1/2)·(4/5)=400, giving 400/1000=2/5.",
+    "proof": {
+     "value": "0.4",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "2/5",
+    "why": "Since 1000 = 2^3 · 5^3, a number is relatively prime to 1000 exactly when it is divisible by neither 2 nor 5: there are 500 odd numbers in 1 to 1000, of which 100 are multiples of 5 (5 times an odd number up to 200), leaving 400, and 400/1000 = 2/5.",
+    "proof": {
+     "value": "0.4",
+     "options": [
+      "D"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-241",
+  "key": "C",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "50",
+    "why": "When Joe reaches his father's age (F-J years later), the sister's age S+F-J must equal 2S, so F=J+S. With J+S+F=100, that gives F=50, and the ages J=20, S=30, F=50 also satisfy the second condition if \"her father\" is read as \"Joe\" (the sister was Joe's present age 10 years ago, when the father was 40, and 2×40 = 80 = his age 30 years from now).",
+    "proof": {
+     "value": "50",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "C",
+    "also": "",
+    "state": "sound",
+    "answer": "50",
+    "why": "Let J, S, F be the ages now. Joe catches up with his father in F-J years, when the sister's age is S+(F-J), which must equal 2S, so S = F-J; substituting into J+S+F=100 gives 2F=100, so F=50.",
+    "proof": {
+     "value": "50",
+     "options": [
+      "C"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-242",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "84",
+    "why": "One third of 3/4 of x is x/4, so x/4 = 21 gives x = 84.",
+    "proof": {
+     "value": "84",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "84",
+    "why": "One third of three quarters of N is (1/3)(3/4)N = N/4, so N/4 = 21 gives N = 84.",
+    "proof": {
+     "value": "84",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-243",
+  "key": "D",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "2500/y",
+    "why": "x = (m/100)(4y) = my/25, so m/x = 25/y, which as a percentage is 2500/y.",
+    "proof": {
+     "value": "2500",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "D",
+    "also": "",
+    "state": "sound",
+    "answer": "2500/y",
+    "why": "Since x = (m/100)(4y) = my/25, m is (m/x)·100 = 2500/y percent of x, which matches option D and no other option.",
+    "proof": {
+     "value": "yes",
+     "options": [],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-245",
+  "key": "E",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "0.32805",
+    "why": "Binomial: C(5,4)·0.9^4·0.1 = 5·0.6561·0.1 = 0.32805 ≈ 32.8%.",
+    "proof": {
+     "value": "6561/20000",
+     "options": [],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "0.32805 (32.8%)",
+    "why": "Treating the five voters as independent draws, the count of voters is Binomial(n=5, p=0.9), so P(exactly 4) = C(5,4)·0.9⁴·0.1 = 5 × 0.6561 × 0.1 = 0.32805, which is 32.8%.",
+    "proof": {
+     "value": "32.8",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "bad"
+ },
+ {
+  "id": "aqua-test-246",
+  "key": "A",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "58",
+    "why": "The unfenced side is 10 m, so the adjacent side is 240/10 = 24 m, and the fence covers 24 + 24 + 10 = 58 m.",
+    "proof": {
+     "value": "58",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "A",
+    "also": "",
+    "state": "sound",
+    "answer": "58",
+    "why": "The unfenced side is 10 m, so the area of 240 m² gives the adjacent sides as 240/10 = 24 m, and the three fenced sides are one 10 m side (opposite the gap) plus two 24 m sides, totalling 10 + 24 + 24 = 58 m.",
+    "proof": {
+     "value": "58",
+     "options": [
+      "A"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ },
+ {
+  "id": "aqua-test-252",
+  "key": "B",
+  "reads": [
+   {
+    "model": "claude-sonnet-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "5",
+    "why": "P eats 1/10 jar per minute and Q eats (1/2)/5 = 1/10 jar per minute, so together they eat 1/5 jar per minute and need 5 minutes.",
+    "proof": {
+     "value": "5",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "option": "B",
+    "also": "",
+    "state": "sound",
+    "answer": "5",
+    "why": "P's rate is 1/10 of the jar per minute, and Q's rate is (1/2 jar)/5 min = 1/10 jar per minute, so together they clear 1/5 of the jar per minute and finish in 5 minutes.",
+    "proof": {
+     "value": "5",
+     "options": [
+      "B"
+     ],
+     "found": 1
+    }
+   }
+  ],
+  "verdict": "sound"
+ }
+]

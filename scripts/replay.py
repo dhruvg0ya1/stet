@@ -35,7 +35,7 @@ from stet.llm import ModelError, Tape
 
 ROOT = Path(__file__).resolve().parents[1]
 BANK, RUNS = ROOT / "bank", ROOT / "runs"
-LATER = {"marks", "verdict", "risk", "because", "evidence", "cut", "made", "attempts", "translation", "doubts", "arrangements", "clue_worth", "unread", "kept"}
+LATER = {"marks", "verdict", "risk", "because", "evidence", "cut", "made", "attempts", "translation", "doubts", "arrangements", "clue_worth", "unread", "from"}
 
 
 def core(v: Any) -> Any:
@@ -53,14 +53,22 @@ def rows(t: Tape) -> dict[str, dict[str, Any]]:
     return t._seen
 
 
-def rebuild(kind: str, item: dict[str, Any], data: dict[str, Any], sources: dict[str, Any]) -> Any:
+def rebuild(kind: str, item: dict[str, Any], data: dict[str, Any], sources: dict[str, Any], replies: dict[str, Any]) -> Any:
     if kind == "qa":
         q = assemble(Brief(item["id"], item["topic"], item["skill"], item["lod"], item["format"]), data)
         return put_key_at(q, item["key"]) if item.get("key") else q
     if kind == "dilr":
         return assemble_puzzle(Brief(item["id"], item["topic"], item["skill"], item["lod"]), data, "".join(q["key"] for q in item["questions"] if q.get("key")) or "A")
-    if kind == "rc":
-        return assemble_reading(Brief(item["id"], item["topic"], item["title"], item["lod"]), sources[item["id"]], item["sentences"], item["paras"], data, "".join(q["key"] for q in item["questions"]), item.get("kept"))
+    if kind == "rc":  # each question may come from a different draft
+        b, letters, out = Brief(item["id"], item["topic"], item["title"], item["lod"]), "".join(q["key"] for q in item["questions"]), None
+        for i, q in enumerate(item["questions"]):
+            kept = [{"right": 0, "wrong": [0, 1, 2]} for _ in item["questions"]]
+            kept[i] = q["from"]
+            one = assemble_reading(b, sources[item["id"]], item["sentences"], item["paras"], replies[q["from"]["tape"]]["data"], letters, kept)
+            out = out or {**one, "questions": []}
+            out["questions"].append(one["questions"][i])
+            out["cards"] = one["cards"]
+        return out
     raise ValueError(kind)
 
 
@@ -76,27 +84,27 @@ def main() -> None:
         for item in bank:
             total += 1
             replies = rows(tape(kind, item["made"]["writer"]))
-            found = item["made"].get("tape")
-            if a.link or not found:
-                found = None
-                for key, row in replies.items():
-                    try:
-                        if kind == "va":
-                            p = item["id"][:5]
-                            made = assemble_verbal(p, sources["va-a" if p == "va-01" else "va-b"], row["data"], {"va-01": "C", "va-02": "A"}[p])
-                            ok = any(core(json.loads(json.dumps(x))) == core(item) for x in made)
-                        else:
-                            ok = core(json.loads(json.dumps(rebuild(kind, item, row["data"], sources)))) == core(item)
-                    except (KeyError, ValueError, IndexError, TypeError, StopIteration):
-                        continue
-                    if ok:
-                        found = key
-                        break
-                if found and a.link:
-                    item["made"]["tape"] = found
-            if not found or found not in replies:
+            named = item["made"].get("tape")
+            tries = [""] if kind == "rc" else [named] if named and not a.link else list(replies)
+            found = None
+            for key in tries:
+                data = replies.get(key, {}).get("data")
+                try:
+                    if kind == "va":
+                        p = item["id"][:5]
+                        ok = any(core(json.loads(json.dumps(x))) == core(item) for x in assemble_verbal(p, sources["va-a" if p == "va-01" else "va-b"], data, {"va-01": "C", "va-02": "A"}[p]))
+                    else:
+                        ok = core(json.loads(json.dumps(rebuild(kind, item, data, sources, replies)))) == core(item)
+                except (KeyError, ValueError, IndexError, TypeError, StopIteration):
+                    continue
+                if ok:
+                    found = key
+                    break
+            if found is None:
                 wrong.append(f"{item['id']}: no reply on the tape makes this question")
                 continue
+            if a.link and kind != "rc":
+                item["made"]["tape"] = found
             good += 1
             copy = json.loads(json.dumps(item))
             readers = [tape(kind, n) for n in item["made"]["readers"]]

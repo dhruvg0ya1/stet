@@ -58,13 +58,17 @@ def level(q: dict[str, Any], asked: int) -> int:
     return ((q.get("evidence") or {}).get("level") or {}).get("final") or asked
 
 
+def second(p: dict[str, Any] | None) -> dict[str, Any] | None:
+    return {"model": model_name(p["model"]), "code": p["proof"], "found": p.get("found") or [], "alone": bool(p.get("agrees") and p.get("count") == 1), "open": p.get("open") or ""} if p and p.get("found") else None
+
+
 def common(q: dict[str, Any], made: dict[str, Any], asked: int) -> dict[str, Any]:
     ev = q.get("evidence") or {}
     return {
         "verdict": q["verdict"], "risk": q["risk"], "because": q["because"], "asked": asked, "lod": level(q, asked),
         "marks": [{k: m[k] for k in ("box", "status", "note")} for m in q["marks"]],
         "readers": [{"model": model_name(r["model"]), "answer": r["answer"], "agrees": r["agrees"], "level": r.get("level"), "seconds": r.get("seconds"), "doubt": r.get("missing") or r.get("other_reading") or r.get("rival_why") or ""} for r in ev.get("readers") or []],
-        "rated": (ev.get("level") or {}).get("ratings") or [], "closedBook": ev.get("closed_book"), "cut": q.get("cut"),
+        "rated": (ev.get("level") or {}).get("ratings") or [], "closedBook": ev.get("closed_book"), "cut": q.get("cut"), "second": second(ev.get("second_proof")),
         "writer": model_name((made or {}).get("writer", "")), "seconds": q.get("seconds"),
     }  # fmt: skip
 
@@ -269,7 +273,7 @@ def main() -> None:
             struck.append({"brief": s["brief"], "attempt": s["attempt"], "stem": p["stem"], "key": p.get("key") or p.get("answer_text"), "box": fails[0]["box"], "note": fails[0]["note"], "verdict": s["verdict"]})
     raw = {n: read(ROOT / "evals" / "results" / f"{n}.json") for n in ("faults", "retrieval", "baseline", "explanations", "fresh", "summary")}
     results = {k: {a: b for a, b in v.items() if a != "rows"} for k, v in raw.items() if v and k not in ("fresh", "summary")}
-    results.update({k: v for k, v in (("level", story.level(raw["summary"])), ("cost", story.cost(raw["summary"], raw["fresh"])), ("accuracy", story.accuracy(raw["summary"])), ("audit", story.audit())) if v})
+    results.update({k: v for k, v in (("level", story.level(raw["summary"])), ("cost", story.cost(raw["summary"], raw["fresh"])), ("accuracy", story.accuracy(raw["summary"])), ("audit", story.audit()), ("missing", story.missing())) if v})
     data = {
         "boxes": [{"id": b, "name": n, "asks": a} for b, n, a in BOXES], "items": items, "sets": sets, "passages": passages,
         "hero": {"id": hero["id"], "tampers": tampers(hero, bank, altered, loose)}, "twins": twins, "struck": struck,

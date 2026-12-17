@@ -1,140 +1,144 @@
 [
  {
-  "brief": "qa-16",
+  "brief": "qa-02",
   "attempt": 1,
   "question": {
-   "id": "qa-16",
+   "id": "qa-02",
    "section": "QA",
-   "topic": "time-and-work",
-   "skill": "a pipe with a leak that only works above a certain height of the tank",
+   "topic": "percentages",
+   "skill": "a whole-number argument hidden inside percentages: the smallest possible size of a group when two different shares of it must both be whole people",
    "lod": 3,
-   "format": "mcq",
-   "stem": "An empty tank holds [[C]] litres. An inlet pipe delivers [[p]] litres per hour but runs only in alternate hours, hours 1, 3, 5 and so on, and is shut in the other hours. A leak at a height of [[h]] litres on the tank's volume scale drains [[q]] litres per hour, in every hour, whenever the water is above that height, and does nothing when the water is at or below it. After how many hours from the start is the tank first full?",
+   "format": "tita",
+   "stem": "In a class, [[100 * gp / gq]]% of the students are girls. Exactly [[q]]% of the girls wear glasses, and exactly [[r]]% of the boys wear glasses. What is the smallest possible number of students in the class?",
    "params": {
-    "C": 1000,
-    "p": 120,
-    "h": 300,
-    "q": 40
+    "gp": 3,
+    "gq": 8,
+    "q": 40,
+    "r": 28
    },
    "let": [
     [
-     "s",
-     "p - q"
+     "bp",
+     "gq - gp"
     ],
     [
-     "g",
-     "s - q"
+     "sg",
+     "100 / gcd(gp * q, 100)"
     ],
     [
-     "k",
-     "floor(h / p)"
+     "sb",
+     "100 / gcd(bp * r, 100)"
     ],
     [
-     "f",
-     "(h - k*p) / p"
+     "step",
+     "sg * sb / gcd(sg, sb)"
     ],
     [
-     "t1",
-     "2*k + 2"
+     "dq",
+     "100 / gcd(q, 100)"
     ],
     [
-     "m",
-     "ceil((C - h - s) / g)"
+     "dr",
+     "100 / gcd(r, 100)"
     ],
     [
-     "lvl",
-     "h + g*m"
+     "l1",
+     "gq * dq / gcd(gq, dq)"
+    ],
+    [
+     "naive",
+     "l1 * dr / gcd(l1, dr)"
     ]
    ],
-   "answer": "t1 + 2*m + (C - h - g*m)/s",
-   "unit": "hours",
-   "options": [
+   "answer": "gq * step",
+   "unit": "students",
+   "slips": [
     {
-     "text": "[[h/(p/2) + (C-h)/(p/2 - q)]]",
-     "expr": "h/(p/2) + (C-h)/(p/2 - q)",
-     "slip": "replace the pipe by its average of half its rate and never check the last on-hour"
+     "text": "[[naive]]",
+     "expr": "naive",
+     "slip": "take the LCM of 8, 5 and 25 as if every percentage were of the whole class"
     },
     {
-     "text": "[[2*floor(h/p + (C-h)/s) + (h/p + (C-h)/s - floor(h/p + (C-h)/s))]]",
-     "expr": "2*floor(h/p + (C-h)/s) + (h/p + (C-h)/s - floor(h/p + (C-h)/s))",
-     "slip": "let the leak work only in the hours when the pipe is on"
+     "text": "[[gq * dq * dr]]",
+     "expr": "gq * dq * dr",
+     "slip": "multiply the three denominators instead of finding what is really needed"
     },
     {
-     "text": "[[2*ceil((C - s)/g) + (C - g*ceil((C - s)/g))/s]]",
-     "expr": "2*ceil((C - s)/g) + (C - g*ceil((C - s)/g))/s",
-     "slip": "let the leak work from the very start, ignoring that it does nothing below the hole"
-    },
-    {
-     "text": "[[answer]]",
-     "expr": "answer"
+     "text": "[[gq]]",
+     "expr": "gq",
+     "slip": "check only that the number of girls is whole and forget the glasses"
     }
    ],
-   "key": "D",
-   "proof": "def answer(C, p, h, q):\n    level = Fraction(0)\n    step = Fraction(1, 8)\n    for i in range(0, 8 * 400):\n        t = i * step\n        on = (floor(t) % 2 == 0)\n        rate = p if on else 0\n        if level > h or (level == h and on):\n            rate -= q\n        level += rate * step\n        if level >= C:\n            return [t + step]\n    return []",
-   "proof_note": "Simulates the tank in steps of one eighth of an hour, with the pipe on in hours 1, 3, 5 and so on and the leak working only when the water is above the hole, and reports the first moment the tank is full.",
+   "proof": "def answer(gp, gq, q, r):\n    fits = []\n    for n in range(1, 5001):\n        girls = Fraction(n * gp, gq)\n        if not whole(girls):\n            continue\n        boys = n - girls\n        gg = girls * q / 100\n        bg = boys * r / 100\n        if whole(gg) and whole(bg):\n            fits.append(n)\n    return [min(fits)] if fits else []",
+   "proof_note": "Tries every class size up to 5000, keeps those where the girls, the boys, and both groups with glasses are all whole numbers, and reports the smallest.",
    "solution": {
-    "idea": "Split the job by what the leak does. Below the hole there is no leak. Above it, one on-and-off pair of hours adds the same amount every time. Find that gain, count whole pairs, then finish inside one on-hour.",
+    "idea": "The 40% and the 28% are not shares of the class. They are shares of the girls and of the boys. Write the girls and boys as 3k and 5k first. Then you only need the smallest k that makes both glasses counts whole.",
     "steps": [
      {
-      "say": "Below the hole the leak does nothing, so only on-hours add water. The hole is reached in the third on-hour, after [[k]] full on-hours and a fraction of the next one.",
-      "tex": "[[k]]\\times[[p]] = [[k*p]] < [[h]]"
+      "say": "[[100 * gp / gq]]% is $\\frac{[[gp]]}{[[gq]]}$, so the class size must be a multiple of [[gq]]. Write it as [[gq]]k. That gives [[gp]]k girls and [[bp]]k boys.",
+      "tex": "N = [[gq]]k,\\quad G = [[gp]]k,\\quad B = [[bp]]k",
+      "where": {
+       "N": "answer",
+       "k": "step",
+       "G": "gp * step",
+       "B": "bp * step"
+      }
      },
      {
-      "say": "In the rest of that on-hour the leak starts, so the net gain is [[s]] litres per hour. Then comes an off-hour in which the leak drains [[q]] litres. The water returns exactly to the hole at hour [[t1]].",
-      "tex": "[[h]] + [[s]]\\times[[1 - f]] - [[q]] = [[h + s*(1-f) - q]]"
+      "say": "Girls with glasses: [[q]]% of [[gp]]k. This must be a whole number.",
+      "tex": "\\frac{[[q]]}{100}\\times [[gp]]k = \\frac{[[gp * q]]k}{100}",
+      "where": {
+       "k": "step"
+      }
      },
      {
-      "say": "From here each pair of hours is the same: [[s]] litres gained in the on-hour and [[q]] lost in the off-hour. The gain per pair is [[g]] litres.",
-      "tex": "[[s]] - [[q]] = [[g]]"
+      "say": "Boys with glasses: [[r]]% of [[bp]]k. This must also be a whole number.",
+      "tex": "\\frac{[[r]]}{100}\\times [[bp]]k = \\frac{[[bp * r]]k}{100}",
+      "where": {
+       "k": "step"
+      }
      },
      {
-      "say": "The tank cannot fill in an on-hour while the level at its start plus [[s]] is still below [[C]]. That holds for the first [[m]] pairs, so the tank is not full before hour [[t1 + 2*m]], when the level is as shown.",
-      "tex": "[[h]] + [[g]]\\times[[m]] = [[lvl]]"
+      "say": "Reduce both fractions. The first needs k to be a multiple of [[sg]] and the second needs k to be a multiple of [[sb]]. So the smallest k is [[step]].",
+      "tex": ""
      },
      {
-      "say": "The next on-hour starts at [[lvl]] litres and needs [[C - lvl]] more, at net [[s]] litres per hour. That takes part of the hour only.",
-      "tex": "\\frac{[[C - lvl]]}{[[s]]} = [[(C - lvl)/s]]"
-     },
-     {
-      "say": "Total time is the time to reach the start of that on-hour plus this part.",
-      "tex": "[[t1]] + 2\\times[[m]] + [[(C - lvl)/s]] = [[answer]]"
+      "say": "The smallest class has [[answer]] students: [[gp * step]] girls, of whom [[gp * step * q / 100]] wear glasses, and [[bp * step]] boys, of whom [[bp * step * r / 100]] wear glasses.",
+      "tex": "N = [[gq]]\\times[[step]] = [[answer]]",
+      "where": {
+       "N": "answer"
+      }
      }
     ],
-    "shortcut": "After the first 6 hours the tank sits exactly at the hole and each 2-hour pair gains [[g]] litres. Ask how many pairs leave less than one on-hour's net gain still to fill, then finish in the next on-hour.",
-    "remember": "When a rate switches on at a level, work out the first stretch separately. Then find the gain per full repeat above that level and count whole repeats before the last partial one."
+    "shortcut": "There are [[bp]]k boys, and [[r]]% is $\\frac{7}{25}$, so the boys need 25 to divide [[bp]]k. That means 5 divides k. With k = 5 the girls number 15, and 40% of 15 is 6, which is whole. So the class has 40 students.",
+    "remember": "To find the smallest group, check each percentage against its own base. A share of a subgroup only puts a condition on that subgroup, so you cannot take the LCM of all the denominators."
    },
    "cards": [
-    "work-leak",
-    "work-turns"
+    "pct-whole-count",
+    "pct-one-base"
    ],
-   "seconds": 200,
+   "seconds": 150,
    "evidence": {
     "readers": [
      {
       "model": "claude-haiku-5-5",
-      "answer": "36.75",
-      "agrees": false,
-      "level": 3,
-      "seconds": 180,
-      "missing": "The question does not say whether the inflow and the leak act continuously through each hour or as whole-hour lumps (inflow, then leak once per hour). It also does not say whether \"full\" means the instant the level reaches 1000 or the level at the end of an hour. The answer depends on this, so the wording is incomplete.",
-      "other_reading": "Hourly lumps: each hour the 120 inflow (odd hours) is added first, then one 40 leak is taken if the level is above 300, and the tank counts as full when the level reaches 1000 after an inflow.",
-      "other_answer": "37"
+      "answer": "40",
+      "agrees": true,
+      "level": 2,
+      "seconds": 100
      },
      {
       "model": "claude-sonnet-5-5",
-      "answer": "38.75",
+      "answer": "40",
       "agrees": true,
       "level": 2,
-      "seconds": 150,
-      "missing": "The question does not say whether the leak switches on mid-hour as the level crosses 300 or is checked only at the start of each hour. It also does not say whether 'full' means exactly 1000 L reached at any instant.",
-      "other_reading": "The leak is checked only at the start of each hour, so it is on for the whole hour if the level at that hour's start is above 300. The tank then reaches 1000 exactly at the end of hour 37.",
-      "other_answer": "37"
+      "seconds": 90
      }
     ],
     "level": {
      "rated": 2,
      "ratings": [
-      3,
+      2,
       2
      ]
     }
@@ -144,11 +148,11 @@
    {
     "box": "key",
     "status": "pass",
-    "note": "A search through every candidate leaves 38.75 and nothing else.",
+    "note": "A search through every candidate leaves 40 and nothing else.",
     "risk": 0.0,
     "evidence": {
      "found": [
-      "38.75"
+      "40"
      ],
      "how": "search",
      "stuck": []
@@ -156,30 +160,282 @@
    },
    {
     "box": "reader",
+    "status": "pass",
+    "note": "Two readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "40",
+       "agrees": true,
+       "level": 2,
+       "seconds": 100
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "40",
+       "agrees": true,
+       "level": 2,
+       "seconds": 90
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "One value fits, and it is typed in, so there are no options to clash.",
+    "risk": 0.0
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "None of the phrases that usually cause trouble are here.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "blank",
+    "note": "Typed answer, so there are no options.",
+    "risk": 0.0
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 7 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 7,
+     "unread": 0
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 42 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 42
+    }
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 3, but it reads easier: 2.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 2,
+     "ratings": [
+      2,
+      2
+     ]
+    }
+   }
+  ],
+  "verdict": "stands",
+  "risk": 0.12,
+  "because": [
+   "level"
+  ]
+ },
+ {
+  "brief": "qa-06",
+  "attempt": 2,
+  "question": {
+   "id": "qa-06",
+   "section": "QA",
+   "topic": "profit-and-loss",
+   "skill": "a shopkeeper who marks up, discounts and also gives short weight",
+   "lod": 3,
+   "format": "mcq",
+   "stem": "A shopkeeper buys rice at Rs [[c]] per kg and marks it up by [[m]]% on cost. He weighs and bills only in whole kilograms, as shown on his scale. The discount depends on the weight shown on the bill: [[d1]]% off the marked price if the bill is for [[T1]] kg or more, and [[d2]]% off if it is for [[T2]] kg or more. His scale is rigged. Whenever it shows 1 kg, it holds only [[g]] g. Ravi knows this. He needs at least [[N]] kg of rice by true weight, buys it all on one bill, and pays the least amount he can. What is the shopkeeper's profit, in rupees, on this sale?",
+   "params": {
+    "c": 40,
+    "m": 25,
+    "T1": 14,
+    "d1": 10,
+    "T2": 18,
+    "d2": 25,
+    "g": 900,
+    "N": 11
+   },
+   "let": [
+    [
+     "price",
+     "c * (100 + m) / 100"
+    ],
+    [
+     "q0",
+     "-((-N * 1000) // g)"
+    ],
+    [
+     "full",
+     "q0 * price"
+    ],
+    [
+     "b1",
+     "T1 * price * (100 - d1) / 100"
+    ],
+    [
+     "b2",
+     "T2 * price * (100 - d2) / 100"
+    ],
+    [
+     "real",
+     "T1 * g / 1000"
+    ],
+    [
+     "cost",
+     "real * c"
+    ]
+   ],
+   "answer": "b1 - cost",
+   "unit": "Rs",
+   "options": [
+    {
+     "text": "Rs [[b1 - T1 * c]]",
+     "expr": "b1 - T1 * c",
+     "slip": "picks the right bill but works out the shopkeeper's cost on the weight shown, not on the rice actually handed over"
+    },
+    {
+     "text": "Rs [[full - q0 * g / 1000 * c]]",
+     "expr": "full - q0 * g / 1000 * c",
+     "slip": "buys the smallest whole weight that is enough at full price and never checks whether the first discount level is cheaper"
+    },
+    {
+     "text": "Rs [[b2 - T2 * g / 1000 * c]]",
+     "expr": "b2 - T2 * g / 1000 * c",
+     "slip": "goes for the biggest discount, thinking a bigger percentage off must mean a smaller bill"
+    },
+    {
+     "text": "Rs [[answer]]",
+     "expr": "answer"
+    }
+   ],
+   "key": "D",
+   "proof": "def answer(c, m, T1, d1, T2, d2, g, N):\n    rate0 = Fraction(c * (100 + m), 100)\n    best = None\n    fits = []\n    for q in range(1, 1001):\n        if Fraction(q * g, 1000) < N:\n            continue\n        if q >= T2:\n            rate = rate0 * Fraction(100 - d2, 100)\n        elif q >= T1:\n            rate = rate0 * Fraction(100 - d1, 100)\n        else:\n            rate = rate0\n        bill = q * rate\n        profit = bill - Fraction(q * g, 1000) * c\n        if best is None or bill < best:\n            best = bill\n            fits = [profit]\n        elif bill == best:\n            fits.append(profit)\n    return fits",
+   "proof_note": "This checks every whole shown weight from 1 to 1000 kg. It keeps only the weights that give at least N kg of real rice, prices each one at its own discount level, and finds the smallest bill. It collects the profit for every weight that ties at that smallest bill, so a list with exactly one entry means the answer is unique.",
+   "solution": {
+    "idea": "Billing is in whole shown kilograms, so first find the smallest whole shown weight that gives enough real rice. Then price three candidates: that weight at full price, the first discount level at its threshold, and the second discount level at its threshold. Because of the whole-kg rule, the smallest weight that is enough costs more than it seems, so the first discount level wins. The biggest discount does not.",
+    "steps": [
+     {
+      "say": "Each shown kg holds only [[g]] g. Ravi needs [[N*1000]] g. Twelve shown kg are not enough and thirteen are, so the smallest shown weight is q kg.",
+      "tex": "[[g]] \\times [[q0-1]] = [[g*(q0-1)]] < [[N*1000]] \\le [[g*q0]] = [[g]] \\times [[q0]]",
+      "where": {
+       "q": "q0"
+      }
+     },
+     {
+      "say": "The marked price is [[m]]% above cost. Below [[T1]] kg there is no discount, so the cheapest bill in that range is for [[q0]] kg.",
+      "tex": "\\frac{[[100 + m]]}{100} \\times [[c]] = [[price]], \\quad [[q0]] \\times [[price]] = [[full]]"
+     },
+     {
+      "say": "From [[T1]] kg up to [[T2 - 1]] kg he gives [[d1]]% off. The cheapest bill in that range is for exactly [[T1]] kg.",
+      "tex": "[[T1]] \\times [[price]] \\times \\frac{[[100 - d1]]}{100} = [[b1]]"
+     },
+     {
+      "say": "From [[T2]] kg up he gives [[d2]]% off. The cheapest bill in that range is for exactly [[T2]] kg.",
+      "tex": "[[T2]] \\times [[price]] \\times \\frac{[[100 - d2]]}{100} = [[b2]]"
+     },
+     {
+      "say": "Rs [[b1]] is the smallest of the three. So Ravi asks for [[T1]] kg on the scale. The shopkeeper actually hands over less than that, and his cost is for what he hands over.",
+      "tex": "[[T1]] \\times \\frac{[[g]]}{1000} = [[real]], \\quad [[real]] \\times [[c]] = [[cost]]"
+     },
+     {
+      "say": "Profit is what Ravi pays minus the cost of the rice he gets. The answer is Rs [[answer]].",
+      "tex": "[[b1]] - [[cost]] = [[answer]]"
+     }
+    ],
+    "shortcut": "Look only at the three cheapest bills: [[q0]] kg at Rs [[price]] = [[full]], [[T1]] kg at Rs [[price*(100-d1)/100]] = [[b1]], and [[T2]] kg at Rs [[price*(100-d2)/100]] = [[b2]]. The middle one is cheapest. Each shown kg costs the shopkeeper Rs [[g*c/1000]], so his profit is [[T1]] × ([[price*(100-d1)/100]] − [[g*c/1000]]) = [[answer]].",
+    "remember": "When there are discount slabs, the only bills worth checking are the smallest weight that is enough and the starting point of each slab. When billing is in whole units, round up first, because that rounding can make a discount slab worth it. Always work out cost on the goods actually handed over."
+   },
+   "cards": [
+    "With discount slabs, check only the smallest weight that is enough and the start of each slab.",
+    "Rounding up to whole units can make the next discount slab cheaper.",
+    "A bigger discount percentage does not always mean a smaller bill.",
+    "With a false scale, the bill is on the weight shown but the cost is on the weight handed over."
+   ],
+   "seconds": 150,
+   "evidence": {
+    "readers": [
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "110",
+      "agrees": false,
+      "level": 2,
+      "seconds": 100
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "answer": "126",
+      "agrees": true,
+      "level": 2,
+      "seconds": 120,
+      "missing": "It is not stated whether the 900 g rule applies in proportion at every reading or only when the scale shows exactly 1 kg. It is also not stated whether profit counts the cost of the rice actually handed over or of the kg billed.",
+      "other_reading": "Profit is taken on the billed 14 kg, with cost 14×40 = 560 (ignoring the short weight actually given), so profit = 630 − 560.",
+      "other_answer": "70",
+      "other_option": "A"
+     }
+    ],
+    "level": {
+     "rated": 2,
+     "ratings": [
+      2,
+      2
+     ]
+    }
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 126 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "126"
+     ],
+     "how": "search",
+     "stuck": [
+      "T2"
+     ]
+    }
+   },
+   {
+    "box": "reader",
     "status": "fail",
-    "note": "Only 1 of 2 readers got the key. They answered 36.75.",
+    "note": "Only 1 of 2 readers got the key. They answered 110.",
     "risk": 1.0,
     "evidence": {
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "36.75",
+       "answer": "110",
        "agrees": false,
-       "level": 3,
-       "seconds": 180,
-       "missing": "The question does not say whether the inflow and the leak act continuously through each hour or as whole-hour lumps (inflow, then leak once per hour). It also does not say whether \"full\" means the instant the level reaches 1000 or the level at the end of an hour. The answer depends on this, so the wording is incomplete.",
-       "other_reading": "Hourly lumps: each hour the 120 inflow (odd hours) is added first, then one 40 leak is taken if the level is above 300, and the tank counts as full when the level reaches 1000 after an inflow.",
-       "other_answer": "37"
+       "level": 2,
+       "seconds": 100
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "38.75",
+       "answer": "126",
        "agrees": true,
        "level": 2,
-       "seconds": 150,
-       "missing": "The question does not say whether the leak switches on mid-hour as the level crosses 300 or is checked only at the start of each hour. It also does not say whether 'full' means exactly 1000 L reached at any instant.",
-       "other_reading": "The leak is checked only at the start of each hour, so it is on for the whole hour if the level at that hour's start is above 300. The tank then reaches 1000 exactly at the end of hour 37.",
-       "other_answer": "37"
+       "seconds": 120,
+       "missing": "It is not stated whether the 900 g rule applies in proportion at every reading or only when the scale shows exactly 1 kg. It is also not stated whether profit counts the cost of the rice actually handed over or of the kg billed.",
+       "other_reading": "Profit is taken on the billed 14 kg, with cost 14×40 = 560 (ignoring the short weight actually given), so profit = 630 − 560.",
+       "other_answer": "70",
+       "other_option": "A"
       }
      ]
     }
@@ -198,19 +454,14 @@
    {
     "box": "wording",
     "status": "query",
-    "note": "“3,”: This number is typed into the sentence, so the proof does not know about it. (1 more)",
-    "risk": 0.16,
+    "note": "“116 words”: Most Quant stems in CAT are under 80 words.",
+    "risk": 0.08,
     "evidence": {
      "notes": [
       {
-       "code": "loose-number",
-       "phrase": "3,",
-       "why": "This number is typed into the sentence, so the proof does not know about it."
-      },
-      {
-       "code": "loose-number",
-       "phrase": "5",
-       "why": "This number is typed into the sentence, so the proof does not know about it."
+       "code": "long-stem",
+       "phrase": "116 words",
+       "why": "Most Quant stems in CAT are under 80 words."
       }
      ]
     }
@@ -231,28 +482,28 @@
    {
     "box": "working",
     "status": "pass",
-    "note": "All 7 printed equations hold when they are worked out as printed.",
+    "note": "All 11 printed equations hold when they are worked out as printed.",
     "risk": 0.0,
     "evidence": {
-     "read": 7,
+     "read": 11,
      "unread": 0
     }
    },
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 11 questions. The closest scores 0.01.",
+    "note": "Nothing like it among 43 questions. The closest scores 0.04.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-11",
+       "other": "qa-07",
        "layer": "words",
-       "score": 0.0133,
-       "text": "A vessel holds 80 litres of pure milk. 20 litres are drawn off and replaced by water. After thorough mixing, 40 litres of the mixture are drawn off and again replaced by water. How many litres of water are in the vessel now?"
+       "score": 0.0449,
+       "text": "A trader buys 200 kg of rice at Rs 40 per kg. 20% of it gets spoilt and is sold at Rs 10 per kg. At what price per kg, in rupees, must he sell the rest so that his overall profit on the whole purchase is 25% of the total cost?"
       }
      ],
-     "compared": 11
+     "compared": 43
     }
    },
    {
@@ -263,7 +514,7 @@
     "evidence": {
      "rated": 2,
      "ratings": [
-      3,
+      2,
       2
      ]
     }
@@ -276,328 +527,136 @@
   ]
  },
  {
-  "brief": "qa-16",
-  "attempt": 2,
-  "question": {
-   "id": "qa-16",
-   "section": "QA",
-   "topic": "time-and-work",
-   "skill": "a pipe with a leak that only works above a certain height of the tank",
-   "lod": 3,
-   "format": "mcq",
-   "stem": "An empty tank holds [[C]] litres when full. An inlet pipe delivers [[p]] litres per hour, steadily. Starting at time zero, it runs for one hour, is shut for one hour, and keeps repeating this. A leak at the [[h]]-litre mark of the tank drains [[q]] litres per hour, steadily, whenever the water level is above that mark. It drains nothing when the level is at or below the mark. Water flows in and out continuously, and when the pipe is running and the level is above the mark, both act at the same time. After how many hours from the start does the water level first reach [[C]] litres?",
-   "params": {
-    "C": 915,
-    "p": 100,
-    "h": 250,
-    "q": 40
-   },
-   "let": [
-    [
-     "s",
-     "p - q"
-    ],
-    [
-     "g",
-     "s - q"
-    ],
-    [
-     "k",
-     "floor(h / p)"
-    ],
-    [
-     "f",
-     "(h - k*p) / p"
-    ],
-    [
-     "tc",
-     "2*k + f"
-    ],
-    [
-     "t1",
-     "2*k + 2"
-    ],
-    [
-     "m",
-     "ceil((C - h - s) / g)"
-    ],
-    [
-     "lvl",
-     "h + g*m"
-    ]
-   ],
-   "answer": "t1 + 2*m + (C - h - g*m)/s",
-   "unit": "hours",
-   "options": [
-    {
-     "text": "[[2*ceil((C - s)/g) + (C - g*ceil((C - s)/g))/s]]",
-     "expr": "2*ceil((C - s)/g) + (C - g*ceil((C - s)/g))/s",
-     "slip": "let the leak work from the very start, ignoring that it does nothing below the hole"
-    },
-    {
-     "text": "[[2*floor(h/p + (C-h)/s) + (h/p + (C-h)/s - floor(h/p + (C-h)/s))]]",
-     "expr": "2*floor(h/p + (C-h)/s) + (h/p + (C-h)/s - floor(h/p + (C-h)/s))",
-     "slip": "let the leak work only in the hours when the pipe is on, so the off-hours lose nothing"
-    },
-    {
-     "text": "[[h/(p/2) + (C-h)/(p/2 - q)]]",
-     "expr": "h/(p/2) + (C-h)/(p/2 - q)",
-     "slip": "treat the on-off pipe as a steady pipe of half its rate, with the leak running steadily above the hole"
-    },
-    {
-     "text": "[[answer]]",
-     "expr": "answer"
-    }
-   ],
-   "key": "D",
-   "proof": "from fractions import Fraction\n\ndef answer(C, p, h, q):\n    level = Fraction(0)\n    step = Fraction(1, 8)\n    for i in range(8 * 1000):\n        t = i * step\n        on = (int(t) % 2 == 0)\n        inflow = p * step if on else Fraction(0)\n        if on:\n            leak = q * step if level >= h else Fraction(0)\n        else:\n            leak = min(q * step, max(level - h, Fraction(0)))\n        new = level + inflow - leak\n        if new >= C:\n            return [t + step]\n        level = new\n    return []",
-   "proof_note": "The proof moves time forward in steps of one-eighth of an hour and tracks the water level. The pipe is on or off by the hour. The leak works only above the mark, and in an off-hour it cannot pull the level below the mark. It uses no pair gains and no formula. The key times (the mark is reached, the leak stops, the tank fills) all fall exactly on the steps, so no error creeps in.",
-   "solution": {
-    "idea": "Split the job by what the leak does. Below the hole there is no leak. Just above it, the first off-hour is special, because the leak can only drain down to the hole and then stops. After that, every on-off pair adds the same amount. Find that gain, count the whole pairs that cannot fill the tank, then finish inside one on-hour.",
-    "steps": [
-     {
-      "say": "Below the hole there is no leak, so only on-hours add water, at [[p]] litres an hour. After [[k]] full on-hours the level is [[k*p]] litres, still under [[h]]. The hole is reached [[f]] of an hour into the next on-hour, at hour [[tc]].",
-      "tex": "[[k]]\\times[[p]] = [[k*p]] < [[h]]"
-     },
-     {
-      "say": "In the rest of that on-hour, [[1-f]] of an hour, the pipe and the leak work together, so the net gain is [[s]] litres an hour. The level at the end of that on-hour is above the hole.",
-      "tex": "[[h]] + [[s]]\\times[[1-f]] = [[h + s*(1-f)]]"
-     },
-     {
-      "say": "In the off-hour that follows, the leak drains [[q]] litres an hour, but only until the level is back at [[h]]. There are just [[s*(1-f)]] litres above the hole, which is less than [[q]]. So the leak stops before the hour ends, and the level sits at [[h]] at hour [[t1]].",
-      "tex": "[[s*(1-f)]] < [[q]]"
-     },
-     {
-      "say": "From hour [[t1]] on, each on-off pair starts at a level at or just above the hole, and the leak works in every hour. The pipe adds [[s]] net in the on-hour and the leak takes [[q]] in the off-hour. The gain per pair is [[g]] litres.",
-      "tex": "[[s]] - [[q]] = [[g]]"
-     },
-     {
-      "say": "An on-hour cannot fill the tank if the level at its start plus [[s]] is still below [[C]]. This holds for the last of the first [[m]] pairs, and it fails for the next on-hour.",
-      "tex": "[[h]] + [[g]]\\times[[m-1]] + [[s]] = [[h + g*(m-1) + s]] < [[C]]"
-     },
-     {
-      "say": "So the tank is not full before hour [[t1 + 2*m]], and the level at that moment is as shown.",
-      "tex": "[[h]] + [[g]]\\times[[m]] = [[lvl]]"
-     },
-     {
-      "say": "The next on-hour starts at [[lvl]] litres and needs [[C - lvl]] more, at a net [[s]] litres an hour. That takes only part of the hour.",
-      "tex": "\\frac{[[C - lvl]]}{[[s]]} = [[(C - lvl)/s]]"
-     },
-     {
-      "say": "Total time is the time to reach the start of that on-hour plus this part.",
-      "tex": "[[t1]] + 2\\times[[m]] + [[(C - lvl)/s]] = [[answer]]"
-     }
-    ],
-    "shortcut": "Get the level to exactly [[h]] at hour [[t1]]. After that each 2-hour pair gains [[g]] litres. Ask how many pairs still leave more than one on-hour's net gain of [[s]] litres to fill. Then finish in the next on-hour.",
-    "remember": "When a rate switches on at a level, work out the first stretch separately, and check that the leak cannot push the level below its own mark. Then find the gain per full repeat above that level and count whole repeats before the last partial one."
-   },
-   "cards": [
-    "A leak that works only above a mark can never drain the level below that mark.",
-    "Find the start of the steady cycle first, then the gain per cycle.",
-    "Count whole cycles that cannot finish the job, then solve the last one on its own.",
-    "Check the last on-hour: the tank fills mid-hour, so do not round up to a whole hour."
-   ],
-   "seconds": 240
-  },
-  "marks": [
-   {
-    "box": "key",
-    "status": "fail",
-    "note": "The proof was refused: ImportFrom is not allowed here.",
-    "risk": 1.0
-   },
-   {
-    "box": "reader",
-    "status": "blank",
-    "note": "Nobody has read this one yet.",
-    "risk": 0.0
-   },
-   {
-    "box": "single",
-    "status": "blank",
-    "note": "No proved answer to compare the options with.",
-    "risk": 0.0
-   },
-   {
-    "box": "wording",
-    "status": "pass",
-    "note": "No phrase here has a second reading we know of.",
-    "risk": 0.0
-   },
-   {
-    "box": "options",
-    "status": "pass",
-    "note": "Each of A, B, C is what a named mistake comes to when it is worked out.",
-    "risk": 0.0,
-    "evidence": {
-     "earned": [
-      "A",
-      "B",
-      "C"
-     ]
-    }
-   },
-   {
-    "box": "working",
-    "status": "pass",
-    "note": "All 10 printed equations hold when they are worked out as printed.",
-    "risk": 0.0,
-    "evidence": {
-     "read": 10,
-     "unread": 0
-    }
-   },
-   {
-    "box": "repeat",
-    "status": "pass",
-    "note": "Nothing like it among 11 questions. The closest scores 0.01.",
-    "risk": 0.0,
-    "evidence": {
-     "nearest": [
-      {
-       "other": "qa-11",
-       "layer": "words",
-       "score": 0.0111,
-       "text": "A vessel holds 80 litres of pure milk. 20 litres are drawn off and replaced by water. After thorough mixing, 40 litres of the mixture are drawn off and again replaced by water. How many litres of water are in the vessel now?"
-      }
-     ],
-     "compared": 11
-    }
-   },
-   {
-    "box": "level",
-    "status": "blank",
-    "note": "Nobody has rated it yet.",
-    "risk": 0.0
-   }
-  ],
-  "verdict": "struck",
-  "risk": 1.0,
-  "because": [
-   "key"
-  ]
- },
- {
-  "brief": "qa-16",
+  "brief": "qa-06",
   "attempt": 3,
   "question": {
-   "id": "qa-16",
+   "id": "qa-06",
    "section": "QA",
-   "topic": "time-and-work",
-   "skill": "a pipe with a leak that only works above a certain height of the tank",
+   "topic": "profit-and-loss",
+   "skill": "a shopkeeper who marks up, discounts and also gives short weight",
    "lod": 3,
    "format": "mcq",
-   "stem": "An empty tank holds [[C]] litres when full. An inlet pipe delivers [[p]] litres per hour, steadily. Starting at time zero, it runs for one hour, is shut for one hour, and keeps repeating this. A leak at the [[h]]-litre mark of the tank drains [[q]] litres per hour, steadily, whenever the water level is above that mark. It drains nothing when the level is at or below the mark. Water flows in and out continuously, and when the pipe is running and the level is above the mark, both act at the same time. After how many hours from the start does the water level first reach [[C]] litres?",
+   "stem": "A shopkeeper marks rice [[m]]% above cost per kg. He bills only in whole kilograms as read on his scale. A bill of [[T1]] kg or more gets [[d1]]% off the marked price. A bill of [[T2]] kg or more gets [[d2]]% off instead. His scale reads 1 kg for every [[g]] g on it, at every reading. Ravi needs at least [[N]] kg by true weight. He buys on one bill and pays as little as possible. The shopkeeper's profit is what percent of the cost of the rice he actually hands over?",
    "params": {
-    "C": 915,
-    "p": 100,
-    "h": 250,
-    "q": 40
+    "m": 20,
+    "T1": 14,
+    "d1": 10,
+    "T2": 18,
+    "d2": 25,
+    "g": 800,
+    "N": 10
    },
    "let": [
     [
-     "s",
-     "p - q"
+     "c0",
+     "100"
     ],
     [
-     "g",
-     "s - q"
+     "price",
+     "c0 * (100 + m) / 100"
     ],
     [
-     "k",
-     "floor(h / p)"
+     "q0",
+     "-((-N * 1000) // g)"
     ],
     [
-     "f",
-     "(h - k*p) / p"
+     "full",
+     "q0 * price"
     ],
     [
-     "tc",
-     "2*k + f"
+     "rate1",
+     "price * (100 - d1) / 100"
     ],
     [
-     "t1",
-     "2*k + 2"
+     "b1",
+     "T1 * rate1"
     ],
     [
-     "m",
-     "ceil((C - h - s) / g)"
+     "rate2",
+     "price * (100 - d2) / 100"
     ],
     [
-     "lvl",
-     "h + g*m"
+     "b2",
+     "T2 * rate2"
+    ],
+    [
+     "real",
+     "T1 * g / 1000"
+    ],
+    [
+     "cost",
+     "real * c0"
+    ],
+    [
+     "answer",
+     "(b1 - cost) * 100 / cost"
     ]
    ],
-   "answer": "t1 + 2*m + (C - h - g*m)/s",
-   "unit": "hours",
+   "answer": "answer",
+   "unit": "%",
    "options": [
     {
-     "text": "[[h/(p/2) + (C-h)/(p/2 - q)]]",
-     "expr": "h/(p/2) + (C-h)/(p/2 - q)",
-     "slip": "treat the on-off pipe as a steady pipe of half its rate, with the leak running steadily above the hole"
+     "text": "[[100 * rate2 * 1000 / (g * c0) - 100]]%",
+     "expr": "100 * rate2 * 1000 / (g * c0) - 100",
+     "slip": "assumes the biggest discount must give the smallest bill and buys at the 25% slab"
     },
     {
-     "text": "[[2*floor(h/p + (C-h)/s) + (h/p + (C-h)/s - floor(h/p + (C-h)/s))]]",
-     "expr": "2*floor(h/p + (C-h)/s) + (h/p + (C-h)/s - floor(h/p + (C-h)/s))",
-     "slip": "let the leak work only in the hours when the pipe is on, so the off-hours lose nothing"
+     "text": "[[100 * price * 1000 / (g * c0) - 100]]%",
+     "expr": "100 * price * 1000 / (g * c0) - 100",
+     "slip": "takes the smallest weight that is enough at full price, either skipping the whole-kg rounding (12.5 kg looks cheapest) or never checking the 10% slab"
     },
     {
-     "text": "[[2*ceil((C - s)/g) + (C - g*ceil((C - s)/g))/s]]",
-     "expr": "2*ceil((C - s)/g) + (C - g*ceil((C - s)/g))/s",
-     "slip": "let the leak work from the very start, ignoring that it does nothing below the hole"
+     "text": "[[100 * rate1 / c0 - 100]]%",
+     "expr": "100 * rate1 / c0 - 100",
+     "slip": "picks the right slab but takes the cost of the weight billed, ignoring the short weight"
     },
     {
-     "text": "[[answer]]",
+     "text": "[[answer]]%",
      "expr": "answer"
     }
    ],
    "key": "D",
-   "proof": "def answer(C, p, h, q):\n    # Time step = 1/8 hour. Level is kept in 1/8-litre units, so every number is a whole number.\n    # In one step the pipe adds p units and the leak removes q units.\n    H = 8 * h\n    T = 8 * C\n    level = 0\n    for i in range(8 * 1000):\n        on = ((i // 8) % 2 == 0)\n        if on:\n            leak = q if level > H else 0\n            new = level + p - leak\n        else:\n            leak = min(q, max(level - H, 0))\n            new = level - leak\n        if new >= T:\n            return [(i + 1) / 8]\n        level = new\n    return []",
-   "proof_note": "The proof has no imports. It steps through time in eighths of an hour, using whole numbers only, and adds the pipe's water and takes away the leak's water at each step. The leak works only when the level is above the mark. In an off-hour it cannot take the level below the mark. It returns the first time the level reaches the full mark. It does not use the pair-gain or counting algebra of the solution.",
+   "proof": "def answer(m, T1, d1, T2, d2, g, N):\n    results = set()\n    for c in (Fraction(1), Fraction(7, 3)):\n        best = None\n        fits = []\n        for q in range(1, 2001):\n            true_kg = Fraction(q * g, 1000)\n            if true_kg < N:\n                continue\n            if q >= T2:\n                off = d2\n            elif q >= T1:\n                off = d1\n            else:\n                off = 0\n            bill = q * c * Fraction(100 + m, 100) * Fraction(100 - off, 100)\n            spent = true_kg * c\n            pct = (bill - spent) * 100 / spent\n            if best is None or bill < best:\n                best = bill\n                fits = [pct]\n            elif bill == best:\n                fits.append(pct)\n        results.add(tuple(fits))\n    return results",
+   "proof_note": "This is a brute-force search over every whole weight on the bill, using exact fractions. Each bill is priced directly, and the cheapest one is kept. It runs with two unrelated cost prices to show the percentage does not depend on the cost. It should return a single set with one value, 35. It does not use the solution's shortcut of checking only the slab starting points.",
    "solution": {
-    "idea": "Split the job by what the leak does. Below the hole there is no leak. Just above it, the first off-hour is special, because the leak can only drain down to the hole and then stops. After that, every on-off pair adds the same amount. Find that gain, count the whole pairs that cannot fill the tank, then finish inside one on-hour.",
+    "idea": "There are three possible cheapest bills: the smallest whole weight that is enough, and the starting weight of each discount slab. Rounding up to whole kilograms pushes the no-discount bill up just enough for the 10% slab to win. The 25% slab looks best but costs more. Once you know the rate per kg on the bill, the cost price cancels out of the profit percent.",
     "steps": [
      {
-      "say": "Below the hole there is no leak, so only on-hours add water, at [[p]] litres an hour. After [[k]] full on-hours the level is [[k*p]] litres, still under [[h]]. The hole is reached [[f]] of an hour into the next on-hour, at hour [[tc]].",
-      "tex": "[[k]]\\times[[p]] = [[k*p]] < [[h]]"
+      "say": "Each kg on the bill holds only [[g]] g. Ravi needs [[N*1000]] g. [[q0-1]] kg on the bill is not enough and [[q0]] kg is, so with no discount he must buy q kg.",
+      "tex": "[[g]] \\times [[q0-1]] = [[g*(q0-1)]] < [[N*1000]] \\le [[g*q0]] = [[g]] \\times [[q0]]",
+      "where": {
+       "q": "q0"
+      }
      },
      {
-      "say": "In the rest of that on-hour, [[1-f]] of an hour, the pipe and the leak work together, so the net gain is [[s]] litres an hour. The level at the end of that on-hour is above the hole.",
-      "tex": "[[h]] + [[s]]\\times[[1-f]] = [[h + s*(1-f)]]"
+      "say": "Take the cost as Rs [[c0]] per kg. Any value works. The marked price is Rs [[price]]. The cheapest bill with no discount is for [[q0]] kg.",
+      "tex": "[[q0]] \\times [[price]] = [[full]]"
      },
      {
-      "say": "In the off-hour that follows, the leak drains [[q]] litres an hour, but only until the level is back at [[h]]. There are just [[s*(1-f)]] litres above the hole, which is less than [[q]]. So the leak stops before the hour ends, and the level sits at [[h]] at hour [[t1]].",
-      "tex": "[[s*(1-f)]] < [[q]]"
+      "say": "In the [[d1]]% slab the rate is Rs [[rate1]] per kg. The cheapest bill there is at the slab's starting weight, [[T1]] kg.",
+      "tex": "[[T1]] \\times [[rate1]] = [[b1]]"
      },
      {
-      "say": "From hour [[t1]] on, each on-off pair starts at a level at or just above the hole, and the leak works in every hour. The pipe adds [[s]] net in the on-hour and the leak takes [[q]] in the off-hour. The gain per pair is [[g]] litres.",
-      "tex": "[[s]] - [[q]] = [[g]]"
+      "say": "In the [[d2]]% slab the rate is Rs [[rate2]] per kg. The cheapest bill there is at [[T2]] kg.",
+      "tex": "[[T2]] \\times [[rate2]] = [[b2]]"
      },
      {
-      "say": "An on-hour cannot fill the tank if the level at its start plus [[s]] is still below [[C]]. This holds for the last of the first [[m]] pairs, and it fails for the next on-hour.",
-      "tex": "[[h]] + [[g]]\\times[[m-1]] + [[s]] = [[h + g*(m-1) + s]] < [[C]]"
+      "say": "Rs [[b1]] is the least, so Ravi takes [[T1]] kg on the bill. The rice he actually gets, and its cost, are:",
+      "tex": "[[T1]] \\times \\frac{[[g]]}{1000} = [[real]], \\quad [[real]] \\times [[c0]] = [[cost]]"
      },
      {
-      "say": "So the tank is not full before hour [[t1 + 2*m]], and the level at that moment is as shown.",
-      "tex": "[[h]] + [[g]]\\times[[m]] = [[lvl]]"
-     },
-     {
-      "say": "The next on-hour starts at [[lvl]] litres and needs [[C - lvl]] more, at a net [[s]] litres an hour. That takes only part of the hour.",
-      "tex": "\\frac{[[C - lvl]]}{[[s]]} = [[(C - lvl)/s]]"
-     },
-     {
-      "say": "Total time is the time to reach the start of that on-hour plus this part.",
-      "tex": "[[t1]] + 2\\times[[m]] + [[(C - lvl)/s]] = [[answer]]"
+      "say": "Profit as a percent of the cost of the rice handed over:",
+      "tex": "\\frac{[[b1]] - [[cost]]}{[[cost]]} \\times 100 = [[answer]]"
      }
     ],
-    "shortcut": "Get the level to exactly [[h]] at hour [[t1]]. After that each 2-hour pair gains [[g]] litres. Ask how many pairs still leave more than one on-hour's net gain of [[s]] litres to fill. Then finish in the next on-hour.",
-    "remember": "When a rate switches on at a level, work out the first stretch separately, and check that the leak cannot push the level below its own mark. Then find the gain per full repeat above that level and count whole repeats before the last partial one."
+    "shortcut": "Write each bill in terms of P, the marked price per kg: [[q0]]P, [[T1]] × [[(100-d1)/100]]P = [[T1*(100-d1)/100]]P and [[T2]] × [[(100-d2)/100]]P = [[T2*(100-d2)/100]]P. The middle one is the least. For each kg on the bill the shopkeeper gets Rs [[rate1]] and gives rice costing Rs [[g*c0/1000]] (cost taken as Rs [[c0]] per kg). [[rate1]]/[[g*c0/1000]] = [[rate1*1000/(g*c0)]], so the profit is [[answer]]%.",
+    "remember": "With discount slabs, only check the smallest weight that is enough and the starting weight of each slab. Round up to whole units before you compare. Rounding is what makes a slab worth taking. Work out cost on the goods actually handed over."
    },
    "cards": [
-    "A leak that works only above a mark does nothing at or below that mark.",
-    "In an off-hour the leak can drain only down to the mark, not below it.",
-    "After the first stretch, find the gain of one full on-off pair, then count whole pairs.",
-    "Check whether the last on-hour alone can finish the job before you count one more pair."
+    "Slab pricing: the cheapest bill is either the smallest quantity that is enough or the starting quantity of some slab, never somewhere inside a slab.",
+    "Whole-unit billing: round the quantity up before comparing bills. The rounding can make a smaller discount the better deal.",
+    "False weight: if the scale shows 1 kg for g grams, each kg on the bill costs the seller g/1000 of the cost price.",
+    "Profit % with markup m, discount d and a g-gram kg: (1+m)(1-d)/(g/1000) - 1. The cost price cancels."
    ],
    "seconds": 150
   },
@@ -605,13 +664,13 @@
    {
     "box": "key",
     "status": "fail",
-    "note": "The proof gets 67. The key says 68.75.",
+    "note": "The proof gets 35. The key says 35.",
     "risk": 1.0,
     "evidence": {
      "found": [
-      "67"
+      "35"
      ],
-     "key": "68.75",
+     "key": "35",
      "how": "search"
     }
    },
@@ -624,16 +683,16 @@
    {
     "box": "single",
     "status": "fail",
-    "note": "None of the options is 67.",
+    "note": "None of the options is 35.",
     "risk": 1.0,
     "evidence": {
-     "answer": "67"
+     "answer": "35"
     }
    },
    {
     "box": "wording",
     "status": "pass",
-    "note": "No phrase here has a second reading we know of.",
+    "note": "None of the phrases that usually cause trouble are here.",
     "risk": 0.0
    },
    {
@@ -662,18 +721,18 @@
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 11 questions. The closest scores 0.01.",
+    "note": "Nothing like it among 43 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-11",
+       "other": "qa-01",
        "layer": "words",
-       "score": 0.0111,
-       "text": "A vessel holds 80 litres of pure milk. 20 litres are drawn off and replaced by water. After thorough mixing, 40 litres of the mixture are drawn off and again replaced by water. How many litres of water are in the vessel now?"
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 11
+     "compared": 43
     }
    },
    {
@@ -688,6 +747,489 @@
   "because": [
    "key",
    "single"
+  ]
+ },
+ {
+  "brief": "qa-23",
+  "attempt": 1,
+  "question": {
+   "id": "qa-23",
+   "section": "QA",
+   "topic": "quadratic-equations",
+   "skill": "two quadratics with one root in common",
+   "lod": 3,
+   "format": "mcq",
+   "stem": "Real numbers $a$ and $b$ are such that the three equations $x^2 + ax + [[p]] = 0$, $x^2 + bx + [[q]] = 0$ and $x^2 + (a+b)x + [[s]] = 0$ have a root common to all three. What is the value of $ab$?",
+   "params": {
+    "p": 12,
+    "q": 20,
+    "s": 48
+   },
+   "let": [
+    [
+     "r2",
+     "s - p - q"
+    ],
+    [
+     "r",
+     "sqrt(r2)"
+    ],
+    [
+     "a1",
+     "-(r2 + p) / r"
+    ],
+    [
+     "b1",
+     "-(r2 + q) / r"
+    ]
+   ],
+   "answer": "a1 * b1",
+   "unit": "",
+   "options": [
+    {
+     "text": "$[[(r2 - p) * (r2 - q) / r2]]$",
+     "expr": "(r2 - p) * (r2 - q) / r2",
+     "slip": "move the constant term to the other side without changing its sign when you solve for a and b"
+    },
+    {
+     "text": "$[[-a1 * b1]]$",
+     "expr": "-a1 * b1",
+     "slip": "get the sign of one coefficient wrong, taking a negative and b positive"
+    },
+    {
+     "text": "$[[answer]]$",
+     "expr": "answer"
+    },
+    {
+     "text": "$[[(p / r) * (q / r)]]$",
+     "expr": "(p / r) * (q / r)",
+     "slip": "multiply the other roots of the first two equations instead of their coefficients"
+    }
+   ],
+   "key": "C",
+   "proof": "def answer(p, q, s):\n    found = set()\n    vals = [Fraction(k, 2) for k in range(-80, 81)]\n    for a in vals:\n        for b in vals:\n            if a == b:\n                continue\n            x = Fraction(q - p) / (a - b)\n            if x*x + a*x + p == 0 and x*x + b*x + q == 0 and x*x + (a + b)*x + s == 0:\n                found.add(a * b)\n    return sorted(found)",
+   "proof_note": "Tries every a and b from -40 to 40 in steps of one half. For each pair it finds the only possible shared root of the first two equations, checks that root in all three, and lists every value of ab that works.",
+   "solution": {
+    "idea": "Don't take the equations two at a time. The third one has the sum $a+b$ as its middle coefficient, so adding the first two and subtracting the third gets rid of $a$ and $b$ together and leaves only the root.",
+    "steps": [
+     {
+      "say": "Call the common root $x$. Add the first two equations.",
+      "tex": "2x^2 + (a+b)x + [[p + q]] = 0",
+      "where": {
+       "x": "r",
+       "a": "a1",
+       "b": "b1"
+      }
+     },
+     {
+      "say": "Now subtract the third equation. The $(a+b)x$ terms cancel, and the root comes out with no unknown coefficients left.",
+      "tex": "x^2 + [[p + q]] - [[s]] = 0 \\implies x^2 = [[r2]]",
+      "where": {
+       "x": "r"
+      }
+     },
+     {
+      "say": "So the root is [[r]] or [[-r]]. Take [[r]] first and get $a$ and $b$ from the first two equations.",
+      "tex": "a = -\\frac{x^2 + [[p]]}{x} = [[a1]], \\quad b = -\\frac{x^2 + [[q]]}{x} = [[b1]]",
+      "where": {
+       "x": "r",
+       "a": "a1",
+       "b": "b1"
+      }
+     },
+     {
+      "say": "If the root is [[-r]], both $a$ and $b$ just change sign. The product stays the same, so you don't have to decide which root it is.",
+      "tex": "ab = ([[a1]])([[b1]]) = ([[-a1]])([[-b1]]) = [[answer]]",
+      "where": {
+       "a": "a1",
+       "b": "b1"
+      }
+     },
+     {
+      "say": "The value of $ab$ is [[answer]].",
+      "tex": ""
+     }
+    ],
+    "shortcut": "The common root satisfies $x^2 = [[s]] - [[p]] - [[q]] = [[r2]]$. Then $-a = x + [[p]]/x$ and $-b = x + [[q]]/x$. With $x = [[r]]$ that gives $[[-a1]] \\times [[-b1]] = [[answer]]$.",
+    "remember": "When one coefficient is the sum of two others, combine all the equations at once so the unknowns cancel together. Before choosing between the two signs of the root, check whether the quantity asked for changes at all."
+   },
+   "cards": [
+    "quad-common-root",
+    "quad-vieta"
+   ],
+   "seconds": 180,
+   "evidence": {
+    "readers": [
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "63",
+      "agrees": true,
+      "level": 2,
+      "seconds": 120
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "answer": "63",
+      "agrees": true,
+      "level": 2,
+      "seconds": 100
+     }
+    ],
+    "level": {
+     "rated": 2,
+     "ratings": [
+      2,
+      2
+     ]
+    }
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 63 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "63"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "pass",
+    "note": "Two readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "63",
+       "agrees": true,
+       "level": 2,
+       "seconds": 120
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "63",
+       "agrees": true,
+       "level": 2,
+       "seconds": 100
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "Only option C matches.",
+    "risk": 0.0,
+    "evidence": {
+     "right": [
+      "C"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "None of the phrases that usually cause trouble are here.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of A, B, D is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "A",
+      "B",
+      "D"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 10 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 10,
+     "unread": 0
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 43 questions. The closest scores 0.14.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-25",
+       "layer": "words",
+       "score": 0.1364,
+       "text": "Positive real numbers $x$, $y$, $z$ satisfy $2x + 3y + z = 36$. What is the greatest possible value of $x\\,y^2 z^3$?"
+      }
+     ],
+     "compared": 43
+    }
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 3, but it reads easier: 2.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 2,
+     "ratings": [
+      2,
+      2
+     ]
+    }
+   }
+  ],
+  "verdict": "stands",
+  "risk": 0.12,
+  "because": [
+   "level"
+  ]
+ },
+ {
+  "brief": "qa-23",
+  "attempt": 2,
+  "question": {
+   "id": "qa-23",
+   "section": "QA",
+   "topic": "quadratic-equations",
+   "skill": "two quadratics with one root in common",
+   "lod": 3,
+   "format": "mcq",
+   "stem": "Find the sum of all real values of $k$ for which the equations $x^2 + kx - [[M]] = 0$ and $x^2 + [[n]]x + (k^2 - [[n + t]]k + [[n*t - M]]) = 0$ have exactly one root in common.",
+   "params": {
+    "n": 2,
+    "t": 6
+   },
+   "let": [
+    [
+     "M",
+     "(2*n - t) * (n - t)"
+    ],
+    [
+     "k2",
+     "3*t/2 - n"
+    ]
+   ],
+   "answer": "k2",
+   "unit": "",
+   "options": [
+    {
+     "text": "$[[(t*t - M)/t]]$",
+     "expr": "(t*t - M)/t",
+     "slip": "get the sign of the common root wrong, taking x = [[t]] − k instead of x = k − [[t]]"
+    },
+    {
+     "text": "$[[3*t/2]]$",
+     "expr": "3*t/2",
+     "slip": "add both roots of the quadratic in k by Vieta without noticing that k = [[n]] makes the two equations identical, so they share both roots"
+    },
+    {
+     "text": "$[[answer]]$",
+     "expr": "answer"
+    },
+    {
+     "text": "$[[n]]$",
+     "expr": "n",
+     "slip": "set the factor k − [[n]] to zero and stop, without checking that it makes the equations identical rather than sharing exactly one root"
+    }
+   ],
+   "key": "C",
+   "proof": "def answer(n, t):\n    M = (2*n - t) * (n - t)\n    def rem(a, b):\n        a = a[:]\n        while len(a) >= len(b) and a:\n            c = a[0] / b[0]\n            for i in range(len(b)):\n                a[i] -= c * b[i]\n            a.pop(0)\n        while a and a[0] == 0:\n            a.pop(0)\n        return a\n    def gcd_deg(a, b):\n        while b:\n            a, b = b, rem(a, b)\n        return len(a) - 1\n    total = Fraction(0)\n    for j in range(-1200, 1201):\n        k = Fraction(j, 12)\n        f = [Fraction(1), k, Fraction(-M)]\n        g = [Fraction(1), Fraction(n), k*k - (n + t)*k + (n*t - M)]\n        if gcd_deg(f, g) == 1:\n            total += k\n    return total",
+   "proof_note": "This does not reuse the solution's factorisation. For each k in steps of 1/12 from −100 to 100, it runs Euclid's algorithm on the two polynomials with exact fractions. The polynomials share exactly one root when their gcd has degree 1. It adds up every k that passes. The first equation always has real roots, since k² + 4·[[M]] > 0. The key relies on the algebra to rule out an irrational k.",
+   "solution": {
+    "idea": "The usual common-root condition gives a degree-4 equation in k. It is quicker to subtract the two equations, because the result factors as (k − [[n]])(x − k + [[t]]). Then deal with the two factors one at a time. The case k = [[n]] looks like a solution, but there the two equations are the same, so they share both roots, not exactly one.",
+    "steps": [
+     {
+      "say": "Subtract the second equation from the first. The x² terms cancel, and what remains factors.",
+      "tex": "(k - [[n]])x - (k^2 - [[n+t]]k + [[n*t]]) = (k - [[n]])\\,(x - k + [[t]]) = 0"
+     },
+     {
+      "say": "Case k = [[n]]: both equations become the same equation, which has two real roots. They share both roots, so this case does not count.",
+      "tex": "k=[[n]]:\\; x^2 + [[n]]x - [[M]] = 0 \\text{ in both}"
+     },
+     {
+      "say": "Case k ≠ [[n]]: the common root must be x = k − [[t]]. Put it into the first equation.",
+      "tex": "(k-[[t]])^2 + k(k-[[t]]) - [[M]] = 2k^2 - [[3*t]]k + [[t*t - M]] = 2(k-[[n]])(k-[[k2]]) = 0"
+     },
+     {
+      "say": "We assumed k ≠ [[n]], so only k = [[k2]] is left. Check it: the equations become x² + [[k2]]x − [[M]] = 0 and x² + [[n]]x − 3 = 0. The only root they share is x = 1.",
+      "tex": "k = [[k2]]"
+     },
+     {
+      "say": "Only one value of k works, so the sum is [[answer]].",
+      "tex": "\\text{Sum} = [[answer]]"
+     }
+    ],
+    "shortcut": "Subtracting gives (k − [[n]])(x − k + [[t]]) = 0. Put x = k − [[t]] into the first equation to get 2(k − [[n]])(k − [[k2]]) = 0. At k = [[n]] the equations are identical, so that value is out. The answer is [[answer]].",
+    "remember": "For two monic quadratics, subtract them first. The common root is then linear in x, and it often factors. Whenever the coefficient of x drops out, check whether the two equations have become identical. Identical equations share both roots, not exactly one."
+   },
+   "cards": [
+    "Two monic quadratics with a common root: subtract them to get a linear equation for that root.",
+    "The value of k that makes the two equations identical gives two common roots, not exactly one.",
+    "Don't add the roots of a polynomial with Vieta until you have checked each root against the conditions."
+   ],
+   "seconds": 150,
+   "evidence": {
+    "readers": [
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "7",
+      "agrees": true,
+      "level": 2,
+      "seconds": 120
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "answer": "7",
+      "agrees": true,
+      "level": 2,
+      "seconds": 120,
+      "other_reading": "Reading \"exactly one root in common\" loosely as \"at least one common root\" would also admit k=2, where the equations are identical.",
+      "other_answer": "9",
+      "other_option": "B"
+     }
+    ],
+    "level": {
+     "rated": 2,
+     "ratings": [
+      2,
+      2
+     ]
+    }
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 7 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "7"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "pass",
+    "note": "Two readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "7",
+       "agrees": true,
+       "level": 2,
+       "seconds": 120
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "7",
+       "agrees": true,
+       "level": 2,
+       "seconds": 120,
+       "other_reading": "Reading \"exactly one root in common\" loosely as \"at least one common root\" would also admit k=2, where the equations are identical.",
+       "other_answer": "9",
+       "other_option": "B"
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "Only option C matches.",
+    "risk": 0.0,
+    "evidence": {
+     "right": [
+      "C"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "pass",
+    "note": "None of the phrases that usually cause trouble are here.",
+    "risk": 0.0
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of A, B, D is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "A",
+      "B",
+      "D"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "query",
+    "note": "No line of the working could be tested.",
+    "risk": 0.2,
+    "evidence": {
+     "unread": 9
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 43 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 43
+    }
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 3, but it reads easier: 2.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 2,
+     "ratings": [
+      2,
+      2
+     ]
+    }
+   }
+  ],
+  "verdict": "stands",
+  "risk": 0.296,
+  "because": [
+   "working",
+   "level"
   ]
  },
  {
@@ -1103,6 +1645,483 @@
   "risk": 1.0,
   "because": [
    "key"
+  ]
+ },
+ {
+  "brief": "qa-29",
+  "attempt": 2,
+  "question": {
+   "id": "qa-29",
+   "section": "QA",
+   "topic": "progressions-and-series",
+   "skill": "a sum that telescopes only after the general term is split",
+   "lod": 3,
+   "format": "mcq",
+   "stem": "For positive integers $a\\le b$, $$\\sum_{k=a}^{b}\\frac{k}{k^4+k^2+1}=[[v|frac]].$$ How many terms does this sum have?",
+   "params": {
+    "a": 4,
+    "b": 10
+   },
+   "let": [
+    [
+     "A",
+     "a*a - a + 1"
+    ],
+    [
+     "B",
+     "b*b + b + 1"
+    ],
+    [
+     "v",
+     "(Fraction(1, A) - Fraction(1, B)) / 2"
+    ]
+   ],
+   "answer": "b - a + 1",
+   "unit": "",
+   "options": [
+    {
+     "text": "$[[b - a + 3]]$",
+     "expr": "b - a + 3",
+     "slip": "swaps the two forms at both ends: uses a^2 + a + 1 at the start and b^2 − b + 1 at the end, so a comes out one too small and b one too large"
+    },
+    {
+     "text": "$[[b - a]]$",
+     "expr": "b - a",
+     "slip": "finds a and b correctly but counts the terms from a to b as b − a, leaving out one end"
+    },
+    {
+     "text": "$[[b - a + 2]]$",
+     "expr": "b - a + 2",
+     "slip": "matches the first leftover to a^2 + a + 1 instead of a^2 − a + 1, so gets a one too small"
+    },
+    {
+     "text": "$[[b - a + 1]]$",
+     "expr": "answer"
+    }
+   ],
+   "key": "D",
+   "proof": "def answer(a, b):\n    def t(k):\n        return Fraction(k, k**4 + k**2 + 1)\n    target = sum((t(k) for k in range(a, b + 1)), Fraction(0))\n    counts = []\n    p = 1\n    # every term is positive; the whole tail from p onward is 1/(2(p^2-p+1)), so p is bounded\n    while Fraction(1, 2 * (p * p - p + 1)) > target:\n        s = Fraction(0)\n        q = p\n        while s < target:\n            s += t(q)\n            if s == target:\n                counts.append(q - p + 1)\n            q += 1\n        p += 1\n    return counts",
+   "proof_note": "This is a search, not the algebra. It tries every starting point p and adds exact terms until the running total reaches or passes the target. The tail bound means only finitely many starting points need checking. It records every block of consecutive terms whose sum equals the target exactly, so if two blocks worked, both would show up.",
+   "solution": {
+    "idea": "Neither end is given, so the student cannot add terms directly. First split the term so the sum telescopes. That leaves one equation, $\\frac1A-\\frac1B=2\\times$ the given value, where $A$ and $B$ both have the form $m^2\\pm m+1$. Two unknowns and one equation look like too little. But $\\frac1A$ must be larger than the right side, which allows only a few values of $A$. For only one of them is the leftover a unit fraction.",
+    "steps": [
+     {
+      "say": "Add $k^2$ and take it away again. The denominator becomes a difference of two squares.",
+      "tex": "k^4+k^2+1=(k^2+1)^2-k^2=(k^2-k+1)(k^2+k+1)"
+     },
+     {
+      "say": "The two factors differ by $2k$ and the numerator is $k$. So each term is half the difference of the two reciprocals.",
+      "tex": "\\frac{k}{k^4+k^2+1}=\\frac12\\left(\\frac1{k^2-k+1}-\\frac1{k^2+k+1}\\right)"
+     },
+     {
+      "say": "The second factor at $k$ is the first factor at $k+1$. Everything in the middle cancels, and only the first piece at $a$ and the last piece at $b$ are left.",
+      "tex": "\\sum_{k=a}^{b}\\frac{k}{k^4+k^2+1}=\\frac12\\left(\\frac1{A}-\\frac1{B}\\right)",
+      "where": {
+       "A": "a^2-a+1",
+       "B": "b^2+b+1"
+      }
+     },
+     {
+      "say": "Double the given value. Since $\\frac1B>0$, $\\frac1A$ must be bigger than the right side, so $A$ is small. The values of $m^2-m+1$ under that bound are $1, 3, 7, [[A]]$. Try each one. Only $A=[[A]]$ leaves a fraction with numerator 1.",
+      "tex": "\\frac1{[[A]]}-[[2*v|frac]]=\\frac1{[[B]]}",
+      "where": {
+       "A": "a^2-a+1"
+      }
+     },
+     {
+      "say": "Solve $a^2-a+1=[[A]]$ and $b^2+b+1=[[B]]$. This gives $a=[[a]]$ and $b=[[b]]$, so the number of terms is $[[b]]-[[a]]+1$.",
+      "tex": "b-a+1=[[b - a + 1]]",
+      "where": {
+       "a": "a",
+       "b": "b"
+      }
+     }
+    ],
+    "shortcut": "Once you have the telescoped form, factor the denominator of $2\\times$ the given value, $[[A*B]]=[[A]]\\times[[B]]$. Both factors are of the form $m^2\\pm m+1$, which points straight to $A=[[A]]$ and $B=[[B]]$. Check $\\frac1{[[A]]}-\\frac1{[[B]]}=[[2*v|frac]]$ and read off $a$ and $b$.",
+    "remember": "In a telescoped sum, the start uses the first factor ($a^2-a+1$) and the end uses the second ($b^2+b+1$). Mixing these up shifts the answer by one. If there are two unknowns but only one equation, look for a size bound and a whole-number condition. Together they usually leave only one choice."
+   },
+   "cards": [
+    "$k^4+k^2+1=(k^2-k+1)(k^2+k+1)$, and the two factors differ by $2k$",
+    "$\\frac{k}{k^4+k^2+1}=\\frac12\\left(\\frac1{k^2-k+1}-\\frac1{k^2+k+1}\\right)$",
+    "$\\sum_{k=a}^{b}$ telescopes to $\\frac12\\left(\\frac1{a^2-a+1}-\\frac1{b^2+b+1}\\right)$",
+    "With one equation in two unknowns, $\\frac1A>$ the right side bounds $A$; then test for a unit fraction"
+   ],
+   "seconds": 150,
+   "evidence": {
+    "readers": [
+     {
+      "model": "claude-haiku-5-5",
+      "answer": "7",
+      "agrees": true,
+      "level": 2,
+      "seconds": 120
+     },
+     {
+      "model": "claude-sonnet-5-5",
+      "answer": "7",
+      "agrees": true,
+      "level": 2,
+      "seconds": 150
+     }
+    ],
+    "level": {
+     "rated": 2,
+     "ratings": [
+      2,
+      2
+     ]
+    }
+   }
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 7 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "7"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "pass",
+    "note": "Two readers who saw only the question got the same answer.",
+    "risk": 0.0,
+    "evidence": {
+     "readers": [
+      {
+       "model": "claude-haiku-5-5",
+       "answer": "7",
+       "agrees": true,
+       "level": 2,
+       "seconds": 120
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "answer": "7",
+       "agrees": true,
+       "level": 2,
+       "seconds": 150
+      }
+     ],
+     "closed_book": null
+    }
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "Only option D matches.",
+    "risk": 0.0,
+    "evidence": {
+     "right": [
+      "D"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "query",
+    "note": "“a”: The proof uses a number the student is never told. (1 more)",
+    "risk": 0.45,
+    "evidence": {
+     "notes": [
+      {
+       "code": "hidden-number",
+       "phrase": "a",
+       "why": "The proof uses a number the student is never told."
+      },
+      {
+       "code": "hidden-number",
+       "phrase": "b",
+       "why": "The proof uses a number the student is never told."
+      }
+     ]
+    }
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of A, B, C is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "pass",
+    "note": "All 2 printed equations hold when they are worked out as printed.",
+    "risk": 0.0,
+    "evidence": {
+     "read": 2,
+     "unread": 5
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 44 questions. The closest scores 0.04.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-31",
+       "layer": "words",
+       "score": 0.0385,
+       "text": "A function $f$ is not zero everywhere and satisfies $f(x+y) = f(x)\\,f(y)$ for all real $x$ and $y$. If $f(4) = 16$, what is $f(10)$?"
+      }
+     ],
+     "compared": 44
+    }
+   },
+   {
+    "box": "level",
+    "status": "query",
+    "note": "Asked for level 3, but it reads easier: 2.",
+    "risk": 0.12,
+    "evidence": {
+     "rated": 2,
+     "ratings": [
+      2,
+      2
+     ]
+    }
+   }
+  ],
+  "verdict": "waits",
+  "risk": 0.516,
+  "because": [
+   "wording",
+   "level"
+  ]
+ },
+ {
+  "brief": "qa-29",
+  "attempt": 3,
+  "question": {
+   "id": "qa-29",
+   "section": "QA",
+   "topic": "progressions-and-series",
+   "skill": "a sum that telescopes only after the general term is split",
+   "lod": 3,
+   "format": "mcq",
+   "stem": "For positive integers $a\\le b$, $$\\sum_{k=a}^{b}\\frac{k}{k^4+k^2+1}=[[v|frac]].$$ How many terms does this sum have?",
+   "params": {
+    "a": 5,
+    "b": 9
+   },
+   "let": [
+    [
+     "A",
+     "a*a - a + 1"
+    ],
+    [
+     "B",
+     "b*b + b + 1"
+    ],
+    [
+     "v",
+     "(Fraction(1, A) - Fraction(1, B)) / 2"
+    ]
+   ],
+   "answer": "b - a + 1",
+   "unit": "",
+   "options": [
+    {
+     "text": "$[[b - a + 3]]$",
+     "expr": "b - a + 3",
+     "slip": "swaps the two forms at both ends: solves a^2 + a + 1 = A and b^2 − b + 1 = B, so a comes out one too small and b one too large"
+    },
+    {
+     "text": "$[[b - a]]$",
+     "expr": "b - a",
+     "slip": "finds a and b correctly but counts the terms from a to b as b − a, leaving out one end"
+    },
+    {
+     "text": "$[[b - a + 2]]$",
+     "expr": "b - a + 2",
+     "slip": "matches the first leftover to a^2 + a + 1 instead of a^2 − a + 1, so solves a^2 + a + 1 = A and gets a one too small, with b correct"
+    },
+    {
+     "text": "$[[b - a + 1]]$",
+     "expr": "answer"
+    }
+   ],
+   "key": "D",
+   "proof": "def answer(a, b):\n    def t(k):\n        return Fraction(k, k**4 + k**2 + 1)\n    target = sum((t(k) for k in range(a, b + 1)), Fraction(0))\n    # From here on only target is used. Search every run of consecutive terms.\n    def tail_upper(p):\n        # t(k) < 1/k^3, and sum_{k>=p} 1/k^3 < 1/p^3 + integral_p^inf dx/x^3 = 1/p^3 + 1/(2p^2)\n        return Fraction(1, p**3) + Fraction(1, 2 * p * p)\n    counts = []\n    p = 1\n    while tail_upper(p) >= target:\n        s = Fraction(0)\n        q = p\n        while s < target and s + tail_upper(q) >= target:\n            s += t(q)\n            q += 1\n        if s == target:\n            counts.append(q - p)\n        p += 1\n    return counts",
+   "proof_note": "This is a direct search over every start p, and it uses only the given value. It never uses the telescoped form. Each term is less than 1/k^3, so everything from p onwards adds up to less than 1/p^3 + 1/(2p^2). If that bound is below the target, no run can start at p or any later point, so the outer loop stops. The same bound stops a run that can no longer reach the target. The search should return exactly one count, [5], so the answer is unique.",
+   "solution": {
+    "idea": "Neither end is given, so you cannot add terms directly. First split the term so the sum telescopes. That leaves one equation, $\\frac1A-\\frac1B=2\\times$ the given value, where $A=a^2-a+1$ and $B=b^2+b+1$. The trap is that the fraction has been cancelled down, so its denominator $[[2*v|frac]]$ is not $A\\times B$ and cannot be read off. Two unknowns and one equation look like too little. But $\\frac1A$ must be larger than the right side, which leaves only a few values of $A$. For only one of them is the leftover a fraction with numerator 1.",
+    "steps": [
+     {
+      "say": "Add $k^2$ and take it away again. The denominator becomes a difference of two squares.",
+      "tex": "k^4+k^2+1=(k^2+1)^2-k^2=(k^2-k+1)(k^2+k+1)"
+     },
+     {
+      "say": "The two factors differ by $2k$ and the numerator is $k$. So each term is half the difference of the two reciprocals.",
+      "tex": "\\frac{k}{k^4+k^2+1}=\\frac12\\left(\\frac1{k^2-k+1}-\\frac1{k^2+k+1}\\right)"
+     },
+     {
+      "say": "The second factor at $k$ is the first factor at $k+1$. Everything in the middle cancels. Only the first piece at $a$ and the last piece at $b$ are left.",
+      "tex": "\\sum_{k=a}^{b}\\frac{k}{k^4+k^2+1}=\\frac12\\left(\\frac1{A}-\\frac1{B}\\right)",
+      "where": {
+       "A": "a^2-a+1",
+       "B": "b^2+b+1"
+      }
+     },
+     {
+      "say": "Double the given value to get $\\frac1A-\\frac1B=[[2*v|frac]]$. Don't try to factor the denominator into $A$ and $B$, because the fraction has been cancelled down. Use size instead. Since $\\frac1B>0$, $\\frac1A$ must be bigger than $[[2*v|frac]]$, so $A$ is small. The values of $m^2-m+1$ that small are $1, 3, 7, 13, [[A]]$.",
+      "tex": "\\frac1A>[[2*v|frac]]",
+      "where": {
+       "A": "a^2-a+1"
+      }
+     },
+     {
+      "say": "Try each one. For $1, 3, 7, 13$ the leftover is $\\frac{263}{273}, \\frac{27}{91}, \\frac{29}{273}, \\frac{11}{273}$, and none of these has numerator 1. Only $A=[[A]]$ works.",
+      "tex": "\\frac1{[[A]]}-[[2*v|frac]]=\\frac1{[[B]]}",
+      "where": {
+       "A": "a^2-a+1",
+       "B": "b^2+b+1"
+      }
+     },
+     {
+      "say": "Solve $a^2-a+1=[[A]]$ and $b^2+b+1=[[B]]$. This gives $a=[[a]]$ and $b=[[b]]$, so the number of terms is $[[b]]-[[a]]+1$.",
+      "tex": "b-a+1=[[b - a + 1]]",
+      "where": {
+       "a": "a",
+       "b": "b"
+      }
+     }
+    ],
+    "shortcut": "After telescoping, check the largest allowed value of $A$ first. $\\\\frac1A>[[2*v|frac]]$ means $A<27.3$, so the largest candidate is $A=[[A]]$. Then $\\\\frac1{[[A]]}-[[2*v|frac]]=\\\\frac1{[[B]]}$ works straight away, which gives $a=[[a]]$, $b=[[b]]$ and $[[b - a + 1]]$ terms.",
+    "remember": "In a telescoped sum, the start uses the first factor ($a^2-a+1$) and the end uses the second ($b^2+b+1$). Mixing these up shifts the answer by one. If the denominator does not split into the factors you expect, the fraction has been cancelled down. Then use a size bound and the condition that the answer is a whole number, because together they leave only one choice."
+   },
+   "cards": [
+    "$k^4+k^2+1=(k^2-k+1)(k^2+k+1)$: add and take away $k^2$, then use the difference of two squares.",
+    "$\\frac{k}{k^4+k^2+1}=\\frac12\\left(\\frac1{k^2-k+1}-\\frac1{k^2+k+1}\\right)$, and $k^2+k+1$ at $k$ is $k^2-k+1$ at $k+1$.",
+    "$\\sum_{k=a}^{b}\\frac{k}{k^4+k^2+1}=\\frac12\\left(\\frac1{a^2-a+1}-\\frac1{b^2+b+1}\\right)$",
+    "Two unknowns and one equation: $\\frac1A>$ the right side limits $A$ to a few values, and the numerator-1 test picks one."
+   ],
+   "seconds": 150
+  },
+  "marks": [
+   {
+    "box": "key",
+    "status": "pass",
+    "note": "A search through every candidate leaves 5 and nothing else.",
+    "risk": 0.0,
+    "evidence": {
+     "found": [
+      "5"
+     ],
+     "how": "search",
+     "stuck": []
+    }
+   },
+   {
+    "box": "reader",
+    "status": "blank",
+    "note": "Nobody has read this one yet.",
+    "risk": 0.0
+   },
+   {
+    "box": "single",
+    "status": "pass",
+    "note": "Only option D matches.",
+    "risk": 0.0,
+    "evidence": {
+     "right": [
+      "D"
+     ]
+    }
+   },
+   {
+    "box": "wording",
+    "status": "query",
+    "note": "“a”: The proof uses a number the student is never told. (1 more)",
+    "risk": 0.45,
+    "evidence": {
+     "notes": [
+      {
+       "code": "hidden-number",
+       "phrase": "a",
+       "why": "The proof uses a number the student is never told."
+      },
+      {
+       "code": "hidden-number",
+       "phrase": "b",
+       "why": "The proof uses a number the student is never told."
+      }
+     ]
+    }
+   },
+   {
+    "box": "options",
+    "status": "pass",
+    "note": "Each of A, B, C is what a named mistake comes to when it is worked out.",
+    "risk": 0.0,
+    "evidence": {
+     "earned": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "box": "working",
+    "status": "fail",
+    "note": "Step 4 does not hold: the left side is -0.2, the right side is 10/273.",
+    "risk": 1.0,
+    "evidence": {
+     "wrong": [
+      {
+       "step": 4,
+       "line": "\\frac1A > \\frac{10}{273}",
+       "left": "-0.2",
+       "right": "10/273"
+      }
+     ],
+     "read": 2
+    }
+   },
+   {
+    "box": "repeat",
+    "status": "pass",
+    "note": "Nothing like it among 44 questions. The closest scores 0.04.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-31",
+       "layer": "words",
+       "score": 0.0385,
+       "text": "A function $f$ is not zero everywhere and satisfies $f(x+y) = f(x)\\,f(y)$ for all real $x$ and $y$. If $f(4) = 16$, what is $f(10)$?"
+      }
+     ],
+     "compared": 44
+    }
+   },
+   {
+    "box": "level",
+    "status": "blank",
+    "note": "Nobody has rated it yet.",
+    "risk": 0.0
+   }
+  ],
+  "verdict": "struck",
+  "risk": 1.0,
+  "because": [
+   "working"
   ]
  },
  {
@@ -1711,143 +2730,142 @@
   ]
  },
  {
-  "brief": "qa-36",
+  "brief": "qa-39",
   "attempt": 1,
   "question": {
-   "id": "qa-36",
+   "id": "qa-39",
    "section": "QA",
    "topic": "geometry",
-   "skill": "areas inside a triangle cut by two cevians",
+   "skill": "how many triangles with whole-number sides meet a condition on the perimeter",
    "lod": 3,
    "format": "tita",
-   "stem": "In triangle ABC, D lies on BC and E lies on AC. The lines AD and BE meet at P. Triangle PBD has area [[u]] square units, triangle PAB has area [[v]], and quadrilateral CDPE has area [[x]]. Find the area of triangle ABC in square units.",
+   "stem": "How many triangles have integer sides, three different side lengths and a perimeter of [[p]] units? Count triangles that are congruent to each other only once.",
    "params": {
-    "u": 4,
-    "v": 6,
-    "x": 16
+    "p": 48
    },
    "let": [
     [
-     "b",
-     "u + 2*v + x"
+     "cmax",
+     "p/2 - 1"
     ],
     [
-     "k",
-     "x*v**2/u"
+     "cmin",
+     "p/3 + 1"
     ],
     [
-     "disc",
-     "(u*b)**2 + 4*u*x*v**2"
+     "k1",
+     "cmax - 1 - floor((p - cmax)/2)"
     ],
     [
-     "w",
-     "(-u*b + sqrt(disc))/(2*u)"
+     "k2",
+     "(cmax - 1) - 1 - floor((p - cmax + 1)/2)"
     ],
     [
-     "other",
-     "b + w"
+     "k3",
+     "(cmax - 2) - 1 - floor((p - cmax + 2)/2)"
     ],
     [
-     "p",
-     "u*w*(v+w)/(v**2 - u*w)"
+     "k4",
+     "(cmax - 3) - 1 - floor((p - cmax + 3)/2)"
     ],
     [
-     "q",
-     "x - p"
+     "k5",
+     "(cmax - 4) - 1 - floor((p - cmax + 4)/2)"
+    ],
+    [
+     "k6",
+     "(cmax - 5) - 1 - floor((p - cmax + 5)/2)"
+    ],
+    [
+     "k7",
+     "(cmax - 6) - 1 - floor((p - cmax + 6)/2)"
+    ],
+    [
+     "total",
+     "floor(p*p/48 + 1/2)"
+    ],
+    [
+     "iso",
+     "p/2 - 1 - floor(p/4)"
     ]
    ],
-   "answer": "u + v + w + x",
-   "unit": "square units",
+   "answer": "k1 + k2 + k3 + k4 + k5 + k6 + k7",
+   "unit": "triangles",
    "slips": [
     {
-     "text": "[[u + v + x]]",
-     "expr": "u + v + x",
-     "slip": "add only the three given areas and forget triangle APE"
+     "text": "[[total]]",
+     "expr": "total",
+     "slip": "count every integer triangle with that perimeter and forget that the sides must all be different"
     },
     {
-     "text": "[[u + 2*v + x]]",
-     "expr": "u + 2*v + x",
-     "slip": "take triangle APE to be equal to triangle PAB"
+     "text": "[[total - 1]]",
+     "expr": "total - 1",
+     "slip": "remove only the equilateral triangle and keep the other isosceles ones"
+    },
+    {
+     "text": "[[total - iso + 1]]",
+     "expr": "total - iso + 1",
+     "slip": "remove the isosceles triangles but forget that the equilateral one is also isosceles"
     }
    ],
-   "proof": "def answer(u, v, x):\n    fr = set()\n    for d in range(2, 25):\n        for i in range(1, d):\n            fr.add(Fraction(i, d))\n    found = set()\n    for s in fr:\n        for t in fr:\n            g = 1 / (1/s + 1/t - 1)\n            a = (1 - t) / t * g\n            bb = (1 - s) / s * g\n            T = v / g\n            if a * s * T == u and T * (1 - g - a * s - bb * t) == x:\n                found.add(T)\n    return sorted(found)",
-   "proof_note": "Tries every position of D on BC and E on AC with denominators up to 24, fixes the total area from triangle PAB, and keeps the cases where PBD and CDPE also match.",
+   "proof": "def answer(p):\n    found = []\n    for a in range(1, p):\n        for b in range(a + 1, p):\n            c = p - a - b\n            if c <= b:\n                continue\n            if c < a + b:\n                found.append((a, b, c))\n    return len(found)",
+   "proof_note": "Tries every choice of sides a < b < c that add up to the perimeter, keeps those where the longest side is less than the sum of the other two, and counts them.",
    "solution": {
-    "idea": "Join C to P. Every piece then shares an apex with a neighbour along a cevian, so every ratio of areas is a ratio of bases. Call the missing small triangles by letters and let the ratios tie them together.",
+    "idea": "Write the sides as a < b < c. The only triangle check that matters is c < a + b, and since a + b = [[p]] − c this traps c in a short range. Fix c and count the choices for b.",
     "steps": [
      {
-      "say": "Join CP. Let triangle APE have area $w$, triangle PEC area $p$ and triangle PDC area $q$. The quadrilateral is $p + q$.",
-      "tex": "p + q = [[x]]",
+      "say": "Take the sides as $a < b < c$. The triangle needs $c < a + b = [[p]] - c$, so $c$ is less than half the perimeter. Since $c$ is the largest of three different sides, it is also more than a third of the perimeter.",
+      "tex": "\\frac{[[p]]}{3} < c < \\frac{[[p]]}{2} \\implies [[cmin]] \\le c \\le [[cmax]]"
+     },
+     {
+      "say": "Fix $c$. Then $a + b = [[p]] - c$ with $a < b$, so $b$ is more than half of $[[p]] - c$, and $b < c$. The number of choices for $b$ is the count of whole numbers in that gap.",
+      "tex": "N_c = (c - 1) - \\left\\lfloor \\frac{[[p]] - c}{2} \\right\\rfloor",
       "where": {
-       "p": "p",
-       "q": "q"
+       "N": "k1",
+       "c": "cmax"
       }
      },
      {
-      "say": "On BC, the ratio BD : DC can be read from triangles with apex P and also from triangles with apex A. Both must agree.",
-      "tex": "\\frac{[[u]]}{q} = \\frac{[[u + v]]}{w + p + q} \\implies [[u]]w + [[u]]p = [[v]]q",
-      "where": {
-       "w": "w",
-       "p": "p",
-       "q": "q"
-      }
+      "say": "Go down from $c = [[cmax]]$ to $c = [[cmin]]$. The counts are [[k1]], [[k2]], [[k3]], [[k4]], [[k5]], [[k6]] and [[k7]].",
+      "tex": "[[k1]] + [[k2]] + [[k3]] + [[k4]] + [[k5]] + [[k6]] + [[k7]] = [[answer]]"
      },
      {
-      "say": "On AC, do the same for AE : EC, using apex P and apex B.",
-      "tex": "\\frac{w}{p} = \\frac{[[v]] + w}{[[u]] + q + p} \\implies [[u]]w + wq = [[v]]p",
-      "where": {
-       "w": "w",
-       "p": "p",
-       "q": "q"
-      }
+      "say": "Check with a second count. All integer triangles with perimeter [[p]] number [[total]]. The isosceles ones are $(a, a, [[p]] - 2a)$ with $[[p/4]] < a < [[p/2]]$, which gives [[iso]], including the equilateral one. Remove them.",
+      "tex": "[[total]] - [[iso]] = [[answer]]"
      },
      {
-      "say": "Eliminate $q$ and $p$ using these two relations and $p + q = [[x]]$. This gives one quadratic in $w$.",
-      "tex": "[[u]]w^2 + [[u*b]]w - [[x*v**2]] = 0",
-      "where": {
-       "w": "w"
-      }
-     },
-     {
-      "say": "Divide by [[u]] and factor. The other root is negative, so an area cannot take it.",
-      "tex": "w^2 + [[b]]w - [[k]] = (w - [[w]])(w + [[other]]) = 0",
-      "where": {
-       "w": "w"
-      }
-     },
-     {
-      "say": "So triangle APE has area [[w]]. Add all four known parts.",
-      "tex": "[[u]] + [[v]] + [[w]] + [[x]] = [[answer]]"
+      "say": "So [[answer]] triangles have three different integer sides and perimeter [[p]].",
+      "tex": ""
      }
     ],
-    "shortcut": "Guess a neat split and test it. Trying APE = [[w]] gives p = q = [[p]], and both cevian ratios then check out with total [[answer]]. The quadratic confirms it is the only positive choice.",
-    "remember": "When two cevians cross, join the vertex to their meeting point. Each cevian then gives one equation, since two ratios of the same bases must agree."
+    "shortcut": "Map $(a, b, c)$ with $a < b < c$ to $(a-1, b-2, c-3)$. The perimeter drops to [[p - 6]], the order a ≤ b ≤ c still holds, and $c < a + b$ stays exactly true. So you are counting all integer triangles with perimeter [[p - 6]]: the nearest whole number to $[[p - 6]]^2/48$, which is [[answer]].",
+    "remember": "In integer triangle counts, fix the longest side first. The triangle condition then means only that it is less than half the perimeter."
    },
    "cards": [
-    "geo-cevian-area"
+    "geo-triangle-sides"
    ],
-   "seconds": 210,
+   "seconds": 200,
    "evidence": {
     "readers": [
      {
       "model": "claude-haiku-5-5",
-      "answer": "14+6√6",
-      "agrees": false,
-      "level": 3,
-      "seconds": 240
+      "answer": "37",
+      "agrees": true,
+      "level": 2,
+      "seconds": 120
      },
      {
       "model": "claude-sonnet-5-5",
-      "answer": "30",
+      "answer": "37",
       "agrees": true,
       "level": 2,
-      "seconds": 150
+      "seconds": 120
      }
     ],
     "level": {
      "rated": 2,
      "ratings": [
-      3,
+      2,
       2
      ]
     }
@@ -1857,11 +2875,11 @@
    {
     "box": "key",
     "status": "pass",
-    "note": "A search through every candidate leaves 30 and nothing else.",
+    "note": "A search through every candidate leaves 37 and nothing else.",
     "risk": 0.0,
     "evidence": {
      "found": [
-      "30"
+      "37"
      ],
      "how": "search",
      "stuck": []
@@ -1869,26 +2887,27 @@
    },
    {
     "box": "reader",
-    "status": "fail",
-    "note": "Only 1 of 2 readers got the key. They answered 14+6√6.",
-    "risk": 1.0,
+    "status": "pass",
+    "note": "Two readers who saw only the question got the same answer.",
+    "risk": 0.0,
     "evidence": {
      "readers": [
       {
        "model": "claude-haiku-5-5",
-       "answer": "14+6√6",
-       "agrees": false,
-       "level": 3,
-       "seconds": 240
+       "answer": "37",
+       "agrees": true,
+       "level": 2,
+       "seconds": 120
       },
       {
        "model": "claude-sonnet-5-5",
-       "answer": "30",
+       "answer": "37",
        "agrees": true,
        "level": 2,
-       "seconds": 150
+       "seconds": 120
       }
-     ]
+     ],
+     "closed_book": null
     }
    },
    {
@@ -1900,7 +2919,7 @@
    {
     "box": "wording",
     "status": "pass",
-    "note": "No phrase here has a second reading we know of.",
+    "note": "None of the phrases that usually cause trouble are here.",
     "risk": 0.0
    },
    {
@@ -1912,28 +2931,28 @@
    {
     "box": "working",
     "status": "pass",
-    "note": "All 9 printed equations hold when they are worked out as printed.",
+    "note": "All 2 printed equations hold when they are worked out as printed.",
     "risk": 0.0,
     "evidence": {
-     "read": 9,
-     "unread": 0
+     "read": 2,
+     "unread": 5
     }
    },
    {
     "box": "repeat",
     "status": "pass",
-    "note": "Nothing like it among 29 questions. The closest scores 0.00.",
+    "note": "Nothing like it among 44 questions. The closest scores 0.00.",
     "risk": 0.0,
     "evidence": {
      "nearest": [
       {
-       "other": "qa-03",
+       "other": "qa-01",
        "layer": "words",
        "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
       }
      ],
-     "compared": 29
+     "compared": 44
     }
    },
    {
@@ -1944,185 +2963,16 @@
     "evidence": {
      "rated": 2,
      "ratings": [
-      3,
+      2,
       2
      ]
     }
    }
   ],
-  "verdict": "struck",
-  "risk": 1.0,
+  "verdict": "stands",
+  "risk": 0.12,
   "because": [
-   "reader"
-  ]
- },
- {
-  "brief": "qa-36",
-  "attempt": 2,
-  "question": {
-   "id": "qa-36",
-   "section": "QA",
-   "topic": "geometry",
-   "skill": "areas inside a triangle cut by two cevians",
-   "lod": 3,
-   "format": "tita",
-   "stem": "In triangle ABC, D lies on BC and E lies on AC. The lines AD and BE meet at P. Triangle PBD has area [[u]] square units, triangle PAB has area [[v]] square units, and quadrilateral CDPE has area [[x]] square units. Find the area of triangle ABC in square units.",
-   "params": {
-    "u": 4,
-    "v": 20,
-    "x": 6
-   },
-   "let": [
-    [
-     "b",
-     "u + 2*v + x"
-    ],
-    [
-     "k",
-     "x*v**2/u"
-    ],
-    [
-     "disc",
-     "(u*b)**2 + 4*u*x*v**2"
-    ],
-    [
-     "w",
-     "(-u*b + sqrt(disc))/(2*u)"
-    ],
-    [
-     "other",
-     "b + w"
-    ]
-   ],
-   "answer": "u + v + w + x",
-   "unit": "square units",
-   "slips": [
-    {
-     "text": "[[u + v + x]]",
-     "expr": "u + v + x",
-     "slip": "add only the three given areas and forget triangle APE"
-    },
-    {
-     "text": "[[u + 2*v + x]]",
-     "expr": "u + 2*v + x",
-     "slip": "take triangle APE to be equal to triangle PAB"
-    },
-    {
-     "text": "[[2*u + v + x]]",
-     "expr": "2*u + v + x",
-     "slip": "take triangle APE to be equal to triangle PBD, treating them as opposite triangles at P"
-    }
-   ],
-   "proof": "def answer(u, v, x):\n    from fractions import Fraction as F\n    def area(a, b, c):\n        return abs((b[0]-a[0])*(c[1]-a[1]) - (c[0]-a[0])*(b[1]-a[1])) / 2\n    fr = set()\n    for d in range(2, 25):\n        for i in range(1, d):\n            fr.add(F(i, d))\n    A = (F(0), F(0)); B = (F(1), F(0)); C = (F(0), F(1))\n    found = set()\n    for s in fr:\n        for t in fr:\n            D = (1 - s, s)\n            E = (F(0), t)\n            lam = t / (t*(1 - s) + s)\n            P = (lam*(1 - s), lam*s)\n            pab = area(P, A, B)\n            pbd = area(P, B, D)\n            quad = area(C, D, P) + area(C, P, E)\n            k = v / pab\n            if pbd*k == u and quad*k == x:\n                found.add(k * area(A, B, C))\n    return sorted(found)",
-   "proof_note": "Brute force over rational positions of D and E, using coordinates with A=(0,0), B=(1,0), C=(0,1). For each pair it scales the figure so that PAB equals v, then checks PBD and the quadrilateral against u and x. It collects the resulting area of ABC and does not use the area-ratio equations or the quadratic.",
-   "solution": {
-    "idea": "Join C to P. Every piece then shares an apex with a neighbour along a cevian, so every ratio of areas is a ratio of bases. Call the missing small triangles by letters and let the ratios tie them together.",
-    "steps": [
-     {
-      "say": "Join CP. Let triangle APE have area $w$, triangle PEC area $p$ and triangle PDC area $q$. The quadrilateral CDPE is made of PEC and PDC.",
-      "tex": "p + q = [[x]]"
-     },
-     {
-      "say": "On BC, the ratio BD : DC can be read from triangles with apex P and also from triangles with apex A. Both must agree.",
-      "tex": "\\frac{[[u]]}{q} = \\frac{[[u + v]]}{w + p + q} \\implies [[u]]w + [[u]]p = [[v]]q"
-     },
-     {
-      "say": "On AC, do the same for AE : EC, using apex P and apex B.",
-      "tex": "\\frac{w}{p} = \\frac{[[v]] + w}{[[u]] + q + p} \\implies [[u]]w + wq = [[v]]p"
-     },
-     {
-      "say": "Solve the two relations for $p$ and $q$ in terms of $w$, then use $p + q = [[x]]$. This gives one quadratic in $w$.",
-      "tex": "[[u]]w^2 + [[u*b]]w - [[x*v**2]] = 0"
-     },
-     {
-      "say": "Divide by [[u]] and factor. The other root is negative, so an area cannot take it.",
-      "tex": "w^2 + [[b]]w - [[k]] = (w - [[w]])(w + [[other]]) = 0"
-     },
-     {
-      "say": "So triangle APE has area [[w]]. Add all four known parts.",
-      "tex": "[[u]] + [[v]] + [[w]] + [[x]] = [[answer]]"
-     }
-    ],
-    "shortcut": "Triangles PAB and PBD share the base BP's line through A and D, so AP : PD = [[v]] : [[u]]. That ties the two cevian ratios together. Try simple ratios for BD : DC and AE : EC that respect this, and test the quadrilateral. The pair that gives CDPE = [[x]] makes APE = [[w]] and the total [[answer]]. The quadratic shows no other positive value is possible.",
-    "remember": "When two cevians cross, join the third vertex to their meeting point. Each cevian then gives one equation, because two ratios of the same bases must agree."
-   },
-   "cards": [
-    "Triangles with the same apex and bases on one line have areas in the ratio of the bases.",
-    "Two cevians in a triangle: join the third vertex to their meeting point to get three unknown areas and two ratio equations.",
-    "Check a quadratic from areas for a negative root and discard it.",
-    "Mass points give a quick check: cevian ratios fix every sub-area as a fraction of the whole."
-   ],
-   "seconds": 150
-  },
-  "marks": [
-   {
-    "box": "key",
-    "status": "fail",
-    "note": "The proof was refused: ImportFrom is not allowed here.",
-    "risk": 1.0
-   },
-   {
-    "box": "reader",
-    "status": "blank",
-    "note": "Nobody has read this one yet.",
-    "risk": 0.0
-   },
-   {
-    "box": "single",
-    "status": "blank",
-    "note": "Nothing to compare yet.",
-    "risk": 0.0
-   },
-   {
-    "box": "wording",
-    "status": "pass",
-    "note": "No phrase here has a second reading we know of.",
-    "risk": 0.0
-   },
-   {
-    "box": "options",
-    "status": "blank",
-    "note": "Typed answer, so there are no options.",
-    "risk": 0.0
-   },
-   {
-    "box": "working",
-    "status": "pass",
-    "note": "All 4 printed equations hold when they are worked out as printed.",
-    "risk": 0.0,
-    "evidence": {
-     "read": 4,
-     "unread": 5
-    }
-   },
-   {
-    "box": "repeat",
-    "status": "pass",
-    "note": "Nothing like it among 29 questions. The closest scores 0.00.",
-    "risk": 0.0,
-    "evidence": {
-     "nearest": [
-      {
-       "other": "qa-03",
-       "layer": "words",
-       "score": 0.0,
-       "text": "In an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?"
-      }
-     ],
-     "compared": 29
-    }
-   },
-   {
-    "box": "level",
-    "status": "blank",
-    "note": "Nobody has rated it yet.",
-    "risk": 0.0
-   }
-  ],
-  "verdict": "struck",
-  "risk": 1.0,
-  "because": [
-   "key"
+   "level"
   ]
  },
  {

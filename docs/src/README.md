@@ -2,9 +2,9 @@
 
 AI writes CAT questions in blue. Stet marks them in red.
 
-**[Open the live site](https://dhruvg0ya1.github.io/stet/)** · [Read the write-up (PDF)](docs/Stet.pdf) · [See the results](https://dhruvg0ya1.github.io/stet/results/)
+**[Open the live site](https://dhruvg0ya1.github.io/stet/)** · [Watch the demo](https://dhruvg0ya1.github.io/stet/demo.mp4) · [Read the write-up (PDF)](docs/Stet.pdf) · [See the results](https://dhruvg0ya1.github.io/stet/results/)
 
-![A question from the bank with the checks' marks on it](docs/img/front.png)
+[![A good question is spoiled in three ways, and the checks mark it in red each time](docs/img/demo.gif)](https://dhruvg0ya1.github.io/stet/)
 
 *Stet* is what a proofreader writes next to a line that was questioned and survived. It means "let it stand".
 
@@ -21,7 +21,7 @@ I built this as the screening assignment for AI Engineer, Retrieval and Evaluati
 | What was measured | Result |
 |---|---|
 | Faults planted in good questions and stopped | {{f.k}} of {{f.n}} ({{f.pct}}, range {{f.lo}} to {{f.hi}}) |
-| Weakest spot: a needed condition was removed | {{f.loosened.k}} of {{f.loosened.n}} noticed |
+| Weakest spot: a condition was taken out | {{f.loosened.k}} of {{f.loosened.n}} noticed |
 {{acc.rows}}
 | Copies with a new story and new numbers, caught by embeddings alone | {{c.emb}} of {{c.n}} |
 | The same copies, caught by feeding both questions the same numbers | {{c.beh}} of {{c.n}} |
@@ -96,6 +96,7 @@ One failure strikes the question. Doubts add up to a risk, and above 0.30 the qu
 | The brief asked for | It is here |
 |---|---|
 | A working prototype | [The site](https://dhruvg0ya1.github.io/stet/), and `stet write` on your machine |
+| A short demonstration | [A screen recording](https://dhruvg0ya1.github.io/stet/demo.mp4), a little over a minute |
 | 20 or more questions with solutions | [All {{q.total}} on paper (PDF)](docs/Stet-questions.pdf), or as data in [bank/](bank) |
 | A structured output format | [schema/question.schema.json](schema/question.schema.json) |
 | Validation and retrieval architecture | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |

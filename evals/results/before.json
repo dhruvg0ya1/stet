@@ -1,0 +1,15 @@
+{
+ "note": "Measured on 17 December 2026, before the writer was asked for six wrong options and before level 3 drafts were sent back for being easy.",
+ "closed_book": {
+  "right": 53,
+  "of": 60,
+  "questions": 12,
+  "always": 10
+ },
+ "level_three": {
+  "questions": 12,
+  "rated_3": 3,
+  "rated_2": 9,
+  "rated_1": 0
+ }
+}

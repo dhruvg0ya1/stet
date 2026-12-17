@@ -8,7 +8,7 @@
 2. **Shelf.** The search finds four reference cards for the brief. The writer also sees what the bank already holds on that topic, so it does not repeat an idea.
 3. **Draft.** The model returns a stem, the numbers by name, the worked solution as calculations, three wrong options with the mistake behind each, and a separate program that finds the answer by another road.
 4. **Checks.** Code runs first, because it is free and certain. If nothing has failed, two models read the question blind. Broken drafts never reach them, which is where most of the saving comes from.
-5. **Back to the writer.** A failed draft returns with the marks on it, in words. The writer has three tries.
+5. **Back to the writer.** A failed draft returns with the marks on it, in words. A level 3 draft also returns if the blind readers call it easier. The writer has three tries, and the best one is kept, which is not always the last.
 6. **Desk.** A question with no failure and little doubt stands. A question with doubts waits for a person, with the doubts listed.
 
 Logic sets and reading passages follow the same path with different evidence. A set carries its clues twice, in English and as expressions. A passage carries numbered sentences.
@@ -30,6 +30,8 @@ A model could cheat by writing a proof that returns the key. So each given numbe
 English can still disagree with the expressions. A second model therefore translates the English clues again without seeing the first translation, and the solver compares the two lists of arrangements. A difference points straight at the sentence that can be read two ways.
 
 **Reading.** There is nothing to compute, so every option has to point at numbered sentences. The key must rest on quoted lines. Then two experiments are run with the key hidden. *Cut the lines:* the sentences the key rests on are removed, and a reader tries again. If it still picks the key, those lines were not the reason. *Closed book:* a reader gets only the question and the options. If it finds the key anyway, the options give it away.
+
+The closed-book reader also helps to write them. The writer sends six wrong options and two wordings of the right one. A reader who has never seen the passage ranks the lot. The three wrong options it finds most convincing are printed, next to the wording of the right one it likes least.
 
 ## Search, and what it is used for
 

@@ -84,7 +84,7 @@ export function Hero({ item, boxes, tampers, optionHtml }: Props) {
           </div>
         </fieldset>
         <div className="grid items-stretch border-t-[1.5px] border-rule lg:col-span-3 lg:grid-cols-[minmax(0,1fr)_292px]">
-          <div className="scroll-x"><div className="min-w-[560px]">{red ? <Boxes key={pick ?? "clean"} boxes={boxes} marks={marks} draw start={t ? 120 : 900} /> : <Boxes boxes={boxes} marks={[]} />}</div></div>
+          <div className="scroll-x" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen"><div className="min-w-[560px]">{red ? <Boxes key={pick ?? "clean"} boxes={boxes} marks={marks} draw start={t ? 120 : 900} /> : <Boxes boxes={boxes} marks={[]} />}</div></div>
           <p className="grid min-h-[72px] place-items-center border-t-[1.5px] border-rule px-4 text-center lg:border-l-[1.5px] lg:border-t-0" aria-live="polite">
             {red && <Verdict key={pick ?? "clean"} word={t ? t.verdict : item.verdict} delay={t ? 1000 : 1900} />}
           </p>

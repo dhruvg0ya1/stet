@@ -46,7 +46,7 @@ def words(n: int) -> str:
 
 def tokens() -> dict[str, Any]:
     s, f, r = read(RES / "summary.json"), read(RES / "faults.json"), read(RES / "retrieval.json")
-    base, exp, aud = read(RES / "baseline.json"), read(RES / "explanations.json"), read(RES / "audit.json")
+    base, exp, aud = read(RES / "baseline.json"), read(RES / "explanations.json"), story.audit()
     qa, dilr, rc, va = (read(BANK / x) or [] for x in ("qa.json", "dilr.json", "varc.json", "verbal.json"))
     cards = read(ROOT / "shelf" / "cards.json")
     struck = read(BANK / "struck.json") or []
@@ -79,6 +79,9 @@ def tokens() -> dict[str, Any]:
     t["audit.text"] = aud["text"] if aud else "Not run yet."
     t["audit.row"] = "| The audit | AQuA-RAT, test split (DeepMind) | Apache 2.0 |" if aud else ""
     t["audit.licence"] = "The audit uses the test split of AQuA-RAT, Apache 2.0." if aud else ""
+    miss = story.missing()
+    t["missing.text"] = "" if not miss else "### Who notices a missing phrase\n\n" + table(["Who looked", "Noticed", "Objected to a whole one"], [[x["name"], f"{x['k']} of {x['n']}", f"{x['wolf']['k']} of {x['wolf']['n']}" if x.get("wolf") else "-"] for x in miss["rows"]]) + ("\n\n" + miss["note"] if miss["note"] else "")
+    t["miss.note"] = (read(RES / "notes.json") or {}).get("missing") or "It takes a reader who trips over the gap, and a strong model often repairs the sentence in its head without saying so."
     t["tests"] = count_tests()
     return t
 
@@ -135,8 +138,12 @@ def errors_text(s: dict[str, Any], struck: list[dict[str, Any]], qa: list[dict[s
     total = sum(n.values())
     text = f"{total} Quant drafts were sent back or struck on the way to {len(qa)} questions. This is the first thing that went wrong with each.\n\n" + table(["Reason", "Drafts"], [[names[k], v] for k, v in sorted(n.items(), key=lambda x: -x[1])]) if n else "No drafts were struck."
     c = s["closed_book"]
-    closed = f"Without seeing the passage, a small model picked the key {c['right']} times in {c['of']}, where guessing would give {c['of'] // 4}. {words(c['always']).capitalize()} of the {c['n']} questions were guessed every time. The right option tends to be the careful, qualified one, and a model has read enough tests to know it. Those questions wait for a person. *Change:* show the writer this score, ask for more wrong options than needed, and keep the ones that fool the guesser."
-    return {"err.drafts": text, "err.closed": c.get("text") or closed}
+    b = (read(RES / "before.json") or {}).get("closed_book") or {}
+    closed = f"In the first batch a small model picked the key {b['right']} times in {b['of']} without seeing the passage, where chance gives {b['of'] // 4}. The right option was always the careful, qualified one, and a model has read enough tests to know it. So the writer now sends six wrong options, and the three that fool that model best are the ones printed. On the questions in the bank it was right {c['right']} times in {c['of']}."
+    if c.get("other"):
+        closed += f" A second model, which had no say in choosing the options, was right {c['other']['right']} times in {c['other']['of']}."
+    closed += f" Whatever is still guessed four times in five goes to a person. *Change:* {'keep going round until the guesser does no better than chance.' if c['right'] * 3 > c['of'] else 'try it on students who skip the passage.'}"
+    return {"err.drafts": text, "err.closed": closed}
 
 
 def fresh(qa: list[dict[str, Any]]) -> dict[str, Any]:
@@ -184,9 +191,9 @@ CSS = """
 *{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;font:400 10.4pt/1.49 'STIX Two Text',serif;color:#17171c}
 h1,h2,h3{font-family:'Anek Latin';font-stretch:88%;letter-spacing:-.02em;line-height:1.02;break-after:avoid}
-h1{font-size:29pt;margin:0 0 7mm;break-before:page}h2{font-size:16.5pt;margin:7.5mm 0 2.2mm}h3{font-size:12.5pt;margin:6mm 0 1.5mm;letter-spacing:-.01em}
+h1{font-size:29pt;margin:0 0 7mm;break-before:page}h1.on{break-before:auto;margin-top:17mm;padding-top:6mm;border-top:1.6pt solid #d9738f}h2{font-size:16.5pt;margin:7.5mm 0 2.2mm}h3{font-size:12.5pt;margin:6mm 0 1.5mm;letter-spacing:-.01em}
 p{margin:0 0 2.6mm;text-wrap:pretty}a{color:#1b34b4;text-decoration:none}ul,ol{margin:0 0 3mm;padding-left:5.5mm}li{margin:0 0 1.2mm}
-table{width:100%;border-collapse:collapse;font:400 8.9pt/1.34 'Anek Latin';margin:2.5mm 0 4.5mm;break-inside:auto}tr{break-inside:avoid}
+table{width:100%;border-collapse:collapse;font:400 8.9pt/1.34 'Anek Latin';margin:2.5mm 0 4.5mm;break-inside:avoid}table.long{break-inside:auto}tr{break-inside:avoid}
 th{text-align:left;color:#a42c50;font-weight:600;border-bottom:1.2pt solid #d9738f;padding:1.6mm 3mm 1.4mm 0;vertical-align:bottom}td{border-bottom:.6pt solid #f2c4d0;padding:1.6mm 3mm 1.6mm 0;vertical-align:top}
 code{font:400 .86em 'Red Hat Mono'}pre{background:#fff6f8;border:1pt solid #f2c4d0;padding:3mm 4mm;font:400 8.2pt/1.5 'Red Hat Mono';white-space:pre-wrap;break-inside:avoid;margin:2mm 0 4mm}pre code{font:inherit}p:has(+pre),p:has(+table){break-after:avoid}.small pre{font-size:7.3pt;line-height:1.42}
 .cover{page:cover;height:297mm;background:#f8dde4;padding:20mm 20mm 14mm 27mm;position:relative;break-after:page;display:flex;flex-direction:column}
@@ -209,9 +216,9 @@ def matrix() -> str:
         cells = ""
         for b in BOXES:
             v = x["boxes"].get(b[0], 0)
-            cells += f"<td class=cell style='padding:1.2mm 0;background:color-mix(in oklab,#cf1530 {round(8 + v * 92) if v else 0}%,white);color:{'#fff' if v > 0.45 else '#17171c'}'>{round(v * 100) if v else ''}</td>"
+            cells += f"<td class=cell style='padding:1.2mm 0;background:color-mix(in oklab,#cf1530 {round(8 + v * 92) if v else 0}%,white);color:{'#fff' if v > 0.6 else '#17171c'}'>{round(v * 100) if v else ''}</td>"
         rows += f"<tr><td>{html.escape(x['name'])}</td><td style='white-space:nowrap'>{x['k']} of {x['n']}</td>{cells}</tr>"
-    return f"<table><thead><tr><th>What was done to the question</th><th>Stopped</th>{head}</tr></thead><tbody>{rows}</tbody></table><p style=\"font:500 9pt 'Anek Latin';color:#a42c50\">How often each box objected, out of 100. One fault can trip several boxes.</p>"
+    return f"<table class=long><thead><tr><th>What was done to the question</th><th>Stopped</th>{head}</tr></thead><tbody>{rows}</tbody></table><p style=\"font:500 9pt 'Anek Latin';color:#a42c50\">How often each box objected, out of 100. One fault can trip several boxes.</p>"
 
 
 def printer(page: str, to: Path) -> None:
@@ -245,6 +252,8 @@ def pdf(t: dict[str, Any]) -> None:
         if name == "ARCHITECTURE":
             parts[-1] = re.sub(r"<p><img src=\"img/path.png\"[^>]*></p>", lambda _: "<div class=fig>" + (DOCS / "img/path.svg").read_text(encoding="utf-8") + "</div>", parts[-1])
             parts[-1] = parts[-1].replace("<h2>Three kinds of proof</h2>", "<div class=fig><img src='img/question.png'><p>A question in the bank. Blue is what the model wrote, red is what the checks found, and each wrong option says which mistake leads to it.</p></div><h2>Three kinds of proof</h2>")
+    for i in (2, 3, 4):  # these chapters are short, so they run on
+        parts[i] = parts[i].replace("<h1>", "<h1 class=on>", 1)
     readme = fill((SRC / "README.md").read_text(encoding="utf-8"), t, "README")
     summary = md.render("# In short\n\n" + SUMMARY.format(**{k.replace(".", "_"): v for k, v in t.items()}) + "\n\n## Results at a glance\n\n" + readme.split("## How it does")[1].split("The last two rows")[0].strip() + "\n\n## Running it\n\n" + readme.split("## Try it")[1].split("## One question")[0].strip() + "\n\n<div class=small>\n\n## One question, in and out\n\n" + readme.split("## One question, in and out")[1].split("The full shape")[0].strip() + "\n\n</div>")
     toc = [("In short", "What it is, what it scores, how to run it"), ("Architecture and decisions", "The path of a question, three kinds of proof, search, and why each choice was made"), ("Rubric and results", "How questions are judged, and every measurement"), ("How a person should review", "Roles, sampling, stop rules and what to watch after launch"), ("What went wrong, and what I would change", "Error analysis and the next five steps"), ("Assumptions, limits and dependencies", "What to know before trusting it")]

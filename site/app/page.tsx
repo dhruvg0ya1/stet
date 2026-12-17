@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Audited } from "@/components/Audited";
 import { Clues } from "@/components/Clues";
 import { Hero } from "@/components/Hero";
 import { Stroke } from "@/components/ink";
@@ -95,6 +96,20 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      {results.audit && (
+        <section id="audit" data-mark="A public bank" className="wrap mt-24 md:mt-32">
+          <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+            <div>
+              <h2>It found {results.audit.count} bad questions in a public test set</h2>
+              <p className="lead mt-5">AQuA-RAT is a collection that many models are graded on. I drew {results.audit.drawn} of its test questions at random. Two models solved each one without seeing the key, and wrote a program to check themselves. Both found something wrong with {results.audit.count}. Each of those was worked out again, and all {results.audit.count} are faulty.</p>
+              <p className="mt-4 max-w-[36em]">It takes nothing but the printed question and its key, so the same pass can run over a bank that students already use.</p>
+              <p className="mt-6"><Link className="btn" href="/results#audit">See what was wrong</Link></p>
+            </div>
+            <Audited x={results.audit.examples[0]} />
+          </div>
+        </section>
+      )}
 
       <section id="limits" data-mark="Limits" className="wrap mt-24 md:mt-32">
         <h2 className="max-w-[16em]">What it cannot tell you</h2>

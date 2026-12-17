@@ -148,6 +148,20 @@ def maths_key(q: Question) -> tuple[Mark, list[Any]]:
 
 
 def maths_single(q: Question, found: list[Any]) -> Mark:
+    """One answer, by the writer's proof and then by a program another model wrote from the printed words alone."""
+    m = _single(q, found)
+    two = (q.get("evidence") or {}).get("second_proof") or {}
+    if m.status != "pass" or not two.get("found"):
+        return m
+    if two["agrees"] and two["count"] == 1:
+        return passed("single", f"{m.note} A second program, written by another model from the printed words alone, agrees.", **m.evidence)
+    rest = [v for v in two["found"] if v != exact.show(found[0])] or two["found"]
+    if two["agrees"]:
+        return query("single", f"Taken word for word, the question also allows {', '.join(rest[:3])}. That came from a program another model wrote from the print alone.", 0.35, **m.evidence)
+    return query("single", f"A program written by another model from the printed words alone gets {', '.join(two['found'][:3])}.", 0.35, **m.evidence)
+
+
+def _single(q: Question, found: list[Any]) -> Mark:
     if len(found) > 1:
         return failed("single", f"{len(found)} different answers fit the question: {', '.join(exact.show(v) for v in found[:6])}.", answers=[exact.show(v) for v in found[:12]])
     if not q.get("options"):
@@ -222,7 +236,11 @@ def maths_working(q: Question) -> Mark:
         odd = CLUMSY.search(fill(s["tex"], env, tex=True))
         if odd and not clumsy:
             clumsy = (n, odd[0])
-        for ln in lines(fill(s["tex"], env, tex=True), _letters(s, env)):
+        try:
+            letters = _letters(s, env)
+        except Exception as e:  # noqa: BLE001 - a letter nobody can work out makes the line unreadable
+            return failed("working", f"Step {n} uses a letter whose value cannot be worked out: {e}.", step=n)
+        for ln in lines(fill(s["tex"], env, tex=True), letters):
             if ln.holds is None:
                 unread += 1
             elif ln.holds:

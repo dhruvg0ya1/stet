@@ -172,7 +172,7 @@ function Sheet({ r, boxes, took }: { r: Report; boxes: Box[]; took: number }) {
           <p className="blue relative mt-4 inline-block text-[1.3rem]">{p.answer_text}<span className="[&_svg]:text-blue"><Loop draw /></span></p>
         )}
       </div>
-      <div className="scroll-x border-t-[1.5px] border-rule"><div className="min-w-[540px]"><Boxes boxes={boxes} marks={r.marks} draw /></div></div>
+      <div className="scroll-x border-t-[1.5px] border-rule" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen"><div className="min-w-[540px]"><Boxes boxes={boxes} marks={r.marks} draw /></div></div>
       <div className="grid gap-5 px-5 py-6 sm:grid-cols-[1fr_auto] sm:px-8">
         <ul className="grid content-start gap-2.5 text-red">
           {[...loud, ...done].map((m, i) => <li key={m.box} className="grid grid-cols-[24px_1fr] gap-2.5"><Stroke kind={m.status} seed={m.box} /><span className="hand write text-[1.1rem]" style={{ ["--d" as string]: `${300 + i * 140}ms` }}>{m.note}</span></li>)}

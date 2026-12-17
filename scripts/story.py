@@ -8,6 +8,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "evals" / "results"
+FAMILY = {"gemma4:e4b": "Gemma 4 E4B", "qwen3.5:9b": "Qwen 3.5 9B", "qwen3.5:2b": "Qwen 3.5 2B"}
 SMALL = ("none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
 
 
@@ -66,6 +67,26 @@ def accuracy(s: dict[str, Any]) -> dict[str, Any] | None:
     return {"models": a["models"], "note": notes.get("accuracy", "")}
 
 
+def missing() -> dict[str, Any] | None:
+    """Who noticed the cut phrase: the blind reader, the second program, or a model from another lab."""
+    rows = [r for r in read("faults-rows.json") or [] if r["fault"] == "loosened"]
+    if not rows or "by_second_proof" not in rows[0]:
+        return None
+    n = len(rows)
+    out = [{"name": "One small model reads it blind", "k": sum(r["by_reader"] for r in rows), "n": n}, {"name": "Another model writes a program from the print alone", "k": sum(r["by_second_proof"] for r in rows), "n": n}, {"name": "Either of them", "k": sum(r["caught"] for r in rows), "n": n}]
+    other = read("second-family.json") or {}
+    for m, v in other.items():
+        out.append({"name": f"{FAMILY.get(m, m)}, asked if anything is missing", "k": v["caught"]["k"], "n": v["caught"]["n"], "wolf": v["cried_wolf"]})
+    return {"rows": out, "note": (read("notes.json") or {}).get("missing", "")}
+
+
 def audit() -> dict[str, Any] | None:
-    notes = read("notes.json") or {}
-    return notes.get("audit")
+    """The public bank: what was flagged, with the question as it is printed there."""
+    a = (read("notes.json") or {}).get("audit")
+    if not a:
+        return None
+    items = {x["id"]: x for x in read("aqua-sample.json") or []}
+    shown = [{**x, "question": items[x["id"]]["question"], "options": [o.replace(")", "  ", 1) for o in items[x["id"]]["options"]], "key": items[x["id"]]["key"]} for x in a["examples"]]
+    head = "| Question | What it asks | Printed key | What is wrong |\n|---|---|---|---|\n"
+    text = f"{a['lead']}\n\n{head}" + "\n".join(f"| {f[0].rsplit('-', 1)[1]} | {f[1]} | {f[2]} | {f[3]} |" for f in a["faults"]) + f"\n\n{a['note']}"
+    return {"lead": a["lead"], "examples": shown, "note": a["note"], "text": text, "count": len(a["faults"]), "drawn": len(items)}

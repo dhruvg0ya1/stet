@@ -34,7 +34,7 @@ export function Clues({ set, setup, questions }: { set: LogicSet; setup?: string
         <p className="hand red mb-4 mt-1 text-[1.12rem]">
           {t.open.length === 0 ? "All the questions are still settled." : t.open.length === questions.length ? "None of the questions has a single answer any more." : `Q${t.open.join(", Q")} no longer ${t.open.length === 1 ? "has" : "have"} a single answer.`}
         </p>
-        <div className="scroll-x">
+        <div className="scroll-x" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen">
           <div className="grid w-max gap-2 pb-1">
             {t.show.map((row, i) => (
               <div key={`${mask}-${i}`} className="flex border-[1.5px] border-rule">

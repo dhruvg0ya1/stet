@@ -12,7 +12,7 @@ from pathlib import Path
 from build_bank import read, save
 
 from stet.clones import Bank
-from stet.desk import VERSION, Brief, write_reading
+from stet.desk import VERSION, Brief, leak, write_reading
 from stet.llm import Tape, connect
 from stet.shelf import ready
 
@@ -45,7 +45,7 @@ def main() -> None:
         b = Brief(rid, "reading-comprehension", sources[rid]["title"], lod)
         cards = [c for c in shelf.cards if c.topic == "reading" and c.id.startswith("rc-")]
         try:
-            drafts, usage, problem = write_reading(b, sources[rid], writer, readers, readers[0], Bank(), "\n".join(c.brief() for c in cards), letters=letters)
+            drafts, usage, problem = write_reading(b, sources[rid], writer, readers, readers[0], Bank(), "\n".join(c.brief() for c in cards), letters=letters, sents=(done.get(rid) or {}).get("sentences"), paras=(done.get(rid) or {}).get("paras"))
         except Exception:  # noqa: BLE001
             print(rid, "CRASHED", traceback.format_exc()[-800:], flush=True)
             return
@@ -55,13 +55,13 @@ def main() -> None:
                 for q, row, v in zip(d.item["questions"], d.rows, d.verdicts, strict=True):
                     q.update(marks=[m.dict() for m in row], **v)
                 if d is drafts[-1]:
-                    done[rid] = {**d.item, "attempts": k, "made": {"version": VERSION, "writer": writer.name, "readers": [r.name for r in readers], "shelf": [c.id for c in cards], "tape": d.tape, **usage}}
+                    done[rid] = {**d.item, "attempts": k - 1, "made": {"version": VERSION, "writer": writer.name, "readers": [r.name for r in readers], "shelf": [c.id for c in cards], **usage}}
                 else:
                     struck.append({"brief": rid, "attempt": k, "set": d.item})
             save(OUT, sorted(done.values(), key=lambda q: q["id"]))
             save(STRUCK, sorted(struck, key=lambda s: (s["brief"], s["attempt"])))
         words = [" ".join(v["verdict"] + ("" if v["verdict"] == "stands" else ":" + "+".join(v["because"])) for v in d.verdicts) for d in drafts]
-        print(rid, len(drafts), words, problem, f"${usage['usd']:.2f}", f"{usage['s']:.0f}s", flush=True)
+        print(rid, len(drafts), words, [[round(leak(q), 2) for q in d.item["questions"]] for d in drafts], problem, f"${usage['usd']:.2f}", f"{usage['s']:.0f}s", flush=True)
 
     todo = [r for r in BRIEFS if (r in a.only if a.only else r not in done)]
     with ThreadPoolExecutor(a.at_once) as ex:

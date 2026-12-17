@@ -144,7 +144,7 @@ export function Setup({ text }: { text: string }) {
     <div className="blue grid gap-4 text-[1.12rem] leading-[1.5]">
       {blocks.map((b, i) =>
         b.includes(" | ") ? (
-          <div key={i} className="scroll-x"><table className="num w-max text-center"><tbody>{b.split("\n").map((r, k) => <tr key={k}>{r.split("|").map((c, j) => (k === 0 || j === 0 ? <th key={j} className="border-[1.5px] border-rule px-4 py-1.5 font-semibold">{c.trim()}</th> : <td key={j} className="border-[1.5px] border-rule px-4 py-1.5">{c.trim()}</td>))}</tr>)}</tbody></table></div>
+          <div key={i} className="scroll-x" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen"><table className="num w-max text-center"><tbody>{b.split("\n").map((r, k) => <tr key={k}>{r.split("|").map((c, j) => (k === 0 || j === 0 ? <th key={j} className="border-[1.5px] border-rule px-4 py-1.5 font-semibold">{c.trim()}</th> : <td key={j} className="border-[1.5px] border-rule px-4 py-1.5">{c.trim()}</td>))}</tr>)}</tbody></table></div>
         ) : (
           <p key={i}>{b}</p>
         ),
@@ -214,7 +214,7 @@ function Working({ item, html, set, light }: { item: Item; html: Html; set?: Log
 function Marks({ item, html, boxes }: { item: Item; html: Html; boxes: Box[] }) {
   return (
     <div className="border-t-[1.5px] border-rule">
-      <div className="scroll-x"><div className="min-w-[520px] [&_.nm]:text-[0.8rem]"><Boxes boxes={boxes} marks={item.marks} draw /></div></div>
+      <div className="scroll-x" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen"><div className="min-w-[520px] [&_.nm]:text-[0.8rem]"><Boxes boxes={boxes} marks={item.marks} draw /></div></div>
       <div className="flex flex-wrap items-center gap-x-9 gap-y-2 border-b border-form-deep px-5 py-5 sm:px-9">
         <Verdict word={item.verdict} delay={800} />
         <p className="max-w-[24em] flex-1 basis-[15em] text-[1.02rem] leading-snug text-soft">
@@ -235,15 +235,22 @@ function Marks({ item, html, boxes }: { item: Item; html: Html; boxes: Box[] }) 
       </dl>
       {item.proof && (
         <div className="border-t-[1.5px] border-rule px-5 py-7 sm:px-9">
-          <h3>The proof</h3>
+          <h2 className="!text-[1.5rem]">The proof</h2>
           <p className="mb-4 mt-1.5 max-w-[40em]">{item.proof.note}</p>
-          <pre className="scroll-x border-[1.5px] border-rule bg-[#fffafb] p-4 text-[0.92rem] leading-[1.55]"><code>{item.proof.code}</code></pre>
-          <p className="mt-3"><Link href={`/bench?q=${item.id}`}>Change the numbers and run it yourself</Link></p>
+          <pre className="scroll-x border-[1.5px] border-rule bg-[#fffafb] p-4 text-[0.92rem] leading-[1.55]" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen"><code>{item.proof.code}</code></pre>
+          {item.second && (
+            <details className="mt-5">
+              <summary className="cursor-pointer font-semibold">A second proof, by a model that saw only the printed words</summary>
+              <p className="my-3 max-w-[40em]">{item.second.alone ? `It knew neither the key nor the first proof. Its program returns ${item.second.found[0]} and nothing else, so no condition is missing from the print.` : `It knew neither the key nor the first proof. Its program returns ${item.second.found.join(", ")}.`}{item.second.open ? ` It also noted: ${item.second.open}` : ""}</p>
+              <pre className="scroll-x border-[1.5px] border-rule bg-[#fffafb] p-4 text-[0.92rem] leading-[1.55]" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen"><code>{item.second.code}</code></pre>
+            </details>
+          )}
+          <p className="mt-4"><Link href={`/bench?q=${item.id}`}>Change the numbers and run it yourself</Link></p>
         </div>
       )}
       <div className="grid gap-8 border-t-[1.5px] border-rule px-5 py-7 sm:px-9 lg:grid-cols-2">
         <div>
-          <h3 className="mb-2">Who read it blind</h3>
+          <h2 className="mb-2 !text-[1.5rem]">Who read it blind</h2>
           <ul className="grid gap-1.5">
             {item.readers.map((r, i) => <li key={i}>{r.model} answered <b>{r.answer}</b>{r.agrees ? "" : ", which is not the key"}{r.level ? `, and called it level ${r.level}` : ""}.{r.doubt ? <span className="text-soft"> It added: {r.doubt}</span> : null}</li>)}
             {item.closedBook && <li>Without the passage, a model guessed the key {item.closedBook.right} times in {item.closedBook.of}.</li>}
@@ -252,7 +259,7 @@ function Marks({ item, html, boxes }: { item: Item; html: Html; boxes: Box[] }) 
         </div>
         {item.cards.length > 0 && (
           <div>
-            <h3 className="mb-2">From the reference shelf</h3>
+            <h2 className="mb-2 !text-[1.5rem]">From the reference shelf</h2>
             <ul className="grid gap-2">{item.cards.map((c, i) => <li key={c.id}><b>{c.title}.</b> <H html={html.cards[i]} /></li>)}</ul>
           </div>
         )}

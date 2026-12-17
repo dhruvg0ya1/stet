@@ -88,6 +88,11 @@ def main() -> None:
     out["keys"] = {x: keys.count(x) for x in "ABCD"}
     closed = [q["evidence"]["closed_book"] for q in bank if (q.get("evidence") or {}).get("closed_book")]
     out["closed_book"] = {"n": len(closed), "right": sum(c["right"] for c in closed), "of": sum(c["of"] for c in closed), "always": sum(c["right"] == c["of"] for c in closed)}
+    other = [q["evidence"]["closed_book_other"] for q in bank if (q.get("evidence") or {}).get("closed_book_other")]
+    if other:
+        out["closed_book"]["other"] = {"model": other[0]["model"], "right": sum(c["right"] for c in other), "of": sum(c["of"] for c in other)}
+    hard = [(q.get("evidence") or {}).get("level", {}).get("rated") for q in bank if q["section"] == "QA" and q["asked"] == 3]
+    out["level_three"] = {"questions": len(hard), **{f"rated_{k}": sum(r == k for r in hard) for k in (3, 2, 1)}}
     save(RESULTS / "summary.json", out)
     for k, v in out.items():
         print(k, v)

@@ -6,7 +6,7 @@
 
 ## Where the checks fail
 
-**A missing condition.** {{f.loosened.miss}} of {{f.loosened.n}} questions with a needed phrase removed got through. Code cannot see this fault, because the proof was written from the full question and still knows the phrase. It takes a reader who trips over it, and a strong model often repairs the sentence in its head without saying so. *Change:* two readers from different families, and ask each to write the proof again from the printed words. Two proofs that disagree would point at the gap.
+**A missing condition.** {{f.loosened.miss}} of {{f.loosened.n}} questions with a phrase removed got through. {{miss.note}}
 
 **A copy with a new story.** {{c.miss}} of {{c.n}} slipped past. They are questions whose proof searches a fixed range, so the test numbers fall outside it and the comparison has nothing to say. *Change:* draw the test numbers from a range the question itself declares.
 
@@ -24,7 +24,7 @@
 ## In the order I would do them
 
 1. Collect real attempts, and replace the rated level with a measured one.
-2. A second blind reader from another family, writing its own proof from the printed words.
+2. Give the second proof to a model from another lab, so the two authors share nothing.
 3. Run the audit over an existing bank. It needs only the printed question and its key.
-4. Show the closed-book score to the writer of reading questions until a guesser does no better than chance.
+4. Put a teacher in front of 59 clean questions, and let what they find decide the next check.
 5. More kinds of logic set, with charts, since the solver does not care where a number came from.

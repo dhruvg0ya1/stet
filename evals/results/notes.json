@@ -1,0 +1,33 @@
+{
+ "audit": {
+  "lead": "I drew 100 questions at random from the test set of AQuA-RAT, a public collection that many models are graded on. Two models solved each one without being shown the key, and each wrote a program to check itself. Both found something wrong with 17. Each of those was worked out again from scratch, and all 17 are faulty.",
+  "examples": [
+   {"id": "aqua-test-245", "right": "B", "note": "Five ways to pick who stayed home: 5 × 0.9 × 0.9 × 0.9 × 0.9 × 0.1 = 0.328. That is B. The key is twice as big."},
+   {"id": "aqua-test-104", "right": "E", "note": "A is 120 km ahead at 2 pm and B gains 32 km an hour. They meet at 5:45 pm the same day, so the answer is E. The key says midnight."},
+   {"id": "aqua-test-228", "right": "C", "note": "Five factors means the fourth power of a prime. That is II alone, so C. The key says III."},
+   {"id": "aqua-test-237", "note": "Choose 4 of 8, then take away the all-men and the all-women group: 70 - 2 = 68. It is not among the options."},
+   {"id": "aqua-test-126", "note": "B and D are the same ratio, so two options are right."},
+   {"id": "aqua-test-238", "note": "If 100 boys are three fifths of the class, there are 66 and two thirds girls."}
+  ],
+  "note": "Four of the 17 have the right answer printed next to a wrong key. Eleven have no right option at all. One prints the right answer twice, and one leaves out a fact it needs. Five more questions were sent to a person, and one of those has a wrong key too. What the audit cannot say is how many faults it missed.",
+  "faults": [
+   ["aqua-test-59", "Five consecutive odd numbers, sum over 10 is a perfect square", "C, 41", "The sum is 5 times an odd number, so it never divides by 10. No such numbers exist"],
+   ["aqua-test-104", "Two trains on one route, 40 and 72 km/h, three hours apart", "A, midnight", "120 km at 32 km/h is 3.75 hours: 5:45 pm. The answer is E"],
+   ["aqua-test-126", "Zinc to copper in a mixed alloy", "B, 59:91", "Options B and D are the same ratio"],
+   ["aqua-test-139", "Run at 10, walk back at 5, one hour in all", "E, 2", "d/10 + d/5 = 1 gives 10/3 miles. Not an option"],
+   ["aqua-test-146", "25/12*5", "B, 0.4167", "Left to right it is 10.4167. The key needs brackets that are not printed"],
+   ["aqua-test-152", "10 bottles for 8 people, how many for 12", "C, 10", "10 × 12 / 8 = 15. Not an option"],
+   ["aqua-test-162", "Spends 70% of income, income rises 20%", "A, 58.3%", "Right only if the spending stays fixed, and the question does not say so"],
+   ["aqua-test-172", "Second meeting of two travellers, 48 km apart in distance covered", "E, 48 km", "Together they cover 3 times the distance in 2 hours: 264 / 3 = 88 km. Not an option"],
+   ["aqua-test-184", "4 crates of p pallets of 1250 phones", "D, 2500p", "4 × 1250p = 5000p. Not an option"],
+   ["aqua-test-198", "How much speed is gained, 20 hours cut to 10", "C, 120", "120 is the new speed. The gain is 60, and it is not an option"],
+   ["aqua-test-199", "Answered correctly but not by cheating", "A, 1/18", "Roger wrong, and at least one of the others right: 1/3 × 26/30 = 13/45. The answer is E"],
+   ["aqua-test-207", "Largest whole k for two real roots of x² - 5x + k", "C, 3", "25 - 4k > 0 gives k = 6. Not an option"],
+   ["aqua-test-228", "A number with exactly 5 factors", "B, III only", "It is the fourth power of a prime, so II only. The answer is C"],
+   ["aqua-test-232", "Jill at 5% of Jack's rate finishes a third", "E, 20", "(1/3) ÷ (0.05/12) = 80 hours. Not an option"],
+   ["aqua-test-237", "Groups of 4 from 4 men and 4 women, not all of one kind", "B, 19", "70 - 2 = 68. Not an option"],
+   ["aqua-test-238", "2/5 of a class are girls, 100 boys", "C, 150", "100 ÷ 3/5 × 2/5 = 66.7 girls. Impossible as printed"],
+   ["aqua-test-245", "Exactly four of five voters voted, 90% each", "E, 65.6%", "5 × 0.9⁴ × 0.1 = 32.8%. The answer is B"]
+  ]
+ }
+}

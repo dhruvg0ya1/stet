@@ -39,6 +39,7 @@ export type Item = {
   readers: Reader[];
   rated: number[];
   closedBook?: { right: number; of: number } | null;
+  second?: { model: string; code: string; found: string[]; alone: boolean; open: string } | null;
   cut?: { lines: number[]; still_chosen: number; of: number; still_right: boolean } | null;
   writer: string;
   seconds?: number;

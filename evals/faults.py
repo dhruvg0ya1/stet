@@ -22,14 +22,14 @@ from common import BANK, RESULTS, ROOT, read, save, share
 from stet import exact
 from stet.checks import check_maths, check_puzzle, check_reading, verdict
 from stet.clones import Bank, Entry, shingles
-from stet.desk import S, arr, as_exam, obj, read_by_all, render
+from stet.desk import S, arr, as_exam, obj, read_by_all, render, second_proof
 from stet.llm import Tape, connect, plain
 from stet.puzzle import Puzzle
 from stet.question import LABELS, fill, key_index, option_values, params, values
 from stet.sandbox import evaluate
 from stet.texmath import lines
 
-VARIANTS = obj({"reworded": S, "retold": obj({"stem": S, "values": arr({"name": S, "value": S})}), "loosened": obj({"stem": S, "removed": S})})
+VARIANTS = obj({"reworded": S, "retold": obj({"stem": S, "values": arr({"name": S, "value": S})}), "loosened": obj({"stem": S, "removed": S, "other": S})})
 
 NAMES = {
     "wrong-key": "The key points at a wrong option",
@@ -39,7 +39,7 @@ NAMES = {
     "bad-line": "One line of the working is false",
     "slip-misprint": "A wrong option does not match its own mistake",
     "copied-proof": "The proof just returns the key it was given",
-    "loosened": "A needed condition is missing",
+    "loosened": "A condition was taken out",
     "reworded": "Same question, reworded",
     "retold": "Same question, new story and new numbers",
     "wrong-level": "Labelled two levels off",
@@ -202,7 +202,7 @@ def tape(name: str, live: bool) -> Tape:
 
 def plant(live: bool) -> None:
     """One call per question gives three altered copies."""
-    model = tape("claude-haiku-5-5", live)
+    model = tape("claude-sonnet-5-5", live)
 
     def one(q: dict[str, Any]) -> dict[str, Any]:
         p = params(q)
@@ -231,7 +231,7 @@ def run(live: bool) -> None:
         for fault, spoiled, box in maths_faults(q):
             note(fault, q["id"], "QA", box, check_maths(spoiled, Bank([e for e in bank.entries if e.id != q["id"]])), q["marks"])
     altered = {r["id"]: r for r in read(RESULTS / "altered.json")}
-    readers = [tape("claude-haiku-5-5", live)]
+    readers, prover = [tape("claude-haiku-5-5", live)], tape("claude-sonnet-5-5", live)
     loose = []
     for q in bank_rows:
         alt = altered.get(q["id"])
@@ -257,7 +257,9 @@ def run(live: bool) -> None:
         # The rewrite is plain text, so the numbers are printed as they stand.
         try:
             read_by_all(b, readers)
-        except Exception:  # noqa: BLE001
+            b["evidence"]["second_proof"] = second_proof(b, prover)
+        except Exception as e:  # noqa: BLE001
+            print(b["id"], type(e).__name__, str(e)[:100])
             return
 
     with ThreadPoolExecutor(5) as ex:
@@ -271,7 +273,10 @@ def run(live: bool) -> None:
             boxes.append("wording")
         if any(not r["agrees"] for r in rs):
             boxes.append("reader")
-        rows.append({"fault": "loosened", "id": q["id"], "section": "QA", "ought": "wording", "boxes": sorted(set(boxes)), "verdict": "waits" if boxes else "stands", "caught": bool(boxes), "noticed": bool(boxes), "note": next((r.get("missing") or r.get("other_reading") or f"A blind reader answered {r['answer']}." for r in rs if r.get("missing") or r.get("other_reading") or not r["agrees"]), ""), "removed": altered[q["id"]]["loosened"]["removed"]})
+        one, two = bool(boxes), b["evidence"].get("second_proof") or {}
+        if two.get("found") and not (two["agrees"] and two["count"] == 1):
+            boxes.append("single")
+        rows.append({"fault": "loosened", "by_reader": one, "by_second_proof": "single" in boxes, "id": q["id"], "section": "QA", "ought": "wording", "boxes": sorted(set(boxes)), "verdict": "waits" if boxes else "stands", "caught": bool(boxes), "noticed": bool(boxes), "note": next((r.get("missing") or r.get("other_reading") or f"A blind reader answered {r['answer']}." for r in rs if r.get("missing") or r.get("other_reading") or not r["agrees"]), f"Read word for word, this allows {', '.join(two['found'][:4])}." if "single" in boxes else ""), "removed": altered[q["id"]]["loosened"]["removed"], "other": altered[q["id"]]["loosened"].get("other", "")})
     for item in read(BANK / "dilr.json"):
         before = [q["marks"] for q in item["questions"]]
         whole = Puzzle(item["world"]).solve().count
