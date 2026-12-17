@@ -1,0 +1,1406 @@
+[
+ {
+  "card": "pct-one-base",
+  "kind": "doubt",
+  "text": "How do I find the average percentage when two different-sized groups have different percentages?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pct-one-base",
+  "kind": "problem",
+  "text": "In a class of 40 students, 60% passed, and in a group of 60 students, 90% passed. What is the overall pass rate for both groups combined?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pct-change",
+  "kind": "doubt",
+  "text": "How do I figure out the percentage increase or decrease between two numbers?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pct-change",
+  "kind": "problem",
+  "text": "A value moves from 50 to 75. What is the percentage change? If it then moves back to 50, what is the percentage change for the second movement?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pct-successive",
+  "kind": "doubt",
+  "text": "How do I calculate the net change when something goes up and then down?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pct-successive",
+  "kind": "problem",
+  "text": "A value increases by 20% and then decreases by 10%. What is the final percentage change from the original value?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pct-reverse",
+  "kind": "doubt",
+  "text": "How do I get back to the original number if I've increased or decreased it by a certain percentage?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pct-reverse",
+  "kind": "problem",
+  "text": "A quantity increases by 20%. What percentage increase is needed to return it to its starting value?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pct-expenditure",
+  "kind": "doubt",
+  "text": "If the price goes up, how much does the amount you buy have to drop if your total budget stays the same?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pct-expenditure",
+  "kind": "problem",
+  "text": "A consumer spends $100 on a good. If the price increases by 20%, what percentage decrease in quantity must occur for the spending to remain $100?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pct-whole-count",
+  "kind": "doubt",
+  "text": "I need to know what kind of total number works when I'm talking about a certain percentage of people.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pct-whole-count",
+  "kind": "problem",
+  "text": "If 37% of a group of people is exactly 114 individuals, what is the total size of the group?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pl-basics",
+  "kind": "doubt",
+  "text": "How do I figure out the profit percentage if I know the cost and selling price?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pl-basics",
+  "kind": "problem",
+  "text": "An item is bought for 500 and sold for 650. What is the profit percentage based on the original price?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pl-markup-discount",
+  "kind": "doubt",
+  "text": "How do I figure out the final selling price if I mark something up and then offer a percentage off?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pl-markup-discount",
+  "kind": "problem",
+  "text": "An item's cost is 50. It is priced 25% higher, and then a 20% reduction is applied. What is the final revenue?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pl-same-sp",
+  "kind": "doubt",
+  "text": "If I sell two things for the same amount, one making a profit and the other taking a loss, how do I figure out the overall loss?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pl-same-sp",
+  "kind": "problem",
+  "text": "A vendor sells two articles for the same selling price. One is sold at a 20% profit, and the other at a 20% loss. What is the net loss percentage on the entire transaction?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pl-false-weight",
+  "kind": "doubt",
+  "text": "What's the percentage profit if I under-weigh the product I'm selling?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pl-false-weight",
+  "kind": "problem",
+  "text": "A vendor sells goods claiming to give 1000g but only gives the buyer 800g. If the cost price is fixed, what is the percentage gain?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pl-cost-equals-sale",
+  "kind": "doubt",
+  "text": "I'm stuck on a problem where the cost of some things equals the selling price of others, and I don't know how to calculate the profit or loss percentage.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pl-cost-equals-sale",
+  "kind": "problem",
+  "text": "The cost price of 5 pens is equal to the selling price of 7 pens. What is the percentage gain or loss?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pl-free-goods",
+  "kind": "doubt",
+  "text": "What's the percentage savings when a store gives me some free items with a purchase?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "pl-free-goods",
+  "kind": "problem",
+  "text": "If a retailer offers 3 free items when you purchase 5, what is the customer's overall price reduction on the whole set of items received?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ci-growth",
+  "kind": "doubt",
+  "text": "How do I calculate the final total when money is earning interest on itself yearly?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ci-growth",
+  "kind": "problem",
+  "text": "If you invest 500 dollars at a 4% yearly rate for 3 years, what is the total amount you will have?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ci-si-two",
+  "kind": "doubt",
+  "text": "Why is the difference between compound and simple interest so small over two years?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ci-si-two",
+  "kind": "problem",
+  "text": "A principal of 5000 earns interest at 8% per year. Calculate the difference between the amount accrued using simple interest and the amount accrued using compounded interest over two years.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ci-si-three",
+  "kind": "doubt",
+  "text": "What's the difference between compound and simple interest over three years?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ci-si-three",
+  "kind": "problem",
+  "text": "Calculate the extra amount earned when investing 5000 at 4% for 3 years under compounding versus simple interest.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ci-year-ratio",
+  "kind": "doubt",
+  "text": "How do I figure out the ratio of how much interest is made each year when it compounds annually?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ci-year-ratio",
+  "kind": "problem",
+  "text": "If the interest rate is 5% per year, what is the ratio of the interest earned in the second year compared to the first year?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ci-instalments",
+  "kind": "doubt",
+  "text": "I need a formula for calculating the total amount of a loan if I pay it off with the same amount every year.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ci-instalments",
+  "kind": "problem",
+  "text": "A borrower takes out a loan of 10,000 at 5% interest compounded annually and plans to pay it off in 5 equal yearly installments. Find the required installment amount.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "avg-weighted",
+  "kind": "doubt",
+  "text": "How do I find the average when I mix two different sets of numbers?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "avg-weighted",
+  "kind": "problem",
+  "text": "A class of 20 students has an average score of 75. When 10 more students, whose average score is 80, join the class, what is the new class average?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "avg-swap",
+  "kind": "doubt",
+  "text": "What happens to the average when you swap one number in a set for a different one?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "avg-swap",
+  "kind": "problem",
+  "text": "A class of 30 students has an average score of 75. If one student with a score of 60 is replaced by a student with a score of 90, what is the new average?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "avg-alligation",
+  "kind": "doubt",
+  "text": "How do I figure out the amounts needed to mix two different things to get a specific average quality?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "avg-alligation",
+  "kind": "problem",
+  "text": "A blend needs to have a value of 50. It is made from a substance worth 20 and another worth 80. What is the ratio of the two substances used?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "mix-replace",
+  "kind": "doubt",
+  "text": "What's the formula for how much of the original stuff is left after repeatedly pouring out some and adding water back in?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "mix-replace",
+  "kind": "problem",
+  "text": "A tank has 100 liters of pure juice. If 10 liters are removed and replaced with water, this is done 3 times. How many liters of pure juice remain?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ratio-parts",
+  "kind": "doubt",
+  "text": "How do I divide a number between two amounts based on a given ratio?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ratio-parts",
+  "kind": "problem",
+  "text": "If 120 is shared between two people in the ratio 3:5, how much does the second person receive?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ratio-shift",
+  "kind": "doubt",
+  "text": "How do I make two numbers that are in a ratio closer to each other?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ratio-shift",
+  "kind": "problem",
+  "text": "If a mixture has a ratio of 2:5, and you add 10 units to both quantities, what is the new ratio?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ratio-chain",
+  "kind": "doubt",
+  "text": "How do I combine two ratios when they share a middle number?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ratio-chain",
+  "kind": "problem",
+  "text": "If $2:3 = 4:5$ and $3:6 = 5:7$, what is the combined ratio $2:3:6$?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ratio-capital",
+  "kind": "doubt",
+  "text": "How do I split earnings when people put in different amounts of money and for different lengths of time?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ratio-capital",
+  "kind": "problem",
+  "text": "Partner A invests $5000 for 6 months, and Partner B invests $8000 for 4 months. What is the ratio of their shares of the total profit?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "work-rate",
+  "kind": "doubt",
+  "text": "How do I figure out how much work is done in a certain number of days if I know how long it takes to finish the whole thing?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "work-rate",
+  "kind": "problem",
+  "text": "If three workers take 12 days to complete a project, how much of the project is finished after 5 days?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "work-together",
+  "kind": "doubt",
+  "text": "How do I figure out how fast two people finish a job when I know how long each one takes alone?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "work-together",
+  "kind": "problem",
+  "text": "Person X can paint a house in 4 days, and Person Y can paint the same house in 6 days. How many days will it take for both of them working together?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "work-man-days",
+  "kind": "doubt",
+  "text": "How do I figure out how many workers I need if I know the amount of work and the time/hours?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "work-man-days",
+  "kind": "problem",
+  "text": "If 10 workers can complete a task in 15 days working 8 hours a day, how many workers are required to finish a task that takes 30 days if the work amount is doubled?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "work-leak",
+  "kind": "doubt",
+  "text": "How do I figure out how fast a tank fills if there's a slow leak?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "work-leak",
+  "kind": "problem",
+  "text": "A hose fills a reservoir in 4 hours, but a small drain leaks water out, emptying it in 12 hours. How long until the reservoir is full?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "work-turns",
+  "kind": "doubt",
+  "text": "How do I figure out the work rate when two people take turns?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "work-turns",
+  "kind": "problem",
+  "text": "Person X takes 10 days alone and Person Y takes 15 days alone. If they work in alternating days starting with X, how many full two-day cycles will they complete before the job is done?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "tsd-average",
+  "kind": "doubt",
+  "text": "What is the average speed if I drive the same distance twice but at two different speeds?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "tsd-average",
+  "kind": "problem",
+  "text": "A car travels 100 km to a city and then returns the same distance at a different speed. If the initial speed was 50 km/h and the return speed was 75 km/h, what was the average speed for the entire trip?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "tsd-meet-root",
+  "kind": "doubt",
+  "text": "I need help with a problem where two people are going towards each other and I'm given the time it takes them to finish the journey after they meet.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "tsd-meet-root",
+  "kind": "problem",
+  "text": "Two cars start 300 miles apart and travel toward each other. After they meet, the first car takes 4 hours to reach the second's starting point, and the second car takes 9 hours to reach the first's starting point. How long did they travel before meeting?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "tsd-relative",
+  "kind": "doubt",
+  "text": "How do I figure out how fast two things are getting closer or farther apart?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "tsd-relative",
+  "kind": "problem",
+  "text": "Car A is traveling at 60 km/h and Car B is traveling at 40 km/h in the opposite direction. If they start 300 km apart, how long until they meet?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "tsd-train-length",
+  "kind": "doubt",
+  "text": "I'm confused about how to calculate the time it takes for a train to go past something else, like another train.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "tsd-train-length",
+  "kind": "problem",
+  "text": "A train 200m long travels at 72 km/h. How long will it take for this train to completely pass a station platform that is 300m long?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "tsd-stream",
+  "kind": "doubt",
+  "text": "I'm confused about how to figure out the speeds when a boat is going against and with a river current.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "tsd-stream",
+  "kind": "problem",
+  "text": "A boat covers a distance of 60 km downstream in 2 hours and returns the same distance upstream in 3 hours. What is the speed of the current?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "tsd-circle",
+  "kind": "doubt",
+  "text": "When two people running laps on a track first meet again, how do I figure out the time?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "tsd-circle",
+  "kind": "problem",
+  "text": "Two runners start at the same point on a 120m track. If one runs at 4 m/s and the other at 6 m/s, when will they next be at the start line together?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "tsd-escalator",
+  "kind": "doubt",
+  "text": "I'm confused about how to calculate the number of steps when someone is on a moving escalator.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "tsd-escalator",
+  "kind": "problem",
+  "text": "A person takes 100 total steps on an escalator moving at 5 steps/second. If the person walks at 10 steps/second, how many steps do they see?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "eq-whole-solutions",
+  "kind": "doubt",
+  "text": "I'm stuck on when an equation like 3x + 5y = 17 actually has whole number answers.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "eq-whole-solutions",
+  "kind": "problem",
+  "text": "Find all positive integer pairs $(x, y)$ that satisfy $12x + 18y = 30$.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "eq-system",
+  "kind": "doubt",
+  "text": "I'm stuck on when two lines on a graph will cross, or if they run parallel.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "eq-system",
+  "kind": "problem",
+  "text": "Find the number of solutions for the system of equations: $2x + 3y = 6$ and $4x + 6y = 10$.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "quad-vieta",
+  "kind": "doubt",
+  "text": "How do I find the sum and product of the solutions for a quadratic equation?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "quad-vieta",
+  "kind": "problem",
+  "text": "Find the sum and product of the roots of the equation $3x^2 - 12x + 5 = 0$.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "quad-discriminant",
+  "kind": "doubt",
+  "text": "How do I know if a quadratic equation has real solutions or not?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "quad-discriminant",
+  "kind": "problem",
+  "text": "Find the number of real solutions for $3x^2 + 5x + 2 = 0$.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "quad-vertex",
+  "kind": "doubt",
+  "text": "How do I find the highest or lowest point of a parabola?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "quad-vertex",
+  "kind": "problem",
+  "text": "Find the maximum value of the function $f(x) = -2x^2 + 8x + 5$.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "quad-whole-roots",
+  "kind": "doubt",
+  "text": "How do I know if the answers to a quadratic equation are whole numbers?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "quad-whole-roots",
+  "kind": "problem",
+  "text": "Find the roots of $x^2 - 5x + 6 = 0$.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "quad-common-root",
+  "kind": "doubt",
+  "text": "How do I find the common root of two different quadratic equations?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "quad-common-root",
+  "kind": "problem",
+  "text": "Given $2x^2 + 3x + 1 = 0$ and $4x^2 + 5x + 2 = 0$, find the value that satisfies both equations.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ineq-am-gm",
+  "kind": "doubt",
+  "text": "How do I find the minimum sum when I know the product of two numbers?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ineq-am-gm",
+  "kind": "problem",
+  "text": "Given two positive numbers whose product is 75, what is the smallest possible total when adding them together?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ineq-modulus-sum",
+  "kind": "doubt",
+  "text": "What's the smallest possible answer when I add the distances from a point to two other fixed points?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ineq-modulus-sum",
+  "kind": "problem",
+  "text": "Find the minimum value of $|x-3| + |x-7|$.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ineq-signs",
+  "kind": "doubt",
+  "text": "How do I know if the answer is positive or negative when I multiply several terms together?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ineq-signs",
+  "kind": "problem",
+  "text": "If the polynomial $(x-1)(x-3)(x-5)$ is evaluated at $x=0$, what is the sign of the result?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ineq-flip",
+  "kind": "doubt",
+  "text": "What do I do if I have to multiply an inequality by a negative number?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ineq-flip",
+  "kind": "problem",
+  "text": "If $3x < 12$ and $x$ could be negative, how do you solve for $x$ if you are unsure of its sign?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "log-rules",
+  "kind": "doubt",
+  "text": "How do I combine logs when I'm multiplying or dividing numbers?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "log-rules",
+  "kind": "problem",
+  "text": "If $ ext{log}_2(A) = 5$ and $ ext{log}_2(B) = 3$, what is the value of $ ext{log}_2(A/B)$?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "log-base",
+  "kind": "doubt",
+  "text": "How do I switch logarithms to a different base?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "log-base",
+  "kind": "problem",
+  "text": "Evaluate $ ext{log}_2 32$ and $ ext{log}_3 1/9$ using a common log.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "log-domain",
+  "kind": "doubt",
+  "text": "when can i use a logarithm?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "log-domain",
+  "kind": "problem",
+  "text": "Find the domain of the function $f(x) = rac{1}{ ext{log}_{3}(4-x)}$.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "idx-same-base",
+  "kind": "doubt",
+  "text": "I have an equation where the bases are the same, but I'm not sure how to solve for the variables.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "idx-same-base",
+  "kind": "problem",
+  "text": "Solve for $x$ in $3^{2x-1} = 3^{5-x}$.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "surd-conjugate",
+  "kind": "doubt",
+  "text": "How do I get rid of the square roots in the bottom of a fraction?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "surd-conjugate",
+  "kind": "problem",
+  "text": "Simplify the expression $ rac{1}{ oot{5}{2} + oot{5}{3}}$.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "surd-nested",
+  "kind": "doubt",
+  "text": "I need a trick to simplify square roots that look like they have a plus or minus inside.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "surd-nested",
+  "kind": "problem",
+  "text": "Simplify $\\sqrt{11+2\\sqrt{28}}$ and $\\sqrt{11-2\\sqrt{28}}$.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ap-sum",
+  "kind": "doubt",
+  "text": "How do I find the next number in a sequence if I know the first and the step size?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ap-sum",
+  "kind": "problem",
+  "text": "Find the 15th term and the total sum of the first 15 terms of an arithmetic progression starting at 3 with a constant increase of 4 between terms.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ap-middle",
+  "kind": "doubt",
+  "text": "I'm stuck on how to find the average value when a sequence is in arithmetic progression.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ap-middle",
+  "kind": "problem",
+  "text": "If three consecutive terms of a sequence sum to 30, what is the value of the middle term?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "gp-sum",
+  "kind": "doubt",
+  "text": "How do I find the total when I have a sequence where each number is multiplied by the same value to get the next one?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "gp-sum",
+  "kind": "problem",
+  "text": "A sequence begins with 3 and each subsequent term is 5 times the previous one. What is the sum of the first 6 terms of this sequence?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "gp-forever",
+  "kind": "doubt",
+  "text": "How do I find the total when a sequence goes on forever?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "gp-forever",
+  "kind": "problem",
+  "text": "A geometric series starts with 10 and has a ratio of 0.5. What is the remaining amount after 5 terms if the total sum is known?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ap-shared",
+  "kind": "doubt",
+  "text": "I'm trying to find the difference between terms when two sequences share numbers, and I'm confused about the rules.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "ap-shared",
+  "kind": "problem",
+  "text": "An arithmetic sequence has a difference of 4, and another one has a difference of 6. If they both contain the number 10, what is the difference between any two consecutive terms that appear in both sequences?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "series-telescope",
+  "kind": "doubt",
+  "text": "What's the trick for summing up fractions like this?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "series-telescope",
+  "kind": "problem",
+  "text": "Find the sum of the series $\\sum_{i=1}^{100} \\frac{1}{i(i+2)}$.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "series-powers",
+  "kind": "doubt",
+  "text": "I need a formula to quickly add up the squares of the first few counting numbers.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "series-powers",
+  "kind": "problem",
+  "text": "What is the sum of the cubes of the integers from 1 to 50?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "fn-additive",
+  "kind": "doubt",
+  "text": "I'm stuck on a question where the function rule involves adding the inputs on the left side, and I need to figure out the form of the function.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "fn-additive",
+  "kind": "problem",
+  "text": "If $g(x+y) = g(x)g(y)$ for all real numbers, and $g(1) = 2$, what is the value of $g(5)$?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "fn-cycle",
+  "kind": "doubt",
+  "text": "I'm not sure how to handle functions that eventually cycle back to the starting value.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "fn-cycle",
+  "kind": "problem",
+  "text": "If a transformation takes a value to itself after 4 applications, what is the result of applying it 10 times?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "fn-symmetry",
+  "kind": "doubt",
+  "text": "When is a graph perfectly balanced around a certain line or point?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "fn-symmetry",
+  "kind": "problem",
+  "text": "Determine the nature of the graph defined by the equation $y = (x-3)^2$ when considering transformations involving $f(6-x)$.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "num-cycle",
+  "kind": "doubt",
+  "text": "Why do the ending digits of numbers keep repeating?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "num-cycle",
+  "kind": "problem",
+  "text": "What is the units digit of $3^{200}$? Also, find the units digit of $7^{31}$.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "num-two-remainders",
+  "kind": "doubt",
+  "text": "How do I find a number when I know what it leaves as a remainder when divided by two different numbers?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "num-two-remainders",
+  "kind": "problem",
+  "text": "A number leaves a remainder of 3 when divided by 5, and a remainder of 3 when divided by 7. What is the smallest such positive number?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "num-divisor-count",
+  "kind": "doubt",
+  "text": "how do i figure out how many factors a number has?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "num-divisor-count",
+  "kind": "problem",
+  "text": "A number is $2^3 imes 5^2$. How many total factors does this number have?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "num-trailing-zeros",
+  "kind": "doubt",
+  "text": "I'm stuck on how to figure out how many zeros are at the end of a really big factorial number.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "num-trailing-zeros",
+  "kind": "problem",
+  "text": "How many trailing zeros are there in 100!?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "num-nine-eleven",
+  "kind": "doubt",
+  "text": "How do I quickly check if a big number is divisible by 9 or 11 without doing the full division?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "num-nine-eleven",
+  "kind": "problem",
+  "text": "What is the remainder when 45,872 is divided by 9? Also, what is the remainder when 91,583 is divided by 11?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "num-hcf-lcm",
+  "kind": "doubt",
+  "text": "What's the relationship between the greatest common divisor and the least common multiple of two numbers?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "num-hcf-lcm",
+  "kind": "problem",
+  "text": "If the greatest common factor of two numbers is 4 and their smallest common multiple is 48, what is the product of the two numbers?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "num-digit-form",
+  "kind": "doubt",
+  "text": "How do I find the difference between a number and its reverse?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "num-digit-form",
+  "kind": "problem",
+  "text": "A two-digit number has digits that differ by 5. If the difference between the number and its reverse is 45, what is the original number?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "num-square-diff",
+  "kind": "doubt",
+  "text": "When can a number be written as the difference of two perfect squares?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "num-square-diff",
+  "kind": "problem",
+  "text": "Is 17 a difference of two squares? Check the remainder when 17 is divided by 4.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-cevian-area",
+  "kind": "doubt",
+  "text": "How can I compare the areas of two triangles that share a height?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-cevian-area",
+  "kind": "problem",
+  "text": "In a triangle with a line drawn from a vertex to the opposite side, if the base is divided into segments of length 3 and 5, what is the ratio of the areas of the two resulting triangles?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-similar-area",
+  "kind": "doubt",
+  "text": "What's the relationship between the size difference of two similar shapes and the difference in their surface areas?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-similar-area",
+  "kind": "problem",
+  "text": "If two triangles have sides in the ratio $3:2$, and the smaller triangle has an area of 16 sq units, what is the area of the larger one?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-bisector",
+  "kind": "doubt",
+  "text": "What's the rule for splitting the opposite side when an angle is bisected?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-bisector",
+  "kind": "problem",
+  "text": "In a triangle with sides 5, 8, and 10, if the angle between sides 5 and 10 is split by a line segment to the opposite side, how long is the segment on the side of length 8?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-median",
+  "kind": "doubt",
+  "text": "How do I find the length of a line from a vertex to the middle of the opposite side in a triangle?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-median",
+  "kind": "problem",
+  "text": "Given a triangle with side lengths 5, 7, and 8, what is the square of the length of the line drawn from the vertex between the sides of length 5 and 7 to the midpoint of the side of length 8?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-altitude-right",
+  "kind": "doubt",
+  "text": "I'm stuck on a geometry problem involving a right triangle and an altitude to the longest side; how do I find the length of that altitude?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-altitude-right",
+  "kind": "problem",
+  "text": "In a right triangle, the two segments created by the altitude to the hypotenuse are 4 and 9. What is the length of the altitude?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-inradius",
+  "kind": "doubt",
+  "text": "I'm stuck on how to find the radius of the inscribed circle when I have the area and the side lengths.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-inradius",
+  "kind": "problem",
+  "text": "A triangle has an area of 24 square units and a semi-perimeter of 8. What is the radius of its inscribed circle?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-circumradius",
+  "kind": "doubt",
+  "text": "how do I find the circle's radius if I know the sides and the area of a triangle?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-circumradius",
+  "kind": "problem",
+  "text": "A triangle has side lengths 5, 6, and 7. If its area is 14.69, what is the radius of its circumscribed circle?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-tangents",
+  "kind": "doubt",
+  "text": "What's the formula to find how long the line is from outside a circle to the touching point?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-tangents",
+  "kind": "problem",
+  "text": "A point is 13 units away from the center of a circle, and the circle has a radius of 5. What is the length of the line drawn from that point tangent to the circle?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-power-point",
+  "kind": "doubt",
+  "text": "What's the rule for when two lines cross inside a circle?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-power-point",
+  "kind": "problem",
+  "text": "Two chords intersect inside a circle. If the segments are 3, 4, and 2, 5, what is the missing segment length?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-cyclic",
+  "kind": "doubt",
+  "text": "What's the rule for the angles inside a four-sided shape that fits in a circle?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-cyclic",
+  "kind": "problem",
+  "text": "In a quadrilateral inscribed in a circle, if one angle is $110^ ext{o}$, what is the measure of the angle directly across from it?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-polygon",
+  "kind": "doubt",
+  "text": "I need to know how to find the inside angle of a shape when I know how many sides it has.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-polygon",
+  "kind": "problem",
+  "text": "What is the measure of an interior angle in a 12-sided, perfectly even polygon?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-triangle-sides",
+  "kind": "doubt",
+  "text": "What are the rules for three sides to actually form a triangle?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "geo-triangle-sides",
+  "kind": "problem",
+  "text": "Can sides of length 4, 7, and 10 form a triangle? Check the lengths to see if it works.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "men-solids",
+  "kind": "doubt",
+  "text": "I'm stuck on calculating the space inside different 3D shapes like cylinders, cones, and balls.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "men-solids",
+  "kind": "problem",
+  "text": "A cylinder, a cone, and a sphere all share a radius of 5 units. If the cylinder's height is 10 units, what is the relationship between their respective capacities?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "men-scale",
+  "kind": "doubt",
+  "text": "I don't remember the rule for how dimensions change when you make something bigger or smaller.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "men-scale",
+  "kind": "problem",
+  "text": "A cube has side lengths of 4 cm. If the side lengths are increased by a factor of 3, what is the new total surface area?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "men-recast",
+  "kind": "doubt",
+  "text": "When I melt one big solid into many smaller ones, how do I figure out how many small ones I end up with?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "men-recast",
+  "kind": "problem",
+  "text": "A lump of metal with a radius of 3 cm is melted and reformed into smaller identical spheres, each with a radius of 0.1 cm. How many smaller spheres can be made?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "crd-area",
+  "kind": "doubt",
+  "text": "What's the formula to find the area of a shape if I know all its corner coordinates?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "crd-area",
+  "kind": "problem",
+  "text": "Find the area of a quadrilateral with vertices at (1, 2), (5, 4), (7, 1), and (3, -2).",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "crd-distance-line",
+  "kind": "doubt",
+  "text": "What's the formula to find the closest distance from a specific point to a given straight line?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "crd-distance-line",
+  "kind": "problem",
+  "text": "A point is located at (3, 1) and a line is defined by $2x - 3y + 7 = 0$. Calculate the minimum separation between the point and the line.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "crd-lattice",
+  "kind": "doubt",
+  "text": "How do I figure out how many integer points are on a line between two integer coordinates?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "crd-lattice",
+  "kind": "problem",
+  "text": "A line segment connects the points (1, 2) and (10, 14). How many points with integer coordinates lie on this segment, including the endpoints?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "cnt-repeats",
+  "kind": "doubt",
+  "text": "How do I count the different ways to arrange a set of letters when some letters are the same?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "cnt-repeats",
+  "kind": "problem",
+  "text": "How many unique sequences can be formed from the letters in the word MISSISSIPPI?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "cnt-circle",
+  "kind": "doubt",
+  "text": "How many ways can a group of people sit around a circular table?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "cnt-circle",
+  "kind": "problem",
+  "text": "In how many distinct arrangements can 5 friends sit around a perfectly round table?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "cnt-share",
+  "kind": "doubt",
+  "text": "How do I figure out how many ways there are to distribute some identical items to different people?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "cnt-share",
+  "kind": "problem",
+  "text": "How many ways can 10 identical candies be given to 4 distinct friends if nobody can go without at least one?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "cnt-none",
+  "kind": "doubt",
+  "text": "How do I count things that have at least one of something?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "cnt-none",
+  "kind": "problem",
+  "text": "How many 3-digit numbers contain the digit 4 at least once?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "cnt-gaps",
+  "kind": "doubt",
+  "text": "How do I count the arrangements if I have to keep certain people separated in a line with others?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "cnt-gaps",
+  "kind": "problem",
+  "text": "In a line of 10 people, how many ways can 3 specific individuals be seated such that no two of them are adjacent to each other?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "prob-equal",
+  "kind": "doubt",
+  "text": "How do I figure out the chance of something happening if all outcomes are equal?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "prob-equal",
+  "kind": "problem",
+  "text": "From the set of numbers 1 through 8, what is the likelihood of selecting two numbers that are both divisible by 2?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "prob-at-least",
+  "kind": "doubt",
+  "text": "How do I find the chance that something happens at least once in a bunch of tries?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "prob-at-least",
+  "kind": "problem",
+  "text": "If you flip a fair coin 10 times, what's the probability you get at least one heads?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "set-two",
+  "kind": "doubt",
+  "text": "How do I figure out how many things are in neither group when I have two overlapping groups?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "set-two",
+  "kind": "problem",
+  "text": "In a class of 50 students, 30 like math and 25 like science. If 10 students like both, how many students like neither subject?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "set-three",
+  "kind": "doubt",
+  "text": "How do I count everything if there are three groups and some overlap?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "set-three",
+  "kind": "problem",
+  "text": "In a class of 50 students, 30 play soccer, 25 play basketball, and 15 play both. If 10 students play all three sports, how many play only one sport?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "set-least-overlap",
+  "kind": "doubt",
+  "text": "What's the minimum overlap between two groups if they are both inside a larger group?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "set-least-overlap",
+  "kind": "problem",
+  "text": "If 12 students are in a class of 20, and 8 are in the math club, what is the smallest number of students who must be in both?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "set-exactly",
+  "kind": "doubt",
+  "text": "I'm stuck on how to relate the total number of people in sets to the numbers in the different overlap categories.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "set-exactly",
+  "kind": "problem",
+  "text": "In a group of 100 people, 50 like apples, 40 like bananas, and 30 like cherries. If 15 people like both apples and bananas, and 10 like all three, how many people like only one fruit?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "lr-must-could",
+  "kind": "doubt",
+  "text": "I'm confused about how to tell if a statement has to be correct or if it just might be correct in a logic puzzle.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "lr-must-could",
+  "kind": "problem",
+  "text": "If a sequence of five numbers must contain at least one prime, and we know the first two are 4 and 6, which of the following statements about the fifth number must hold?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "lr-most-tied",
+  "kind": "doubt",
+  "text": "How do I best start solving these logic puzzles?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "lr-most-tied",
+  "kind": "problem",
+  "text": "If John cannot be in the first or third spot, and Mary must be next to him, where should Sarah be placed if she has to be in the second spot?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "lr-cases",
+  "kind": "doubt",
+  "text": "How do I solve a problem when I only have a few possibilities left?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "lr-cases",
+  "kind": "problem",
+  "text": "If a person is either wearing a red or a blue shirt, and the person is not wearing stripes, what color shirt must they be wearing if we check all possibilities?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "di-row-column",
+  "kind": "doubt",
+  "text": "How do I figure out a missing number in a grid when I know all the sums for the rows and columns?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "di-row-column",
+  "kind": "problem",
+  "text": "In a $3 imes 3$ table, the row sums are 10, 15, and 20. The column sums are 5, 8, and 12. If the top-left cell is 2, what is the value of the bottom-right cell?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "lr-matches",
+  "kind": "doubt",
+  "text": "How many games are needed for a round-robin tournament if there are 10 teams and they play each other twice?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "lr-matches",
+  "kind": "problem",
+  "text": "In a competition with 8 teams, how many total contests are played if every team plays every other team exactly once?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "lr-truth-lie",
+  "kind": "doubt",
+  "text": "Help me figure out who is lying in a group of people when some might be telling the truth.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "lr-truth-lie",
+  "kind": "problem",
+  "text": "In a group of 5 people, person 3 claims that precisely 3 of the group are deceivers. Determine the actual distribution of truth-tellers and liars.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "lr-flow",
+  "kind": "doubt",
+  "text": "Why does the total amount coming into a connection always have to equal the total amount going out?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "lr-flow",
+  "kind": "problem",
+  "text": "If 10 units flow into a node, and 4 units go out through path A, how much must go out through path B?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "rc-inference",
+  "kind": "doubt",
+  "text": "What do I do when a question asks what has to be true based on a text?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "rc-inference",
+  "kind": "problem",
+  "text": "If a passage states that all cats are furry and Mittens is a cat, which of the following must be true about Mittens?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "rc-main-idea",
+  "kind": "doubt",
+  "text": "What am I supposed to find when I'm looking for the main point of a reading passage?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "rc-main-idea",
+  "kind": "problem",
+  "text": "In a text discussing renewable energy, the primary argument is that solar power is the most viable option, while supporting details cover cost and efficiency.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "rc-purpose",
+  "kind": "doubt",
+  "text": "What am I supposed to do when I'm asked why a certain piece of information was included?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "rc-purpose",
+  "kind": "problem",
+  "text": "In a short essay, a writer mentions a company's low sales figures, followed by a statement that the company is still profitable. What function does the mention of low sales serve in relation to the profitability claim?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "rc-tone",
+  "kind": "doubt",
+  "text": "How do I figure out what the writer is actually feeling about what they are saying?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "rc-tone",
+  "kind": "problem",
+  "text": "In the following passage, the writer uses words that suggest they are unimpressed with the main idea. What is the author's attitude toward the subject matter?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "rc-too-strong",
+  "kind": "doubt",
+  "text": "Why is this answer definitely wrong even though it seems right based on the reading?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "rc-too-strong",
+  "kind": "problem",
+  "text": "A passage suggests some policies might lead to better outcomes. Which choice claims that this will always happen?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "rc-weaken",
+  "kind": "doubt",
+  "text": "How do I find an answer that weakens what someone is trying to prove?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "rc-weaken",
+  "kind": "problem",
+  "text": "A study shows that students who eat breakfast score higher on tests. Which of these options best challenges the idea that eating breakfast *causes* the higher scores?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "va-jumble-links",
+  "kind": "doubt",
+  "text": "I'm stuck on how to arrange sentences in a passage when they don't seem to follow a clear flow.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "va-jumble-links",
+  "kind": "problem",
+  "text": "Sentence 3 refers to the idea presented in Sentence 1, and Sentence 4 requires the transition word from Sentence 2 to connect logically.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "va-odd-one",
+  "kind": "doubt",
+  "text": "I'm stuck on this question about finding the sentence that doesn't fit the group. What am I supposed to look for?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "va-odd-one",
+  "kind": "problem",
+  "text": "Which sentence is different from the others? A: The cat jumped over the fence. B: The dog chased the ball. C: The bird flew high. D: The fish swam fast.",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "va-summary",
+  "kind": "doubt",
+  "text": "How do I make a short version of a text without losing the main ideas?",
+  "by": "gemma4:e4b"
+ },
+ {
+  "card": "va-summary",
+  "kind": "problem",
+  "text": "The author argues that climate change is accelerating; the supporting evidence includes rising sea levels and extreme weather events. Briefly capture the core argument and the primary backing points.",
+  "by": "gemma4:e4b"
+ }
+]
