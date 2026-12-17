@@ -167,7 +167,12 @@
       "ratings": [
        2,
        2
-      ]
+      ],
+      "final": 2,
+      "small_models": {
+       "right": 4,
+       "of": 4
+      }
      },
      "gave_away": []
     },
@@ -281,7 +286,12 @@
        "ratings": [
         2,
         2
-       ]
+       ],
+       "final": 2,
+       "small_models": {
+        "right": 4,
+        "of": 4
+       }
       }
      }
     ],
@@ -397,7 +407,12 @@
       "ratings": [
        1,
        1
-      ]
+      ],
+      "final": 1,
+      "small_models": {
+       "right": 4,
+       "of": 4
+      }
      },
      "gave_away": [
       "Guessed: real whaling was already popular, which undercuts the claim that writers invented the town to attract readers.",
@@ -516,23 +531,27 @@
      },
      {
       "box": "level",
-      "status": "query",
-      "note": "Asked for level 2, but it reads easier: 1.",
-      "risk": 0.12,
+      "status": "pass",
+      "note": "Asked for level 2. The readers said 1 and small models from other labs got it right 4 times in 4, so it is printed as level 1.",
+      "risk": 0.0,
       "evidence": {
        "rated": 1,
        "ratings": [
         1,
         1
-       ]
+       ],
+       "final": 1,
+       "small_models": {
+        "right": 4,
+        "of": 4
+       }
       }
      }
     ],
     "verdict": "waits",
-    "risk": 0.402,
+    "risk": 0.32,
     "because": [
-     "reader",
-     "level"
+     "reader"
     ],
     "cut": {
      "lines": [
@@ -649,7 +668,12 @@
       "ratings": [
        2,
        1
-      ]
+      ],
+      "final": 2,
+      "small_models": {
+       "right": 4,
+       "of": 4
+      }
      },
      "gave_away": [
       "The wording of Q4 (\"after 1642, as the fleet grew\") suggests the town was abandoned while Dutch whaling was growing. That makes D the inference.",
@@ -776,7 +800,12 @@
        "ratings": [
         2,
         1
-       ]
+       ],
+       "final": 2,
+       "small_models": {
+        "right": 4,
+        "of": 4
+       }
       }
      }
     ],
@@ -900,7 +929,12 @@
       "ratings": [
        2,
        2
-      ]
+      ],
+      "final": 2,
+      "small_models": {
+       "right": 3,
+       "of": 4
+      }
      },
      "gave_away": [
       "Guessed: if Scoresby knew few Dutch ships were whaling, the busy-town claim was checkable and wrong, so the charitable reading of honest copying looks less plausible. A and D would strengthen the generous reading, and C is off-topic.",
@@ -1016,7 +1050,12 @@
        "ratings": [
         2,
         2
-       ]
+       ],
+       "final": 2,
+       "small_models": {
+        "right": 3,
+        "of": 4
+       }
       }
      }
     ],
@@ -1211,7 +1250,12 @@
       "ratings": [
        2,
        2
-      ]
+      ],
+      "final": 3,
+      "small_models": {
+       "right": 2,
+       "of": 4
+      }
      },
      "gave_away": [
       "Only B pairs status-based credit surviving beside the new contract law with mockery of the results. That matches the passage's apparent theme."
@@ -1322,14 +1366,19 @@
      {
       "box": "level",
       "status": "query",
-      "note": "Asked for level 3, but it reads easier: 2.",
+      "note": "Asked for level 3, but it reads easier: 2. Small models from other labs got it right 2 times in 4, which does not settle it, so the level stays.",
       "risk": 0.12,
       "evidence": {
        "rated": 2,
        "ratings": [
         2,
         2
-       ]
+       ],
+       "final": 3,
+       "small_models": {
+        "right": 2,
+        "of": 4
+       }
       }
      }
     ],
@@ -1449,7 +1498,12 @@
       "ratings": [
        1,
        1
-      ]
+      ],
+      "final": 2,
+      "small_models": {
+       "right": 4,
+       "of": 4
+      }
      },
      "gave_away": [
       "The list shows revolutionary upheaval exposing wealth as arbitrary, which fits the later link to advice and satire.",
@@ -1569,19 +1623,24 @@
      {
       "box": "level",
       "status": "query",
-      "note": "Asked for level 3, but it reads easier: 1.",
-      "risk": 0.35,
+      "note": "Asked for level 3. The readers said 1 and small models from other labs got it right 4 times in 4, so it is printed as level 2.",
+      "risk": 0.12,
       "evidence": {
        "rated": 1,
        "ratings": [
         1,
         1
-       ]
+       ],
+       "final": 2,
+       "small_models": {
+        "right": 4,
+        "of": 4
+       }
       }
      }
     ],
-    "verdict": "waits",
-    "risk": 0.35,
+    "verdict": "stands",
+    "risk": 0.12,
     "because": [
      "level"
     ],
@@ -1701,7 +1760,12 @@
       "ratings": [
        1,
        2
-      ]
+      ],
+      "final": 3,
+      "small_models": {
+       "right": 2,
+       "of": 4
+      }
      },
      "gave_away": [
       "In an economy of regard, paying a tradesman promptly could look bourgeois and break the norm. This is the likeliest inference.",
@@ -1821,14 +1885,19 @@
      {
       "box": "level",
       "status": "query",
-      "note": "Asked for level 3, but it reads easier: 2.",
+      "note": "Asked for level 3, but it reads easier: 2. Small models from other labs got it right 2 times in 4, which does not settle it, so the level stays.",
       "risk": 0.12,
       "evidence": {
        "rated": 2,
        "ratings": [
         1,
         2
-       ]
+       ],
+       "final": 3,
+       "small_models": {
+        "right": 2,
+        "of": 4
+       }
       }
      }
     ],
@@ -1951,7 +2020,12 @@
       "ratings": [
        2,
        2
-      ]
+      ],
+      "final": 3,
+      "small_models": {
+       "right": 0,
+       "of": 4
+      }
      },
      "gave_away": [
       "If the same kind of credit handbooks existed in the 1770s, before the Revolution, the genre cannot have grown out of post-revolutionary legibility problems.",
@@ -2059,14 +2133,19 @@
      {
       "box": "level",
       "status": "query",
-      "note": "Asked for level 3, but it reads easier: 2.",
+      "note": "Asked for level 3, but it reads easier: 2. Small models from other labs got it right 0 times in 4, which does not settle it, so the level stays.",
       "risk": 0.12,
       "evidence": {
        "rated": 2,
        "ratings": [
         2,
         2
-       ]
+       ],
+       "final": 3,
+       "small_models": {
+        "right": 0,
+        "of": 4
+       }
       }
      }
     ],
@@ -2259,7 +2338,12 @@
       "ratings": [
        1,
        1
-      ]
+      ],
+      "final": 2,
+      "small_models": {
+       "right": 4,
+       "of": 4
+      }
      },
      "gave_away": [
       "D is the broadest and most balanced summary of a case study about acceptance and rejection over time and place. B and C are narrower or pick a side the wording doesn't support.",
@@ -2372,19 +2456,24 @@
      {
       "box": "level",
       "status": "query",
-      "note": "Asked for level 3, but it reads easier: 1.",
-      "risk": 0.35,
+      "note": "Asked for level 3. The readers said 1 and small models from other labs got it right 4 times in 4, so it is printed as level 2.",
+      "risk": 0.12,
       "evidence": {
        "rated": 1,
        "ratings": [
         1,
         1
-       ]
+       ],
+       "final": 2,
+       "small_models": {
+        "right": 4,
+        "of": 4
+       }
       }
      }
     ],
     "verdict": "waits",
-    "risk": 0.558,
+    "risk": 0.402,
     "because": [
      "reader",
      "level"
@@ -2495,7 +2584,12 @@
       "ratings": [
        1,
        1
-      ]
+      ],
+      "final": 2,
+      "small_models": {
+       "right": 4,
+       "of": 4
+      }
      },
      "gave_away": [
       "Guess. A says 'first', which is a risky absolute, and the lifetime challenges to Haeckel's figures make it doubtful. C and D look like unlikely distractors, so B is the least-bad inference about the accuser's awareness.",
@@ -2613,19 +2707,24 @@
      {
       "box": "level",
       "status": "query",
-      "note": "Asked for level 3, but it reads easier: 1.",
-      "risk": 0.35,
+      "note": "Asked for level 3. The readers said 1 and small models from other labs got it right 4 times in 4, so it is printed as level 2.",
+      "risk": 0.12,
       "evidence": {
        "rated": 1,
        "ratings": [
         1,
         1
-       ]
+       ],
+       "final": 2,
+       "small_models": {
+        "right": 4,
+        "of": 4
+       }
       }
      }
     ],
-    "verdict": "waits",
-    "risk": 0.35,
+    "verdict": "stands",
+    "risk": 0.12,
     "because": [
      "level"
     ],
@@ -2745,7 +2844,12 @@
       "ratings": [
        1,
        2
-      ]
+      ],
+      "final": 3,
+      "small_models": {
+       "right": 1,
+       "of": 4
+      }
      },
      "gave_away": [
       "Quoting a dismissive phrase like 'scrawled on the back of an envelope' usually sets up an objection that the author then answers. The objection here is that the pictures are too slight to deserve study.",
@@ -2863,14 +2967,19 @@
      {
       "box": "level",
       "status": "query",
-      "note": "Asked for level 3, but it reads easier: 2.",
+      "note": "Asked for level 3, but it reads easier: 2. Small models from other labs got it right 1 times in 4, which does not settle it, so the level stays.",
       "risk": 0.12,
       "evidence": {
        "rated": 2,
        "ratings": [
         1,
         2
-       ]
+       ],
+       "final": 3,
+       "small_models": {
+        "right": 1,
+        "of": 4
+       }
       }
      }
     ],
@@ -2994,7 +3103,12 @@
       "ratings": [
        2,
        2
-      ]
+      ],
+      "final": 2,
+      "small_models": {
+       "right": 4,
+       "of": 4
+      }
      },
      "gave_away": [
       "A is the only option that directly shows intent. Deliberately omitting features known to make the embryos look unlike is evidence of deception, which would contradict 'no intent to deceive'.",
@@ -3101,23 +3215,27 @@
      },
      {
       "box": "level",
-      "status": "query",
-      "note": "Asked for level 3, but it reads easier: 2.",
-      "risk": 0.12,
+      "status": "pass",
+      "note": "Asked for level 3. The readers said 2 and small models from other labs got it right 4 times in 4, so it is printed as level 2.",
+      "risk": 0.0,
       "evidence": {
        "rated": 2,
        "ratings": [
         2,
         2
-       ]
+       ],
+       "final": 2,
+       "small_models": {
+        "right": 4,
+        "of": 4
+       }
       }
      }
     ],
     "verdict": "waits",
-    "risk": 0.402,
+    "risk": 0.32,
     "because": [
-     "reader",
-     "level"
+     "reader"
     ]
    }
   ],

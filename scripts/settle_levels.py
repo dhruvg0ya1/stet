@@ -1,7 +1,8 @@
 """Decides which level to print on each question.
 
 The level the writer was asked for stands, unless two things that do not know each other both disagree with it on the same side: the
-blind readers' rating, and how often weaker models from other labs get the question right. Then it moves by one.
+blind readers' rating, and how often small models from other labs get the question right. Then it moves by one. Only finished answers
+count here. A small model often runs out of room, and that alone does not make a question hard.
 
     python scripts/settle_levels.py
 """
@@ -18,8 +19,7 @@ from build_bank import read, save
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "evals"))
 from common import RESULTS, exam_items, stamp  # noqa: E402
-
-WEAK = ("qwen3.5:2b", "gemma4:e4b")
+from summary import SMALL  # noqa: E402
 
 
 def settle(asked: int, rated: int | None, right: list[bool]) -> int:
@@ -37,7 +37,7 @@ def main() -> None:
     now = {x["id"]: stamp(x) for x in exam_items()}
     sat: dict[str, list[bool]] = defaultdict(list)
     for r in read(RESULTS / "open-panel-bank.json"):
-        if r["model"] in WEAK and now.get(r["id"]) == r.get("q") and not r.get("error"):
+        if r["model"] in SMALL and now.get(r["id"]) == r.get("q") and (r["right"] or (r["answer"] and r.get("stopped") != "length")):
             sat[r["id"]].append(bool(r["right"]))
     moved: list[dict[str, Any]] = []
 
@@ -47,10 +47,9 @@ def main() -> None:
             return
         final = settle(q["lod"], lv.get("rated"), sat.get(q["id"], []))
         lv["final"] = final
-        if sat.get(q["id"]):
-            lv["weak_models"] = {"right": sum(sat[q["id"]]), "of": len(sat[q["id"]])}
+        lv["small_models"] = {"right": sum(sat[q["id"]]), "of": len(sat[q["id"]])} if sat.get(q["id"]) else None
         if final != q["lod"]:
-            moved.append({"id": q["id"], "asked": q["lod"], "rated": lv["rated"], "final": final, **lv["weak_models"]})
+            moved.append({"id": q["id"], "asked": q["lod"], "rated": lv["rated"], "final": final, **lv["small_models"]})
 
     for name in ("qa.json", "dilr.json", "varc.json", "verbal.json"):
         rows = read(ROOT / "bank" / name)

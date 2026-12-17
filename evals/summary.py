@@ -12,7 +12,8 @@ from typing import Any
 
 from common import BANK, RESULTS, ROOT, exam_items, kappa, read, save, share, spearman, stamp
 
-NAMES = {"qwen3.5:9b": "Qwen 3.5 9B, thinking", "gemma4:e4b": "Gemma 4 E4B", "qwen3.5:2b": "Qwen 3.5 2B", "gemma4:12b": "Gemma 4 12B"}
+NAMES = {"gpt-oss:20b": "GPT-OSS 20B, thinking", "qwen3.5:9b": "Qwen 3.5 9B, thinking", "gemma4:e4b": "Gemma 4 E4B", "qwen3.5:2b": "Qwen 3.5 2B, three tries"}
+SMALL = ("qwen3.5:2b", "gemma4:e4b")  # weak enough to fail often, which is what makes them useful for the level
 RUPEES = 95  # to the dollar, December 2026
 
 
@@ -29,8 +30,8 @@ def accuracy(panel: list[dict[str, Any]], bank: list[dict[str, Any]]) -> dict[st
     keep = {q["id"]: q for q in bank if q["verdict"] != "struck"}
     models = []
     for m, name in NAMES.items():
-        rows = [r for r in panel if r["model"] == m and r["id"] in keep and not r.get("error")]
-        done = [r for r in rows if r["right"] or (r["answer"] and r.get("stopped") != "length")]
+        rows = [r for r in panel if r["model"] == m and r["id"] in keep]
+        done = [r for r in rows if r["right"] or (r["answer"] and r.get("stopped") != "length" and not r.get("error"))]
         if not done:
             continue
         by: dict[str, list[bool]] = defaultdict(list)
@@ -44,13 +45,13 @@ def accuracy(panel: list[dict[str, Any]], bank: list[dict[str, Any]]) -> dict[st
 
 
 def level(panel: list[dict[str, Any]], bank: list[dict[str, Any]]) -> dict[str, Any]:
-    """How the asked level, the readers' ratings and the weaker models' success line up."""
+    """How the asked level, the readers' ratings and the small models' success line up. A small model that runs out of room has not solved it."""
     rows = [q for q in bank if (q.get("evidence") or {}).get("level", {}).get("rated")]
     asked, rated = [q["asked"] for q in rows], [q["evidence"]["level"]["rated"] for q in rows]
     table = [[sum(a == x and r == y for a, r in zip(asked, rated, strict=True)) for y in (1, 2, 3)] for x in (1, 2, 3)]
     weak: dict[str, list[bool]] = defaultdict(list)
     for r in panel:
-        if r["model"] in ("qwen3.5:2b", "gemma4:e4b") and not r.get("error"):
+        if r["model"] in SMALL and not r.get("error"):
             weak[r["id"]].append(bool(r["right"]))
     both = [q for q in rows if len(weak.get(q["id"], [])) >= 3]
     solved = {q["id"]: sum(weak[q["id"]]) / len(weak[q["id"]]) for q in both}

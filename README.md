@@ -14,7 +14,7 @@ I built this as the screening assignment for AI Engineer, Retrieval and Evaluati
 
 ## What is in the bank
 
-87 questions: 45 Quant, 24 on six logic sets, 18 verbal and reading. 75 stand and 12 wait for a person. Each one carries its options, key, working, proof, eight marks, the model that wrote it and what it cost.
+87 questions: 45 Quant, 24 on six logic sets, 18 verbal and reading. 77 stand and 10 wait for a person. Each one carries its options, key, working, proof, eight marks, the model that wrote it and what it cost.
 
 ## How it does
 
@@ -24,6 +24,7 @@ I built this as the screening assignment for AI Engineer, Retrieval and Evaluati
 | Faulty questions found in 100 from a public test set | 17, and all 17 are faulty |
 | Weakest spot: a condition was taken out | 42 of 45 noticed |
 | A second program, written by another model from the printed words alone, reaches the same key | 44 of 45 |
+| Keys an open model from another lab reached on its own (Gemma 4 E4B) | 68 of 78 |
 | Copies with a new story and new numbers, caught by embeddings alone | 0 of 40 |
 | The same copies, caught by feeding both questions the same numbers | 32 of 40 |
 | Right reference card in the top five | 88% |
@@ -41,7 +42,7 @@ git clone https://github.com/dhruvg0ya1/stet && cd stet
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 
-pytest                                   # 243 tests, about a minute
+pytest                                   # 252 tests, about a minute
 stet mark bank/qa.json --id qa-11        # mark one question again, offline
 stet fresh bank/qa.json --id qa-11       # the same question with new numbers, proved again
 python scripts/replay.py                 # build every question again from the taped replies
@@ -105,9 +106,9 @@ And its marks:
 ✓ Wrong options  Each of A, B, D is what a named mistake comes to when it is worked out.
 ✓ Working        All 3 printed equations hold when they are worked out as printed.
 ✓ Repeats        Nothing like it among 81 questions. The closest scores 0.73.
-? Level          Asked for level 2, but it reads easier: 1.
+✓ Level          Asked for level 2. The readers said 1 and small models from other labs got it right 3 times in 3, so it is printed as level 1.
 
-stands, risk 0.12
+stands, risk 0
 ```
 
 The full shape is in [schema/question.schema.json](schema/question.schema.json). `stet export` writes the bank as CSV or as plain JSON Lines.

@@ -97,7 +97,7 @@ export default function Page() {
             <>
               <p className="mb-7 mt-4 max-w-[44em] text-[1.12rem]">{a.outside}</p>
               <div className="sheet scroll-x px-6 py-5" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen">
-                <table className="tbl w-full min-w-[640px]"><thead><tr><th>Examiner</th><th>Quant</th><th>Logic sets</th><th>Reading</th><th>All</th><th>Ran out of room</th></tr></thead><tbody>
+                <table className="tbl w-full min-w-[640px]"><thead><tr><th>Examiner</th><th>Quant</th><th>Logic sets</th><th>Reading</th><th>All</th><th>Did not finish</th></tr></thead><tbody>
                   {a.models.map((m: { name: string; QA: Share; DILR: Share; VARC: Share; all: Share; unfinished: number }) => <tr key={m.name}><td className="font-semibold">{m.name}</td>{[m.QA, m.DILR, m.VARC, m.all].map((s, i) => <td key={i} className="num">{s?.n ? <>{s.k} of {s.n} <span className="text-soft">({range(s)})</span></> : "not asked"}</td>)}<td>{m.unfinished}</td></tr>)}
                 </tbody></table>
               </div>

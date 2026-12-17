@@ -114,7 +114,7 @@ def accuracy_text(s: dict[str, Any]) -> dict[str, Any]:
         return {"acc.rows": "", "acc.text": text, "acc.line": ""}
     best = a["models"][0]
     cell = lambda x: f"{x['k']} of {x['n']} ({rng(x)})" if x else "-"  # noqa: E731
-    text += f"\n\n{a['outside']}\n\n" + table(["Examiner", "Quant", "Logic sets", "Reading", "All", "Ran out of room"], [[m["name"], *[cell(m.get(k)) for k in ("QA", "DILR", "VARC", "all")], m["unfinished"]] for m in a["models"]])
+    text += f"\n\n{a['outside']}\n\n" + table(["Examiner", "Quant", "Logic sets", "Reading", "All", "Did not finish"], [[m["name"], *[cell(m.get(k)) for k in ("QA", "DILR", "VARC", "all")], m["unfinished"]] for m in a["models"]])
     if a["note"]:
         text += "\n\n" + a["note"]
     return {"acc.rows": f"| Keys an open model from another lab reached on its own ({best['name']}) | {best['all']['k']} of {best['all']['n']} |", "acc.text": text, "acc.line": f"The strongest of them reached the key on {best['all']['k']} of {best['all']['n']}."}
@@ -123,12 +123,16 @@ def accuracy_text(s: dict[str, Any]) -> dict[str, Any]:
 def level_text(s: dict[str, Any]) -> dict[str, Any]:
     v = s["level"]
     rows = [[f"Asked for {i + 1}", *r] for i, r in enumerate(v["table"])]
-    text = table(["", "Rated 1", "Rated 2", "Rated 3"], rows) + f"\n\nThe two agree on {v['same']['k']} of {v['n']} questions and are within one level on {v['within_one']['k']}. When they differ, the reader nearly always says easier: {v['lower_n']} times against {v['higher_n']}. Quadratic kappa is {v['kappa']:.2f}, which is weak."
+    text = table(["", "Rated 1", "Rated 2", "Rated 3"], rows) + f"\n\nThe two agree on {v['same']['k']} of {v['n']} questions and are within one level on {v['within_one']['k']}. When they differ, the readers usually say easier: {v['lower_n']} times against {v['higher_n']}. Quadratic kappa is {v['kappa']:.2f}, which is weak."
     if v.get("panel_n"):
         sh = v["solved_by_asked"]
         g = lambda k: sh.get(str(k)) or sh.get(k)  # noqa: E731
-        text += f"\n\nWeaker models give a second opinion that does not depend on anybody's judgement: how many of them solve it. On questions asked for at level 1, 2 and 3 they were right {', '.join(pct(g(k)['share']) if g(k)['share'] is not None else 'n/a' for k in (1, 2))} and {pct(g(3)['share']) if g(3)['share'] is not None else 'n/a'} of the time. The rank correlation between their failures and the level is {v['rho_asked']:.2f} for the level asked for and {v['rho_rated']:.2f} for the level rated."
-    return {"level.text": text, "err.level": f"Readers agreed with the level on {v['same']['k']} of {v['n']} questions, and they nearly always said easier. Strong models are poor judges of what a student finds hard, because they do not find it hard. *Change:* use real attempts. Until then, treat the level as a label to be corrected."}
+        shares = [pct(g(k)["share"]) if g(k)["share"] is not None else "n/a" for k in (1, 2, 3)]
+        text += f"\n\nSmall open models give a second opinion that rests on nobody's judgement: how often they solve the question. On questions asked for at level 1, 2 and 3 they were right {shares[0]}, {shares[1]} and {shares[2]} of the time. The rank correlation between their failures and the level is {v['rho_asked']:.2f} for the level asked for and {v['rho_rated']:.2f} for the level the readers gave."
+        moved = read(RES / "levels-moved.json") or []
+        down, up = sum(m["final"] < m["asked"] for m in moved), sum(m["final"] > m["asked"] for m in moved)
+        text += f"\n\nNeither opinion is trusted alone. The printed level moves only when the readers and the small models both disagree with it on the same side, and then by one step (`scripts/settle_levels.py`). {words(down).capitalize()} questions came down that way and {words(up)} went up. An answer that ran out of room is left out of that decision, because it says more about the small model than about the question."
+    return {"level.text": text, "err.level": f"Readers agreed with the level on {v['same']['k']} of {v['n']} questions, and when they differed they usually said easier. Strong models are poor judges of what a student finds hard, because they do not find it hard. Small ones are a better guide, because they fail more often on the questions that were meant to be hard. *Change:* use real attempts. Until then, treat the level as a label to be corrected."}
 
 
 def cost_text(s: dict[str, Any]) -> dict[str, Any]:

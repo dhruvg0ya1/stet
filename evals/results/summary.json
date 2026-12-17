@@ -2,8 +2,8 @@
  "questions": 87,
  "asked_of_panel": 81,
  "verdicts": {
-  "stands": 75,
-  "waits": 12,
+  "stands": 77,
+  "waits": 10,
   "struck": 0
  },
  "cost": {
@@ -65,35 +65,173 @@
   ],
   "solved_by_asked": {
    "1": {
-    "share": null,
-    "n": 0
+    "share": 0.833,
+    "n": 6
    },
    "2": {
-    "share": null,
-    "n": 0
+    "share": 0.551,
+    "n": 39
    },
    "3": {
-    "share": null,
-    "n": 0
+    "share": 0.328,
+    "n": 29
    }
   },
   "solved_by_rated": {
    "1": {
-    "share": null,
-    "n": 0
+    "share": 0.875,
+    "n": 12
    },
    "2": {
-    "share": null,
-    "n": 0
+    "share": 0.506,
+    "n": 44
    },
    "3": {
-    "share": null,
-    "n": 0
+    "share": 0.181,
+    "n": 18
    }
   },
-  "rho_asked": null,
-  "rho_rated": null,
-  "panel_n": 0
+  "rho_asked": 0.4202,
+  "rho_rated": 0.6242,
+  "panel_n": 74
+ },
+ "accuracy": {
+  "models": [
+   {
+    "id": "gemma4:e4b",
+    "name": "Gemma 4 E4B",
+    "DILR": {
+     "k": 19,
+     "n": 22,
+     "share": 0.8636,
+     "low": 0.6666,
+     "high": 0.9525
+    },
+    "all": {
+     "k": 68,
+     "n": 78,
+     "share": 0.8718,
+     "low": 0.7798,
+     "high": 0.9288
+    },
+    "QA": {
+     "k": 39,
+     "n": 44,
+     "share": 0.8864,
+     "low": 0.7602,
+     "high": 0.9505
+    },
+    "VARC": {
+     "k": 10,
+     "n": 12,
+     "share": 0.8333,
+     "low": 0.552,
+     "high": 0.953
+    },
+    "unfinished": 3,
+    "asked": 81,
+    "wrong": [
+     "dilr-03-1",
+     "dilr-03-4",
+     "dilr-06-1",
+     "qa-06",
+     "qa-16",
+     "qa-30",
+     "qa-32",
+     "qa-39",
+     "rc-02-1",
+     "rc-02-4"
+    ]
+   },
+   {
+    "id": "qwen3.5:9b",
+    "name": "Qwen 3.5 9B, thinking",
+    "DILR": {
+     "k": 6,
+     "n": 6,
+     "share": 1.0,
+     "low": 0.6097,
+     "high": 1.0
+    },
+    "all": {
+     "k": 44,
+     "n": 44,
+     "share": 1.0,
+     "low": 0.9197,
+     "high": 1.0
+    },
+    "QA": {
+     "k": 26,
+     "n": 26,
+     "share": 1.0,
+     "low": 0.8713,
+     "high": 1.0
+    },
+    "VARC": {
+     "k": 12,
+     "n": 12,
+     "share": 1.0,
+     "low": 0.7575,
+     "high": 1.0
+    },
+    "unfinished": 37,
+    "asked": 81,
+    "wrong": []
+   },
+   {
+    "id": "qwen3.5:2b",
+    "name": "Qwen 3.5 2B, three tries",
+    "DILR": {
+     "k": 2,
+     "n": 2,
+     "share": 1.0,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "all": {
+     "k": 82,
+     "n": 107,
+     "share": 0.7664,
+     "low": 0.6778,
+     "high": 0.8364
+    },
+    "QA": {
+     "k": 54,
+     "n": 69,
+     "share": 0.7826,
+     "low": 0.6718,
+     "high": 0.8636
+    },
+    "VARC": {
+     "k": 26,
+     "n": 36,
+     "share": 0.7222,
+     "low": 0.5601,
+     "high": 0.8415
+    },
+    "unfinished": 116,
+    "asked": 223,
+    "wrong": [
+     "qa-02",
+     "qa-07",
+     "qa-15",
+     "qa-17",
+     "qa-24",
+     "qa-26",
+     "qa-34",
+     "qa-38",
+     "qa-40",
+     "qa-41",
+     "qa-42",
+     "rc-01-4",
+     "rc-02-1",
+     "rc-02-3",
+     "rc-02-4",
+     "rc-03-3"
+    ]
+   }
+  ],
+  "best": "gemma4:e4b"
  },
  "second_proof": {
   "k": 44,

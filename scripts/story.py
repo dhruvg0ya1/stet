@@ -8,7 +8,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "evals" / "results"
-FAMILY = {"gemma4:e4b": "Gemma 4 E4B", "qwen3.5:9b": "Qwen 3.5 9B", "qwen3.5:2b": "Qwen 3.5 2B"}
+FAMILY = {"gemma4:e4b": "Gemma 4 E4B", "qwen3.5:9b": "Qwen 3.5 9B", "qwen3.5:2b": "Qwen 3.5 2B", "gpt-oss:20b": "GPT-OSS 20B"}
 SMALL = ("none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
 
 
@@ -35,14 +35,16 @@ def tally(v: dict[str, int]) -> str:
 def level(s: dict[str, Any]) -> dict[str, Any]:
     v = s["level"]
     out = {
-        "lead": f"The writer was asked for a level. Two readers who were not told it gave one of their own. They agree on {v['same']['k']} of {v['n']} questions, and when they differ the readers nearly always say easier.",
+        "lead": f"The writer was asked for a level. Two readers who were not told it gave one of their own. They agree on {v['same']['k']} of {v['n']} questions, and when they differ the readers usually say easier.",
         "table": v["table"],
-        "notes": ["Strong models find everything easy, so their ratings run low. I would use them to flag a question and never to print a level on one."],
+        "notes": ["Strong models find everything easy, so their ratings run low. They can flag a question, but I would not let them set a level on their own."],
     }
     sh = v["solved_by_asked"]
     get = lambda k: (sh.get(str(k)) or sh.get(k) or {}).get("share")  # noqa: E731
     if v.get("panel_n"):
-        out["notes"].append(f"Weak models are more useful here, because they fail. On questions asked for at level 1, 2 and 3, small open models were right {pct(get(1))}, {pct(get(2))} and {pct(get(3))} of the time.")
+        out["notes"].append(f"Small models are more useful here, because they fail. On questions asked for at level 1, 2 and 3, two small open models were right {pct(get(1))}, {pct(get(2))} and {pct(get(3))} of the time.")
+        if moved := read("levels-moved.json"):
+            out["notes"].append(f"So a level moves only when both agree, the readers and the small models, and then by one step. That brought {words(len(moved))} questions down and took none up." if all(m["final"] < m["asked"] for m in moved) else f"So a level moves only when both agree, the readers and the small models, and then by one step. {words(len(moved)).capitalize()} questions moved.")
     out["notes"].append("Students settle it. About 200 attempts on a question say more about its level than any model on this page, so the stored level is a starting value that real attempts should replace.")
     return out
 
@@ -77,8 +79,20 @@ def accuracy(s: dict[str, Any]) -> dict[str, Any]:
     inside = f"For each Quant question another model wrote its own program, from the printed words alone. {two['k']} of {two['n']} reached the key and nothing else."
     if two["k"] < two["n"]:
         inside += " " + (read("notes.json") or {}).get("second_proof", "")
-    outside = "The authors of both programs belong to one family of models, though, and a family can share a blind spot. So open-weights models from other labs sat the whole paper on free GitHub machines. They saw the question and the options and nothing else, and nothing they said went back into the bank."
-    return {"models": a.get("models") or [], "note": (read("notes.json") or {}).get("accuracy", ""), "inside": inside, "outside": outside}
+    outside = "The authors of both programs belong to one family of models, though, and a family can share a blind spot. So open-weights models from other labs sat the whole paper on free GitHub machines. They saw the question and the options and nothing else. Nothing they said changed a question or a key. How often the small ones failed was used once, to settle the levels."
+    return {"models": a.get("models") or [], "note": missed(a.get("models") or []), "inside": inside, "outside": outside}
+
+
+def missed(models: list[dict[str, Any]]) -> str:
+    """What became of the questions the open models got wrong. Each one has to be on the worked-again list, or the sentence says so."""
+    if not models:
+        return ""
+    again = set((read("notes.json") or {}).get("accuracy", {}).get("held", []))
+    wrong = {i for m in models for i in m["wrong"]}
+    never = [m for m in models if not m["wrong"]]
+    out = "".join(f"{m['name'].split(',')[0]} never finished on a wrong answer. It thinks at length, though, and {m['unfinished']} of its {m['asked']} answers ran out of room or time before the end. " for m in never if m["unfinished"])
+    out += f"Between them the models got {len(wrong)} questions wrong. Each of those was worked out again from the printed words, the numbers with new code and the passages with a slow second reading. The key held every time." if wrong <= again else f"Between them the models got {len(wrong)} questions wrong. {len(wrong & again)} of those have been worked out again and the key held. {len(wrong - again)} are still to do."
+    return out
 
 
 def explanations() -> dict[str, Any] | None:

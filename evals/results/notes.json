@@ -139,5 +139,36 @@
  "guessing": "The writer now sends six wrong options and two wordings of the right one. A model that has lost the passage ranks them, and the ones it finds most convincing are printed. If it still picks the key, it says what gave it away and the question is written again. Each round helped against the model it was written for. The fair test is Gemma, from another lab, which had no part in any round, and it only went from 40 to 35 in 60. So most of the progress was options learning to fool one particular reader. What is still guessed nearly every time waits for a person.",
  "second_proof": "The one that did not is the train question, qa-18. The slip is in the second program, which puts 6:40 pm at 80 minutes after 5 pm. The question waits for a person all the same, because the checks cannot know whose slip it was.",
  "repeats": "The eight copies that got away are of two kinds. Three have six or seven numbers in them, which is too many to try in every order. The other five work their answer out in steps that only make sense near the question's own numbers, so the test numbers leave nothing to compare.",
- "missing": "The three that got by are the mildest cuts, such as the word \"positive\" in front of \"divisors\". A student would still reach one answer, so whether they are faults at all is a matter for a teacher. A small open model from another lab noticed about half, and nothing the other two had missed."
+ "missing": "The three that got by are the mildest cuts, such as the word \"positive\" in front of \"divisors\". A student would still reach one answer, so whether they are faults at all is a matter for a teacher. A small open model from another lab noticed about half, and nothing the other two had missed.",
+ "accuracy": {
+  "held": [
+   "dilr-03-1",
+   "dilr-03-2",
+   "dilr-03-3",
+   "dilr-03-4",
+   "dilr-06-1",
+   "qa-02",
+   "qa-06",
+   "qa-07",
+   "qa-15",
+   "qa-16",
+   "qa-17",
+   "qa-24",
+   "qa-26",
+   "qa-30",
+   "qa-32",
+   "qa-34",
+   "qa-36",
+   "qa-38",
+   "qa-39",
+   "qa-40",
+   "qa-41",
+   "qa-42",
+   "rc-01-4",
+   "rc-02-1",
+   "rc-02-3",
+   "rc-02-4",
+   "rc-03-3"
+  ]
+ }
 }

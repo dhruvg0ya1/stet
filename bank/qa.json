@@ -107,7 +107,12 @@
     "ratings": [
      1,
      1
-    ]
+    ],
+    "final": 1,
+    "small_models": {
+     "right": 4,
+     "of": 4
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -232,7 +237,12 @@
      "ratings": [
       1,
       1
-     ]
+     ],
+     "final": 1,
+     "small_models": {
+      "right": 4,
+      "of": 4
+     }
     }
    }
   ],
@@ -427,7 +437,12 @@
     "ratings": [
      3,
      2
-    ]
+    ],
+    "final": 3,
+    "small_models": {
+     "right": 2,
+     "of": 4
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -540,7 +555,12 @@
      "ratings": [
       3,
       2
-     ]
+     ],
+     "final": 3,
+     "small_models": {
+      "right": 2,
+      "of": 4
+     }
     }
    }
   ],
@@ -677,7 +697,12 @@
     "ratings": [
      2,
      1
-    ]
+    ],
+    "final": 1,
+    "small_models": {
+     "right": 1,
+     "of": 1
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -802,7 +827,12 @@
      "ratings": [
       2,
       1
-     ]
+     ],
+     "final": 1,
+     "small_models": {
+      "right": 1,
+      "of": 1
+     }
     }
    }
   ],
@@ -960,7 +990,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 3,
+     "of": 3
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -1085,7 +1120,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 3,
+      "of": 3
+     }
     }
    }
   ],
@@ -1260,7 +1300,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 4,
+     "of": 4
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -1385,7 +1430,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 4,
+      "of": 4
+     }
     }
    }
   ],
@@ -1568,7 +1618,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 3,
+    "small_models": {
+     "right": 0,
+     "of": 1
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -1699,7 +1754,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 3,
+     "small_models": {
+      "right": 0,
+      "of": 1
+     }
     }
    }
   ],
@@ -1876,7 +1936,12 @@
     "ratings": [
      2,
      1
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 1,
+     "of": 3
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -1991,7 +2056,12 @@
      "ratings": [
       2,
       1
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 1,
+      "of": 3
+     }
     }
    }
   ],
@@ -2143,7 +2213,12 @@
     "ratings": [
      2,
      1
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 1,
+     "of": 1
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -2268,7 +2343,12 @@
      "ratings": [
       2,
       1
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 1,
+      "of": 1
+     }
     }
    }
   ],
@@ -2416,7 +2496,12 @@
     "ratings": [
      1,
      2
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 2,
+     "of": 2
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -2529,7 +2614,12 @@
      "ratings": [
       1,
       2
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 2,
+      "of": 2
+     }
     }
    }
   ],
@@ -2659,7 +2749,12 @@
     "ratings": [
      1,
      1
-    ]
+    ],
+    "final": 1,
+    "small_models": {
+     "right": 4,
+     "of": 4
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -2784,7 +2879,12 @@
      "ratings": [
       1,
       1
-     ]
+     ],
+     "final": 1,
+     "small_models": {
+      "right": 4,
+      "of": 4
+     }
     }
    }
   ],
@@ -2918,7 +3018,12 @@
     "ratings": [
      1,
      1
-    ]
+    ],
+    "final": 1,
+    "small_models": {
+     "right": 3,
+     "of": 3
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -3035,23 +3140,26 @@
    },
    {
     "box": "level",
-    "status": "query",
-    "note": "Asked for level 2, but it reads easier: 1.",
-    "risk": 0.12,
+    "status": "pass",
+    "note": "Asked for level 2. The readers said 1 and small models from other labs got it right 3 times in 3, so it is printed as level 1.",
+    "risk": 0.0,
     "evidence": {
      "rated": 1,
      "ratings": [
       1,
       1
-     ]
+     ],
+     "final": 1,
+     "small_models": {
+      "right": 3,
+      "of": 3
+     }
     }
    }
   ],
   "verdict": "stands",
-  "risk": 0.12,
-  "because": [
-   "level"
-  ],
+  "risk": 0,
+  "because": [],
   "attempts": 1,
   "made": {
    "version": "2026-12-17",
@@ -3231,7 +3339,12 @@
     "ratings": [
      3,
      2
-    ]
+    ],
+    "final": 3,
+    "small_models": {
+     "right": 3,
+     "of": 3
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -3344,7 +3457,12 @@
      "ratings": [
       3,
       2
-     ]
+     ],
+     "final": 3,
+     "small_models": {
+      "right": 3,
+      "of": 3
+     }
     }
    }
   ],
@@ -3535,7 +3653,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 4,
+     "of": 4
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -3660,7 +3783,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 4,
+      "of": 4
+     }
     }
    }
   ],
@@ -3839,7 +3967,12 @@
     "ratings": [
      3,
      2
-    ]
+    ],
+    "final": 3,
+    "small_models": {
+     "right": 2,
+     "of": 2
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -3964,7 +4097,12 @@
      "ratings": [
       3,
       2
-     ]
+     ],
+     "final": 3,
+     "small_models": {
+      "right": 2,
+      "of": 2
+     }
     }
    }
   ],
@@ -4103,7 +4241,12 @@
     "ratings": [
      1,
      1
-    ]
+    ],
+    "final": 1,
+    "small_models": {
+     "right": 3,
+     "of": 4
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -4216,7 +4359,12 @@
      "ratings": [
       1,
       1
-     ]
+     ],
+     "final": 1,
+     "small_models": {
+      "right": 3,
+      "of": 4
+     }
     }
    }
   ],
@@ -4414,7 +4562,12 @@
     "ratings": [
      3,
      2
-    ]
+    ],
+    "final": 3,
+    "small_models": {
+     "right": 0,
+     "of": 1
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -4539,7 +4692,12 @@
      "ratings": [
       3,
       2
-     ]
+     ],
+     "final": 3,
+     "small_models": {
+      "right": 0,
+      "of": 1
+     }
     }
    }
   ],
@@ -4739,7 +4897,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 2,
+     "of": 3
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -4864,7 +5027,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 2,
+      "of": 3
+     }
     }
    }
   ],
@@ -4997,7 +5165,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 3,
+    "small_models": {
+     "right": 1,
+     "of": 1
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -5138,7 +5311,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 3,
+     "small_models": {
+      "right": 1,
+      "of": 1
+     }
     }
    }
   ],
@@ -5285,7 +5463,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 3,
+     "of": 3
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -5410,7 +5593,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 3,
+      "of": 3
+     }
     }
    }
   ],
@@ -5550,7 +5738,12 @@
     "ratings": [
      2,
      1
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 1,
+     "of": 1
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -5663,7 +5856,12 @@
      "ratings": [
       2,
       1
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 1,
+      "of": 1
+     }
     }
    }
   ],
@@ -5849,7 +6047,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 4,
+     "of": 4
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -5962,7 +6165,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 4,
+      "of": 4
+     }
     }
    }
   ],
@@ -6117,7 +6325,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 4,
+     "of": 4
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -6242,7 +6455,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 4,
+      "of": 4
+     }
     }
    }
   ],
@@ -6397,7 +6615,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 3,
+    "small_models": {
+     "right": 2,
+     "of": 2
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -6522,7 +6745,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 3,
+     "small_models": {
+      "right": 2,
+      "of": 2
+     }
     }
    }
   ],
@@ -6681,7 +6909,12 @@
     "ratings": [
      1,
      2
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 3,
+     "of": 4
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -6806,7 +7039,12 @@
      "ratings": [
       1,
       2
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 3,
+      "of": 4
+     }
     }
    }
   ],
@@ -6961,7 +7199,12 @@
     "ratings": [
      3,
      2
-    ]
+    ],
+    "final": 3,
+    "small_models": {
+     "right": 1,
+     "of": 1
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -7086,7 +7329,12 @@
      "ratings": [
       3,
       2
-     ]
+     ],
+     "final": 3,
+     "small_models": {
+      "right": 1,
+      "of": 1
+     }
     }
    }
   ],
@@ -7237,7 +7485,12 @@
     "ratings": [
      2,
      1
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 2,
+     "of": 3
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -7362,7 +7615,12 @@
      "ratings": [
       2,
       1
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 2,
+      "of": 3
+     }
     }
    }
   ],
@@ -7497,7 +7755,12 @@
     "ratings": [
      2,
      1
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 3,
+     "of": 3
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -7622,7 +7885,12 @@
      "ratings": [
       2,
       1
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 3,
+      "of": 3
+     }
     }
    }
   ],
@@ -7770,7 +8038,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 3,
+    "small_models": {
+     "right": 1,
+     "of": 1
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -7895,7 +8168,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 3,
+     "small_models": {
+      "right": 1,
+      "of": 1
+     }
     }
    }
   ],
@@ -8019,7 +8297,12 @@
     "ratings": [
      3,
      3
-    ]
+    ],
+    "final": 3,
+    "small_models": {
+     "right": 0,
+     "of": 1
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -8132,7 +8415,12 @@
      "ratings": [
       3,
       3
-     ]
+     ],
+     "final": 3,
+     "small_models": {
+      "right": 0,
+      "of": 1
+     }
     }
    }
   ],
@@ -8280,7 +8568,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 2,
+     "of": 2
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -8405,7 +8698,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 2,
+      "of": 2
+     }
     }
    }
   ],
@@ -8591,7 +8889,12 @@
     "ratings": [
      3,
      2
-    ]
+    ],
+    "final": 3,
+    "small_models": {
+     "right": 0,
+     "of": 1
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -8716,7 +9019,12 @@
      "ratings": [
       3,
       2
-     ]
+     ],
+     "final": 3,
+     "small_models": {
+      "right": 0,
+      "of": 1
+     }
     }
    }
   ],
@@ -8884,7 +9192,12 @@
     "ratings": [
      1,
      1
-    ]
+    ],
+    "final": 1,
+    "small_models": {
+     "right": 4,
+     "of": 4
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -9009,7 +9322,12 @@
      "ratings": [
       1,
       1
-     ]
+     ],
+     "final": 1,
+     "small_models": {
+      "right": 4,
+      "of": 4
+     }
     }
    }
   ],
@@ -9147,7 +9465,12 @@
     "ratings": [
      2,
      1
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 2,
+     "of": 3
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -9262,7 +9585,12 @@
      "ratings": [
       2,
       1
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 2,
+      "of": 3
+     }
     }
    }
   ],
@@ -9415,7 +9743,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 3,
+     "of": 3
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -9528,7 +9861,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 3,
+      "of": 3
+     }
     }
    }
   ],
@@ -9668,7 +10006,9 @@
     "ratings": [
      3,
      3
-    ]
+    ],
+    "final": 3,
+    "small_models": null
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -9781,7 +10121,9 @@
      "ratings": [
       3,
       3
-     ]
+     ],
+     "final": 3,
+     "small_models": null
     }
    }
   ],
@@ -9947,7 +10289,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 4,
+     "of": 4
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -10072,7 +10419,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 4,
+      "of": 4
+     }
     }
    }
   ],
@@ -10213,7 +10565,12 @@
     "ratings": [
      1,
      1
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 1,
+     "of": 2
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -10338,7 +10695,12 @@
      "ratings": [
       1,
       1
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 1,
+      "of": 2
+     }
     }
    }
   ],
@@ -10582,7 +10944,12 @@
     "ratings": [
      2,
      3
-    ]
+    ],
+    "final": 3,
+    "small_models": {
+     "right": 0,
+     "of": 1
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -10695,7 +11062,12 @@
      "ratings": [
       2,
       3
-     ]
+     ],
+     "final": 3,
+     "small_models": {
+      "right": 0,
+      "of": 1
+     }
     }
    }
   ],
@@ -10846,7 +11218,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 1,
+     "of": 4
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -10971,7 +11348,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 1,
+      "of": 4
+     }
     }
    }
   ],
@@ -11116,7 +11498,12 @@
     "ratings": [
      2,
      1
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 2,
+     "of": 3
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -11241,7 +11628,12 @@
      "ratings": [
       2,
       1
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 2,
+      "of": 3
+     }
     }
    }
   ],
@@ -11407,7 +11799,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 1,
+     "of": 2
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -11531,7 +11928,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 1,
+      "of": 2
+     }
     }
    }
   ],
@@ -11661,7 +12063,12 @@
     "ratings": [
      1,
      1
-    ]
+    ],
+    "final": 1,
+    "small_models": {
+     "right": 4,
+     "of": 4
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -11786,7 +12193,12 @@
      "ratings": [
       1,
       1
-     ]
+     ],
+     "final": 1,
+     "small_models": {
+      "right": 4,
+      "of": 4
+     }
     }
    }
   ],
@@ -11924,7 +12336,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 3,
+    "small_models": {
+     "right": 1,
+     "of": 1
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -12049,7 +12466,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 3,
+     "small_models": {
+      "right": 1,
+      "of": 1
+     }
     }
    }
   ],
@@ -12188,7 +12610,12 @@
     "ratings": [
      2,
      1
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 1,
+     "of": 1
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -12313,7 +12740,12 @@
      "ratings": [
       2,
       1
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 1,
+      "of": 1
+     }
     }
    }
   ],
@@ -12467,7 +12899,12 @@
     "ratings": [
      2,
      2
-    ]
+    ],
+    "final": 2,
+    "small_models": {
+     "right": 3,
+     "of": 3
+    }
    },
    "second_proof": {
     "model": "claude-sonnet-5-5",
@@ -12580,7 +13017,12 @@
      "ratings": [
       2,
       2
-     ]
+     ],
+     "final": 2,
+     "small_models": {
+      "right": 3,
+      "of": 3
+     }
     }
    }
   ],

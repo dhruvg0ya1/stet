@@ -1,0 +1,58 @@
+[
+ {
+  "id": "qa-11",
+  "asked": 2,
+  "rated": 1,
+  "final": 1,
+  "right": 3,
+  "of": 3
+ },
+ {
+  "id": "dilr-06-3",
+  "asked": 2,
+  "rated": 1,
+  "final": 1,
+  "right": 3,
+  "of": 3
+ },
+ {
+  "id": "rc-01-2",
+  "asked": 2,
+  "rated": 1,
+  "final": 1,
+  "right": 4,
+  "of": 4
+ },
+ {
+  "id": "rc-02-2",
+  "asked": 3,
+  "rated": 1,
+  "final": 2,
+  "right": 4,
+  "of": 4
+ },
+ {
+  "id": "rc-03-1",
+  "asked": 3,
+  "rated": 1,
+  "final": 2,
+  "right": 4,
+  "of": 4
+ },
+ {
+  "id": "rc-03-2",
+  "asked": 3,
+  "rated": 1,
+  "final": 2,
+  "right": 4,
+  "of": 4
+ },
+ {
+  "id": "rc-03-4",
+  "asked": 3,
+  "rated": 2,
+  "final": 2,
+  "right": 4,
+  "of": 4
+ }
+]

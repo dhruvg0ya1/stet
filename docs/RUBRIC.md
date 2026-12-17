@@ -30,6 +30,16 @@ Wrong options are not on this scale, because code already checks that each one i
 
 Every key in the bank is reached by a proof, or it would not be here. For each Quant question another model wrote its own program, from the printed words alone. 44 of 45 reached the key and nothing else. The one that did not is the train question, qa-18. The slip is in the second program, which puts 6:40 pm at 80 minutes after 5 pm. The question waits for a person all the same, because the checks cannot know whose slip it was.
 
+The authors of both programs belong to one family of models, though, and a family can share a blind spot. So open-weights models from other labs sat the whole paper on free GitHub machines. They saw the question and the options and nothing else. Nothing they said changed a question or a key. How often the small ones failed was used once, to settle the levels.
+
+| Examiner | Quant | Logic sets | Reading | All | Did not finish |
+|---|---|---|---|---|---|
+| Gemma 4 E4B | 39 of 44 (76% to 95%) | 19 of 22 (67% to 95%) | 10 of 12 (55% to 95%) | 68 of 78 (78% to 93%) | 3 |
+| Qwen 3.5 9B, thinking | 26 of 26 (87% to 100%) | 6 of 6 (61% to 100%) | 12 of 12 (76% to 100%) | 44 of 44 (92% to 100%) | 37 |
+| Qwen 3.5 2B, three tries | 54 of 69 (67% to 86%) | 2 of 2 (34% to 100%) | 26 of 36 (56% to 84%) | 82 of 107 (68% to 84%) | 116 |
+
+Qwen 3.5 9B never finished on a wrong answer. It thinks at length, though, and 37 of its 81 answers ran out of room or time before the end. Between them the models got 24 questions wrong. Each of those was worked out again from the printed words, the numbers with new code and the passages with a slow second reading. The key held every time.
+
 ## Results: planted faults
 
 643 faults were planted in questions that had passed, one at a time, and the checks were run again.
@@ -119,7 +129,11 @@ The writer now sends six wrong options and two wordings of the right one. A mode
 | Asked for 2 | 8 | 34 | 5 |
 | Asked for 3 | 4 | 13 | 17 |
 
-The two agree on 56 of 87 questions and are within one level on 83. When they differ, the reader nearly always says easier: 25 times against 6. Quadratic kappa is 0.43, which is weak.
+The two agree on 56 of 87 questions and are within one level on 83. When they differ, the readers usually say easier: 25 times against 6. Quadratic kappa is 0.43, which is weak.
+
+Small open models give a second opinion that rests on nobody's judgement: how often they solve the question. On questions asked for at level 1, 2 and 3 they were right 83%, 55% and 33% of the time. The rank correlation between their failures and the level is 0.42 for the level asked for and 0.62 for the level the readers gave.
+
+Neither opinion is trusted alone. The printed level moves only when the readers and the small models both disagree with it on the same side, and then by one step (`scripts/settle_levels.py`). Seven questions came down that way and none went up. An answer that ran out of room is left out of that decision, because it says more about the small model than about the question.
 
 ## Results: search
 

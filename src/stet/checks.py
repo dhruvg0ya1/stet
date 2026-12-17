@@ -456,17 +456,23 @@ def repeat_mark(entry: clones.Entry, bank: clones.Bank | None, siblings: set[str
 
 
 def level_mark(q: Question) -> Mark:
-    """The level we asked for against the level a reader gave it without being told."""
+    """The level we asked for, the level readers gave without being told, and how often small models from other labs solved it."""
     asked, lv = q.get("lod"), (q.get("evidence") or {}).get("level") or {}
-    rated = lv.get("rated")
+    rated, small = lv.get("rated"), lv.get("small_models") or {}
     if not rated:
         return blank("level", "Nobody has rated it yet.")
-    gap = abs(rated - asked)
-    if gap == 0:
+    if rated == asked:
         split = sorted(set(lv.get("ratings") or []))
         return passed("level", f"Asked for level {asked}. Two readers who were not told split between {split[0]} and {split[-1]}, and the harder one counts." if len(split) > 1 else f"Asked for level {asked}, and that is what it was called by readers who were not told.", **lv)
-    side = "easier" if rated < asked else "harder"
-    return query("level", f"Asked for level {asked}, but it reads {side}: {rated}.", 0.12 if gap == 1 else 0.35, **lv)
+    final = lv.get("final") or asked
+    solved = f"small models from other labs got it right {small.get('right')} times in {small.get('of')}"
+    if final != asked:
+        say = f"Asked for level {asked}. The readers said {rated} and {solved}, so it is printed as level {final}."
+        return passed("level", say, **lv) if final == rated else query("level", say, 0.12, **lv)
+    say = f"Asked for level {asked}, but it reads {'easier' if rated < asked else 'harder'}: {rated}."
+    if small.get("of", 0) >= 3:
+        say += f" {solved[0].upper()}{solved[1:]}, which does not settle it, so the level stays."
+    return query("level", say, 0.12 if abs(rated - asked) == 1 else 0.35, **lv)
 
 
 def check_maths(q: Question, bank: clones.Bank | None = None, vector: Any = None) -> list[Mark]:
