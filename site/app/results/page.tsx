@@ -130,7 +130,7 @@ export default function Page() {
           </div>
           <div className="grid gap-4 text-[1.08rem]">{look.notes.map((n) => <p key={n} dangerouslySetInnerHTML={{ __html: rich(n).replace(/\*([^*]+)\*/g, "<i>$1</i>") }} />)}</div>
         </div>
-        <h3 className="mb-5 mt-12 !text-[1.9rem]">Look at any of them</h3>
+        <h3 id="searches" className="mb-5 mt-12 !text-[1.9rem]">Look at any of them</h3>
         <Searches {...(lookups as Lookups)} />
       </section>
 
