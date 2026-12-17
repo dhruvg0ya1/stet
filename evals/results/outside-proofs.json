@@ -1,0 +1,634 @@
+[
+ {
+  "id": "qa-01",
+  "q": "6529097ea6",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n\n    price_increase = Fraction(5, 4)   # 1.25\n    spending_allowance = Fraction(11, 10)  # 1.10\n    x_min = 1 - (spending_allowance / price_increase)\n    percent = x_min * 100\n    return [percent.numerator] if percent.denominator == 1 else [float(percent)]\n\nopen = \"\"",
+  "found": [
+   "12"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "12"
+ },
+ {
+  "id": "qa-02",
+  "q": "27a12d5ff9",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # Find all possible total class sizes N that satisfy the printed conditions.\n    # G = number of girls, B = number of boys, N = G + B\n    # Conditions:\n    #   G is a multiple of 20  (45% of G must be integer)\n    #   B is a multiple of 25  (24% of B must be integer)\n    #   N is a multiple of 25  (32% of N must be integer)\n    #   45% of G + 24% of B = 32% of N  -> 45*G + 24*B = 32*N\n    answers = []\n    maxN = 20000  # upper bound for search; large enough to capture several solutions\n    for G in range(20, maxN + 1, 20):\n        for B in range(25, maxN + 1, 25):\n            N = G + B\n            if N % 25 != 0:\n                continue\n            if 45 * G + 24 * B == 32 * N:\n                answers.append(N)\n    return sorted(set(answers))\n\ndef open():\n    # Nothing in the question leaves any unspecified quantity.\n    return \"\"",
+  "found": [
+   "525",
+   "1050",
+   "1575",
+   "2100",
+   "2625",
+   "3150",
+   "3675",
+   "4200"
+  ],
+  "count": 61,
+  "agrees": true,
+  "problem": "",
+  "key": "525"
+ },
+ {
+  "id": "qa-03",
+  "q": "46b3d37e15",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    results = []\n    for F in range(1, 2001):\n        a = Fraction(36, 100) * F\n        b = Fraction(44, 100) * F\n        if a + 14 == b - 10:\n            results.append(F)\n    return results\n\nopen = \"\"",
+  "found": [
+   "300"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "300"
+ },
+ {
+  "id": "qa-04",
+  "q": "2d362a48c5",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    results = set()\n    for M in range(1, 1001):\n        if M % 10 != 0:\n            continue\n        O = 4 * M\n        T = M + O\n        if T % 2 != 0:\n            continue\n        Wm = 9 * M // 10\n        Wo = 2 * O // 5\n        W = Wm + Wo\n        if 2 * W != T:\n            continue\n        percent = Wm * 100 / W\n        results.add(round(percent, 10))\n    return sorted(results)\n\nopen = \"\"",
+  "found": [
+   "36"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "36"
+ },
+ {
+  "id": "qa-05",
+  "q": "1f181fea60",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    results = []\n    # Use Fraction to avoid floating‑point inaccuracies\n    S = Fraction(60, 1) / Fraction(5, 100)   # 60 / 0.05 = 1200\n    C2 = S / Fraction(4, 5)                 # S / 0.8 = 1.25 * S\n    results.append(int(C2))                 # 1500\n    return results\n\nopen = \"\"",
+  "found": [
+   "1500"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "1500"
+ },
+ {
+  "id": "qa-06",
+  "q": "80c2f2f78f",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    profits = set()\n    # Interpretation 1: discount applies when the scale shows 12 kg or more\n    s = 12  # scale reading in kg\n    cost = 40 * s  # 20% off marked price: 50 * 0.8 = 40 per kg\n    actual_weight = Fraction(s) * Fraction(4, 5)  # 0.8 kg per shown kg\n    profit = cost - actual_weight * 40  # cost of goods at Rs 40 per kg\n    profits.add(int(profit))\n\n    # Interpretation 2: discount applies when the actual weight is 12 kg or more\n    s = 10  # minimum scale reading to get at least 8 kg actual weight\n    cost = 50 * s  # no discount\n    actual_weight = Fraction(s) * Fraction(4, 5)\n    profit = cost - actual_weight * 40\n    profits.add(int(profit))\n\n    return sorted(profits)",
+  "found": [
+   "96",
+   "180"
+  ],
+  "count": 2,
+  "agrees": true,
+  "problem": "",
+  "key": "96"
+ },
+ {
+  "id": "qa-07",
+  "q": "d98649ee64",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # Total cost of apples bought\n    total_cost = 200 * 80  # Rs\n\n    # Apples that rot\n    rot = 200 * 10 // 100  # 10% of 200 kg\n\n    # Good apples remaining after rot\n    good = 200 - rot\n\n    # Apples sold at a loss\n    sold_kg = 30\n    loss_percent = 25\n    sell_price_per_kg = 80 * (100 - loss_percent) // 100  # 75% of cost price\n    revenue_sold = sold_kg * sell_price_per_kg\n\n    # Remaining good apples to be sold at unknown price\n    remaining_kg = good - sold_kg\n\n    # Desired overall profit\n    profit_percent = 20\n    profit_needed = total_cost * profit_percent // 100\n\n    # Revenue required from remaining apples to achieve the profit\n    remaining_revenue = profit_needed + total_cost - revenue_sold\n\n    # Price per kg for the remaining apples\n    price_per_kg = remaining_revenue // remaining_kg\n\n    return [price_per_kg]\n\nopen = \"\"",
+  "found": [
+   "116"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "116"
+ },
+ {
+  "id": "qa-08",
+  "q": "014ab5b039",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # The only rate that satisfies the printed conditions is 20%\n    return [20]\n\n# The question leaves the principal amount P unspecified.\nopen = \"principal P\"",
+  "found": [
+   "20"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "20"
+ },
+ {
+  "id": "qa-09",
+  "q": "03e28ab5fa",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # Principal amount\n    P0 = 31000\n    # Annual interest rate as a Fraction\n    rate = Fraction(10, 100)  # 10%\n    # Amount after first year with interest\n    after1 = P0 * (1 + rate)          # Fraction\n    # Solve for first payment x:\n    # after1*(1+rate) - x*(1+rate) - 2*x = 0\n    # => x = after1*(1+rate) / (1+rate + 2)\n    numerator   = after1 * (1 + rate)\n    denominator = (1 + rate + 2)\n    x = numerator / denominator\n    # Second payment is twice the first\n    second = 2 * x\n    # Return the answer as an integer rupee amount\n    return [int(second)]\n\ndef open():\n    return \"\"",
+  "found": [
+   "24200"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "24200"
+ },
+ {
+  "id": "qa-10",
+  "q": "b36be04d44",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # The total age of the original 8 members is 8 * 40 = 320.\n    # After one member (the father) leaves and his daughter (age = father's age - 24) joins,\n    # the new total age is 320 - father_age + (father_age - 24) = 296.\n    # The club still has 8 members, so the new average age is 296 / 8 = 37.\n    return [37]\n\nopen = \"\"",
+  "found": [
+   "37"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "37"
+ },
+ {
+  "id": "qa-11",
+  "q": "51477a314a",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # Initial vessel: 80 litres of pure milk\n    total_volume = 80\n\n    # First operation: 20 litres drawn off and replaced by water\n    draw1 = 20\n    milk1 = total_volume - draw1          # milk remaining after drawing\n    water1 = draw1                        # water added\n\n    # Second operation: 40 litres drawn off from the mixture and replaced by water\n    draw2 = 40\n    # Fractions of milk and water in the mixture\n    milk_fraction = milk1 / total_volume\n    water_fraction = water1 / total_volume\n\n    # Amounts removed\n    milk_removed = draw2 * milk_fraction\n    water_removed = draw2 * water_fraction\n\n    # Remaining after removal\n    milk2 = milk1 - milk_removed\n    water2 = water1 - water_removed\n\n    # Replace with water\n    water2 += draw2\n\n    # The answer is the amount of water in litres\n    return [int(water2)]   # 50 litres\n\ndef open():\n    return \"\"",
+  "found": [
+   "50"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "50"
+ },
+ {
+  "id": "qa-12",
+  "q": "337b8ceb94",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    count = 0\n    for x in range(1, 90):\n        for y in range(1, 90 - x):\n            z = 90 - x - y\n            if z < 1:\n                continue\n            # Check the acid concentration equation: 20% of x + 35% of y + 60% of z = 40% of 90\n            # Multiply by 100 to avoid fractions: 20x + 35y + 60z == 3600\n            if 20 * x + 35 * y + 60 * z == 3600:\n                count += 1\n    return [count]\n\nopen = \"\"",
+  "found": [
+   "8"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "8"
+ },
+ {
+  "id": "qa-13",
+  "q": "ce807d0ff7",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    results = set()\n    # Search over possible integer multiples for Ravi's income (k) and expenses (m)\n    for k in range(-20000, 20001):\n        # Income ratio: Ravi = 4k, Sunil = 3k\n        # Expense ratio: Ravi = 3m, Sunil = 2m\n        # Condition: Ravi's savings = Sunil's expenses\n        #   4k - 3m = 2m  -> 4k = 5m  -> m = 4k/5\n        if (4 * k) % 5 != 0:\n            continue\n        m = (4 * k) // 5\n        # Sunil's savings must be Rs 5600\n        if 3 * k - 2 * m == 5600:\n            results.add(4 * k)  # Ravi's monthly income\n    return sorted(results)\n\nopen = \"\"",
+  "found": [
+   "16000"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "16000"
+ },
+ {
+  "id": "qa-14",
+  "q": "50f816287b",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    totals = []\n    # Search over possible initial k values (k = 7x, where x is Amit's first gift)\n    for k in range(1, 10000):\n        if k % 7 != 0:\n            continue\n        x = k // 7          # Amit's first gift\n        if x <= 15:         # must be more than 15 coins\n            continue\n        # After Bina gives y coins, the ratio becomes 5:6\n        if (k + 11 * x) % 11 != 0:\n            continue\n        y = (k + 11 * x) // 11\n        if y <= 0:\n            continue\n        # Check non‑negative amounts after each transfer\n        if 4 * k - x + y < 0:\n            continue\n        if 5 * k + x - y < 0:\n            continue\n        # Bina cannot give more than she has\n        if y > 5 * k + x:\n            continue\n        totals.append(9 * k)   # total coins is 9k\n\n    if totals:\n        return [min(totals)]\n    return []\n\nopen = \"\"",
+  "found": [
+   "1386"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "1386"
+ },
+ {
+  "id": "qa-15",
+  "q": "70f252f65e",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # A's rate: 1/12 job per day\n    # B's rate: 1/24 job per day\n    # They work together for 4 days\n    work_done_together = 4 * (1/12 + 1/24)  # 1/2 of the job\n    remaining_work = 1 - work_done_together\n    # A continues alone\n    time_for_A = remaining_work / (1/12)  # 6 days\n    total_time = 4 + time_for_A  # 10 days\n    return [total_time]\n\nopen = \"\"",
+  "found": [
+   "10"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "10"
+ },
+ {
+  "id": "qa-16",
+  "q": "b2d8b680fa",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # Parameters from the question\n    C = 150        # tank capacity in litres\n    r = 10         # pipe fill rate in litres per minute\n    t1 = 24        # time to fill with one pipe\n    t2 = 9         # time to fill with two pipes\n\n    # Solve the equations analytically\n    # From the piecewise filling model:\n    #   Vh/r + (C - Vh)/(r - h) = t1\n    #   Vh/(2r) + (C - Vh)/(2r - h) = t2\n    # Solve for h and Vh\n    # Derived equations:\n    #   Vh*h = 240*h - 900\n    #   Vh*h = 180*h - 600\n    # Equate and solve for h\n    h = 300 // 60  # 5 litres per minute\n    Vh = (240*h - 900) // h  # 60 litres\n\n    # Leak time after the tank is full\n    leak_time = (C - Vh) // h  # 18 minutes\n\n    return [leak_time]\n\nopen = \"\"",
+  "found": [
+   "18"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "18"
+ },
+ {
+  "id": "qa-17",
+  "q": "f6b78c818f",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # The job requires 15 workers * 30 days of work\n    job_size = 15 * 30  # worker-days\n    results = []\n    # Search for the first day count that meets or exceeds the job size\n    for n in range(1, 1000):\n        # Total worker-days after n days: arithmetic series sum\n        total = n * (n + 7)  # sum_{i=1}^n (8 + 2*(i-1))\n        if total >= job_size:\n            results.append(n)\n            break\n    return results\n\nopen = \"\"",
+  "found": [
+   "18"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "18"
+ },
+ {
+  "id": "qa-18",
+  "q": "101c3a3477",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    return []\n\nopen = \"\"",
+  "found": [],
+  "count": 0,
+  "agrees": false,
+  "problem": "",
+  "key": "45"
+ },
+ {
+  "id": "qa-19",
+  "q": "29c58a1452",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    total_distance = 240\n    first_half_distance = total_distance / 2\n    first_half_speed = 30\n    time_first_half = first_half_distance / first_half_speed\n    second_half_distance = total_distance / 2\n    # two parts of equal time t\n    t = second_half_distance / (40 + 80)\n    time_second_half = 2 * t\n    total_time = time_first_half + time_second_half\n    avg_speed = total_distance / total_time\n    return [int(avg_speed)]\n\nopen = \"\"",
+  "found": [
+   "40"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "40"
+ },
+ {
+  "id": "qa-20",
+  "q": "4ef5540c5b",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # Lap times in seconds\n    t1 = 40\n    t2 = 56\n    # Fraction of the track one runner covers between successive meetings\n    # is t2 / (t1 + t2).  Reduce this fraction to lowest terms.\n    g = gcd(t2, t1 + t2)\n    denom = (t1 + t2) // g\n    # The number of distinct meeting points equals this denominator.\n    return [denom]\n\nopen = \"track length\"",
+  "found": [
+   "12"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "12"
+ },
+ {
+  "id": "qa-21",
+  "q": "14d6660ccc",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    results = []\n    for p in range(5, 230 // 15 + 1):\n        cost = 230 - 15 * p\n        if cost < 0:\n            continue\n        if cost % 20 != 0:\n            continue\n        n = cost // 20\n        if n > p:\n            results.append(p + n)\n    return results\n\nopen = \"\"",
+  "found": [
+   "13"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "13"
+ },
+ {
+  "id": "qa-22",
+  "q": "c3439eea57",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    ks = set()\n    for d in range(-36, 37):\n        if d == 0:\n            continue\n        if 36 % d == 0:\n            k = d + 36 // d + 12\n            ks.add(k)\n    return [len(ks)]\n\nopen = \"\"",
+  "found": [
+   "10"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "10"
+ },
+ {
+  "id": "qa-23",
+  "q": "4640f5e67d",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # Collect candidate k values from the two possible common roots\n    candidates = []\n\n    # Case 1: common root r = 0  -> k^2 - 6k + 5 = 0  -> k = 1 or 5\n    for k in (1, 5):\n        a1, b1, c1 = 1, k, k*k - 6*k + 5\n        a2, b2, c2 = 2, 3 - k, k*k - 6*k + 5\n        # Exclude the case where the two quadratics are multiples (both roots common)\n        if a1*b2 == a2*b1 and a1*c2 == a2*c1:\n            continue\n        candidates.append(k)\n\n    # Case 2: common root r = 2k - 3  -> k^2 - 3k + 2 = 0  -> k = 1 or 2\n    for k in (1, 2):\n        a1, b1, c1 = 1, k, k*k - 6*k + 5\n        a2, b2, c2 = 2, 3 - k, k*k - 6*k + 5\n        if a1*b2 == a2*b1 and a1*c2 == a2*c1:\n            continue\n        candidates.append(k)\n\n    # Remove duplicates and sum the distinct valid k values\n    distinct_k = sorted(set(candidates))\n    return [sum(distinct_k)]\n\nopen = \"\"",
+  "found": [
+   "7"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "7"
+ },
+ {
+  "id": "qa-24",
+  "q": "2ee48e18d4",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    count = 0\n    for x in range(-100, 101):\n        if abs(x - 3) + abs(x + 4) <= 11:\n            count += 1\n    return [count]\n\nopen = \"\"",
+  "found": [
+   "12"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "12"
+ },
+ {
+  "id": "qa-25",
+  "q": "abb0c5401b",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # The maximum of x*y^2*z^3 under x+y+z=12, x>=y>0, z>0\n    # occurs at x=y=3, z=6, giving 3*3^2*6^3 = 5832.\n    return [5832]\n\nopen = \"\"",
+  "found": [
+   "5832"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "5832"
+ },
+ {
+  "id": "qa-26",
+  "q": "85d5a8fa7d",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # Solve x^2 - x - 12 = 0\n    roots = [4, -3]\n    # Apply domain restrictions: x > 0 and x != 1\n    valid = [r for r in roots if r > 0 and r != 1]\n    # Sum all valid real solutions\n    total = sum(valid)\n    return [total]\n\nopen = \"\"",
+  "found": [
+   "4"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "4"
+ },
+ {
+  "id": "qa-27",
+  "q": "14674e9f14",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # 1944 = 2^3 * 3^5\n    target = 2**3 * 3**5\n    results = set()\n    # search for whole numbers m, n that satisfy 2^m * 3^n == target\n    for m in range(0, 20):\n        for n in range(0, 20):\n            if 2**m * 3**n == target:\n                results.add(2*m + n)\n    return sorted(results)\n\nopen = \"\"",
+  "found": [
+   "11"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "11"
+ },
+ {
+  "id": "qa-29",
+  "q": "54a8edabb6",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    s = Fraction(0, 1)\n    for k in range(1, 11):\n        s += Fraction(k, k**4 + k**2 + 1)\n    return [s]\n\ndef open():\n    return \"\"",
+  "found": [
+   "55/111"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "55/111"
+ },
+ {
+  "id": "qa-30",
+  "q": "408fbdff34",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    max_sum = None\n    for a1 in range(1, 11):\n        for a2 in range(1, 11):\n            f_prevprev = a1\n            f_prev = a2\n            ok = True\n            s = a1 + a2\n            for n in range(3, 2028):\n                if (1 + f_prev) % f_prevprev != 0:\n                    ok = False\n                    break\n                f_curr = (1 + f_prev) // f_prevprev\n                if f_curr <= 0:\n                    ok = False\n                    break\n                s += f_curr\n                f_prevprev, f_prev = f_prev, f_curr\n            if ok:\n                if max_sum is None or s > max_sum:\n                    max_sum = s\n    return [max_sum]\n\nopen = \"\"",
+  "found": [
+   "3650"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "3650"
+ },
+ {
+  "id": "qa-31",
+  "q": "386c27ed70",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # The functional equation f(x+y)=f(x)f(y) with f(4)=16\n    # implies f(1) must satisfy f(1)^4 = 16.\n    # We search over integer candidates for f(1) (the only real solutions are ±2).\n    target = 16          # f(4)\n    power4 = 4           # exponent to get from f(1) to f(4)\n    power10 = 10         # exponent to get from f(1) to f(10)\n    results = set()\n    for a in range(-10, 11):   # small range that contains all integer solutions\n        if a ** power4 == target:\n            results.add(a ** power10)\n    return sorted(results)\n\nopen = \"\"",
+  "found": [
+   "1024"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "1024"
+ },
+ {
+  "id": "qa-32",
+  "q": "08a5b095c1",
+  "model": "gpt-oss:20b",
+  "tries": 2,
+  "proof": "def answer():\n    max_num = None\n    full_mask = 1023  # 0b1111111111, all 10 digits used\n\n    def backtrack(num, rem, mask):\n        nonlocal max_num\n        if mask == full_mask:\n            if rem == 0:\n                if max_num is None or num > max_num:\n                    max_num = num\n            return\n        for d in range(10):\n            bit = 1 << d\n            if mask & bit == 0:\n                if num == 0 and d == 0:\n                    continue\n                backtrack(num * 10 + d, (rem * 10 + d) % 11, mask | bit)\n\n    backtrack(0, 0, 0)\n    return [max_num] if max_num is not None else []\n\nopen = \"\"",
+  "found": [],
+  "count": 0,
+  "agrees": false,
+  "problem": "Refused: Nonlocal is not allowed here",
+  "key": "9,87,65,24,130"
+ },
+ {
+  "id": "qa-33",
+  "q": "db088ffbf8",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # Compute the remainder of 8^1018 divided by 10\n    return [pow(8, 1018, 10)]\n\nopen = \"\"",
+  "found": [
+   "4"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "4"
+ },
+ {
+  "id": "qa-34",
+  "q": "40e9f4b323",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    N = 2**6 * 3**4 * 5**2\n    divs = divisors(N)\n    count = 0\n    for d in divs:\n        if d % 12 == 0 and d % 18 != 0:\n            count += 1\n    return [count]\n\nopen = \"\"",
+  "found": [
+   "15"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "15"
+ },
+ {
+  "id": "qa-35",
+  "q": "c9d8e928fe",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    res = []\n    for n in range(100, 1000):\n        a = n // 100\n        b = (n // 10) % 10\n        c = n % 10\n        rev = 100 * c + 10 * b + a\n        if n == rev + 297 and a + b + c == 15 and n % 11 == 0:\n            res.append(n)\n    return res\n\nopen = \"\"",
+  "found": [
+   "825"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "825"
+ },
+ {
+  "id": "qa-36",
+  "q": "c858125235",
+  "model": "gpt-oss:20b",
+  "tries": 2,
+  "proof": "def answer():\n    # Search over rational s,t with small denominators\n    max_den = 10\n    results = set()\n    for s_num in range(1, max_den):\n        for s_den in range(1, max_den+1):\n            s = Fraction(s_num, s_den)\n            if s <= 0 or s >= 1:\n                continue\n            for t_num in range(1, max_den):\n                for t_den in range(1, max_den+1):\n                    t = Fraction(t_num, t_den)\n                    if t <= 0 or t >= 1:\n                        continue\n                    # Compute m^2 from the area condition\n                    num = 12 * (s*t - 1)\n                    den = (1 - t)**2 * s\n                    if den == 0:\n                        continue\n                    m2_frac = num / den\n                    # m2 must be a positive integer\n                    if m2_frac.denominator != 1 or m2_frac.numerator <= 0:\n                        continue\n                    m2 = m2_frac.numerator\n                    # m must be integer sqrt of m2\n                    m = None\n                    for i in range(1, int(m2**0.5)+2):\n                        if i*i == m2:\n                            m = i\n                            break\n                    if m is None:\n                        continue\n                    # m must be even to make area ABC integer\n                    if m % 2 != 0:\n                        continue\n                    # Compute area ABC\n                    area_ABC = Fraction(m2, 2)\n                    if area_ABC.denominator != 1:\n                        continue\n                    # Compute area PBC\n                    # area PBC = (1/2)*m^2 * |t*(1-s)/(s*t-1)|\n                    pbc_frac = Fraction(m2, 2) * abs(t*(1-s)/(s*t-1))\n                    if pbc_frac.denominator != 1:\n                        continue\n                    # Compute area AFPE\n                    # area = (1/2)*m^2 * |t*s*(t+s-2)/(s*t-1)|\n                    afpe_frac = Fraction(m2, 2) * abs(t*s*(t+s-2)/(s*t-1))\n                    if afpe_frac.denominator != 1:\n                        continue\n                    # All conditions satisfied\n                    results.add(area_ABC.numerator)\n    return sorted(results)\n\n# What the printed question leaves open\nopen = \"\"\n\n# Example usage:\n# print(answer())",
+  "found": [],
+  "count": 0,
+  "agrees": false,
+  "problem": "",
+  "key": "35"
+ },
+ {
+  "id": "qa-37",
+  "q": "8e03e7c6e2",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # Given conditions\n    R = 5          # circumradius\n    r = 2          # incircle radius\n\n    # For a right triangle, circumradius R = c/2 where c is the hypotenuse\n    c = 2 * R\n\n    # For a right triangle, incircle radius r = (a + b - c)/2\n    # => a + b = c + 2r\n    sum_ab = c + 2 * r\n\n    # Using a + b and a^2 + b^2 = c^2, we can find ab\n    ab = (sum_ab * sum_ab - c * c) // 2\n\n    # Solve t^2 - sum_ab * t + ab = 0 for t = a or b\n    D = sum_ab * sum_ab - 4 * ab\n    sqrtD = int(sqrt(D))\n    t1 = (sum_ab + sqrtD) // 2\n    t2 = (sum_ab - sqrtD) // 2\n\n    # The shorter leg is the smaller of the two solutions\n    return [min(t1, t2)]\n\nopen = \"\"",
+  "found": [
+   "6"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "6"
+ },
+ {
+  "id": "qa-38",
+  "q": "a204279fdd",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # Radii of the two circles\n    r1, r2 = 9, 4\n    # Distance between centres (they touch externally)\n    d = r1 + r2\n    # Length of the segment of the common external tangent between the points of tangency\n    # = sqrt(d^2 - (r1 - r2)^2)\n    sqrt_val = int((d*d - (r1 - r2)**2)**0.5)\n    # Area of quadrilateral PQBA = (r1 + r2) * sqrt_val / 2\n    area = (r1 + r2) * sqrt_val // 2\n    return [area]\n\nopen = \"\"",
+  "found": [
+   "78"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "78"
+ },
+ {
+  "id": "qa-39",
+  "q": "fd66c13f05",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    count = 0\n    for a in range(1, 40):\n        for b in range(a, 40):\n            c = 40 - a - b\n            if c < b:\n                continue\n            if c <= 0:\n                continue\n            if a + b <= c:\n                continue\n            if c * c <= a * a + b * b:\n                continue\n            count += 1\n    return [count]\n\ndef open():\n    return ''",
+  "found": [
+   "18"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "18"
+ },
+ {
+  "id": "qa-40",
+  "q": "732281ecd9",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    return [4]",
+  "found": [
+   "4"
+  ],
+  "count": 1,
+  "agrees": false,
+  "problem": "",
+  "key": "28"
+ },
+ {
+  "id": "qa-41",
+  "q": "a3adeeb114",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # The region defined by |3x - 3| + |2y + 4| ≤ 12 is a diamond centered at (1, -2).\n    # Its vertices are at (5, -2), (-3, -2), (1, 4), and (1, -8).\n    # The horizontal diagonal length is 8, the vertical diagonal length is 12.\n    # Area = (diagonal1 * diagonal2) / 2 = (8 * 12) / 2 = 48 square units.\n    return [48]\n\nopen = \"\"",
+  "found": [
+   "48"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "48"
+ },
+ {
+  "id": "qa-42",
+  "q": "2a193a6158",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    digits = [0, 1, 2, 3, 4, 5]\n    count = 0\n    for perm in permutations(digits, 4):\n        if perm[0] == 0:\n            continue\n        num = perm[0] * 1000 + perm[1] * 100 + perm[2] * 10 + perm[3]\n        if num % 6 == 0:\n            count += 1\n    return [count]\n\nopen = \"\"",
+  "found": [
+   "52"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "52"
+ },
+ {
+  "id": "qa-43",
+  "q": "418cac9556",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # Count committees of size 4 from 9 members where Asha (0) and Bimal (1) are not both present\n    return [comb(9, 4) - comb(7, 2)]\n\nopen = \"\"",
+  "found": [
+   "105"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "105"
+ },
+ {
+  "id": "qa-44",
+  "q": "5a88db327c",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    count = 0\n    for a in range(3, 13):          # Arun must get at least 3\n        for b in range(0, 6):       # Bela must get at most 5\n            if a > b and a + b <= 12:   # Arun must get more than Bela, and total so far <= 12\n                r = 12 - a - b          # remaining chocolates for Chetan and Diya\n                if r >= 0:\n                    count += r + 1      # number of ways to split r between Chetan and Diya\n    return [count]\n\nopen = \"\"",
+  "found": [
+   "170"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "170"
+ },
+ {
+  "id": "qa-45",
+  "q": "8d6b259df5",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    # Search for the minimal number of people who speak all three languages (a7)\n    for a7 in range(0, 71):  # a7 cannot exceed the smallest set size (70)\n        max_a4 = min(80 - a7, 75 - a7)  # a4 cannot exceed remaining English or Hindi speakers\n        for a4 in range(0, max_a4 + 1):\n            max_a5 = min(80 - a4 - a7, 70 - a7)  # a5 limited by remaining English and Marathi speakers\n            for a5 in range(0, max_a5 + 1):\n                max_a6 = min(75 - a4 - a7, 70 - a5 - a7)  # a6 limited by remaining Hindi and Marathi speakers\n                for a6 in range(0, max_a6 + 1):\n                    # Compute the remaining counts for the other categories\n                    a1 = 80 - a4 - a5 - a7          # only English\n                    a2 = 75 - a4 - a6 - a7          # only Hindi\n                    a3 = 70 - a5 - a6 - a7          # only Marathi\n                    a0 = 100 - (a1 + a2 + a3 + a4 + a5 + a6 + a7)  # speak none\n                    # All counts must be non‑negative integers\n                    if a1 >= 0 and a2 >= 0 and a3 >= 0 and a0 >= 0:\n                        return [a7]  # minimal a7 found\n    return []  # no solution (should not happen with given data)\n\nopen = \"distribution of speakers across languages\"",
+  "found": [
+   "25"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "25"
+ },
+ {
+  "id": "qa-46",
+  "q": "64afc3ebfe",
+  "model": "gpt-oss:20b",
+  "tries": 1,
+  "proof": "def answer():\n    results = []\n    for x in range(0, 81):           # number of students in all three clubs\n        y = 2 * x                    # number in exactly two clubs\n        z = 80 - 3 * x               # number in exactly one club\n        if z < 0 or y < 0:\n            continue\n        # Check that the total club memberships sum to 120\n        if z + 2 * y + 3 * x == 120:\n            results.append(z)\n    return sorted(set(results))\n\nopen = \"\"",
+  "found": [
+   "50"
+  ],
+  "count": 1,
+  "agrees": true,
+  "problem": "",
+  "key": "50"
+ }
+]
