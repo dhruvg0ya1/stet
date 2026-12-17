@@ -35,8 +35,8 @@
    "questions": 12
   },
   "guess_first": {
-   "right": 0,
-   "of": 0
+   "right": 40,
+   "of": 60
   }
  }
 }

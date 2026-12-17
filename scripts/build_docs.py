@@ -150,7 +150,10 @@ def errors_text(s: dict[str, Any], struck: list[dict[str, Any]], qa: list[dict[s
     one, two, three = b["closed_book"], b["second_batch"], b["third_batch"]
     closed = f"In the first batch Haiku picked the key {one['right']} times in {one['of']} without seeing the passage, where chance gives {one['of'] // 4}. The right option was always the careful, qualified one, and a model has read enough tests to know it. So the writer now sends six wrong options, and the three that a stranger to the passage finds most convincing are printed. With Haiku as the stranger its own score fell to {two['right']} in {two['of']}, but Sonnet, which had not been consulted, still got {two['other']['right']} in {two['other']['of']}. With Sonnet as the stranger its score fell to {three['right']} in {three['of']}, and Haiku went back up to {three['other']['right']}. The options are only as hard as the reader they were written against. The bank keeps the better question from those two rounds. Guessed again from scratch, the finished set gives {story.NAMES.get(c['model'], c['model'])} {c['right']} in {c['of']}"
     closed += f" and {story.NAMES.get(c['other']['model'], c['other']['model'])} {c['other']['right']} in {c['other']['of']}." if c.get("other") else "."
-    closed += " Whatever the two of them still get four times in five goes to a person. *Change:* try the questions on students who skip the passage, because a model's hunches are not a student's."
+    fair = (read(RES / "second-family.json") or {}).get("gemma4:e4b") or {}
+    if (fair.get("guess_first") or {}).get("of"):
+        closed += f" The fair test is Gemma, from another lab, which had no part in any round. It went from {fair['guess_first']['right']} to {fair['guess']['right']} in {fair['guess']['of']}, which is too small a change to call. So most of what looked like progress was options learning to fool one particular reader."
+    closed += " Whatever Haiku and Sonnet still get four times in five goes to a person. *Change:* try the questions on students who skip the passage, because a model's hunches are not a student's."
     return {"err.drafts": text, "err.closed": closed}
 
 

@@ -100,6 +100,7 @@ Every reading question was put to a model that had lost the passage. Chance is o
 | Batch | Who guessed | Picked the key |
 |---|---|---|
 | First batch, written with no thought of guessing | Haiku 5.5 | 53 of 60 |
+|  | Gemma 4 E4B, another lab | 40 of 60 |
 | Second batch, wrong options chosen to fool Haiku | Haiku 5.5 | 35 of 60 |
 |  | Sonnet 5.5, not consulted | 33 of 36 |
 | Third batch, wrong options chosen to fool Sonnet | Sonnet 5.5 | 43 of 60 |
@@ -108,7 +109,7 @@ Every reading question was put to a model that had lost the passage. Chance is o
 |  | Sonnet 5.5 | 46 of 60 |
 |  | Gemma 4 E4B, another lab | 35 of 60 |
 
-The writer now sends six wrong options and two wordings of the right one. A model that has lost the passage ranks them, and the ones it finds most convincing are printed. If it still picks the key, it says what gave it away and the question is written again. Each round helped against the model it was written for and did little against the other, so the options are only as hard as the reader they were written against. The bank keeps the better question from the two later rounds. What is still guessed nearly every time waits for a person.
+The writer now sends six wrong options and two wordings of the right one. A model that has lost the passage ranks them, and the ones it finds most convincing are printed. If it still picks the key, it says what gave it away and the question is written again. Each round helped against the model it was written for. The fair test is Gemma, from another lab, which had no part in any round, and it only went from 40 to 35 in 60. So most of the progress was options learning to fool one particular reader. What is still guessed nearly every time waits for a person.
 
 ## Results: level
 
