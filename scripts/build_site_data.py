@@ -280,6 +280,24 @@ def numbered(text: str, number: dict[str, int]) -> str:
     return re.sub(r"\b(This is|Close to|like|to) ((?:qa|dilr|rc|va)-\d+(?:-\d)?)\b", lambda m: f"{m[1]} question {number[m[2]]}" if m[2] in number else m[0], text)
 
 
+RUNS = {"qa-02": "It was sound, and too easy for the level.", "qa-27": "Two things were wrong, one after the other.", "qa-11": "It passed the first time."}
+
+
+def recordings(qa: list[dict[str, Any]], cards: dict[str, Any]) -> list[dict[str, Any]]:
+    """A few questions with every draft that led to them, so that the writing can be watched without a key."""
+    briefs = {b[0]: b for b in read(ROOT / "evals" / "briefs.json")}
+    lost = read(ROOT / "bank" / "struck.json")
+    out = []
+    for i, said in RUNS.items():
+        q = next(x for x in qa if x["id"] == i)
+        drafts = []
+        for d in [*[s for s in lost if s["brief"] == i], {"question": q, "marks": q["marks"]}]:
+            p = printed(d["question"])
+            drafts.append({"stem": marked(d["question"]["stem"], values(d["question"])), "options": [o["text"] for o in p.get("options") or []], "key": p.get("key") or p["answer_text"], "marks": [{k: m[k] for k in ("box", "status", "note")} for m in d["marks"]]})
+        out.append({"id": i, "topic": TOPICS[q["topic"]], "skill": briefs[i][2], "asked": q["lod"], "said": said, "cards": [cards[c].title for c in q["made"]["shelf"] if c in cards], "drafts": drafts, "seconds": round(q["made"]["s"]), "rupees": round(q["made"]["usd"] * 95), "writer": model_name(q["made"]["writer"])})
+    return out
+
+
 def main() -> None:
     import sys
 
@@ -334,6 +352,7 @@ def main() -> None:
         "topics": [(t, TOPICS[t]) for t in maths], "cards": {t: "\n".join(c.brief() for c in cards.values() if c.topic == t) for t in maths},
     }  # fmt: skip
     (OUT / "bench.json").write_text(json.dumps(bench, ensure_ascii=False), encoding="utf-8")
+    (OUT / "recordings.json").write_text(numbered(json.dumps(recordings(qa, cards), ensure_ascii=False), number), encoding="utf-8")
     take_away(json.loads(numbered(json.dumps(items, ensure_ascii=False), number)), sets, passages)
     (OUT / "results.json").write_text(json.dumps(results, ensure_ascii=False), encoding="utf-8")
     print({k: len(v) if isinstance(v, list) else v for k, v in data["counts"].items()}, "tampers", [(t["id"], t["verdict"]) for t in data["hero"]["tampers"]], "struck", len(struck), f"{(OUT / 'site.json').stat().st_size // 1024} KB")

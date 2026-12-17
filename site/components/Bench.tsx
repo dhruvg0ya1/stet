@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Box, Mark, Verdict as V } from "@/lib/types";
 import { rich, tex } from "@/lib/rich";
@@ -214,6 +215,7 @@ function Writer({ topics, cards, call, run, busy }: { topics: [string, string][]
   };
   return (
     <form className="grid gap-5 px-5 py-7 sm:px-8" onSubmit={(e) => { e.preventDefault(); go(); }}>
+      <p>This needs an API key of your own. Without one, <Link className="font-semibold" href="/how#watch">watch a question being written</Link> from the recording.</p>
       <label className="grid gap-1.5"><span className="label">Topic</span><select value={topic} onChange={(e) => setTopic(e.target.value)}>{topics.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>
       <label className="grid gap-1.5"><span className="label">What it should test (optional)</span><input type="text" value={skill} onChange={(e) => setSkill(e.target.value)} placeholder="two discounts that look equal but are not" /></label>
       <div role="radiogroup" aria-label="Level" className="flex gap-6">{[1, 2, 3].map((l) => <button key={l} type="button" role="radio" aria-checked={lod === l} className="pick" onClick={() => setLod(l)}><Bubble small>{l}</Bubble>Level {l}</button>)}</div>

@@ -50,7 +50,7 @@ export default function Home() {
           <div className="flex min-h-[390px] flex-col justify-between gap-10 bg-blue px-7 py-9">
             <h3 className="!text-[2.1rem]">Blue is the model</h3>
             <p className="font-text text-[1.32rem] leading-snug">“A trader buys <b className="border-b-2 border-white/60">[[q]]</b> kg of rice at Rs <b className="border-b-2 border-white/60">[[c]]</b> per kg. <b className="border-b-2 border-white/60">[[s]]</b>% of it gets spoilt…”</p>
-            <p className="max-w-[26em]">It never types a number. It writes a name and the engine fills it in, so the question, the proof and the working cannot disagree about what the number was.</p>
+            <p className="max-w-[26em]">It never types a number. It writes a name and the engine fills it in, so the question, the proof and the working cannot disagree about what the number was. <Link className="decoration-white/70" href="/how#watch">Watch one being written.</Link></p>
           </div>
           <div className="flex min-h-[390px] flex-col justify-between gap-8 bg-red px-7 py-9">
             <h3 className="!text-[2.1rem]">Red is the checking</h3>

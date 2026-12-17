@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { type Recording, Watch } from "@/components/Watch";
+import recordings from "@/data/recordings.json";
 import { REPO, item, site } from "@/lib/data";
 import { rich } from "@/lib/rich";
 
@@ -31,12 +33,20 @@ export default function Page() {
   const tested = site.counts.tested;
   const topics = [...new Set(site.shelf.map((c) => c.topic))];
   const card = site.shelf.find((c) => c.id === "mix-replace") ?? site.shelf[0];
+  const quant = site.items.filter((i) => i.section === "QA");
+  const first = quant.filter((i) => i.attempts === 1).length;
   return (
     <>
       <section className="wrap pt-10" id="top" data-mark="The path">
         <h1>How it works</h1>
         <p className="lead mb-10 mt-5">One question, from the first line of the brief to a teacher&apos;s signature. Blue is the model, red is the checking, green is a person.</p>
         <Path />
+      </section>
+
+      <section className="wrap mt-24" id="watch" data-mark="A recording">
+        <h2>Watch one being written</h2>
+        <p className="lead mb-9 mt-5">Every reply from a model is kept, so these play back as they happened. {first} of the {quant.length} Quant questions passed on the first draft. The others went back with the marks on them, the way an essay does.</p>
+        <Watch runs={recordings as Recording[]} boxes={site.boxes} />
       </section>
 
       <section className="wrap mt-24" id="numbers" data-mark="Numbers">
