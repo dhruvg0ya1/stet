@@ -280,6 +280,13 @@ def numbered(text: str, number: dict[str, int]) -> str:
     return re.sub(r"\b(This is|Close to|like|to) ((?:qa|dilr|rc|va)-\d+(?:-\d)?)\b", lambda m: f"{m[1]} question {number[m[2]]}" if m[2] in number else m[0], text)
 
 
+def looked_up(cards: dict[str, Any]) -> dict[str, Any]:
+    """Every search of the set to trust, with the five cards it brought back before and after."""
+    rows = read(ROOT / "evals" / "results" / "search-lists.json")
+    use = "fresh" if any(r["set"] == "fresh" for r in rows) else "first"
+    return {"titles": {c.id: c.title for c in cards.values()}, "also": {c.id: c.also for c in cards.values()}, "rows": [{k: r[k] for k in ("kind", "asked", "wanted", "was", "now", "before", "after")} for r in rows if r["set"] == use]}
+
+
 RUNS = {"qa-02": "It was sound, and too easy for the level.", "qa-27": "Two things were wrong, one after the other.", "qa-11": "It passed the first time."}
 
 
@@ -352,6 +359,7 @@ def main() -> None:
         "topics": [(t, TOPICS[t]) for t in maths], "cards": {t: "\n".join(c.brief() for c in cards.values() if c.topic == t) for t in maths},
     }  # fmt: skip
     (OUT / "bench.json").write_text(json.dumps(bench, ensure_ascii=False), encoding="utf-8")
+    (OUT / "searches.json").write_text(json.dumps(looked_up(cards), ensure_ascii=False), encoding="utf-8")
     (OUT / "recordings.json").write_text(numbered(json.dumps(recordings(qa, cards), ensure_ascii=False), number), encoding="utf-8")
     take_away(json.loads(numbered(json.dumps(items, ensure_ascii=False), number)), sets, passages)
     (OUT / "results.json").write_text(json.dumps(results, ensure_ascii=False), encoding="utf-8")

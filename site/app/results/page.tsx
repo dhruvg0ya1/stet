@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
+import { type Lookups, Searches } from "@/components/Searches";
+import lookups from "@/data/searches.json";
 import { results, site } from "@/lib/data";
 import { rich } from "@/lib/rich";
 import type { Share } from "@/lib/types";
@@ -128,6 +130,8 @@ export default function Page() {
           </div>
           <div className="grid gap-4 text-[1.08rem]">{[...look.notes, look.bigger].filter(Boolean).map((n) => <p key={n} dangerouslySetInnerHTML={{ __html: rich(n).replace(/\*([^*]+)\*/g, "<i>$1</i>") }} />)}</div>
         </div>
+        <h3 className="mb-5 mt-12 !text-[1.9rem]">Look at any of them</h3>
+        <Searches {...(lookups as Lookups)} />
       </section>
 
       <section className="wrap mt-24" id="repeats" data-mark="Repeats">

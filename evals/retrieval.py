@@ -133,22 +133,29 @@ def searches() -> dict[str, Any]:
     at = {c.id: i for i, c in enumerate(cards)}
     out: dict[str, Any] = {"cards": len(cards), "names": sum(len(c.also) for c in cards), "sets": {}}
     best: dict[str, list[int]] = {}
+    lists: list[dict[str, Any]] = []
     for label, asked, vectors in SETS:
         qs, qv = read(RESULTS / asked), read(RESULTS / vectors)
         if not qs:
             continue
         table: dict[str, Any] = {}
+        kept: dict[tuple[str, str], tuple[list[list[int]], list[int]]] = {}
         for text, shelf in shelves.items():
             table[text] = {}
             for how in WAYS:
                 orders = [shelf.order(q["text"], how, v) for q, v in zip(qs, qv, strict=True)]
                 ranks = [o.index(at[q["card"]]) + 1 for o, q in zip(orders, qs, strict=True)]
+                kept[text, how] = orders, ranks
                 table[text][how] = rated(qs, ranks)
                 line(f"{label}, {text}, {how}", table[text][how]["all"])
                 if (text, how) == ("named", "both"):
                     best[label] = ranks
                     table["misses"] = [{"asked": q["text"], "wanted": q["card"], "rank": r, "got": [cards[i].id for i in o[:3]]} for q, r, o in zip(qs, ranks, orders, strict=True) if r > 5]
+        # what the desk did with each search before and after, so that every hit and every miss can be looked at
+        (o1, r1), (o2, r2) = kept["plain", "meaning"], kept["named", "both"]
+        lists += [{"set": label, "kind": q["kind"], "asked": q["text"], "wanted": q["card"], "was": a, "now": b, "before": [cards[i].id for i in x[:5]], "after": [cards[i].id for i in y[:5]]} for q, a, b, x, y in zip(qs, r1, r2, o1, o2, strict=True)]
         out["sets"][label] = {"n": len(qs), "by": qs[0].get("by", "claude-haiku-5-5"), **table}
+    save(RESULTS / "search-lists.json", lists)
     out["contenders"] = []
     for x in read(RESULTS / "contenders.json"):
         row = {k: x[k] for k in ("name", "kind", "model", "ms")}
