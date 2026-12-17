@@ -63,7 +63,7 @@ def main() -> None:
     a = ap.parse_args()
     k, n = map(int, a.shard.split("/"))
     items = read(ROOT / a.items) if a.items else exam_items()
-    known = {(r["id"], r["try"], r.get("q")) for r in read(RESULTS / f"open-panel-{a.tag}.json") if r["model"] == a.model and r["limit"] == a.limit} if a.tag else set()
+    known = {(r["id"], r["try"], r.get("q")) for r in read(RESULTS / f"open-panel-{a.tag}.json") if r["model"] == a.model and r.get("limit") == a.limit and r.get("answer")} if a.tag else set()
     todo = [x for x in items if any((x["id"], t, stamp(x)) not in known for t in range(a.times))]
     mine = [x for i, x in enumerate(todo) if i % n == k - 1]
     print(len(todo), "to do,", len(mine), "here", flush=True)

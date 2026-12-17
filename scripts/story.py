@@ -62,18 +62,30 @@ def cost(s: dict[str, Any], fresh: dict[str, Any]) -> dict[str, Any]:
 def accuracy(s: dict[str, Any]) -> dict[str, Any]:
     a, two = s.get("accuracy") or {}, s["second_proof"]
     inside = f"For each Quant question another model wrote its own program, from the printed words alone. {two['k']} of {two['n']} reached the key and nothing else."
+    if two["k"] < two["n"]:
+        inside += " " + (read("notes.json") or {}).get("second_proof", "")
     outside = "The authors of both programs belong to one family of models, though, and a family can share a blind spot. So open-weights models from other labs sat the whole paper on free GitHub machines. They saw the question and the options and nothing else, and nothing they said went back into the bank."
     return {"models": a.get("models") or [], "note": (read("notes.json") or {}).get("accuracy", ""), "inside": inside, "outside": outside}
 
 
+NAMES = {"claude-haiku-5-5": "Haiku 5.5", "claude-sonnet-5-5": "Sonnet 5.5", "claude-opus-5-5": "Opus 5.5"}
+
+
 def guessing(s: dict[str, Any]) -> dict[str, Any]:
-    """The reading questions without their passage: the first batch, and the one in the bank."""
-    now, first = s["closed_book"], (read("before.json") or {}).get("closed_book") or {}
-    rows = [{"name": "First batch, small model", "k": first["right"], "n": first["of"]}] if first else []
-    rows.append({"name": "In the bank now, the same model", "k": now["right"], "n": now["of"]})
+    """The reading questions without their passage: each batch, and who was doing the guessing."""
+    b, now = read("before.json") or {}, s["closed_book"]
+    first, second = b["closed_book"], b["second_batch"]
+    batches = [
+        {"name": "First batch, written with no thought of guessing", "rows": [{"who": "Haiku 5.5", "k": first["right"], "n": first["of"]}]},
+        {"name": "Second batch, wrong options chosen to fool Haiku 5.5", "rows": [{"who": "Haiku 5.5", "k": second["right"], "n": second["of"]}, {"who": "Sonnet 5.5, not consulted", "k": second["other"]["right"], "n": second["other"]["of"]}]},
+        {"name": f"In the bank now, wrong options chosen to fool {NAMES.get(now['model'], now['model'])}", "rows": [{"who": NAMES.get(now["model"], now["model"]), "k": now["right"], "n": now["of"]}]},
+    ]
     if now.get("other"):
-        rows.append({"name": "In the bank now, a model that had no say in the options", "k": now["other"]["right"], "n": now["other"]["of"]})
-    return {"rows": rows, "chance": 0.25, "note": (read("notes.json") or {}).get("guessing", "")}
+        batches[2]["rows"].append({"who": f"{NAMES.get(now['other']['model'], now['other']['model'])}, not consulted", "k": now["other"]["right"], "n": now["other"]["of"]})
+    for m, v in (read("second-family.json") or {}).items():
+        if v["guess"]["of"]:
+            batches[2]["rows"].append({"who": f"{FAMILY.get(m, m)}, another lab", "k": v["guess"]["right"], "n": v["guess"]["of"]})
+    return {"batches": batches, "note": (read("notes.json") or {}).get("guessing", "")}
 
 
 def missing() -> dict[str, Any] | None:
