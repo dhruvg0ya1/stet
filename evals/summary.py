@@ -25,21 +25,22 @@ def every() -> list[dict[str, Any]]:
 
 
 def accuracy(panel: list[dict[str, Any]], bank: list[dict[str, Any]]) -> dict[str, Any]:
+    """How often each outside model reached the key. An answer cut off before it was finished says nothing either way, so it is counted apart."""
     keep = {q["id"]: q for q in bank if q["verdict"] != "struck"}
     models = []
-    for m in NAMES:
+    for m, name in NAMES.items():
         rows = [r for r in panel if r["model"] == m and r["id"] in keep and not r.get("error")]
-        if not rows:
+        done = [r for r in rows if r["right"] or (r["answer"] and r.get("stopped") != "length")]
+        if not done:
             continue
         by: dict[str, list[bool]] = defaultdict(list)
-        for r in rows:
+        for r in done:
             by[keep[r["id"]]["section"]].append(bool(r["right"]))
             by["all"].append(bool(r["right"]))
-        models.append({"id": m, "name": NAMES[m], **{k: share(sum(v), len(v)) for k, v in by.items()}})
-    best = models[0]["id"] if models else None
-    doubts = sorted(r["id"] for r in panel if r["model"] == best and r["id"] in keep and not r["right"] and r.get("stopped") != "length" and r["answer"])
-    cut_off = sorted(r["id"] for r in panel if r["model"] == best and r["id"] in keep and not r["right"] and (r.get("stopped") == "length" or not r["answer"]))
-    return {"models": models, "best": best, "doubts": doubts, "cut_off": cut_off}
+        wrong = sorted({r["id"] for r in done if not r["right"]})
+        models.append({"id": m, "name": name, **{k: share(sum(v), len(v)) for k, v in by.items()}, "unfinished": len(rows) - len(done), "asked": len(rows), "wrong": wrong})
+    models.sort(key=lambda m: -m["all"]["k"] / (3 if m["id"] == "qwen3.5:2b" else 1))
+    return {"models": models, "best": models[0]["id"] if models else None}
 
 
 def level(panel: list[dict[str, Any]], bank: list[dict[str, Any]]) -> dict[str, Any]:

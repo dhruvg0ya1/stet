@@ -114,7 +114,7 @@ def accuracy_text(s: dict[str, Any]) -> dict[str, Any]:
         return {"acc.rows": "", "acc.text": text, "acc.line": ""}
     best = a["models"][0]
     cell = lambda x: f"{x['k']} of {x['n']} ({rng(x)})" if x else "-"  # noqa: E731
-    text += f"\n\n{a['outside']}\n\n" + table(["Examiner", "Quant", "Logic sets", "Reading", "All"], [[m["name"], *[cell(m.get(k)) for k in ("QA", "DILR", "VARC", "all")]] for m in a["models"]])
+    text += f"\n\n{a['outside']}\n\n" + table(["Examiner", "Quant", "Logic sets", "Reading", "All", "Ran out of room"], [[m["name"], *[cell(m.get(k)) for k in ("QA", "DILR", "VARC", "all")], m["unfinished"]] for m in a["models"]])
     if a["note"]:
         text += "\n\n" + a["note"]
     return {"acc.rows": f"| Keys an open model from another lab reached on its own ({best['name']}) | {best['all']['k']} of {best['all']['n']} |", "acc.text": text, "acc.line": f"The strongest of them reached the key on {best['all']['k']} of {best['all']['n']}."}
