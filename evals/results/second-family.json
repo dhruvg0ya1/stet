@@ -29,10 +29,14 @@
    "high": 0.9771
   },
   "guess": {
+   "right": 35,
+   "of": 60,
+   "always": 7,
+   "questions": 12
+  },
+  "guess_first": {
    "right": 0,
-   "of": 0,
-   "always": 0,
-   "questions": 0
+   "of": 0
   }
  }
 }

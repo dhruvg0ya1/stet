@@ -130,6 +130,8 @@ def guessing(s: dict[str, Any]) -> dict[str, Any]:
         {"name": "In the bank now: the better question of the two, guessed again", "rows": [{"who": NAMES.get(m, m), "k": v["right"], "n": v["of"]} for m, v in sorted(score.items())]},
     ]
     for m, v in (read("second-family.json") or {}).items():
+        if (v.get("guess_first") or {}).get("of"):
+            batches[0]["rows"].append({"who": f"{FAMILY.get(m, m)}, another lab", "k": v["guess_first"]["right"], "n": v["guess_first"]["of"]})
         if v["guess"]["of"]:
             batches[3]["rows"].append({"who": f"{FAMILY.get(m, m)}, another lab", "k": v["guess"]["right"], "n": v["guess"]["of"]})
     return {"batches": batches, "note": (read("notes.json") or {}).get("guessing", "")}
