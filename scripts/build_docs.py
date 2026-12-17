@@ -46,7 +46,7 @@ def words(n: int) -> str:
 
 def tokens() -> dict[str, Any]:
     s, f, r = read(RES / "summary.json"), read(RES / "faults.json"), read(RES / "retrieval.json")
-    base, exp, aud = read(RES / "baseline.json"), read(RES / "explanations.json"), story.audit()
+    aud = story.audit()
     qa, dilr, rc, va = (read(BANK / x) or [] for x in ("qa.json", "dilr.json", "varc.json", "verbal.json"))
     cards = read(ROOT / "shelf" / "cards.json")
     struck = read(BANK / "struck.json") or []
@@ -67,22 +67,26 @@ def tokens() -> dict[str, Any]:
     }  # fmt: skip
     for part in (accuracy_text(s), level_text(s), cost_text(s), errors_text(s, struck, qa), fresh(qa), sample(qa)):
         t.update(part)
-    t["base.text"] = "" if not base else (
-        f"### Against the cheap alternative\n\nThe cheap alternative is to ask the writer if its question is right. The same model was given {base['n']} of the spoiled questions and {base['clean']['n']} good ones, with the key and the working in view.\n\n"
-        + table(["", "Faults caught", "Good questions objected to"], [["The model on its own", f"{base['alone']['k']} of {base['alone']['n']} ({rng(base['alone'])})", f"{base['cleanAlone']['k']} of {base['cleanAlone']['n']}"], ["The eight marks", f"{base['stet']['k']} of {base['stet']['n']} ({rng(base['stet'])})", f"{base['cleanStet']['k']} of {base['cleanStet']['n']}"]])
+    al = story.alone()
+    t["base.text"] = "" if not al else (
+        f"### What if you just ask the model?\n\n{al['lead']}\n\n"
+        + table(["What was wrong", "The model found", "The checks found"], [*[[x["name"], f"{x['model']} of {x['n']}", f"{x['checks']} of {x['n']}"] for x in al["rows"]], ["Nothing. Good questions objected to", f"{al['good']['model']} of {al['good']['n']}", f"{al['good']['checks']} of {al['good']['n']}"]])
+        + f"\n\n{al['note']}"
     )  # fmt: skip
-    t["exp.text"] = "Not measured yet." if not exp else (
-        f"Two parts of this score need no judge. Every equation in every solution is evaluated as printed, and every deduction in a logic set is tested against the clues it quotes, so a score of 0 or 1 cannot reach the bank.\n\nFor the rest, a model scored {exp['n']} Quant solutions on the scale above. To see if its scores mean anything, it also scored a thinned copy of each, with the same lines of maths and the teaching taken out.\n\n"
-        + table(["Solution", "0", "1", "2", "3", "4", "Mean"], [["As written", *[exp["full"].get(str(k), exp["full"].get(k, 0)) for k in range(5)], exp["mean_full"]], ["Teaching removed", *[exp["thin"].get(str(k), exp["thin"].get(k, 0)) for k in range(5)], exp["mean_thin"]]])
-        + f"\n\nIt scored the full solution higher in {exp['told_apart']['k']} of {exp['told_apart']['n']} pairs. That shows the judge can tell teaching from bare calculation. It does not show that its 4 is a teacher's 4, and nobody has checked that yet."
+    e = story.explanations()
+    t["exp.text"] = "Not measured yet." if not e else (
+        f"{e['lead']}\n\n" + table(["Score", "0", "1", "2", "3", "4"], [["First version", *e["before"]], ["After the coach", *e["after"]]])
+        + f"\n\n{e['proof']}\n\n{e['scale']}\n\n{e['caught']}\n\nNone of this shows that a model's 4 is a teacher's 4. Nobody has checked that yet."
     )  # fmt: skip
     t["audit.text"] = aud["text"] if aud else "Not run yet."
     t["audit.row"] = "| The audit | AQuA-RAT, test split (DeepMind) | Apache 2.0 |" if aud else ""
     t["audit.licence"] = "The audit uses the test split of AQuA-RAT, Apache 2.0." if aud else ""
     t["audit.count"], t["audit.drawn"] = (aud["count"], aud["drawn"]) if aud else (0, 0)
+    t["audit.rupees"], t["audit.bank"] = f"{s['cost']['audit_rupees']:.0f}", f"{round(s['cost']['audit_rupees'] * 22000, -3):,.0f}"
     miss = story.missing()
     t["missing.text"] = "" if not miss else "### Who notices a missing phrase\n\n" + table(["Who looked", "Noticed", "Objected to a whole one"], [[x["name"], f"{x['k']} of {x['n']}", f"{x['wolf']['k']} of {x['wolf']['n']}" if x.get("wolf") else "-"] for x in miss["rows"]]) + ("\n\n" + miss["note"] if miss["note"] else "")
     t["miss.note"] = (read(RES / "notes.json") or {}).get("missing") or "It takes a reader who trips over the gap, and a strong model often repairs the sentence in its head without saying so."
+    t["repeats.note"] = (read(RES / "notes.json") or {}).get("repeats", "")
     t["tests"] = count_tests()
     return t
 
@@ -127,7 +131,7 @@ def level_text(s: dict[str, Any]) -> dict[str, Any]:
 
 def cost_text(s: dict[str, Any]) -> dict[str, Any]:
     c = s["cost"]
-    return {"cost.text": table(["", "Model cost per question"], [["Quant", f"${c['qa_usd']:.3f}, about ₹{c['qa_rupees']:.0f}"], ["Logic sets", f"${c['set_usd']:.3f}, about ₹{c['set_rupees']:.0f}"], ["Reading", f"${c['reading_usd']:.3f}, about ₹{c['reading_rupees']:.0f}"]]) + f"\n\nThis counts every draft, every repair and every blind reading, at list prices, with the dollar at ₹{c['rate']}. {c['first_try']['k']} of {c['first_try']['n']} Quant questions were accepted on the first draft. A Quant question takes about {c['qa_median_s']} seconds of model time from brief to verdict. The checks written in code take well under a second and cost nothing."}
+    return {"cost.text": table(["", "Model cost per question"], [["Quant", f"${c['qa_usd']:.3f}, about ₹{c['qa_rupees']:.0f}"], ["Logic sets", f"${c['set_usd']:.3f}, about ₹{c['set_rupees']:.0f}"], ["Reading", f"${c['reading_usd']:.3f}, about ₹{c['reading_rupees']:.0f}"]]) + f"\n\nThis counts every draft, every repair, every blind reading, the second proof and the coach, at list prices, with the dollar at ₹{c['rate']}. {c['first_try']['k']} of {c['first_try']['n']} Quant questions were accepted on the first draft. A Quant question takes about {c['qa_median_s']} seconds of model time from brief to verdict. The checks written in code cost nothing. Half the questions take {story.speed()} and the slowest takes {story.slowest():.0f} seconds."}
 
 
 def errors_text(s: dict[str, Any], struck: list[dict[str, Any]], qa: list[dict[str, Any]]) -> dict[str, Any]:
@@ -140,11 +144,11 @@ def errors_text(s: dict[str, Any], struck: list[dict[str, Any]], qa: list[dict[s
     total = sum(n.values())
     text = f"{total} Quant drafts were sent back or struck on the way to {len(qa)} questions. This is the first thing that went wrong with each.\n\n" + table(["Reason", "Drafts"], [[names[k], v] for k, v in sorted(n.items(), key=lambda x: -x[1])]) if n else "No drafts were struck."
     c = s["closed_book"]
-    b = (read(RES / "before.json") or {}).get("closed_book") or {}
-    closed = f"In the first batch a small model picked the key {b['right']} times in {b['of']} without seeing the passage, where chance gives {b['of'] // 4}. The right option was always the careful, qualified one, and a model has read enough tests to know it. So the writer now sends six wrong options, and the three that fool that model best are the ones printed. On the questions in the bank it was right {c['right']} times in {c['of']}."
-    if c.get("other"):
-        closed += f" A second model, which had no say in choosing the options, was right {c['other']['right']} times in {c['other']['of']}."
-    closed += f" Whatever is still guessed four times in five goes to a person. *Change:* {'keep going round until the guesser does no better than chance.' if c['right'] * 3 > c['of'] else 'try it on students who skip the passage.'}"
+    b = read(RES / "before.json") or {}
+    one, two, three = b["closed_book"], b["second_batch"], b["third_batch"]
+    closed = f"In the first batch Haiku picked the key {one['right']} times in {one['of']} without seeing the passage, where chance gives {one['of'] // 4}. The right option was always the careful, qualified one, and a model has read enough tests to know it. So the writer now sends six wrong options, and the three that a stranger to the passage finds most convincing are printed. With Haiku as the stranger its own score fell to {two['right']} in {two['of']}, but Sonnet, which had not been consulted, still got {two['other']['right']} in {two['other']['of']}. With Sonnet as the stranger its score fell to {three['right']} in {three['of']}, and Haiku went back up to {three['other']['right']}. The options are only as hard as the reader they were written against. The bank keeps the better question from those two rounds. Guessed again from scratch, the finished set gives {story.NAMES.get(c['model'], c['model'])} {c['right']} in {c['of']}"
+    closed += f" and {story.NAMES.get(c['other']['model'], c['other']['model'])} {c['other']['right']} in {c['other']['of']}." if c.get("other") else "."
+    closed += " Whatever the two of them still get four times in five goes to a person. *Change:* try the questions on students who skip the passage, because a model's hunches are not a student's."
     return {"err.drafts": text, "err.closed": closed}
 
 
@@ -267,7 +271,7 @@ def pdf(t: dict[str, Any]) -> None:
     printer(page, DOCS / "Stet.pdf")
 
 
-SUMMARY = """A language model can draft a CAT question in half a minute. The trouble is the one in twenty with a wrong key, a second right option or a missing condition, because a student pays for that one.
+SUMMARY = """A language model can draft a CAT question in half a minute. The trouble is the odd one with a wrong key, a second right option or a missing condition, because a student pays for that one.
 
 Stet drafts questions for Quant, logic sets and reading, and then tries hard to break each one. The writer has to hand over evidence with every question: a program that finds the answer by another road, the mistake behind each wrong option, the clues behind each deduction, the lines behind each reading answer. Code tests that evidence. Two other models read the question without the key. What cannot be proved is struck, or goes to a teacher with the doubt written down.
 

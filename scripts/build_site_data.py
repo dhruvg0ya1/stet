@@ -230,6 +230,23 @@ def tampers(q: dict[str, Any], bank: Bank, altered: dict[str, Any], loose: dict[
     return out
 
 
+def telling(struck: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """A few struck drafts worth reading: one for each question, no two for the same reason more than twice, no mere typing slips."""
+    dull = ("invalid syntax", "unterminated", "not defined", "refused", "worked out")
+    order = ["reader", "single", "options", "working", "wording", "repeat", "key", "level"]
+    seen: set[str] = set()
+    kinds: Counter = Counter()
+    out = []
+    for s in sorted(struck, key=lambda x: order.index(x["box"])):
+        same = re.match(r"The proof gets (.+)\. The key says \1\.$", s["note"])
+        if same or any(d in s["note"] for d in dull) or s["brief"] in seen or kinds[s["box"]] >= 2:
+            continue
+        seen.add(s["brief"])
+        kinds[s["box"]] += 1
+        out.append(s)
+    return out[:8]
+
+
 def numbered(text: str, number: dict[str, int]) -> str:
     """Notes name a question by its id. The site calls it by its number."""
     return re.sub(r"\b(This is|Close to|like|to) ((?:qa|dilr|rc|va)-\d+(?:-\d)?)\b", lambda m: f"{m[1]} question {number[m[2]]}" if m[2] in number else m[0], text)
@@ -271,20 +288,21 @@ def main() -> None:
         fails = [m for m in s["marks"] if m["status"] == "fail"] or [m for m in s["marks"] if m["status"] == "query"]
         if fails:
             struck.append({"brief": s["brief"], "attempt": s["attempt"], "stem": p["stem"], "key": p.get("key") or p.get("answer_text"), "box": fails[0]["box"], "note": fails[0]["note"], "verdict": s["verdict"]})
-    raw = {n: read(ROOT / "evals" / "results" / f"{n}.json") for n in ("faults", "retrieval", "baseline", "explanations", "fresh", "summary")}
+    raw = {n: read(ROOT / "evals" / "results" / f"{n}.json") for n in ("faults", "retrieval", "fresh", "summary")}
     results = {k: {a: b for a, b in v.items() if a != "rows"} for k, v in raw.items() if v and k not in ("fresh", "summary")}
-    results.update({k: v for k, v in (("level", story.level(raw["summary"])), ("cost", story.cost(raw["summary"], raw["fresh"])), ("accuracy", story.accuracy(raw["summary"])), ("audit", story.audit()), ("missing", story.missing()), ("guessing", story.guessing(raw["summary"]))) if v})
+    results.update({k: v for k, v in (("level", story.level(raw["summary"])), ("cost", story.cost(raw["summary"], raw["fresh"])), ("accuracy", story.accuracy(raw["summary"])), ("audit", story.audit()), ("missing", story.missing()), ("guessing", story.guessing(raw["summary"])), ("explanations", story.explanations()), ("alone", story.alone()), ("repeats", story.read("notes.json").get("repeats", ""))) if v})
     data = {
         "boxes": [{"id": b, "name": n, "asks": a} for b, n, a in BOXES], "items": items, "sets": sets, "passages": passages,
-        "hero": {"id": hero["id"], "tampers": tampers(hero, bank, altered, loose)}, "twins": twins, "struck": struck,
+        "hero": {"id": hero["id"], "tampers": tampers(hero, bank, altered, loose)}, "twins": twins, "struck": telling(struck),
         "counts": {"questions": len(items), "verdicts": Counter(x["verdict"] for x in items), "sections": Counter(x["section"] for x in items), "cards": len(cards), "tested": sum(1 for c in cards.values() if c.test)},
         "shelf": [{"id": c.id, "topic": c.topic, "title": c.title, "says": c.says, "when": c.when, "slips": c.slips, "tested": bool(c.test)} for c in cards.values()],
     }  # fmt: skip
     (OUT / "site.json").write_text(numbered(json.dumps(data, ensure_ascii=False), number), encoding="utf-8")
     keep = ("id", "section", "topic", "skill", "lod", "format", "stem", "params", "let", "answer", "unit", "options", "key", "slips", "proof", "proof_note", "solution")
+    slow = {r["id"] for r in read(ROOT / "evals" / "results" / "check-times.json") if r["s"] > 1.5}  # a browser is several times slower
     maths = [t for t in TOPICS if any(q["topic"] == t for q in qa)]
     bench = {
-        "questions": [{**{k: q[k] for k in keep if k in q}, "n": number[q["id"]], "name": f"{TOPICS[q['topic']]}, level {level(q, q['lod'])}", "plain": fill(q["stem"], values(q))} for q in qa],
+        "questions": [{**{k: q[k] for k in keep if k in q}, "n": number[q["id"]], "name": f"{TOPICS[q['topic']]}, level {level(q, q['lod'])}", "plain": fill(q["stem"], values(q))} for q in qa if q["id"] not in slow],
         "topics": [(t, TOPICS[t]) for t in maths], "cards": {t: "\n".join(c.brief() for c in cards.values() if c.topic == t) for t in maths},
     }  # fmt: skip
     (OUT / "bench.json").write_text(json.dumps(bench, ensure_ascii=False), encoding="utf-8")

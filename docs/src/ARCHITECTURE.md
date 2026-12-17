@@ -9,7 +9,8 @@
 3. **Draft.** The model returns a stem, the numbers by name, the worked solution as calculations, three wrong options with the mistake behind each, and a separate program that finds the answer by another road.
 4. **Checks.** Code runs first, because it is free and certain. If nothing has failed, two models read the question blind. Broken drafts never reach them, which is where most of the saving comes from.
 5. **Back to the writer.** A failed draft returns with the marks on it, in words. A level 3 draft also returns if the blind readers call it easier. The writer has three tries, and the best one is kept, which is not always the last.
-6. **Desk.** A question with no failure and little doubt stands. A question with doubts waits for a person, with the doubts listed.
+6. **Coach.** Another model reads the solution as a coach would, scores it on the rubric, and sends it back with a note if it only shows the calculation. The question and its proof are not touched.
+7. **Desk.** A question with no failure and little doubt stands. A question with doubts waits for a person, with the doubts listed.
 
 Logic sets and reading passages follow the same path with different evidence. A set carries its clues twice, in English and as expressions. A passage carries numbered sentences.
 
@@ -61,7 +62,7 @@ Two questions can share no phrase and still be the same sum. A job done by two p
 
 | Decision | Reason |
 |---|---|
-| Code decides, models give evidence | A model asked to check its own work tends to agree with itself. It is asked for an opinion only where code has none to offer |
+| Code decides, models give evidence | Code gives the same verdict every time, costs nothing and leaves a proof a teacher can run. A model asked for its opinion was good at this too when I tested it, but it leaves nothing behind that can be checked |
 | Proofs run in a sandbox | A model's code is untrusted. Each node of the syntax tree is checked against a short list. No imports, no attributes beyond a few list and set methods, no files. Every turn of every loop costs a tick from a fixed budget |
 | Exact fractions | 0.1 + 0.2 is 0.3 here. SymPy is loaded only when a question has a root, a log or pi in it |
 | The checks use only the standard library | The same files run on the command line, in CI and in a browser through Pyodide |
@@ -77,7 +78,7 @@ Two questions can share no phrase and still be the same sum. A job done by two p
 |---|---|
 | Writing Quant | {{m.qa}} |
 | Writing logic sets and reading questions | {{m.sets}} |
-| Writing the second proof | Sonnet 5.5 |
+| Writing the second proof, coaching the solutions | Sonnet 5.5 |
 | Reading blind | Haiku 5.5 and Sonnet 5.5 |
 | Sitting the paper afterwards | Qwen 3.5 9B, Gemma 4 E4B, Qwen 3.5 2B, on free GitHub runners |
 

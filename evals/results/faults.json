@@ -3,26 +3,26 @@
   "wrong-key": {
    "name": "The key points at a wrong option",
    "ought": "key",
-   "k": 79,
-   "n": 79,
+   "k": 81,
+   "n": 81,
    "share": 1.0,
-   "low": 0.9536,
+   "low": 0.9547,
    "high": 1.0,
    "boxes": {
-    "key": 0.848,
-    "working": 0.418,
-    "single": 0.354,
-    "options": 0.354,
-    "reader": 0.152
+    "key": 0.852,
+    "working": 0.481,
+    "options": 0.37,
+    "single": 0.37,
+    "reader": 0.148
    }
   },
   "no-right-option": {
    "name": "The right value is not among the options",
    "ought": "single",
-   "k": 28,
-   "n": 28,
+   "k": 30,
+   "n": 30,
    "share": 1.0,
-   "low": 0.8794,
+   "low": 0.8865,
    "high": 1.0,
    "boxes": {
     "key": 1.0,
@@ -32,10 +32,10 @@
   "two-right": {
    "name": "A second option is worth the same",
    "ought": "single",
-   "k": 44,
-   "n": 44,
+   "k": 46,
+   "n": 46,
    "share": 1.0,
-   "low": 0.9197,
+   "low": 0.9229,
    "high": 1.0,
    "boxes": {
     "single": 1.0
@@ -44,24 +44,24 @@
   "edited-number": {
    "name": "A number in the question was edited later",
    "ought": "key",
-   "k": 42,
-   "n": 42,
+   "k": 45,
+   "n": 45,
    "share": 1.0,
-   "low": 0.9162,
+   "low": 0.9213,
    "high": 1.0,
    "boxes": {
     "key": 1.0,
-    "working": 0.714,
-    "single": 0.333
+    "working": 0.844,
+    "single": 0.378
    }
   },
   "bad-line": {
    "name": "One line of the working is false",
    "ought": "working",
-   "k": 42,
-   "n": 42,
+   "k": 43,
+   "n": 43,
    "share": 1.0,
-   "low": 0.9162,
+   "low": 0.918,
    "high": 1.0,
    "boxes": {
     "working": 1.0
@@ -70,79 +70,78 @@
   "slip-misprint": {
    "name": "A wrong option does not match its own mistake",
    "ought": "options",
-   "k": 28,
-   "n": 28,
+   "k": 30,
+   "n": 30,
    "share": 1.0,
-   "low": 0.8794,
+   "low": 0.8865,
    "high": 1.0,
    "boxes": {
-    "options": 1.0,
-    "single": 0.036
+    "options": 1.0
    }
   },
   "copied-proof": {
    "name": "The proof just returns the key it was given",
    "ought": "key",
-   "k": 28,
-   "n": 28,
+   "k": 30,
+   "n": 30,
    "share": 1.0,
-   "low": 0.8794,
+   "low": 0.8865,
    "high": 1.0,
    "boxes": {
     "key": 1.0,
-    "single": 1.0,
     "options": 1.0,
-    "working": 0.786
+    "single": 1.0,
+    "working": 0.9
    }
   },
   "loosened": {
-   "name": "A needed condition is missing",
+   "name": "A condition was taken out",
    "ought": "wording",
-   "k": 34,
-   "n": 43,
-   "share": 0.7907,
-   "low": 0.6479,
-   "high": 0.8858,
+   "k": 42,
+   "n": 45,
+   "share": 0.9333,
+   "low": 0.8214,
+   "high": 0.9771,
    "boxes": {
-    "wording": 0.744,
-    "reader": 0.605
+    "single": 0.822,
+    "wording": 0.8,
+    "reader": 0.733
    }
   },
   "reworded": {
    "name": "Same question, reworded",
    "ought": "repeat",
-   "k": 42,
-   "n": 43,
-   "share": 0.9767,
-   "low": 0.8794,
-   "high": 0.9959,
+   "k": 44,
+   "n": 45,
+   "share": 0.9778,
+   "low": 0.8843,
+   "high": 0.9961,
    "boxes": {
-    "repeat": 0.977
+    "repeat": 0.978
    }
   },
   "retold": {
    "name": "Same question, new story and new numbers",
    "ought": "repeat",
-   "k": 24,
-   "n": 28,
-   "share": 0.8571,
-   "low": 0.6851,
-   "high": 0.943,
+   "k": 32,
+   "n": 40,
+   "share": 0.8,
+   "low": 0.6524,
+   "high": 0.895,
    "boxes": {
-    "repeat": 0.857
+    "repeat": 0.8
    }
   },
   "wrong-level": {
    "name": "Labelled two levels off",
    "ought": "level",
-   "k": 17,
-   "n": 17,
+   "k": 16,
+   "n": 16,
    "share": 1.0,
-   "low": 0.8157,
+   "low": 0.8064,
    "high": 1.0,
    "boxes": {
-    "level": 1.0,
-    "wording": 0.059
+    "level": 1.0
    }
   },
   "clue-dropped": {
@@ -209,11 +208,11 @@
   }
  },
  "all": {
-  "k": 596,
-  "n": 614,
-  "share": 0.9707,
-  "low": 0.9541,
-  "high": 0.9814
+  "k": 627,
+  "n": 643,
+  "share": 0.9751,
+  "low": 0.96,
+  "high": 0.9846
  },
- "planted": 614
+ "planted": 643
 }

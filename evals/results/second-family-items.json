@@ -1,631 +1,421 @@
 [
  {
-  "id": "missing/cut/qa-01",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nThe price of cooking oil changes by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys? (The answer is a number, in %.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/1/rc-01-1",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ1. Which of the following best captures the passage as a whole?\n   A. A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally blames writers who copied old accounts until small errors grew into a false town.\n   B. A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally finds that writers made up the town to sell books to readers who craved the strange.\n   C. A tiny camp grew in memory into a crowded town; after testing several explanations, the author settles on the tale's power to comfort hard-pressed sailors and amuse readers on land.\n   D. A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally decides that none of the explanations can be judged.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 1)",
+  "key": "C",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-01",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nThe price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?\n(The answer is a number, in %.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/2/rc-01-1",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ1. Which of the following best captures the passage as a whole?\n   A. A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally blames writers who copied old accounts until small errors grew into a false town.\n   B. A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally finds that writers made up the town to sell books to readers who craved the strange.\n   C. A tiny camp grew in memory into a crowded town; after testing several explanations, the author settles on the tale's power to comfort hard-pressed sailors and amuse readers on land.\n   D. A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally decides that none of the explanations can be judged.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 2)",
+  "key": "C",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-02",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nIn a class, exactly 45% of the girls wear glasses and exactly 24% of the boys wear glasses. Taking the whole class together, exactly 32% of the students wear glasses. What is the number of students in the class?\n(The answer is a number, in students.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/3/rc-01-1",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ1. Which of the following best captures the passage as a whole?\n   A. A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally blames writers who copied old accounts until small errors grew into a false town.\n   B. A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally finds that writers made up the town to sell books to readers who craved the strange.\n   C. A tiny camp grew in memory into a crowded town; after testing several explanations, the author settles on the tale's power to comfort hard-pressed sailors and amuse readers on land.\n   D. A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally decides that none of the explanations can be judged.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 3)",
+  "key": "C",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-02",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nIn a class, exactly 45% of the girls wear glasses and exactly 24% of the boys wear glasses. Taking the whole class together, exactly 32% of the students wear glasses. What is the smallest possible number of students in the class?\n(The answer is a number, in students.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/4/rc-01-1",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ1. Which of the following best captures the passage as a whole?\n   A. A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally blames writers who copied old accounts until small errors grew into a false town.\n   B. A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally finds that writers made up the town to sell books to readers who craved the strange.\n   C. A tiny camp grew in memory into a crowded town; after testing several explanations, the author settles on the tale's power to comfort hard-pressed sailors and amuse readers on land.\n   D. A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally decides that none of the explanations can be judged.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 4)",
+  "key": "C",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-03",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nIn an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and is 10 marks away from the pass mark. What are the full marks of the exam?\n(The answer is a number, in marks.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/5/rc-01-1",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ1. Which of the following best captures the passage as a whole?\n   A. A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally blames writers who copied old accounts until small errors grew into a false town.\n   B. A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally finds that writers made up the town to sell books to readers who craved the strange.\n   C. A tiny camp grew in memory into a crowded town; after testing several explanations, the author settles on the tale's power to comfort hard-pressed sailors and amuse readers on land.\n   D. A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally decides that none of the explanations can be judged.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 5)",
+  "key": "C",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-03",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nIn an exam, Asha scores 36% of the full marks and fails by 14 marks. Bilal scores 44% of the full marks and passes by 10 marks. What are the full marks of the exam?\n(The answer is a number, in marks.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/1/rc-01-2",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ2. Why does the author mention Moby-Dick?\n   A. To show that real whaling already held readers' attention, which weakens the idea that writers made up the town to win an audience.\n   B. To contrast the excitement of whaling fiction with the dull reality that sailors recorded at sea.\n   C. To show that famous fiction about whaling helped spread the Blubber Town legend among readers at home.\n   D. To suggest that writers about whaling often embellished their stories so that common readers would buy them.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 1)",
+  "key": "A",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-04",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nIn a company, 90% of the managers are women and 40% of the other employees are women. What percentage of the company's women are managers? (The answer is a number, in %.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/2/rc-01-2",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ2. Why does the author mention Moby-Dick?\n   A. To show that real whaling already held readers' attention, which weakens the idea that writers made up the town to win an audience.\n   B. To contrast the excitement of whaling fiction with the dull reality that sailors recorded at sea.\n   C. To show that famous fiction about whaling helped spread the Blubber Town legend among readers at home.\n   D. To suggest that writers about whaling often embellished their stories so that common readers would buy them.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 2)",
+  "key": "A",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-04",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nIn a company, 90% of the managers are women and 40% of the other employees are women. Overall, 50% of all employees are women. What percentage of the company's women are managers?\n(The answer is a number, in %.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/3/rc-01-2",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ2. Why does the author mention Moby-Dick?\n   A. To show that real whaling already held readers' attention, which weakens the idea that writers made up the town to win an audience.\n   B. To contrast the excitement of whaling fiction with the dull reality that sailors recorded at sea.\n   C. To show that famous fiction about whaling helped spread the Blubber Town legend among readers at home.\n   D. To suggest that writers about whaling often embellished their stories so that common readers would buy them.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 3)",
+  "key": "A",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-05",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA shopkeeper sold two mixer grinders. He made a profit of 25% on one and a loss of 20% on the other, both measured on cost price. On the whole deal he lost Rs 60. What was the cost price, in rupees, of the grinder sold at a loss?\n(The answer is a number, in rupees.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/4/rc-01-2",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ2. Why does the author mention Moby-Dick?\n   A. To show that real whaling already held readers' attention, which weakens the idea that writers made up the town to win an audience.\n   B. To contrast the excitement of whaling fiction with the dull reality that sailors recorded at sea.\n   C. To show that famous fiction about whaling helped spread the Blubber Town legend among readers at home.\n   D. To suggest that writers about whaling often embellished their stories so that common readers would buy them.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 4)",
+  "key": "A",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-05",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA shopkeeper sold two mixer grinders for the same price each. He made a profit of 25% on one and a loss of 20% on the other, both measured on cost price. On the whole deal he lost Rs 60. What was the cost price, in rupees, of the grinder sold at a loss?\n(The answer is a number, in rupees.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/5/rc-01-2",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ2. Why does the author mention Moby-Dick?\n   A. To show that real whaling already held readers' attention, which weakens the idea that writers made up the town to win an audience.\n   B. To contrast the excitement of whaling fiction with the dull reality that sailors recorded at sea.\n   C. To show that famous fiction about whaling helped spread the Blubber Town legend among readers at home.\n   D. To suggest that writers about whaling often embellished their stories so that common readers would buy them.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 5)",
+  "key": "A",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-06",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA shopkeeper buys rice at Rs 40 per kg and marks it 25% above cost. On any single bill for 12 kg or more, he gives 20% off the marked price. His scale is rigged: whenever it shows 1 kg, it holds only 800 g. Ravi knows this. He needs at least 8 kg of rice, buys it in one bill and pays the least amount possible. What is the shopkeeper's profit, in rupees, on this sale? (The answer is a number, in rupees.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/1/rc-01-3",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ3. Which of the following can be inferred from the passage?\n   A. Smeerenburg was left empty when Dutch whaling in the Arctic went into a long decline.\n   B. Smeerenburg was left empty after Dutch whalers lost their Svalbard grounds to rival fleets.\n   C. Smeerenburg was left empty when whales near Svalbard became too scarce to be worth hunting.\n   D. Smeerenburg was left empty at a time when Dutch whaling was expanding rather than shrinking.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 1)",
+  "key": "D",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-06",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA shopkeeper buys rice at Rs 40 per kg and marks it 25% above cost. On any single bill for 12 kg or more, he gives 20% off the marked price. His scale is rigged: whenever it shows 1 kg, it holds only 800 g, and he bills by what the scale shows. Ravi knows this. He needs at least 8 kg of rice, buys it in one bill and pays the least amount possible. What is the shopkeeper's profit, in rupees, on this sale?\n(The answer is a number, in rupees.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/2/rc-01-3",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ3. Which of the following can be inferred from the passage?\n   A. Smeerenburg was left empty when Dutch whaling in the Arctic went into a long decline.\n   B. Smeerenburg was left empty after Dutch whalers lost their Svalbard grounds to rival fleets.\n   C. Smeerenburg was left empty when whales near Svalbard became too scarce to be worth hunting.\n   D. Smeerenburg was left empty at a time when Dutch whaling was expanding rather than shrinking.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 2)",
+  "key": "D",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-07",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA fruit seller buys 200 kg of apples at Rs 80 per kg. 10% of the apples rot. He sells 30 kg of the good apples at a loss of 25% on the cost price. At what price, in rupees per kg, must he sell all the remaining apples to make an overall profit of 20% on his total cost?\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/3/rc-01-3",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ3. Which of the following can be inferred from the passage?\n   A. Smeerenburg was left empty when Dutch whaling in the Arctic went into a long decline.\n   B. Smeerenburg was left empty after Dutch whalers lost their Svalbard grounds to rival fleets.\n   C. Smeerenburg was left empty when whales near Svalbard became too scarce to be worth hunting.\n   D. Smeerenburg was left empty at a time when Dutch whaling was expanding rather than shrinking.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 3)",
+  "key": "D",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-07",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA fruit seller buys 200 kg of apples at Rs 80 per kg. 10% of the apples rot and are thrown away. He sells 30 kg of the good apples at a loss of 25% on the cost price. At what price, in rupees per kg, must he sell all the remaining apples to make an overall profit of 20% on his total cost?\n(The answer is a number, in rupees per kg.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/4/rc-01-3",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ3. Which of the following can be inferred from the passage?\n   A. Smeerenburg was left empty when Dutch whaling in the Arctic went into a long decline.\n   B. Smeerenburg was left empty after Dutch whalers lost their Svalbard grounds to rival fleets.\n   C. Smeerenburg was left empty when whales near Svalbard became too scarce to be worth hunting.\n   D. Smeerenburg was left empty at a time when Dutch whaling was expanding rather than shrinking.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 4)",
+  "key": "D",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-08",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA sum is invested at a fixed rate of compound interest, compounded yearly. Compound interest exceeds simple interest by Rs 500 over two years. What is the rate of interest per annum?\n(The answer is a number, in %.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/5/rc-01-3",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ3. Which of the following can be inferred from the passage?\n   A. Smeerenburg was left empty when Dutch whaling in the Arctic went into a long decline.\n   B. Smeerenburg was left empty after Dutch whalers lost their Svalbard grounds to rival fleets.\n   C. Smeerenburg was left empty when whales near Svalbard became too scarce to be worth hunting.\n   D. Smeerenburg was left empty at a time when Dutch whaling was expanding rather than shrinking.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 5)",
+  "key": "D",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-08",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA sum is invested at a fixed rate of compound interest, compounded yearly. Compound interest exceeds simple interest by Rs 500 over two years and by Rs 1600 over three years. What is the rate of interest per annum?\n(The answer is a number, in %.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/1/rc-01-4",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ4. Which of the following, if true, would most weaken the explanation the author calls \"a more generous interpretation\"?\n   A. The crew on each Dutch whaling ship grew larger after 1642, as the fleet itself grew.\n   B. Scoresby's notes show he knew how few Dutch ships went whaling in the years Smeerenburg was in use.\n   C. Open-sea whalers had dry, roomy quarters and went ashore every few weeks.\n   D. Each writer on the town checked earlier accounts and struck out every detail he could not confirm.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 1)",
+  "key": "B",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-09",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nMeena borrows Rs 31000 at 10% per year, compounded yearly. She clears the loan in two payments, one at the end of the first year and one at the end of the second year. How much, in rupees, is the second payment?\n(The answer is a number, in rupees.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/2/rc-01-4",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ4. Which of the following, if true, would most weaken the explanation the author calls \"a more generous interpretation\"?\n   A. The crew on each Dutch whaling ship grew larger after 1642, as the fleet itself grew.\n   B. Scoresby's notes show he knew how few Dutch ships went whaling in the years Smeerenburg was in use.\n   C. Open-sea whalers had dry, roomy quarters and went ashore every few weeks.\n   D. Each writer on the town checked earlier accounts and struck out every detail he could not confirm.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 2)",
+  "key": "B",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-09",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nMeena borrows Rs 31000 at 10% per year, compounded yearly. She clears the loan in two payments, one at the end of the first year and one at the end of the second year. The second payment is 2 times the first. How much, in rupees, is the second payment?\n(The answer is a number, in rupees.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/3/rc-01-4",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ4. Which of the following, if true, would most weaken the explanation the author calls \"a more generous interpretation\"?\n   A. The crew on each Dutch whaling ship grew larger after 1642, as the fleet itself grew.\n   B. Scoresby's notes show he knew how few Dutch ships went whaling in the years Smeerenburg was in use.\n   C. Open-sea whalers had dry, roomy quarters and went ashore every few weeks.\n   D. Each writer on the town checked earlier accounts and struck out every detail he could not confirm.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 3)",
+  "key": "B",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-10",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nThe average age of the 8 members of a club is 40 years. One member leaves, and his daughter joins the club in his place. What is the average age of the club now? (The answer is a number, in years.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/4/rc-01-4",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ4. Which of the following, if true, would most weaken the explanation the author calls \"a more generous interpretation\"?\n   A. The crew on each Dutch whaling ship grew larger after 1642, as the fleet itself grew.\n   B. Scoresby's notes show he knew how few Dutch ships went whaling in the years Smeerenburg was in use.\n   C. Open-sea whalers had dry, roomy quarters and went ashore every few weeks.\n   D. Each writer on the town checked earlier accounts and struck out every detail he could not confirm.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 4)",
+  "key": "B",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-10",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nThe average age of the 8 members of a club is 40 years. One member leaves, and his daughter joins the club in his place. She is 24 years younger than her father. What is the average age of the club now?\n(The answer is a number, in years.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/5/rc-01-4",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ4. Which of the following, if true, would most weaken the explanation the author calls \"a more generous interpretation\"?\n   A. The crew on each Dutch whaling ship grew larger after 1642, as the fleet itself grew.\n   B. Scoresby's notes show he knew how few Dutch ships went whaling in the years Smeerenburg was in use.\n   C. Open-sea whalers had dry, roomy quarters and went ashore every few weeks.\n   D. Each writer on the town checked earlier accounts and struck out every detail he could not confirm.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 5)",
+  "key": "B",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-11",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA vessel holds 80 litres of pure milk. Some of the milk is drawn off and replaced by water. After thorough mixing, 40 litres of the mixture are drawn off and again replaced by water. How many litres of water are in the vessel now?\n(The answer is a number, in litres.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/1/rc-02-1",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ1. Which of the following best states the central claim of the passage?\n   A. Credit in post-revolutionary France weighed on every class from peasants to aristocrats, and the manuals on running up debts were written to ease that general burden.\n   B. Status-based credit survived alongside the new legal order of contract, and the literature on making debts mocked the results for the benefit of a dispossessed elite.\n   C. Credit in post-revolutionary France still carried the weight of rank as well as money, and the manuals on running up debts urged ruined gentlemen to repay promptly and so regain their standing.\n   D. Credit in post-revolutionary France rested on the Civil Code's sacred right to property, and the manuals on running up debts treated debtors as criminals for owing rather than owning.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 1)",
+  "key": "B",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-11",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA vessel holds 80 litres of pure milk. 20 litres are drawn off and replaced by water. After thorough mixing, 40 litres of the mixture are drawn off and again replaced by water. How many litres of water are in the vessel now?\n(The answer is a number, in litres.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/2/rc-02-1",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ1. Which of the following best states the central claim of the passage?\n   A. Credit in post-revolutionary France weighed on every class from peasants to aristocrats, and the manuals on running up debts were written to ease that general burden.\n   B. Status-based credit survived alongside the new legal order of contract, and the literature on making debts mocked the results for the benefit of a dispossessed elite.\n   C. Credit in post-revolutionary France still carried the weight of rank as well as money, and the manuals on running up debts urged ruined gentlemen to repay promptly and so regain their standing.\n   D. Credit in post-revolutionary France rested on the Civil Code's sacred right to property, and the manuals on running up debts treated debtors as criminals for owing rather than owning.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 2)",
+  "key": "B",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-12",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nThree acid solutions of strength 20%, 35% and 60% are mixed to get exactly 90 litres of a 40% solution. At least 1 litre of each is used. In how many different ways can the mixture be made?\n(The answer is a number, in ways.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/3/rc-02-1",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ1. Which of the following best states the central claim of the passage?\n   A. Credit in post-revolutionary France weighed on every class from peasants to aristocrats, and the manuals on running up debts were written to ease that general burden.\n   B. Status-based credit survived alongside the new legal order of contract, and the literature on making debts mocked the results for the benefit of a dispossessed elite.\n   C. Credit in post-revolutionary France still carried the weight of rank as well as money, and the manuals on running up debts urged ruined gentlemen to repay promptly and so regain their standing.\n   D. Credit in post-revolutionary France rested on the Civil Code's sacred right to property, and the manuals on running up debts treated debtors as criminals for owing rather than owning.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 3)",
+  "key": "B",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-12",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nThree acid solutions of strength 20%, 35% and 60% are mixed to get exactly 90 litres of a 40% solution. Each solution is used in a whole number of litres, and at least 1 litre of each is used. In how many different ways can the mixture be made?\n(The answer is a number, in ways.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/4/rc-02-1",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ1. Which of the following best states the central claim of the passage?\n   A. Credit in post-revolutionary France weighed on every class from peasants to aristocrats, and the manuals on running up debts were written to ease that general burden.\n   B. Status-based credit survived alongside the new legal order of contract, and the literature on making debts mocked the results for the benefit of a dispossessed elite.\n   C. Credit in post-revolutionary France still carried the weight of rank as well as money, and the manuals on running up debts urged ruined gentlemen to repay promptly and so regain their standing.\n   D. Credit in post-revolutionary France rested on the Civil Code's sacred right to property, and the manuals on running up debts treated debtors as criminals for owing rather than owning.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 4)",
+  "key": "B",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-13",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nThe monthly incomes of Ravi and Sunil are in the ratio 4 : 3, and their monthly expenses are in the ratio 3 : 2. If Sunil saves Rs 5600 a month, what is Ravi's monthly income? (The answer is a number, in rupees.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/5/rc-02-1",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ1. Which of the following best states the central claim of the passage?\n   A. Credit in post-revolutionary France weighed on every class from peasants to aristocrats, and the manuals on running up debts were written to ease that general burden.\n   B. Status-based credit survived alongside the new legal order of contract, and the literature on making debts mocked the results for the benefit of a dispossessed elite.\n   C. Credit in post-revolutionary France still carried the weight of rank as well as money, and the manuals on running up debts urged ruined gentlemen to repay promptly and so regain their standing.\n   D. Credit in post-revolutionary France rested on the Civil Code's sacred right to property, and the manuals on running up debts treated debtors as criminals for owing rather than owning.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 5)",
+  "key": "B",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-13",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nThe monthly incomes of Ravi and Sunil are in the ratio 4 : 3, and their monthly expenses are in the ratio 3 : 2. Each month, Ravi's savings (income minus expenses) are exactly equal to Sunil's expenses. If Sunil saves Rs 5600 a month, what is Ravi's monthly income?\n(The answer is a number, in rupees.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/1/rc-02-2",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ2. The author lists the confiscation of land, protracted war, the paper-money inflation and national bankruptcy (sentence 15) mainly in order to\n   A. explain why so many French people of every class were weighed down by debt at the start of the nineteenth century.\n   B. argue that the Civil Code's defence of property was a direct reaction to revolutionary confiscations of land.\n   C. show that the Revolution's turmoil destroyed the aristocratic economy of regard once and for all.\n   D. point out that the Revolution which preached the sanctity of property also showed wealth to be arbitrary, setting up the demand for advice and satire.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 1)",
+  "key": "D",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-14",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nAmit and Bina together hold some coins, and the total never changes. At first Amit and Bina have coins in the ratio 4:5. Amit gives Bina some coins, and the ratio becomes 3:4. Bina then gives Amit some coins, and the ratio becomes 5:6. Amit's first gift was more than 15 coins. What is the total number of coins?\n(The answer is a number, in coins.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/2/rc-02-2",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ2. The author lists the confiscation of land, protracted war, the paper-money inflation and national bankruptcy (sentence 15) mainly in order to\n   A. explain why so many French people of every class were weighed down by debt at the start of the nineteenth century.\n   B. argue that the Civil Code's defence of property was a direct reaction to revolutionary confiscations of land.\n   C. show that the Revolution's turmoil destroyed the aristocratic economy of regard once and for all.\n   D. point out that the Revolution which preached the sanctity of property also showed wealth to be arbitrary, setting up the demand for advice and satire.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 2)",
+  "key": "D",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-14",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nAmit and Bina together hold some coins, and the total never changes. At first Amit and Bina have coins in the ratio 4:5. Amit gives Bina some coins, and the ratio becomes 3:4. Bina then gives Amit some coins, and the ratio becomes 5:6. Amit's first gift was more than 15 coins. What is the least possible total number of coins?\n(The answer is a number, in coins.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/3/rc-02-2",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ2. The author lists the confiscation of land, protracted war, the paper-money inflation and national bankruptcy (sentence 15) mainly in order to\n   A. explain why so many French people of every class were weighed down by debt at the start of the nineteenth century.\n   B. argue that the Civil Code's defence of property was a direct reaction to revolutionary confiscations of land.\n   C. show that the Revolution's turmoil destroyed the aristocratic economy of regard once and for all.\n   D. point out that the Revolution which preached the sanctity of property also showed wealth to be arbitrary, setting up the demand for advice and satire.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 3)",
+  "key": "D",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-15",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA can finish a job alone in 12 days and B can finish it alone in 24 days. B leaves after 4 days and A completes the rest alone. In how many days in all is the job finished, counting from the day they started? (The answer is a number, in days.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/4/rc-02-2",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ2. The author lists the confiscation of land, protracted war, the paper-money inflation and national bankruptcy (sentence 15) mainly in order to\n   A. explain why so many French people of every class were weighed down by debt at the start of the nineteenth century.\n   B. argue that the Civil Code's defence of property was a direct reaction to revolutionary confiscations of land.\n   C. show that the Revolution's turmoil destroyed the aristocratic economy of regard once and for all.\n   D. point out that the Revolution which preached the sanctity of property also showed wealth to be arbitrary, setting up the demand for advice and satire.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 4)",
+  "key": "D",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-15",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA can finish a job alone in 12 days and B can finish it alone in 24 days. They start the job together, but B leaves after 4 days and A completes the rest alone. In how many days in all is the job finished, counting from the day they started?\n(The answer is a number, in days.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/5/rc-02-2",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ2. The author lists the confiscation of land, protracted war, the paper-money inflation and national bankruptcy (sentence 15) mainly in order to\n   A. explain why so many French people of every class were weighed down by debt at the start of the nineteenth century.\n   B. argue that the Civil Code's defence of property was a direct reaction to revolutionary confiscations of land.\n   C. show that the Revolution's turmoil destroyed the aristocratic economy of regard once and for all.\n   D. point out that the Revolution which preached the sanctity of property also showed wealth to be arbitrary, setting up the demand for advice and satire.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 5)",
+  "key": "D",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-16",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nAn empty tank holds 150 litres. A pipe fills it at 10 litres a minute. A small hole in the side lets water out at a steady rate, but only while the water level is above the hole. With one pipe running, the tank is full in 24 minutes. The full tank is then left with all pipes shut. For how many minutes does water keep leaking out?\n(The answer is a number, in minutes.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/1/rc-02-3",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ3. Which of the following can be inferred about the older aristocratic culture of credit described in the passage?\n   A. A noble who promptly settled his bill with a tailor might be seen as slighting a social norm rather than honouring one.\n   B. Nobles accepted a duty to repay equals and inferiors alike, though in practice they often fell short of it.\n   C. A noble who left his tailor unpaid lost credit in the older sense, since his reputation suffered in the eyes of his peers.\n   D. Paying any debt at all, whoever the creditor, was regarded as dishonourable among eighteenth-century aristocrats.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 1)",
+  "key": "A",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-16",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nAn empty tank holds 150 litres. A pipe fills it at 10 litres a minute. A small hole in the side lets water out at a steady rate, but only while the water level is above the hole. With one pipe running, the tank is full in 24 minutes. With two such pipes running, it is full in 9 minutes. The full tank is then left with all pipes shut. For how many minutes does water keep leaking out?\n(The answer is a number, in minutes.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/2/rc-02-3",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ3. Which of the following can be inferred about the older aristocratic culture of credit described in the passage?\n   A. A noble who promptly settled his bill with a tailor might be seen as slighting a social norm rather than honouring one.\n   B. Nobles accepted a duty to repay equals and inferiors alike, though in practice they often fell short of it.\n   C. A noble who left his tailor unpaid lost credit in the older sense, since his reputation suffered in the eyes of his peers.\n   D. Paying any debt at all, whoever the creditor, was regarded as dishonourable among eighteenth-century aristocrats.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 2)",
+  "key": "A",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-17",
-  "ask": "You check exam questions before they are printed. Here is one.\n\n15 workers, all equally fast, can finish a job in 30 days. A contractor starts the same job with 8 workers on day 1. At the start of each later day, more workers join, and nobody leaves. All workers work the full day. How many days does the job take?\n(The answer is a number, in days.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/3/rc-02-3",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ3. Which of the following can be inferred about the older aristocratic culture of credit described in the passage?\n   A. A noble who promptly settled his bill with a tailor might be seen as slighting a social norm rather than honouring one.\n   B. Nobles accepted a duty to repay equals and inferiors alike, though in practice they often fell short of it.\n   C. A noble who left his tailor unpaid lost credit in the older sense, since his reputation suffered in the eyes of his peers.\n   D. Paying any debt at all, whoever the creditor, was regarded as dishonourable among eighteenth-century aristocrats.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 3)",
+  "key": "A",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-17",
-  "ask": "You check exam questions before they are printed. Here is one.\n\n15 workers, all equally fast, can finish a job in 30 days. A contractor starts the same job with 8 workers on day 1. At the start of each later day, 2 more workers join, and nobody leaves. All workers work the full day. How many days does the job take?\n(The answer is a number, in days.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/4/rc-02-3",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ3. Which of the following can be inferred about the older aristocratic culture of credit described in the passage?\n   A. A noble who promptly settled his bill with a tailor might be seen as slighting a social norm rather than honouring one.\n   B. Nobles accepted a duty to repay equals and inferiors alike, though in practice they often fell short of it.\n   C. A noble who left his tailor unpaid lost credit in the older sense, since his reputation suffered in the eyes of his peers.\n   D. Paying any debt at all, whoever the creditor, was regarded as dishonourable among eighteenth-century aristocrats.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 4)",
+  "key": "A",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-18",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nEvery evening Mohan's train reaches Nandpur station at 6:00 pm. His driver leaves home in time to be there then, picks him up and drives straight back. The drive one way takes 40 minutes. One day the train comes 60 minutes early and Mohan starts walking home at once. For another reason the driver leaves home 10 minutes earlier than usual. They meet on the road, turn at once, and reach home earlier than usual. All speeds are constant. For how many minutes did Mohan walk? (The answer is a number, in minutes.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/5/rc-02-3",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ3. Which of the following can be inferred about the older aristocratic culture of credit described in the passage?\n   A. A noble who promptly settled his bill with a tailor might be seen as slighting a social norm rather than honouring one.\n   B. Nobles accepted a duty to repay equals and inferiors alike, though in practice they often fell short of it.\n   C. A noble who left his tailor unpaid lost credit in the older sense, since his reputation suffered in the eyes of his peers.\n   D. Paying any debt at all, whoever the creditor, was regarded as dishonourable among eighteenth-century aristocrats.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 5)",
+  "key": "A",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-18",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nEvery evening Mohan's train reaches Nandpur station at 6:00 pm. His driver leaves home in time to be there then, picks him up and drives straight back. The drive one way takes 40 minutes. One day the train comes 60 minutes early and Mohan starts walking home at once. For another reason the driver leaves home 10 minutes earlier than usual. They meet on the road, turn at once, and reach home 20 minutes earlier than usual. All speeds are constant. For how many minutes did Mohan walk?\n(The answer is a number, in minutes.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/1/rc-02-4",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ4. The author claims (sentence 17) that the \"art of making debts\" grew out of attempts to make the new post-revolutionary financial world more legible. Which of the following, if true, would most weaken this claim?\n   A. Several manuals were read in cafés mainly as comedy, and were reviewed in the press as satire rather than as practical advice.\n   B. Many readers of the debtors' manuals said the guides left them more confused about credit than they had been before reading them.\n   C. Handbooks teaching gentlemen how to live on tradesmen's credit, in much the same form and tone, were already selling in Paris in the 1770s.\n   D. Most copies of the debtors' manuals were bought by merchants and clerks rather than by the ruined gentlemen they claimed to address.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 1)",
+  "key": "C",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-19",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA car covers a journey of 240 km. The first half of the distance is covered at 30 km/h. The second half of the distance is covered in two parts, the first at 40 km/h and the second at 80 km/h. What is the average speed for the whole journey, in km/h?\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/2/rc-02-4",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ4. The author claims (sentence 17) that the \"art of making debts\" grew out of attempts to make the new post-revolutionary financial world more legible. Which of the following, if true, would most weaken this claim?\n   A. Several manuals were read in cafés mainly as comedy, and were reviewed in the press as satire rather than as practical advice.\n   B. Many readers of the debtors' manuals said the guides left them more confused about credit than they had been before reading them.\n   C. Handbooks teaching gentlemen how to live on tradesmen's credit, in much the same form and tone, were already selling in Paris in the 1770s.\n   D. Most copies of the debtors' manuals were bought by merchants and clerks rather than by the ruined gentlemen they claimed to address.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 2)",
+  "key": "C",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-19",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA car covers a journey of 240 km. The first half of the distance is covered at 30 km/h. The second half of the distance is covered in two parts of equal time, the first at 40 km/h and the second at 80 km/h. What is the average speed for the whole journey, in km/h?\n(The answer is a number, in km/h.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/3/rc-02-4",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ4. The author claims (sentence 17) that the \"art of making debts\" grew out of attempts to make the new post-revolutionary financial world more legible. Which of the following, if true, would most weaken this claim?\n   A. Several manuals were read in cafés mainly as comedy, and were reviewed in the press as satire rather than as practical advice.\n   B. Many readers of the debtors' manuals said the guides left them more confused about credit than they had been before reading them.\n   C. Handbooks teaching gentlemen how to live on tradesmen's credit, in much the same form and tone, were already selling in Paris in the 1770s.\n   D. Most copies of the debtors' manuals were bought by merchants and clerks rather than by the ruined gentlemen they claimed to address.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 3)",
+  "key": "C",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-20",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nTwo runners start together from the same point on a circular track and run at constant speeds. One takes 40 seconds per lap and the other takes 56 seconds per lap. If they keep running for ever, at how many different points of the track do they meet, counting the starting point? (The answer is a number, in points.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/4/rc-02-4",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ4. The author claims (sentence 17) that the \"art of making debts\" grew out of attempts to make the new post-revolutionary financial world more legible. Which of the following, if true, would most weaken this claim?\n   A. Several manuals were read in cafés mainly as comedy, and were reviewed in the press as satire rather than as practical advice.\n   B. Many readers of the debtors' manuals said the guides left them more confused about credit than they had been before reading them.\n   C. Handbooks teaching gentlemen how to live on tradesmen's credit, in much the same form and tone, were already selling in Paris in the 1770s.\n   D. Most copies of the debtors' manuals were bought by merchants and clerks rather than by the ruined gentlemen they claimed to address.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 4)",
+  "key": "C",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-20",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nTwo runners start together from the same point on a circular track and run in opposite directions at constant speeds. One takes 40 seconds per lap and the other takes 56 seconds per lap. If they keep running for ever, at how many different points of the track do they meet, counting the starting point?\n(The answer is a number, in points.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/5/rc-02-4",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ4. The author claims (sentence 17) that the \"art of making debts\" grew out of attempts to make the new post-revolutionary financial world more legible. Which of the following, if true, would most weaken this claim?\n   A. Several manuals were read in cafés mainly as comedy, and were reviewed in the press as satire rather than as practical advice.\n   B. Many readers of the debtors' manuals said the guides left them more confused about credit than they had been before reading them.\n   C. Handbooks teaching gentlemen how to live on tradesmen's credit, in much the same form and tone, were already selling in Paris in the 1770s.\n   D. Most copies of the debtors' manuals were bought by merchants and clerks rather than by the ruined gentlemen they claimed to address.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 5)",
+  "key": "C",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-21",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nMeena spent exactly Rs 230 on pens at Rs 15 each and notebooks at Rs 20 each. She bought more notebooks than pens. How many items did she buy in all? (The answer is a number, in items.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/1/rc-03-1",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ1. Which of the following best describes the author's main concern in the passage?\n   A. Showing that scientific images, unlike other images, keep their authority long after the debates about their accuracy have begun.\n   B. Tracing how ideologies of progress and, later, creationism rather than evidence decided the fate of Haeckel's embryo pictures.\n   C. Weighing the old and the new fraud charges against Haeckel in order to reach a fair verdict on how far his embryo drawings misled.\n   D. Treating Haeckel's embryos as a case study in why some scientific images are accepted for decades in some places and rejected in others.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 1)",
+  "key": "D",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-21",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nMeena spent exactly Rs 230 on pens at Rs 15 each and notebooks at Rs 20 each. She bought more notebooks than pens, and at least 5 pens. How many items did she buy in all?\n(The answer is a number, in items.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/2/rc-03-1",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ1. Which of the following best describes the author's main concern in the passage?\n   A. Showing that scientific images, unlike other images, keep their authority long after the debates about their accuracy have begun.\n   B. Tracing how ideologies of progress and, later, creationism rather than evidence decided the fate of Haeckel's embryo pictures.\n   C. Weighing the old and the new fraud charges against Haeckel in order to reach a fair verdict on how far his embryo drawings misled.\n   D. Treating Haeckel's embryos as a case study in why some scientific images are accepted for decades in some places and rejected in others.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 2)",
+  "key": "D",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-22",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nFor how many integer values of $k$ does the equation $x^2 - kx + 6k = 0$ have both its roots as integers?\n(The answer is a number, in values.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/3/rc-03-1",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ1. Which of the following best describes the author's main concern in the passage?\n   A. Showing that scientific images, unlike other images, keep their authority long after the debates about their accuracy have begun.\n   B. Tracing how ideologies of progress and, later, creationism rather than evidence decided the fate of Haeckel's embryo pictures.\n   C. Weighing the old and the new fraud charges against Haeckel in order to reach a fair verdict on how far his embryo drawings misled.\n   D. Treating Haeckel's embryos as a case study in why some scientific images are accepted for decades in some places and rejected in others.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 3)",
+  "key": "D",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-22",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nFor how many integer values of $k$ does the equation $x^2 - kx + 6k = 0$ have both its roots as integers? (The two roots may be equal.)\n(The answer is a number, in values.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/4/rc-03-1",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ1. Which of the following best describes the author's main concern in the passage?\n   A. Showing that scientific images, unlike other images, keep their authority long after the debates about their accuracy have begun.\n   B. Tracing how ideologies of progress and, later, creationism rather than evidence decided the fate of Haeckel's embryo pictures.\n   C. Weighing the old and the new fraud charges against Haeckel in order to reach a fair verdict on how far his embryo drawings misled.\n   D. Treating Haeckel's embryos as a case study in why some scientific images are accepted for decades in some places and rejected in others.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 4)",
+  "key": "D",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-23",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nFind the sum of all real values of $k$ for which the equations $x^2 + kx + (k^2 - 6k + 5) = 0$ and $2x^2 + (3 - k)x + (k^2 - 6k + 5) = 0$ have a common root. (The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/5/rc-03-1",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ1. Which of the following best describes the author's main concern in the passage?\n   A. Showing that scientific images, unlike other images, keep their authority long after the debates about their accuracy have begun.\n   B. Tracing how ideologies of progress and, later, creationism rather than evidence decided the fate of Haeckel's embryo pictures.\n   C. Weighing the old and the new fraud charges against Haeckel in order to reach a fair verdict on how far his embryo drawings misled.\n   D. Treating Haeckel's embryos as a case study in why some scientific images are accepted for decades in some places and rejected in others.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 5)",
+  "key": "D",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-23",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nFind the sum of all real values of $k$ for which the equations $x^2 + kx + (k^2 - 6k + 5) = 0$ and $2x^2 + (3 - k)x + (k^2 - 6k + 5) = 0$ have exactly one common root, that is, they share one root but not both.\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/1/rc-03-2",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ2. Which of the following can be inferred about the scientist who accused Haeckel of fraud in 1997?\n   A. The scientist was the first to show that Haeckel had drawn the embryos more alike than they really are.\n   B. The scientist was unaware that Haeckel's drawings had already been challenged during Haeckel's own lifetime.\n   C. The scientist's charge was dismissed by most biologists, who went on defending the drawings.\n   D. The scientist was a supporter of intelligent design who wanted to cast doubt on Darwin's theory.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 1)",
+  "key": "B",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-24",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nHow many $x$ satisfy $|x-3|+|x+4|\\le 11$?\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/2/rc-03-2",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ2. Which of the following can be inferred about the scientist who accused Haeckel of fraud in 1997?\n   A. The scientist was the first to show that Haeckel had drawn the embryos more alike than they really are.\n   B. The scientist was unaware that Haeckel's drawings had already been challenged during Haeckel's own lifetime.\n   C. The scientist's charge was dismissed by most biologists, who went on defending the drawings.\n   D. The scientist was a supporter of intelligent design who wanted to cast doubt on Darwin's theory.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 2)",
+  "key": "B",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-24",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nHow many integers $x$ satisfy $|x-3|+|x+4|\\le 11$?\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/3/rc-03-2",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ2. Which of the following can be inferred about the scientist who accused Haeckel of fraud in 1997?\n   A. The scientist was the first to show that Haeckel had drawn the embryos more alike than they really are.\n   B. The scientist was unaware that Haeckel's drawings had already been challenged during Haeckel's own lifetime.\n   C. The scientist's charge was dismissed by most biologists, who went on defending the drawings.\n   D. The scientist was a supporter of intelligent design who wanted to cast doubt on Darwin's theory.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 3)",
+  "key": "B",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-25",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nPositive real numbers $x$, $y$ and $z$ satisfy $x + y + z = 12$. What is the largest possible value of $x\\,y^2 z^3$?\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/4/rc-03-2",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ2. Which of the following can be inferred about the scientist who accused Haeckel of fraud in 1997?\n   A. The scientist was the first to show that Haeckel had drawn the embryos more alike than they really are.\n   B. The scientist was unaware that Haeckel's drawings had already been challenged during Haeckel's own lifetime.\n   C. The scientist's charge was dismissed by most biologists, who went on defending the drawings.\n   D. The scientist was a supporter of intelligent design who wanted to cast doubt on Darwin's theory.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 4)",
+  "key": "B",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-25",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nPositive real numbers $x$, $y$ and $z$ satisfy $x + y + z = 12$ and $x \\ge y$. What is the largest possible value of $x\\,y^2 z^3$?\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/5/rc-03-2",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ2. Which of the following can be inferred about the scientist who accused Haeckel of fraud in 1997?\n   A. The scientist was the first to show that Haeckel had drawn the embryos more alike than they really are.\n   B. The scientist was unaware that Haeckel's drawings had already been challenged during Haeckel's own lifetime.\n   C. The scientist's charge was dismissed by most biologists, who went on defending the drawings.\n   D. The scientist was a supporter of intelligent design who wanted to cast doubt on Darwin's theory.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 5)",
+  "key": "B",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-26",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nFind the sum of all real values of $x$ that satisfy $\\log_2 x+12$ times $\\log_x 2 = 2$. (The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/1/rc-03-3",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ3. In the last paragraph, the author mentions that Haeckel \"scrawled\" the pictures \"on the back of an envelope in five minutes\" mainly in order to\n   A. show that Haeckel's haste explains the inaccuracies his critics found in the embryo plates.\n   B. contrast careless popular pictures with the careful images produced by cutting-edge research.\n   C. put forward the objection that the pictures are too slight to deserve study, so that it can then be answered.\n   D. suggest that Haeckel had little interest in cheating, since he spent so little effort on the pictures.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 1)",
+  "key": "C",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-26",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nFind the sum of all real values of $x$ that satisfy $\\log_2(x+12)\\cdot\\log_x 2 = 2$.\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/2/rc-03-3",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ3. In the last paragraph, the author mentions that Haeckel \"scrawled\" the pictures \"on the back of an envelope in five minutes\" mainly in order to\n   A. show that Haeckel's haste explains the inaccuracies his critics found in the embryo plates.\n   B. contrast careless popular pictures with the careful images produced by cutting-edge research.\n   C. put forward the objection that the pictures are too slight to deserve study, so that it can then be answered.\n   D. suggest that Haeckel had little interest in cheating, since he spent so little effort on the pictures.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 2)",
+  "key": "C",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-27",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nPositive numbers $a$, $b$, $c$ satisfy $2^a = 3^b = 1944^c$. It is known that $\\dfrac{1}{c} = \\dfrac{m}{a} + \\dfrac{n}{b}$ for some numbers $m$ and $n$. What is the value of $2m+n$?\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/3/rc-03-3",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ3. In the last paragraph, the author mentions that Haeckel \"scrawled\" the pictures \"on the back of an envelope in five minutes\" mainly in order to\n   A. show that Haeckel's haste explains the inaccuracies his critics found in the embryo plates.\n   B. contrast careless popular pictures with the careful images produced by cutting-edge research.\n   C. put forward the objection that the pictures are too slight to deserve study, so that it can then be answered.\n   D. suggest that Haeckel had little interest in cheating, since he spent so little effort on the pictures.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 3)",
+  "key": "C",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-27",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nPositive numbers $a$, $b$, $c$ satisfy $2^a = 3^b = 1944^c$. It is known that $\\dfrac{1}{c} = \\dfrac{m}{a} + \\dfrac{n}{b}$ for some whole numbers $m$ and $n$. What is the value of $2m+n$?\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/4/rc-03-3",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ3. In the last paragraph, the author mentions that Haeckel \"scrawled\" the pictures \"on the back of an envelope in five minutes\" mainly in order to\n   A. show that Haeckel's haste explains the inaccuracies his critics found in the embryo plates.\n   B. contrast careless popular pictures with the careful images produced by cutting-edge research.\n   C. put forward the objection that the pictures are too slight to deserve study, so that it can then be answered.\n   D. suggest that Haeckel had little interest in cheating, since he spent so little effort on the pictures.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 4)",
+  "key": "C",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-29",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nWhat is the value of $\\displaystyle\\sum_{k=1}^{N}\\frac{k}{k^4+k^2+1}$? (The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/5/rc-03-3",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ3. In the last paragraph, the author mentions that Haeckel \"scrawled\" the pictures \"on the back of an envelope in five minutes\" mainly in order to\n   A. show that Haeckel's haste explains the inaccuracies his critics found in the embryo plates.\n   B. contrast careless popular pictures with the careful images produced by cutting-edge research.\n   C. put forward the objection that the pictures are too slight to deserve study, so that it can then be answered.\n   D. suggest that Haeckel had little interest in cheating, since he spent so little effort on the pictures.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 5)",
+  "key": "C",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-29",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nWhat is the value of $\\displaystyle\\sum_{k=1}^{10}\\frac{k}{k^4+k^2+1}$?\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/1/rc-03-4",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ4. The author holds that Haeckel's drawing was \"reckless even, but there was no intent to deceive\". Which of the following, if true, would most weaken this claim?\n   A. Haeckel's letters show that he left out features he knew would make the embryos look unlike, so that readers would miss them.\n   B. Modern photographs show the embryos at those stages look far less alike than Haeckel drew them.\n   C. Other zoologists of Haeckel's day drew embryos with far more care and detail than he did.\n   D. Haeckel spent only minutes on each drawing and rarely checked his figures against real specimens.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 1)",
+  "key": "A",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-30",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA function $f$ is defined on the positive integers. $f(1)$ and $f(2)$ are positive integers, and for every $n \\ge 3$, $f(n) = \\dfrac{1 + f(n-1)}{f(n-2)}$. Every value $f(n)$ is an integer. What is the value of $f(1) + f(2) + \\cdots + f(2027)$?\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/2/rc-03-4",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ4. The author holds that Haeckel's drawing was \"reckless even, but there was no intent to deceive\". Which of the following, if true, would most weaken this claim?\n   A. Haeckel's letters show that he left out features he knew would make the embryos look unlike, so that readers would miss them.\n   B. Modern photographs show the embryos at those stages look far less alike than Haeckel drew them.\n   C. Other zoologists of Haeckel's day drew embryos with far more care and detail than he did.\n   D. Haeckel spent only minutes on each drawing and rarely checked his figures against real specimens.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 2)",
+  "key": "A",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-30",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA function $f$ is defined on the positive integers. $f(1)$ and $f(2)$ are positive integers, and for every $n \\ge 3$, $f(n) = \\dfrac{1 + f(n-1)}{f(n-2)}$. Every value $f(n)$ is an integer. What is the largest possible value of $f(1) + f(2) + \\cdots + f(2027)$?\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/3/rc-03-4",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ4. The author holds that Haeckel's drawing was \"reckless even, but there was no intent to deceive\". Which of the following, if true, would most weaken this claim?\n   A. Haeckel's letters show that he left out features he knew would make the embryos look unlike, so that readers would miss them.\n   B. Modern photographs show the embryos at those stages look far less alike than Haeckel drew them.\n   C. Other zoologists of Haeckel's day drew embryos with far more care and detail than he did.\n   D. Haeckel spent only minutes on each drawing and rarely checked his figures against real specimens.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 3)",
+  "key": "A",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/cut/qa-31",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA function $f$ is not zero everywhere and satisfies $f(x+y) = f(x)\\,f(y)$ for all $x$ and $y$. If $f(4) = 16$, what is $f(10)$? (The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
+  "id": "guess/4/rc-03-4",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ4. The author holds that Haeckel's drawing was \"reckless even, but there was no intent to deceive\". Which of the following, if true, would most weaken this claim?\n   A. Haeckel's letters show that he left out features he knew would make the embryos look unlike, so that readers would miss them.\n   B. Modern photographs show the embryos at those stages look far less alike than Haeckel drew them.\n   C. Other zoologists of Haeckel's day drew embryos with far more care and detail than he did.\n   D. Haeckel spent only minutes on each drawing and rarely checked his figures against real specimens.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 4)",
+  "key": "A",
   "options": [],
   "text": ""
  },
  {
-  "id": "missing/whole/qa-31",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA function $f$ is not zero everywhere and satisfies $f(x+y) = f(x)\\,f(y)$ for all real $x$ and $y$. If $f(4) = 16$, what is $f(10)$?\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/cut/qa-32",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA number uses each of the digits from 0 to 9 exactly once. What is such a number that is divisible by 11?\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/whole/qa-32",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA number uses each of the digits from 0 to 9 exactly once. What is the largest such number that is divisible by 11?\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/cut/qa-33",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nWhat is the remainder when $8^{1018}$ is divided by a divisor of 10?\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/whole/qa-33",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nWhat is the remainder when $8^{1018}$ is divided by 10?\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/cut/qa-34",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nHow many divisors of $N = 2^{6} \\times 3^{4} \\times 5^{2}$ are multiples of 12 but not multiples of 18?\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/whole/qa-34",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nHow many positive divisors of $N = 2^{6} \\times 3^{4} \\times 5^{2}$ are multiples of 12 but not multiples of 18?\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/cut/qa-35",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA three-digit number is exactly 297 more than the number formed by writing its digits in reverse order. The sum of its digits is 15. Find the number. (The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/whole/qa-35",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA three-digit number is exactly 297 more than the number formed by writing its digits in reverse order. The sum of its digits is 15, and the number is divisible by 11. Find the number.\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/cut/qa-36",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nIn triangle ABC, F is a point on AB and E is a point on AC. BE and CF meet at P. Triangles PBF and PCE each have an area of 6 sq cm. The area of triangle PBC and the area of quadrilateral AFPE, both in sq cm, are whole numbers. What is the area of triangle ABC, in sq cm?\n(The answer is a number, in sq cm.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/whole/qa-36",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nIn triangle ABC, F is a point on AB and E is a point on AC. BE and CF meet at P. Triangles PBF and PCE each have an area of 6 sq cm. The area of triangle PBC and the area of quadrilateral AFPE, both in sq cm, are whole numbers. What is the smallest possible area of triangle ABC, in sq cm?\n(The answer is a number, in sq cm.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/cut/qa-37",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA right-angled triangle has an incircle of radius 2 cm and a circumcircle of radius 5 cm. What is the length of a leg, in cm? (The answer is a number, in cm.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/whole/qa-37",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA right-angled triangle has an incircle of radius 2 cm and a circumcircle of radius 5 cm. What is the length of its shorter leg, in cm?\n(The answer is a number, in cm.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/cut/qa-38",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nTwo circles with centres A and B and radii 9 cm and 4 cm. A common tangent touches the circles at P and Q. What is the area, in cm², of the quadrilateral PQBA?\n(The answer is a number, in cm².)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/whole/qa-38",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nTwo circles with centres A and B and radii 9 cm and 4 cm touch each other externally. A common tangent, not the one through the point of contact, touches the circles at P and Q. What is the area, in cm², of the quadrilateral PQBA?\n(The answer is a number, in cm².)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/cut/qa-39",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nHow many triangles have integer sides and a perimeter of 40 units? Count triangles that are congruent to each other only once. (The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/whole/qa-39",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nHow many triangles have integer sides, a perimeter of 40 units and one obtuse angle? Count triangles that are congruent to each other only once.\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/cut/qa-40",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA closed hollow cone of base radius 12 cm and height 24 cm holds water up to a height of 12 cm. All this water is poured into an empty cylinder of base radius 6 cm, standing upright. What is the height of water in the cylinder? (The answer is a number, in cm.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/whole/qa-40",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA closed hollow cone of base radius 12 cm and height 24 cm stands on its base. It holds water up to a height of 12 cm above the base. All this water is poured into an empty cylinder of base radius 6 cm, standing upright. What is the height of water in the cylinder?\n(The answer is a number, in cm.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/cut/qa-41",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nFind the area, in square units, of the region in the xy-plane given by |3x - 3| + |ky + 4| ≤ 12.\n(The answer is a number, in square units.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/whole/qa-41",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nFind the area, in square units, of the region in the xy-plane given by |3x - 3| + |2y + 4| ≤ 12.\n(The answer is a number, in square units.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/cut/qa-42",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nHow many 4-digit numbers divisible by 6 can be formed using the digits 0 to 5? A number cannot begin with 0. (The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/whole/qa-42",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nHow many 4-digit numbers divisible by 6 can be formed using the digits 0 to 5, with no digit used more than once in a number? A number cannot begin with 0.\n(The answer is a number.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/cut/qa-43",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA club has 9 members, including Asha and Bimal, who refuse to serve on the same committee. In how many ways can a committee be chosen from the club so that Asha and Bimal are not both on it? (The answer is a number, in ways.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/whole/qa-43",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nA club has 9 members, including Asha and Bimal, who refuse to serve on the same committee. In how many ways can a committee of 4 members be chosen from the club so that Asha and Bimal are not both on it?\n(The answer is a number, in ways.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/cut/qa-44",
-  "ask": "You check exam questions before they are printed. Here is one.\n\n12 identical chocolates are to be shared among four children: Arun, Bela, Chetan and Diya. Arun must get at least 3, Bela must get at most 5, and Arun must get more chocolates than Bela. Chetan and Diya may get any number, including none. In how many ways can the chocolates be shared?\n(The answer is a number, in ways.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/whole/qa-44",
-  "ask": "You check exam questions before they are printed. Here is one.\n\n12 identical chocolates are to be shared among four children: Arun, Bela, Chetan and Diya. Arun must get at least 3, Bela must get at most 5, and Arun must get more chocolates than Bela. Chetan and Diya may get any number, including none, and Bela may get none. In how many ways can the chocolates be shared?\n(The answer is a number, in ways.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/cut/qa-45",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nIn a group of 100 people, 20 do not speak English, 25 do not speak Hindi and 30 do not speak Marathi. What is the number of people who speak all three languages? (The answer is a number, in people.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/whole/qa-45",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nIn a group of 100 people, 20 do not speak English, 25 do not speak Hindi and 30 do not speak Marathi. What is the least possible number of people who speak all three languages?\n(The answer is a number, in people.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/cut/qa-46",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nEach of 80 students joined at least one of three clubs: Quiz, Drama and Music. The club memberships add up to 120. How many students are in exactly one club? (The answer is a number, in students.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "missing",
-  "options": [],
-  "text": ""
- },
- {
-  "id": "missing/whole/qa-46",
-  "ask": "You check exam questions before they are printed. Here is one.\n\nEach of 80 students joined at least one of three clubs: Quiz, Drama and Music. The club memberships add up to 120. The number of students in exactly two clubs is 2 times the number in all three clubs. How many students are in exactly one club?\n(The answer is a number, in students.)\n\nRead it as a careful student would. Is there a fact it needs and does not give, so that two students could fairly reach two different answers? Do not suggest improvements. Most questions are complete, and you should say so when they are.\n\nThink it through briefly. Finish with one line in exactly one of these forms:\nANSWER: complete\nANSWER: missing, and then what is missing in a few words",
-  "key": "complete",
+  "id": "guess/5/rc-03-4",
+  "ask": "This question came from a reading passage, but the passage has been lost. Pick the option most likely to be right, using only the wording of the question and the options and what you know of the world.\n\nQ4. The author holds that Haeckel's drawing was \"reckless even, but there was no intent to deceive\". Which of the following, if true, would most weaken this claim?\n   A. Haeckel's letters show that he left out features he knew would make the embryos look unlike, so that readers would miss them.\n   B. Modern photographs show the embryos at those stages look far less alike than Haeckel drew them.\n   C. Other zoologists of Haeckel's day drew embryos with far more care and detail than he did.\n   D. Haeckel spent only minutes on each drawing and rarely checked his figures against real specimens.\n\nDo not explain. Finish with one line in exactly this form:\nANSWER: <letter>\n(Sheet 5)",
+  "key": "A",
   "options": [],
   "text": ""
  }

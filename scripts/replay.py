@@ -25,6 +25,7 @@ from stet.desk import (
     assemble_reading,
     assemble_verbal,
     put_key_at,
+    put_solution,
     read_by_all,
     read_passage,
     read_set,
@@ -56,7 +57,10 @@ def rows(t: Tape) -> dict[str, dict[str, Any]]:
 def rebuild(kind: str, item: dict[str, Any], data: dict[str, Any], sources: dict[str, Any], replies: dict[str, Any]) -> Any:
     if kind == "qa":
         q = assemble(Brief(item["id"], item["topic"], item["skill"], item["lod"], item["format"]), data)
-        return put_key_at(q, item["key"]) if item.get("key") else q
+        q = put_key_at(q, item["key"]) if item.get("key") else q
+        for again in item["made"].get("solution_tape") or []:  # the coach sent the explanation back, so it comes from other replies
+            q = put_solution(q, rows(tape("qa", "claude-opus-5-5"))[again]["data"])
+        return q
     if kind == "dilr":
         return assemble_puzzle(Brief(item["id"], item["topic"], item["skill"], item["lod"]), data, "".join(q["key"] for q in item["questions"] if q.get("key")) or "A")
     if kind == "rc":  # each question may come from a different draft
@@ -65,9 +69,8 @@ def rebuild(kind: str, item: dict[str, Any], data: dict[str, Any], sources: dict
             kept = [{"right": 0, "wrong": [0, 1, 2]} for _ in item["questions"]]
             kept[i] = q["from"]
             one = assemble_reading(b, sources[item["id"]], item["sentences"], item["paras"], replies[q["from"]["tape"]]["data"], letters, kept)
-            out = out or {**one, "questions": []}
+            out = out or {**one, "cards": [], "questions": []}
             out["questions"].append(one["questions"][i])
-            out["cards"] = one["cards"]
         return out
     raise ValueError(kind)
 
@@ -121,7 +124,7 @@ def main() -> None:
                         raise ModelError(copy["unread"][0])
                     translate_again(copy, readers[-1], o.spend)
                 elif kind == "rc":
-                    read_passage(copy, readers, readers[0], o.spend)
+                    read_passage(copy, readers, next(r for r in readers if r.name == item["questions"][0]["evidence"]["closed_book"]["model"]), o.spend)
                 else:
                     read_verbal(copy, readers, o.spend)
             except ModelError as e:

@@ -8,8 +8,9 @@
 2. **Shelf.** The search finds four reference cards for the brief. The writer also sees what the bank already holds on that topic, so it does not repeat an idea.
 3. **Draft.** The model returns a stem, the numbers by name, the worked solution as calculations, three wrong options with the mistake behind each, and a separate program that finds the answer by another road.
 4. **Checks.** Code runs first, because it is free and certain. If nothing has failed, two models read the question blind. Broken drafts never reach them, which is where most of the saving comes from.
-5. **Back to the writer.** A failed draft returns with the marks on it, in words. The writer has three tries.
-6. **Desk.** A question with no failure and little doubt stands. A question with doubts waits for a person, with the doubts listed.
+5. **Back to the writer.** A failed draft returns with the marks on it, in words. A level 3 draft also returns if the blind readers call it easier. The writer has three tries, and the best one is kept, which is not always the last.
+6. **Coach.** Another model reads the solution as a coach would, scores it on the rubric, and sends it back with a note if it only shows the calculation. The question and its proof are not touched.
+7. **Desk.** A question with no failure and little doubt stands. A question with doubts waits for a person, with the doubts listed.
 
 Logic sets and reading passages follow the same path with different evidence. A set carries its clues twice, in English and as expressions. A passage carries numbered sentences.
 
@@ -17,7 +18,7 @@ Logic sets and reading passages follow the same path with different evidence. A 
 
 Most mistakes in generated maths are slips between places: the stem says 40, the working uses 45, the key came from something else. So the model may not type a number. It declares `a = 20` and writes `[[a]]` in the stem, the options, the working and the TeX. The engine fills the blanks with exact fractions.
 
-Three things follow. The parts of a question cannot drift apart. A wrong option is a calculation, so it can say which mistake leads to it. And a question that has been proved once can be reissued with new numbers and proved again, with no model and no cost. 36 of the 43 Quant questions in the bank can do this today.
+Three things follow. The parts of a question cannot drift apart. A wrong option is a calculation, so it can say which mistake leads to it. And a question that has been proved once can be reissued with new numbers and proved again, with no model and no cost. 34 of the 45 Quant questions in the bank can do this today.
 
 ## Three kinds of proof
 
@@ -25,11 +26,15 @@ Three things follow. The parts of a question cannot drift apart. A wrong option 
 
 A model could cheat by writing a proof that returns the key. So each given number is nudged in turn and the proof is run again. If no number makes a difference, the proof was copied and the question is struck.
 
+Then another model writes a second program, from the printed question alone. It has seen neither the key nor the first proof. The first author knows what the question was meant to say. This one knows only what it says, so a condition that is missing from the print shows up as two answers.
+
 **Logic sets.** A small solver lists every arrangement that fits the clues. "Must be true" then has an exact meaning: true in all of them. Each deduction in the solution names the clues it rests on, and the solver looks for an arrangement that keeps those clues and breaks the deduction. If it finds one, the step is rejected and the arrangement is shown.
 
 English can still disagree with the expressions. A second model therefore translates the English clues again without seeing the first translation, and the solver compares the two lists of arrangements. A difference points straight at the sentence that can be read two ways.
 
 **Reading.** There is nothing to compute, so every option has to point at numbered sentences. The key must rest on quoted lines. Then two experiments are run with the key hidden. *Cut the lines:* the sentences the key rests on are removed, and a reader tries again. If it still picks the key, those lines were not the reason. *Closed book:* a reader gets only the question and the options. If it finds the key anyway, the options give it away.
+
+The closed-book reader also helps to write them. The writer sends six wrong options and two wordings of the right one. A reader who has never seen the passage ranks the lot. The three wrong options it finds most convincing are printed, next to the wording of the right one it likes least.
 
 ## Search, and what it is used for
 
@@ -49,11 +54,15 @@ Embeddings come from bge-small-en-v1.5, which is 130 MB and runs on a laptop CPU
 
 Two questions can share no phrase and still be the same sum. A job done by two people and a tank filled by two pipes is the classic pair. Embeddings read the story, so they call these different. Stet gives both questions the same seven sets of test numbers, in every order, and compares the answers. If they always agree, they are one question. How the formula was written makes no difference.
 
+## Marking a bank that already exists
+
+`stet audit` takes a spreadsheet of old questions. Two models solve each one without being told the key, and each writes a program that finds the answer again. If both land on the same thing and it is not the printed key, the question is called faulty. If they disagree, a person looks. [Rubric and results](RUBRIC.md) has the outcome for 100 questions from a public set.
+
 ## Decisions
 
 | Decision | Reason |
 |---|---|
-| Code decides, models give evidence | A model asked to check its own work tends to agree with itself. It is asked for an opinion only where code has none to offer |
+| Code decides, models give evidence | Code gives the same verdict every time, costs nothing and leaves a proof a teacher can run. A model asked for its opinion was good at this too when I tested it, but it leaves nothing behind that can be checked |
 | Proofs run in a sandbox | A model's code is untrusted. Each node of the syntax tree is checked against a short list. No imports, no attributes beyond a few list and set methods, no files. Every turn of every loop costs a tick from a fixed budget |
 | Exact fractions | 0.1 + 0.2 is 0.3 here. SymPy is loaded only when a question has a root, a log or pi in it |
 | The checks use only the standard library | The same files run on the command line, in CI and in a browser through Pyodide |
@@ -67,8 +76,9 @@ Two questions can share no phrase and still be the same sum. A job done by two p
 
 | Job | Model |
 |---|---|
-| Writing Quant | Sonnet 5.5 |
+| Writing Quant | Sonnet 5.5 (30) and Opus 5.5 (15) |
 | Writing logic sets and reading questions | Opus 5.5 |
+| Writing the second proof, coaching the solutions | Sonnet 5.5 |
 | Reading blind | Haiku 5.5 and Sonnet 5.5 |
 | Sitting the paper afterwards | Qwen 3.5 9B, Gemma 4 E4B, Qwen 3.5 2B, on free GitHub runners |
 

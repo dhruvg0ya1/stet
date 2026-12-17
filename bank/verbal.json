@@ -136,9 +136,20 @@
    },
    {
     "box": "repeat",
-    "status": "blank",
-    "note": "There is nothing to compare it with yet.",
-    "risk": 0.0
+    "status": "pass",
+    "note": "Nothing like it among 81 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 81
+    }
    },
    {
     "box": "level",
@@ -317,9 +328,20 @@
    },
    {
     "box": "repeat",
-    "status": "blank",
-    "note": "There is nothing to compare it with yet.",
-    "risk": 0.0
+    "status": "pass",
+    "note": "Nothing like it among 81 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 81
+    }
    },
    {
     "box": "level",
@@ -497,9 +519,20 @@
    },
    {
     "box": "repeat",
-    "status": "blank",
-    "note": "There is nothing to compare it with yet.",
-    "risk": 0.0
+    "status": "pass",
+    "note": "Nothing like it among 81 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 81
+    }
    },
    {
     "box": "level",
@@ -673,9 +706,20 @@
    },
    {
     "box": "repeat",
-    "status": "blank",
-    "note": "There is nothing to compare it with yet.",
-    "risk": 0.0
+    "status": "pass",
+    "note": "Nothing like it among 81 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 81
+    }
    },
    {
     "box": "level",
@@ -842,9 +886,20 @@
    },
    {
     "box": "repeat",
-    "status": "blank",
-    "note": "There is nothing to compare it with yet.",
-    "risk": 0.0
+    "status": "pass",
+    "note": "Nothing like it among 81 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 81
+    }
    },
    {
     "box": "level",
@@ -1019,9 +1074,20 @@
    },
    {
     "box": "repeat",
-    "status": "blank",
-    "note": "There is nothing to compare it with yet.",
-    "risk": 0.0
+    "status": "pass",
+    "note": "Nothing like it among 81 questions. The closest scores 0.00.",
+    "risk": 0.0,
+    "evidence": {
+     "nearest": [
+      {
+       "other": "qa-01",
+       "layer": "words",
+       "score": 0.0,
+       "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+      }
+     ],
+     "compared": 81
+    }
    },
    {
     "box": "level",

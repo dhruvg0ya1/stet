@@ -11,5 +11,23 @@
   "rated_3": 3,
   "rated_2": 9,
   "rated_1": 0
+ },
+ "second_batch": {
+  "note": "Options chosen against the small model (Haiku 5.5). The stronger one (Sonnet 5.5) had no say.",
+  "right": 35,
+  "of": 60,
+  "other": {
+   "right": 33,
+   "of": 36
+  }
+ },
+ "third_batch": {
+  "note": "Options chosen against the stronger model (Sonnet 5.5). The small one (Haiku 5.5) had no say.",
+  "right": 43,
+  "of": 60,
+  "other": {
+   "right": 42,
+   "of": 60
+  }
  }
 }

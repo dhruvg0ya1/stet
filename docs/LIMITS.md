@@ -12,7 +12,7 @@
 
 - **No teacher has signed these.** Every statement about quality here comes from code or from models.
 - **One family wrote and read.** The writer and both readers are Claude models, so they can share a blind spot. The open-weights panel is the guard against that.
-- **Small samples.** 85 questions is enough to show a method and too few for fine claims. Ranges are given for that reason.
+- **Small samples.** 87 questions is enough to show a method and too few for fine claims. Ranges are given for that reason.
 - **Planted faults are mine.** They cover the mistakes I could think of. Real ones will be stranger.
 - **The level is a guess** until students have tried the questions.
 - **Geometry without figures.** Questions have to be complete in words. There are no diagrams yet.
@@ -34,4 +34,5 @@
 | Used for | Source | Licence |
 |---|---|---|
 | Reading passages | Essays in The Public Domain Review, credited one by one | CC BY-SA 4.0 |
+| The audit | AQuA-RAT, test split (DeepMind) | Apache 2.0 |
 | Reference cards | Written for this project | CC BY 4.0 |

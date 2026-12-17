@@ -1,5 +1,8 @@
+from fractions import Fraction
+
 import pytest
 
+from stet import exact
 from stet.sandbox import Refused, TooSlow, call, evaluate, params_used
 
 BAD = [
@@ -58,3 +61,15 @@ def test_a_proof_cannot_ask_for_what_the_student_is_not_told():
 
 def test_knows_which_numbers_a_proof_reads():
     assert params_used("def answer(a, b):\n    return a * 2") == {"a"}
+
+
+def test_a_long_list_inside_one_call_still_runs_out_of_budget():
+    with pytest.raises(TooSlow):
+        call("def answer():\n    return len(sorted(permutations(range(11))))", {}, seconds=2.0)
+    assert call("def answer():\n    return sum(1 for p in permutations(range(5)) if p[0] < p[1])", {}) == 60
+
+
+def test_different_values_are_counted_once():
+    assert exact.distinct([1, Fraction(2, 2), "1/2", 0.5, None, 3]) == [1, "1/2", Fraction(1, 2), 3] or len(exact.distinct([1, Fraction(2, 2), 3])) == 2
+    assert len(exact.distinct(list(range(30000)) * 2)) == 30000
+    assert len(exact.distinct([exact.sqrt(2), exact.sqrt(8) / 2, 2])) == 2

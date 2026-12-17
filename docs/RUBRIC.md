@@ -16,54 +16,91 @@ Each question is judged on three things the brief asked for. Anchors are written
 
 | Score | Anchor |
 |---|---|
-| 4 | Says what to notice first and why, every step follows, each wrong option is explained, and there is one idea to carry away |
-| 3 | All steps follow and the method is clear, but a wrong option or the idea to carry is missing |
+| 4 | Says what to notice first and why that makes it short. Every step follows. Leaves one idea that works on the next question of its kind |
+| 3 | Every step follows and the method is clear, but the reason for the first move, or the idea to carry away, is missing |
 | 2 | Correct, but it only shows the calculation. AthenaPrep's own bar calls this a failure: an answer that does not teach the method |
 | 1 | A step is missing or does not follow |
 | 0 | A line is false |
+
+Wrong options are not on this scale, because code already checks that each one is the result of a named mistake.
 
 **Level.** Level 1 is one idea used directly, done in 90 seconds. Level 2 joins two ideas or hides one behind the set-up, about two minutes. Level 3 punishes the obvious route and needs cases, a bound or a structure nobody points at, three minutes or more.
 
 ## Results: accuracy
 
-The open panel has not reported yet.
+Every key in the bank is reached by a proof, or it would not be here. For each Quant question another model wrote its own program, from the printed words alone. 44 of 45 reached the key and nothing else. The one that did not is the train question, qa-18. The slip is in the second program, which puts 6:40 pm at 80 minutes after 5 pm. The question waits for a person all the same, because the checks cannot know whose slip it was.
 
 ## Results: planted faults
 
-614 faults were planted in questions that had passed, one at a time, and the checks were run again.
+643 faults were planted in questions that had passed, one at a time, and the checks were run again.
 
 | What was done | Stopped | Range | Box that objected most |
 |---|---|---|---|
-| The key points at a wrong option | 79 of 79 | 95% to 100% | key |
-| The right value is not among the options | 28 of 28 | 88% to 100% | key |
-| A second option is worth the same | 44 of 44 | 92% to 100% | single |
-| A number in the question was edited later | 42 of 42 | 92% to 100% | key |
-| One line of the working is false | 42 of 42 | 92% to 100% | working |
-| A wrong option does not match its own mistake | 28 of 28 | 88% to 100% | options |
-| The proof just returns the key it was given | 28 of 28 | 88% to 100% | key |
-| A needed condition is missing | 34 of 43 | 65% to 89% | wording |
-| Same question, reworded | 42 of 43 | 88% to 100% | repeat |
-| Same question, new story and new numbers | 24 of 28 | 69% to 94% | repeat |
-| Labelled two levels off | 17 of 17 | 82% to 100% | level |
+| The key points at a wrong option | 81 of 81 | 95% to 100% | key |
+| The right value is not among the options | 30 of 30 | 89% to 100% | key |
+| A second option is worth the same | 46 of 46 | 92% to 100% | single |
+| A number in the question was edited later | 45 of 45 | 92% to 100% | key |
+| One line of the working is false | 43 of 43 | 92% to 100% | working |
+| A wrong option does not match its own mistake | 30 of 30 | 89% to 100% | options |
+| The proof just returns the key it was given | 30 of 30 | 89% to 100% | key |
+| A condition was taken out | 42 of 45 | 82% to 98% | single |
+| Same question, reworded | 44 of 45 | 88% to 100% | repeat |
+| Same question, new story and new numbers | 32 of 40 | 65% to 90% | repeat |
+| Labelled two levels off | 16 of 16 | 81% to 100% | level |
 | A clue was left out of the set | 120 of 120 | 97% to 100% | working |
 | Two clues contradict each other | 24 of 24 | 86% to 100% | key |
 | A deduction skips the clue it needs | 20 of 24 | 64% to 93% | working |
 | The explanation quotes words that are not there | 12 of 12 | 76% to 100% | working |
 | The key rests on a line that does not exist | 12 of 12 | 76% to 100% | key |
 
+### Who notices a missing phrase
+
+| Who looked | Noticed | Objected to a whole one |
+|---|---|---|
+| One small model reads it blind | 40 of 45 | - |
+| Another model writes a program from the print alone | 37 of 45 | - |
+| Either of them | 42 of 45 | - |
+
+The three that got by are the mildest cuts, such as the word “positive” in front of “divisors”. A student would still reach one answer, so whether they are faults at all is a matter for a teacher.
+
+### What if you just ask the model?
+
+The cheap alternative is to show a model the question, the key and the working, and ask if it is fit to go out. I expected that to miss a lot. It did not.
+
+| What was wrong | The model found | The checks found |
+|---|---|---|
+| Wrong key, no right option, two right options, a changed number, a false line | 99 of 99 | 99 of 99 |
+| A condition taken out | 38 of 45 | 42 of 45 |
+| Nothing. Good questions objected to | 0 of 45 | 3 of 45 |
+
+So skill is not the reason to use code. The reasons are duller. Code costs nothing, says the same thing every time, and leaves a proof that a teacher can run. The model also had the easier seat here, with one fault at a time in questions it can solve. Where the two part ways is the missing condition, and there a second program written from the print does better than an opinion.
+
 ## Results: explanations
 
-Not measured yet.
+A model in the role of a coach scored all 45 Quant solutions from 0 to 4. A 4 says what to notice first and why, and leaves one idea that works on the next question. Anything below 4 went back to the writer with the coach's note.
+
+| Score | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| First version | 2 | 0 | 0 | 31 | 12 |
+| After the coach | 0 | 0 | 0 | 4 | 41 |
+
+The coach had a hand in the rewriting, so its scores are not proof. Another model, which had no part in it, then read old and new side by side, each pair both ways round. It preferred the new one in 61 of 66 readings. On 28 of the 33 rewritten solutions it chose the new one whichever came first, and on none did it choose the old one both times.
+
+To see if the coach's scores mean anything, it also scored thinned copies of 30 solutions, with the same lines of maths and the teaching taken out. It put the full version higher in 30 of 30.
+
+It also found two false statements that the code had passed: a line that holds only at the answer, and a sentence of explanation that was wrong. Code works out each printed line at the numbers of the question and does not read the prose around it. Both were written again.
+
+None of this shows that a model's 4 is a teacher's 4. Nobody has checked that yet.
 
 ## Results: level
 
 |  | Rated 1 | Rated 2 | Rated 3 |
 |---|---|---|---|
-| Asked for 1 | 6 | 0 | 0 |
-| Asked for 2 | 22 | 23 | 1 |
-| Asked for 3 | 8 | 19 | 6 |
+| Asked for 1 | 5 | 1 | 0 |
+| Asked for 2 | 8 | 34 | 5 |
+| Asked for 3 | 4 | 13 | 17 |
 
-The two agree on 35 of 85 questions and are within one level on 77. When they differ, the reader nearly always says easier: 49 times against 1. Quadratic kappa is 0.26, which is weak.
+The two agree on 56 of 87 questions and are within one level on 83. When they differ, the reader nearly always says easier: 25 times against 6. Quadratic kappa is 0.43, which is weak.
 
 ## Results: search
 
@@ -81,25 +118,47 @@ For repeats, each method's bar was set so that one genuine new question in twent
 
 | Method | Same numbers, reworded | New story, new numbers |
 |---|---|---|
-| Shared phrases | 3 of 43 | 15 of 28 |
-| Embeddings | 37 of 43 | 7 of 28 |
-| Embeddings, numbers hidden | 24 of 43 | 7 of 28 |
-| Same numbers in, same answer out | 35 of 43 | 23 of 28 |
-| Embeddings and behaviour together | 42 of 43 | 24 of 28 |
+| Shared phrases | 3 of 45 | 16 of 40 |
+| Embeddings | 41 of 45 | 0 of 40 |
+| Embeddings, numbers hidden | 29 of 45 | 3 of 40 |
+| Same numbers in, same answer out | 36 of 45 | 32 of 40 |
+| Embeddings and behaviour together | 44 of 45 | 32 of 40 |
 
 ## Results: somebody else's bank
 
-Not run yet.
+I drew 100 questions at random from the test set of AQuA-RAT, a public collection that many models are graded on. Two models solved each one without being shown the key, and each wrote a program to check itself. It came to about ₹1 a question. Both found something wrong with 17. Each of those was worked out again from scratch, and all 17 are faulty.
+
+| Question | What it asks | Printed key | What is wrong |
+|---|---|---|---|
+| 59 | Five consecutive odd numbers, sum over 10 is a perfect square | C, 41 | The sum is 5 times an odd number, so it never divides by 10. No such numbers exist |
+| 104 | Two trains on one route, 40 and 72 km/h, three hours apart | A, midnight | 120 km at 32 km/h is 3.75 hours: 5:45 pm. The answer is E |
+| 126 | Zinc to copper in a mixed alloy | B, 59:91 | Options B and D are the same ratio |
+| 139 | Run at 10, walk back at 5, one hour in all | E, 2 | d/10 + d/5 = 1 gives 10/3 miles. Not an option |
+| 146 | 25/12*5 | B, 0.4167 | Left to right it is 10.4167. The key needs brackets that are not printed |
+| 152 | 10 bottles for 8 people, how many for 12 | C, 10 | 10 × 12 / 8 = 15. Not an option |
+| 162 | Spends 70% of income, income rises 20% | A, 58.3% | Right only if the spending stays fixed, and the question does not say so |
+| 172 | Second meeting of two travellers, 48 km apart in distance covered | E, 48 km | Together they cover 3 times the distance in 2 hours: 264 / 3 = 88 km. Not an option |
+| 184 | 4 crates of p pallets of 1250 phones | D, 2500p | 4 × 1250p = 5000p. Not an option |
+| 198 | How much speed is gained, 20 hours cut to 10 | C, 120 | 120 is the new speed. The gain is 60, and it is not an option |
+| 199 | Answered correctly but not by cheating | A, 1/18 | Roger wrong, and at least one of the others right: 1/3 × 26/30 = 13/45. The answer is E |
+| 207 | Largest whole k for two real roots of x² - 5x + k | C, 3 | 25 - 4k > 0 gives k = 6. Not an option |
+| 228 | A number with exactly 5 factors | B, III only | It is the fourth power of a prime, so II only. The answer is C |
+| 232 | Jill at 5% of Jack's rate finishes a third | E, 20 | (1/3) ÷ (0.05/12) = 80 hours. Not an option |
+| 237 | Groups of 4 from 4 men and 4 women, not all of one kind | B, 19 | 70 - 2 = 68. Not an option |
+| 238 | 2/5 of a class are girls, 100 boys | C, 150 | 100 ÷ 3/5 × 2/5 = 66.7 girls. Impossible as printed |
+| 245 | Exactly four of five voters voted, 90% each | E, 65.6% | 5 × 0.9⁴ × 0.1 = 32.8%. The answer is B |
+
+Four of the 17 have the right answer printed next to a wrong key. Eleven have no right option at all. One prints the right answer twice, and one leaves out a fact it needs. Five more questions were sent to a person, and one of those has a wrong key too. What the audit cannot say is how many faults it missed.
 
 ## Results: cost and time
 
 |  | Model cost per question |
 |---|---|
-| Quant | $0.083, about ₹8 |
+| Quant | $0.271, about ₹26 |
 | Logic sets | $0.082, about ₹8 |
-| Reading | $0.183, about ₹17 |
+| Reading | $0.679, about ₹64 |
 
-This counts every draft, every repair and every blind reading, at list prices, with the dollar at ₹95. 38 of 43 Quant questions were accepted on the first draft. A Quant question takes about 40 seconds of model time from brief to verdict. The checks written in code take well under a second and cost nothing.
+This counts every draft, every repair, every blind reading, the second proof and the coach, at list prices, with the dollar at ₹95. 36 of 45 Quant questions were accepted on the first draft. A Quant question takes about 46 seconds of model time from brief to verdict. The checks written in code cost nothing. Half the questions take under a tenth of a second and the slowest takes 9 seconds.
 
 ## Running them again
 

@@ -8,7 +8,7 @@ AI writes CAT questions in blue. Stet marks them in red.
 
 *Stet* is what a proofreader writes next to a line that was questioned and survived. It means "let it stand".
 
-A language model can draft a CAT question in half a minute. The trouble is the one in twenty with a wrong key, a second right option or a missing condition, because a student pays for that one. Stet drafts questions for Quant, logic sets and reading, then tries hard to break each one before anybody sees it. What it cannot prove, it strikes or sends to a teacher.
+A language model can draft a CAT question in half a minute. The trouble is the odd one with a wrong key, a second right option or a missing condition, because a student pays for that one. Stet drafts questions for Quant, logic sets and reading, then tries hard to break each one before anybody sees it. What it cannot prove, it strikes or sends to a teacher.
 
 I built this as the screening assignment for AI Engineer, Retrieval and Evaluation, at AthenaPrep. The whole thing runs without a key, because every model answer is on tape.
 
@@ -42,7 +42,7 @@ git clone https://github.com/dhruvg0ya1/stet && cd stet
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 
-pytest                                   # {{tests}} tests, under a minute
+pytest                                   # {{tests}} tests, about a minute
 stet mark bank/qa.json --id qa-11        # mark one question again, offline
 stet fresh bank/qa.json --id qa-11       # the same question with new numbers, proved again
 python scripts/replay.py                 # build every question again from the taped replies
@@ -126,13 +126,21 @@ src/stet/        the engine. The checks use only the standard library
   shelf.py       reference cards and the search over them
   checks.py      the eight marks and the verdict
   desk.py        write, check, send back, decide
+  audit.py       looks for faults in a bank somebody else wrote
 shelf/           {{cards}} reference cards, {{cards.tested}} of them tested on random numbers
 bank/            the questions, the struck drafts and their marks
 runs/            the tapes: every prompt's answer
+scripts/         builds the bank, replays it from the tapes, prints the documents
 evals/           planted faults, search, the open panel, and their results
 site/            the website (Next.js, TypeScript, Tailwind)
 docs/            architecture, decisions, rubric, review plan, errors
 ```
+
+## Where I would take it at AthenaPrep
+
+1. **Go through the bank you already have.** `stet audit` takes a spreadsheet. On a public test set it found {{audit.count}} faulty questions in {{audit.drawn}}, at about ₹{{audit.rupees}} a question. A bank of 22,000 would cost about ₹{{audit.bank}} to go through once.
+2. **Tell students which mistake they made.** Each wrong option is stored with the mistake that produces it, so a wrong answer is already a diagnosis. The [short paper](https://dhruvg0ya1.github.io/stet/mock/) on the site shows how that feels.
+3. **Give a missed question back with new numbers.** {{fresh.k}} of the {{fresh.n}} Quant questions can be reissued, proved again and marked again, with no model and no cost.
 
 ## What to know before you trust it
 

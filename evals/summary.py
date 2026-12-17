@@ -5,11 +5,12 @@ python evals/summary.py
 
 from __future__ import annotations
 
+import json
 import statistics
 from collections import defaultdict
 from typing import Any
 
-from common import BANK, RESULTS, exam_items, kappa, read, save, share, spearman, stamp
+from common import BANK, RESULTS, ROOT, exam_items, kappa, read, save, share, spearman, stamp
 
 NAMES = {"qwen3.5:9b": "Qwen 3.5 9B, thinking", "gemma4:e4b": "Gemma 4 E4B", "qwen3.5:2b": "Qwen 3.5 2B", "gemma4:12b": "Gemma 4 12B"}
 RUPEES = 95  # to the dollar, December 2026
@@ -64,17 +65,38 @@ def level(panel: list[dict[str, Any]], bank: list[dict[str, Any]]) -> dict[str, 
     }  # fmt: skip
 
 
+def coaching() -> float:
+    """What reading and rewriting the solutions added to each Quant question."""
+    rows = [json.loads(x) for f in (ROOT / "runs").glob("*.jsonl") for x in f.read_text(encoding="utf-8").splitlines()]
+    again = [r["usd"] for r in rows if "more" in r["data"]]
+    scores = [r["usd"] for r in rows if set(r["data"]) == {"score", "why"}]
+    coached = read(RESULTS / "coach.json")
+    return (sum(again) + statistics.mean(scores) * (len(coached) + len(again))) / len(coached) if coached and scores else 0.0
+
+
 def cost(bank: list[dict[str, Any]]) -> dict[str, Any]:
     qa = read(BANK / "qa.json")
     sets, texts = read(BANK / "dilr.json"), read(BANK / "varc.json")
-    usd = [q["made"]["usd"] for q in qa]
+    extra = coaching()
+    usd = [q["made"]["usd"] + extra for q in qa]
     secs = [q["made"]["s"] for q in qa]
     per_set = sum(s["made"]["usd"] for s in sets) / max(1, sum(len(s["questions"]) for s in sets))
     per_rc = sum(s["made"]["usd"] for s in texts) / max(1, sum(len(s["questions"]) for s in texts))
     return {
-        "qa_usd": round(statistics.mean(usd), 4), "qa_rupees": round(statistics.mean(usd) * RUPEES, 1), "qa_median_s": round(statistics.median(secs)), "first_try": share(sum(q["attempts"] == 1 for q in qa), len(qa)),
+        "qa_usd": round(statistics.mean(usd), 4), "coach_usd": round(extra, 4), "qa_rupees": round(statistics.mean(usd) * RUPEES, 1), "qa_median_s": round(statistics.median(secs)), "first_try": share(sum(q["attempts"] == 1 for q in qa), len(qa)),
         "set_usd": round(per_set, 4), "set_rupees": round(per_set * RUPEES, 1), "reading_usd": round(per_rc, 4), "reading_rupees": round(per_rc * RUPEES, 1), "tokens_out": round(statistics.mean(q["made"]["out"] for q in qa)), "rate": RUPEES,
     }  # fmt: skip
+
+
+def audit_cost() -> float:
+    """What the two models charged for one question of the public bank, from the tapes."""
+    n = len(read(RESULTS / "aqua-sample.json"))
+    usd = 0.0
+    for f in (ROOT / "runs").glob("eval-*.jsonl"):
+        for x in f.read_text(encoding="utf-8").splitlines():
+            r = json.loads(x)
+            usd += r["usd"] if set(r["data"]) == {"answer", "option", "also", "state", "why", "proof"} else 0
+    return usd / n if n else 0.0
 
 
 def main() -> None:
@@ -82,6 +104,8 @@ def main() -> None:
     now = {x["id"]: stamp(x) for x in items}
     panel = [r for r in read(RESULTS / "open-panel-bank.json") if now.get(r["id"]) == r.get("q")]
     out = {"questions": len(bank), "asked_of_panel": len(items), "verdicts": {v: sum(q["verdict"] == v for q in bank) for v in ("stands", "waits", "struck")}, "cost": cost(bank), "level": level(panel, bank)}
+    out["cost"]["audit_usd"] = round(audit_cost(), 4)
+    out["cost"]["audit_rupees"] = round(audit_cost() * RUPEES, 2)
     if panel:
         out["accuracy"] = accuracy(panel, bank)
     two = [(q.get("evidence") or {}).get("second_proof") or {} for q in bank if q["section"] == "QA"]
@@ -89,7 +113,7 @@ def main() -> None:
     keys = [q["key"] for q in bank if q.get("key")]
     out["keys"] = {x: keys.count(x) for x in "ABCD"}
     closed = [q["evidence"]["closed_book"] for q in bank if (q.get("evidence") or {}).get("closed_book")]
-    out["closed_book"] = {"n": len(closed), "right": sum(c["right"] for c in closed), "of": sum(c["of"] for c in closed), "always": sum(c["right"] == c["of"] for c in closed)}
+    out["closed_book"] = {"model": closed[0].get("model", "claude-haiku-5-5"), "n": len(closed), "right": sum(c["right"] for c in closed), "of": sum(c["of"] for c in closed), "always": sum(c["right"] == c["of"] for c in closed)}
     other = [q["evidence"]["closed_book_other"] for q in bank if (q.get("evidence") or {}).get("closed_book_other")]
     if other:
         out["closed_book"]["other"] = {"model": other[0]["model"], "right": sum(c["right"] for c in other), "of": sum(c["of"] for c in other)}

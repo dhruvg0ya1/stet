@@ -237,6 +237,17 @@ def _budget(ticks: int, seconds: float):
     return tick
 
 
+def _counted(maker: Any, tick: Any) -> Any:
+    """An iterator that pays for each thing it hands out, so sorted(permutations(...)) cannot run away inside one call."""
+
+    def made(*a: Any, **k: Any) -> Any:
+        for x in maker(*a, **k):
+            tick()
+            yield x
+
+    return made
+
+
 def evaluate(expr: str, values: dict[str, Any]) -> Any:
     """The exact value of one expression, e.g. evaluate('a*(100+r)/100', {'a': 80, 'r': 25}) gives 100."""
     env = _env()
@@ -272,7 +283,9 @@ def function(expr: str, names: list[str]):
 def call(source: str, params: dict[str, Any], name: str = "answer", ticks: int = MAX_TICKS, seconds: float = MAX_SECONDS) -> Any:
     """Defines the function in `source` and calls it with the question's numbers."""
     env = _env()
-    env["_tick"] = _budget(ticks, seconds)
+    env["_tick"] = tick = _budget(ticks, seconds)
+    for maker in ("combinations", "permutations", "product", "combinations_with_replacement"):
+        env[maker] = _counted(HELPERS[maker], tick)
     exec(_compile(source, "exec"), env)  # noqa: S102 - the tree was inspected above
     fn = env.get(name)
     if not callable(fn):

@@ -16,11 +16,13 @@ Each question is judged on three things the brief asked for. Anchors are written
 
 | Score | Anchor |
 |---|---|
-| 4 | Says what to notice first and why, every step follows, each wrong option is explained, and there is one idea to carry away |
-| 3 | All steps follow and the method is clear, but a wrong option or the idea to carry is missing |
+| 4 | Says what to notice first and why that makes it short. Every step follows. Leaves one idea that works on the next question of its kind |
+| 3 | Every step follows and the method is clear, but the reason for the first move, or the idea to carry away, is missing |
 | 2 | Correct, but it only shows the calculation. AthenaPrep's own bar calls this a failure: an answer that does not teach the method |
 | 1 | A step is missing or does not follow |
 | 0 | A line is false |
+
+Wrong options are not on this scale, because code already checks that each one is the result of a named mistake.
 
 **Level.** Level 1 is one idea used directly, done in 90 seconds. Level 2 joins two ideas or hides one behind the set-up, about two minutes. Level 3 punishes the obvious route and needs cases, a bound or a structure nobody points at, three minutes or more.
 

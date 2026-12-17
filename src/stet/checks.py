@@ -82,11 +82,8 @@ def proof_values(q: Question, given: dict[str, Any] | None = None, **limits: Any
     """Every answer the proof accepts."""
     out = call(q["proof"], given or params(q), **limits)
     found = out if isinstance(out, list) else [out]
-    unique: list[Any] = []
-    for v in found:
-        if v is not None and not any(exact.same(v, u) for u in unique):
-            unique.append(v)
-    return unique
+    flat = [x for v in found for x in (v if isinstance(v, list | tuple) else [v])]  # a set of one-item tuples is still one answer
+    return exact.distinct(flat)
 
 
 def _nudges(v: Any) -> list[Any]:

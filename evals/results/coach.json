@@ -1,0 +1,1331 @@
+[
+ {
+  "id": "qa-01",
+  "before": 3,
+  "after": 4,
+  "note": "Every line is true and follows (1.25·q = 1.10, so q = 0.88, a 12% cut), and the closing line \"quantity multiplier = spending multiplier ÷ price multiplier\" is a reusable idea, but the opening never says why multipliers are the right first move, and the \"100 times 100\" setup is never used, so it isn't a 4.",
+  "old": {
+   "idea": "Spending is price times quantity. Work with multipliers: the new spending multiplier is the price multiplier times the quantity multiplier.",
+   "steps": [
+    {
+     "say": "Take the old price and old quantity as 100 each, so old spending is 100 times 100. The price multiplier is [[100 + p]]/100.",
+     "tex": "\\text{price multiplier} = \\frac{[[100 + p]]}{100}"
+    },
+    {
+     "say": "Spending can reach at most [[100 + s]]% of the old. Call the quantity multiplier q. The largest allowed spending gives the least cut.",
+     "tex": "\\frac{[[100 + p]]}{100} \\times q = \\frac{[[100 + s]]}{100}",
+     "where": {
+      "q": "(100 + s) / (100 + p)"
+     }
+    },
+    {
+     "say": "Solve for q. The household may keep this share of the old quantity.",
+     "tex": "q = \\frac{[[100 + s]]}{[[100 + p]]} = \\frac{[[keep]]}{100}",
+     "where": {
+      "q": "(100 + s) / (100 + p)"
+     }
+    },
+    {
+     "say": "The cut is what is left from 100, so the quantity falls by [[answer]]% of the old quantity.",
+     "tex": "100 - [[keep]] = [[answer]]"
+    }
+   ],
+   "shortcut": "The cut is the gap between the two multipliers, divided by the price multiplier: ([[p - s]]/[[100 + p]]) of the old quantity, which is [[answer]]%.",
+   "remember": "Spending is price times quantity, so the quantity multiplier is the spending multiplier divided by the price multiplier."
+  }
+ },
+ {
+  "id": "qa-02",
+  "before": 3,
+  "after": 4,
+  "note": "Every line is true and follows (13G=8B, 8:13, m a multiple of 25, N=525), and the opening and closing notes do name the idea of finding the ratio first and then checking each part alone. It stops short of a 4 because it never says why the ratio-first move makes the problem short, it solves by algebra while recommending alligation, and step 4 asserts \"m must be a multiple of 25\" without noting that 78 and 25 are coprime.",
+  "old": {
+   "idea": "The question never tells you how many of the class are girls, but the three percentages fix it. The class average of 32% lies between 45% and 24%, so the girls-to-boys ratio is forced. Once you have that ratio, the only real condition is that the girls with glasses and the boys with glasses are both whole people. If you take the LCM of the three denominators, you get 100, and that cannot be the answer.",
+   "steps": [
+    {
+     "say": "Let there be G girls and B boys. Write the glasses count two ways: girls with glasses plus boys with glasses, and [[t]]% of the whole class. Multiply by 100 and collect terms.",
+     "tex": "[[p]]G + [[r]]B = [[t]](G + B) \\;\\Rightarrow\\; [[p - t]]G = [[t - r]]B"
+    },
+    {
+     "say": "So girls and boys are in the ratio [[gr]] : [[br]]. Write G = [[gr]]m and B = [[br]]m for a whole number m. The class has [[u]]m students.",
+     "tex": "G = [[gr]]m,\\quad B = [[br]]m,\\quad N = [[u]]m",
+     "where": {
+      "N": "u * step",
+      "m": "step"
+     }
+    },
+    {
+     "say": "Girls with glasses: [[p]]% of [[gr]]m has to be a whole number, so m must be a multiple of [[sg]].",
+     "tex": "\\frac{[[p]]}{100}\\times [[gr]]m = \\frac{[[gr * p / gcd(gr * p, 100)]]m}{[[sg]]}",
+     "where": {
+      "m": "step"
+     }
+    },
+    {
+     "say": "Boys with glasses: [[r]]% of [[br]]m has to be a whole number too. This condition is stronger: m must be a multiple of [[sb]].",
+     "tex": "\\frac{[[r]]}{100}\\times [[br]]m = \\frac{[[br * r / gcd(br * r, 100)]]m}{[[sb]]}",
+     "where": {
+      "m": "step"
+     }
+    },
+    {
+     "say": "The smallest m is [[step]]. That gives [[gr * step]] girls, of whom [[gr * step * p / 100]] wear glasses, and [[br * step]] boys, of whom [[br * step * r / 100]] wear glasses. The total with glasses is [[t]]% of the class, as the stem requires.",
+     "tex": "N = [[u]]\\times[[step]] = [[u * step]],\\qquad [[gr * step * p / 100]] + [[br * step * r / 100]] = [[u * step * t / 100]] = \\frac{[[t]]}{100}\\times[[u * step]]",
+     "where": {
+      "N": "u * step"
+     }
+    }
+   ],
+   "shortcut": "Use alligation. 45 is 13 above 32 and 24 is 8 below it, so girls : boys = 8 : 13. Boys with glasses are 24% of 13m = 78m/25, so 25 must divide m. With m = 25, girls with glasses are 45% of 200 = 90, a whole number. The class has 21 × 25 = 525 students.",
+   "remember": "Sometimes a percentage of the whole is given along with percentages of the parts. Use alligation first: it gives the ratio of the parts. Then check each part's percentage against that part alone. Taking the LCM of all the denominators will not give the answer."
+  }
+ },
+ {
+  "id": "qa-03",
+  "before": 4,
+  "after": 4,
+  "note": "The opening sentence names what to notice (same pass mark, so score difference = shortfall + margin, which is also a percentage difference), every step follows (24, 8%, 300, which checks out), and the closing line gives a transferable rule for the next question."
+ },
+ {
+  "id": "qa-04",
+  "before": 3,
+  "after": 4,
+  "note": "Every step is correct and follows (90x+40(1-x)=50 gives x=0.2, then 18/50=36%), and the closing line states the weighted-average idea. But the opening sentence \"which gives x\" is garbled, and the solution never explains why you should start by finding the manager share. That is the reason for the first move.",
+  "old": {
+   "idea": "Take the whole company as 100 and call the managers' share x. The overall share of women is a weighted mix of the two group shares, which gives x. Then compare women managers with all women.",
+   "steps": [
+    {
+     "say": "Let the managers be a fraction $x$ of the company. The others are $1-x$.",
+     "tex": ""
+    },
+    {
+     "say": "Women as a share of the company come from both groups. Set this equal to the overall share.",
+     "tex": "[[p]]x + [[q]](1-x) = [[r]]",
+     "where": {
+      "x": "x"
+     }
+    },
+    {
+     "say": "Solve for $x$.",
+     "tex": "[[q]] + [[p - q]]x = [[r]] \\implies x = \\frac{[[r - q]]}{[[p - q]]}",
+     "where": {
+      "x": "x"
+     }
+    },
+    {
+     "say": "So managers are [[mgr]]% of the company. Women managers are [[p]]% of that, which is [[wm]]% of the company.",
+     "tex": "[[p]]\\% \\times [[x]] = [[wm]]\\%"
+    },
+    {
+     "say": "All women are [[r]]% of the company. The share of women who are managers is [[answer]]%.",
+     "tex": "\\frac{[[wm]]}{[[r]]} \\times 100 = [[answer]]"
+    }
+   ],
+   "shortcut": "Assume 100 employees. Managers are [[mgr]], so 18 of them are women. Women total [[r]]. Then 18 out of [[r]] is [[answer]]%.",
+   "remember": "When the overall percentage is known, it is a weighted average of the group percentages. The weights give the group sizes. Then pick the right base for the final share."
+  }
+ },
+ {
+  "id": "qa-05",
+  "before": 3,
+  "after": 4,
+  "note": "The opening names the common selling price as the link and the closing line gives a portable rule, but step 4 jumps from the equation to S = 1200 and refers to a \"bracket\" that never appears (the 0.8 + 1.25 − 2 = 0.05 arithmetic is never shown), so the chain isn't fully followable.",
+  "old": {
+   "idea": "The common selling price is the only link between the two items, so call it S. Write both cost prices in terms of S, then set total cost minus total sale equal to the loss.",
+   "steps": [
+    {
+     "say": "Let each grinder sell for $S$. The profitable one sold at [[100 + g]]% of its cost, so its cost $A$ is found by dividing, not by subtracting [[g]]%.",
+     "tex": "A = \\frac{100}{[[100 + g]]}S",
+     "where": {
+      "A": "A",
+      "S": "S"
+     }
+    },
+    {
+     "say": "The loss-making one sold at [[100 - l]]% of its cost $B$.",
+     "tex": "B = \\frac{100}{[[100 - l]]}S",
+     "where": {
+      "B": "answer",
+      "S": "S"
+     }
+    },
+    {
+     "say": "Total cost minus total sale is the overall loss.",
+     "tex": "\\frac{100}{[[100 + g]]}S + \\frac{100}{[[100 - l]]}S - 2S = [[L]]",
+     "where": {
+      "S": "S"
+     }
+    },
+    {
+     "say": "The bracket works out to a small fraction of $S$, which gives the common selling price.",
+     "tex": "S = [[S]]",
+     "where": {
+      "S": "S"
+     }
+    },
+    {
+     "say": "So the grinder sold at a loss cost Rs [[answer]].",
+     "tex": "B = \\frac{100}{[[100 - l]]}\\times [[S]] = [[answer]]",
+     "where": {
+      "B": "answer"
+     }
+    }
+   ],
+   "shortcut": "Take each selling price as 100 units. The costs are then [[100 * c1]] and [[100 * c2]] units, so the loss is [[100 * k]] units. [[100 * k]] units are Rs [[L]], so the loss-making grinder cost [[100 * c2]] units, which is Rs [[answer]].",
+   "remember": "When the selling prices are equal, divide by (100 + gain)% and (100 − loss)% to get each cost. Never take the per cent off the selling price."
+  }
+ },
+ {
+  "id": "qa-06",
+  "before": 3,
+  "after": 4,
+  "note": "Every line is true and follows (10 kg shown costs 500, 12 kg shown costs 480, real cost 384, profit 96), and the opening gives the reason for the first move (billing is by shown weight), but the closing leaves two separate tips (check the discount threshold, cost the goods actually handed over) instead of one idea, and nothing says why the 12 kg bill is the only one worth comparing, so it falls short of a 4.",
+  "old": {
+   "idea": "Ravi pays for what the scale shows, so first turn his real need into a shown weight. Then compare two bills: the smallest amount that is enough, and the bulk amount that gets the discount. The bigger order turns out cheaper, and the profit is worked out on that order.",
+   "steps": [
+    {
+     "say": "Each shown kilogram gives Ravi only [[g]] g. To get [[N]] kg of real rice, the scale must show at least $q$ kg.",
+     "tex": "q = \\frac{1000 \\times [[N]]}{[[g]]} = [[need]]",
+     "where": {
+      "q": "need"
+     }
+    },
+    {
+     "say": "The marked price is [[m]]% above cost. Without the discount, the smallest order that is enough costs this much.",
+     "tex": "\\frac{[[100 + m]]}{100} \\times [[c]] = [[price]], \\quad [[need]] \\times [[price]] = [[plain]]"
+    },
+    {
+     "say": "Now try an order exactly at the bulk limit. It gets [[d]]% off and costs less, even though Ravi takes home more rice.",
+     "tex": "[[T]] \\times [[price]] \\times \\frac{[[100 - d]]}{100} = [[disc]]"
+    },
+    {
+     "say": "Any shown weight from [[need]] kg up to just under [[T]] kg costs at least Rs [[plain]]. Anything above [[T]] kg costs more than Rs [[disc]]. So Ravi asks for [[T]] kg on the scale.",
+     "tex": ""
+    },
+    {
+     "say": "The scale shows [[T]] kg but holds less. The shopkeeper's cost is for the rice he actually hands over.",
+     "tex": "[[T]] \\times \\frac{[[g]]}{1000} = [[actual]], \\quad [[actual]] \\times [[c]] = [[cost]]"
+    },
+    {
+     "say": "Profit is what Ravi pays minus what that rice cost. The answer is Rs [[answer]].",
+     "tex": "[[disc]] - [[cost]] = [[answer]]"
+    }
+   ],
+   "shortcut": "With the discount, each shown kg sells for [[price * (100 - d) / 100]] and costs the shopkeeper [[g * c / 1000]]. That is Rs [[price * (100 - d) / 100 - g * c / 1000]] profit per shown kg, so [[T]] shown kg give Rs [[answer]]. Just confirm first that [[T]] kg at the discount beats [[need]] kg at full price.",
+   "remember": "When a discount starts at a set quantity, check whether buying up to that quantity is cheaper than buying just what you need. Work out the cost on the goods actually handed over, not on the weight that was billed."
+  }
+ },
+ {
+  "id": "qa-07",
+  "before": 3,
+  "after": 4,
+  "note": "Every step is true and follows from the last (16000, 19200, 1800, 150 kg, 116), and the closing line gives a method that carries over, but the opening \"Work in total rupees, not per kg\" never says why. It doesn't explain that per-kg prices can't be compared once some kg rot and others sell at a loss, which is the reason for the first move.",
+  "old": {
+   "idea": "Work in total rupees, not per kg. Fix the total income the seller needs, take away what the cheap sale brings in, and share what is left over the kilograms still unsold.",
+   "steps": [
+    {
+     "say": "The total cost covers all [[n]] kg, rotten ones included.",
+     "tex": "C = [[n]] \\times [[c]] = [[cost]]"
+    },
+    {
+     "say": "A [[r]]% profit on this cost means the total income has to be:",
+     "tex": "T = [[cost]] \\times \\frac{[[100 + r]]}{100} = [[target]]"
+    },
+    {
+     "say": "The cheap sale is at [[l]]% below cost, so Rs [[cheapprice]] per kg, which brings in:",
+     "tex": "[[s]] \\times [[cheapprice]] = [[cheap]]"
+    },
+    {
+     "say": "[[rotten]] kg rot, so after the cheap sale this many kg are left to sell:",
+     "tex": "[[n]] - [[rotten]] - [[s]] = [[rest]]"
+    },
+    {
+     "say": "These [[rest]] kg must bring in the remaining Rs [[need]]. Call the price per kg $p$.",
+     "tex": "[[rest]]\\,p = [[target]] - [[cheap]] = [[need]]",
+     "where": {
+      "p": "need / rest"
+     }
+    },
+    {
+     "say": "So the remaining apples must be sold at Rs [[answer]] per kg.",
+     "tex": "p = \\frac{[[need]]}{[[rest]]} = [[answer]]",
+     "where": {
+      "p": "need / rest"
+     }
+    }
+   ],
+   "shortcut": "Per kg of the original stock: income needed is [[c * (100 + r) / 100]]. The cheap sale gives [[cheap / n]] per original kg. So the price is [[n]] × ([[c * (100 + r) / 100]] − [[cheap / n]]) ÷ [[rest]] = [[answer]].",
+   "remember": "Take the target profit on the whole cost, rotten stock included. Then subtract what has already come in and divide by what is still left to sell."
+  }
+ },
+ {
+  "id": "qa-08",
+  "before": 3,
+  "after": 4,
+  "note": "The opening names the shared block Px² and the divide-to-cancel move, and the last line gives a takeaway, but step 2 states the three-year gap Px²(3+x) without deriving it from (1+x)³−1−3x, so the student can't rebuild the key formula for the next question.",
+  "old": {
+   "idea": "Both gaps contain the same block, the principal times the square of the rate. Divide one gap by the other and the principal and most of the rate drop out, leaving 3 plus the rate as a fraction.",
+   "steps": [
+    {
+     "say": "Write the rate as a fraction $x = r/100$ and the sum as $P$. For two years, compound interest minus simple interest is $Px^2$.",
+     "tex": "Px^2 = [[d2]]",
+     "where": {
+      "P": "d2 * 10000 / answer**2",
+      "x": "answer / 100"
+     }
+    },
+    {
+     "say": "For three years the gap is the same block times $(3 + x)$.",
+     "tex": "Px^2(3 + x) = [[d3]]",
+     "where": {
+      "P": "d2 * 10000 / answer**2",
+      "x": "answer / 100"
+     }
+    },
+    {
+     "say": "Divide the three year gap by the two year gap. The principal cancels.",
+     "tex": "\\frac{[[d3]]}{[[d2]]} = 3 + x",
+     "where": {
+      "x": "answer / 100"
+     }
+    },
+    {
+     "say": "The ratio is [[ratio]], so $x$ is [[x]].",
+     "tex": "x = [[ratio]] - 3 = [[x]]",
+     "where": {
+      "x": "answer / 100"
+     }
+    },
+    {
+     "say": "So the rate is [[answer]]% per annum.",
+     "tex": "r = 100x = [[answer]]",
+     "where": {
+      "r": "answer",
+      "x": "answer / 100"
+     }
+    }
+   ],
+   "shortcut": "Divide the larger gap by the smaller one, subtract 3, and multiply by 100.",
+   "remember": "The ratio of the three year gap to the two year gap is 3 + r/100, whatever the principal."
+  }
+ },
+ {
+  "id": "qa-09",
+  "before": 3,
+  "after": 4,
+  "note": "Every step is correct and follows (31000×1.21=37510, 3.1x gives x=12100, and 24200 checks against the loan), but step 1 never says why you set the first payment as x and discount each payment to today, and the closing line is a list of moves rather than one idea to carry over.",
+  "old": {
+   "idea": "Call the first payment x. Then the second is [[k]]x. The loan equals the sum of both payments brought back to today.",
+   "steps": [
+    {
+     "say": "Let the first payment be $x$. The second is [[k]] times that. Each payment is brought back to today by dividing by the growth factor once for every year it waits.",
+     "tex": "[[L]] = \\frac{x}{[[g]]} + \\frac{[[k]]x}{[[g]]^2}",
+     "where": {
+      "x": "first"
+     }
+    },
+    {
+     "say": "Multiply through by $[[g]]^2$ to clear the denominators.",
+     "tex": "[[L]] \\times [[g**2]] = x\\,([[g]] + [[k]])",
+     "where": {
+      "x": "first"
+     }
+    },
+    {
+     "say": "Solve for $x$.",
+     "tex": "x = \\frac{[[L * g**2]]}{[[g + k]]} = [[first]]",
+     "where": {
+      "x": "first"
+     }
+    },
+    {
+     "say": "The question asks for the second payment, which is [[k]] times $x$. So it is Rs [[answer]].",
+     "tex": "[[k]]x = [[answer]]",
+     "where": {
+      "x": "first"
+     }
+    }
+   ],
+   "shortcut": "Grow the loan for two years, then split it as x plus [[k]]x with the first payment carrying one year of interest: the grown loan equals x times [[g]] plus [[k]]x.",
+   "remember": "Name the smaller or earlier payment x, bring each payment back by one factor per year, and read the question again to see which payment is asked."
+  }
+ },
+ {
+  "id": "qa-10",
+  "before": 3,
+  "after": 4,
+  "note": "The opening names what to notice (father's age is irrelevant, size unchanged, only the 24-year gap matters) and every step is true and follows, but the solution never uses its closing idea (change in total ÷ group size = change in average, 24/8 = 3, so 40 − 3 = 37). It computes 320 and 296 anyway, so it never shows why noticing the gap makes the problem short.",
+  "old": {
+   "idea": "The father's age is not given, and it does not matter. The group size stays the same, so only the gap of [[d]] years between father and daughter changes the total.",
+   "steps": [
+    {
+     "say": "The club still has [[n]] members. The daughter is [[d]] years younger than the father she replaces, so the total age falls by exactly [[d]].",
+     "tex": "\\text{new total} = \\text{old total} - [[d]]"
+    },
+    {
+     "say": "Find the old total, then the new total.",
+     "tex": "[[n]] \\times [[a]] = [[total]], \\quad [[total]] - [[d]] = [[newtotal]]"
+    },
+    {
+     "say": "Divide the new total by the same [[n]] members.",
+     "tex": "\\frac{[[newtotal]]}{[[n]]} = [[answer]]"
+    },
+    {
+     "say": "The new average is [[answer]] years.",
+     "tex": ""
+    }
+   ],
+   "shortcut": "The average falls by the age gap divided by the group size: [[d]] divided by [[n]] is [[drop]]. So [[a]] minus [[drop]] gives [[answer]].",
+   "remember": "When one member is swapped for another, the total changes by the difference between them. Divide by the unchanged group size to get the change in the average."
+  }
+ },
+ {
+  "id": "qa-11",
+  "before": 3,
+  "after": 4,
+  "note": "The arithmetic is correct and every step follows (80·60/80 = 60, 60·40/80 = 30, 80 − 30 = 50), and the closing \"multiply the keep-fractions\" rule is a usable idea, but \"Follow the milk, not the water\" never says why milk is easier (water is added back, so it has no clean fraction rule), so the reason for the first move is only implied.",
+  "old": {
+   "idea": "Follow the milk, not the water. Each draw removes milk in the same proportion as milk is present, so the milk is multiplied by a fraction each time. The two fractions differ because the amounts differ.",
+   "steps": [
+    {
+     "say": "The first draw takes [[a]] litres of pure milk. The milk left is the fraction of the vessel that stays.",
+     "tex": "[[V]] \\cdot \\frac{[[V - a]]}{[[V]]} = [[m1]]"
+    },
+    {
+     "say": "Now the vessel is a mixture. Drawing off [[b]] litres removes the same fraction of the milk as of the whole, so the milk keeps $\\frac{[[V - b]]}{[[V]]}$ of itself.",
+     "tex": "[[m1]] \\cdot \\frac{[[V - b]]}{[[V]]} = [[m2]]"
+    },
+    {
+     "say": "The vessel always holds [[V]] litres. The rest is water.",
+     "tex": "[[V]] - [[m2]] = [[answer]]"
+    },
+    {
+     "say": "So [[answer]] litres of water are in the vessel.",
+     "tex": ""
+    }
+   ],
+   "shortcut": "Multiply the two keep-fractions: milk left is V times (V-a)/V times (V-b)/V. Here that is 80 times 3/4 times 1/2 = 30, so water is 50.",
+   "remember": "With unequal draws, multiply the separate keep-fractions. Never add the amounts drawn."
+  }
+ },
+ {
+  "id": "qa-12",
+  "before": 4,
+  "after": 4,
+  "note": "The opening names the first move (measure gaps from 40% so the excess balances the shortfall) and says why it helps (a short equation, then one stepping variable); every line checks out (20x+5y=20z, 5z−3x=90, x=5j, z=18+3j, y=72−8j, j=1..8, so 8 ways), and the last line gives a method that carries to the next question."
+ },
+ {
+  "id": "qa-13",
+  "before": 3,
+  "after": 4,
+  "note": "The opening explains why two multipliers are needed, and the last line gives a carry-away idea, but step 3 writes \"15t - 8t = 5600\" and step 4 jumps to t = 800 without showing the 7t in between, and the solution never says how that first move makes it short.",
+  "old": {
+   "idea": "The two ratios need different multipliers, because nothing says the incomes and the expenses are scaled the same way. The odd condition, Ravi's savings equal to Sunil's expenses, is what links the two multipliers.",
+   "steps": [
+    {
+     "say": "Take the incomes as [[a]]k and [[b]]k, and the expenses as [[p]]m and [[q]]m. Ravi's savings equal Sunil's expenses.",
+     "tex": "[[a]]k - [[p]]m = [[q]]m",
+     "where": {
+      "k": "k",
+      "m": "m"
+     }
+    },
+    {
+     "say": "So [[a]]k = [[p + q]]m, which means k : m = [[p + q]] : [[a]]. Write both in terms of one unit t.",
+     "tex": "k = [[p + q]]t,\\quad m = [[a]]t",
+     "where": {
+      "k": "k",
+      "m": "m",
+      "t": "t"
+     }
+    },
+    {
+     "say": "Sunil's savings are his income minus his expenses, and these are Rs [[s]].",
+     "tex": "[[b]]k - [[q]]m = [[b * (p + q)]]t - [[q * a]]t = [[s]]",
+     "where": {
+      "k": "k",
+      "m": "m",
+      "t": "t"
+     }
+    },
+    {
+     "say": "That gives t = [[t]]. Ravi's income is [[a]]k = [[a * (p + q)]]t, so it is Rs [[answer]].",
+     "tex": "[[a]]k = [[a * (p + q)]] \\times [[t]] = [[answer]]",
+     "where": {
+      "k": "k"
+     }
+    }
+   ],
+   "shortcut": "Write the incomes as [[a * (p + q)]] and [[b * (p + q)]] and the expenses as [[p * a]] and [[q * a]]. Ravi saves [[a * (p + q) - p * a]], which equals Sunil's [[q * a]] expenses. Sunil saves [[b * (p + q) - q * a]] units = Rs [[s]], so one unit is Rs [[t]].",
+   "remember": "Two separate ratios get two separate multipliers. Use the extra condition to connect them before you plug in any amount."
+  }
+ },
+ {
+  "id": "qa-14",
+  "before": 4,
+  "after": 4,
+  "note": "The opening line says to notice that the fixed total must be a multiple of each ratio's sum of parts (9, 7, 11, so T = 693m) and that the gift bound then fixes m. Every step follows from the one before, including 4/9−3/7 = 1/63 giving a gift of 11m, so m ≥ 2 and T = 1386. The closing line gives a rule that carries to the next question."
+ },
+ {
+  "id": "qa-15",
+  "before": 3,
+  "after": 4,
+  "note": "Every line is true and follows from the one before (1/8, then 1/2, then 6 days, then 10), and the closing \"add daily shares, never days\" gives the student something to carry away; but the opening only states the plan and never says what to notice first or why adding daily shares is the right first move, so it doesn't earn a 4.",
+  "old": {
+   "idea": "Treat the whole job as 1 and add daily shares. Find what the pair finish together before B leaves, then give the rest to A alone.",
+   "steps": [
+    {
+     "say": "Add the daily shares of A and B to get the share of the job done by the pair in one day.",
+     "tex": "\\frac{1}{[[a]]} + \\frac{1}{[[b]]} = [[together|frac]]"
+    },
+    {
+     "say": "In [[t]] days together they finish this much of the job.",
+     "tex": "[[t]] \\times [[together|frac]] = [[done|frac]]"
+    },
+    {
+     "say": "This much is left for A to do alone.",
+     "tex": "1 - [[done|frac]] = [[rest|frac]]"
+    },
+    {
+     "say": "A does $\\frac{1}{[[a]]}$ of the job a day, so the rest takes A this many days.",
+     "tex": "[[rest|frac]] \\times [[a]] = [[alone]]"
+    },
+    {
+     "say": "Add the days worked together and the days A works alone. The job is finished in [[answer]] days.",
+     "tex": "[[t]] + [[alone]] = [[answer]]"
+    }
+   ],
+   "shortcut": "B is half as fast as A, so the pair work at 3 times B's pace. Just compare the fractions of the job quickly: the pair finish half in [[t]] days, so A needs half of [[a]] days more.",
+   "remember": "Add daily shares, never days. Count the days worked together and the days worked alone as separate pieces."
+  }
+ },
+ {
+  "id": "qa-16",
+  "before": 0,
+  "after": 4,
+  "note": "The opening paragraph is false: it says the delay in both cases \"comes out as the product (litres above the hole) × (leak rate), so you can set the two equal\", but the delays are 9 and 1.5 and are not equal, and each delay is uL divided by 10(10−L) or 20(20−L). Only the product uL is shared, as step 3 uses it, so the framing misleads even though the arithmetic and the answer of 18 are correct.",
+  "old": {
+   "idea": "The hole only matters for the part of the tank above it. Compare each filling time with the time it would take with no hole. In both cases the delay comes out as the product (litres above the hole) × (leak rate), so you can set the two equal. The equation is then linear in the leak rate, and the drain time follows without solving any quadratic.",
+   "steps": [
+    {
+     "say": "Let $u$ litres of the tank lie above the hole and let the hole leak $L$ litres a minute. Below the hole the pipe works at full speed. Above it the water rises at $[[p]] - L$. Compared with a tank that has no hole, the only extra time is spent filling the top $u$ litres.",
+     "tex": "[[T1]] - \\frac{[[C]]}{[[p]]} = \\frac{u}{[[p]]-L} - \\frac{u}{[[p]]} = \\frac{uL}{[[p]]([[p]]-L)} = [[E1]]",
+     "where": {
+      "u": "above",
+      "L": "leak"
+     }
+    },
+    {
+     "say": "With two pipes the inflow is [[2*p]] litres a minute. The delay has the same form.",
+     "tex": "[[T2]] - \\frac{[[C]]}{[[2*p]]} = \\frac{uL}{[[2*p]]([[2*p]]-L)} = [[E2]]",
+     "where": {
+      "u": "above",
+      "L": "leak"
+     }
+    },
+    {
+     "say": "You cannot find $u$ or $L$ from one equation alone. Both equations contain the same product $uL$, though, so set the two expressions for it equal. This gives a linear equation in $L$.",
+     "tex": "[[E1]]\\cdot[[p]]([[p]]-L) = [[E2]]\\cdot[[2*p]]([[2*p]]-L) \\implies L = [[leak]]",
+     "where": {
+      "L": "leak"
+     }
+    },
+    {
+     "say": "Put this value back into either equation to get the product, and from it the litres above the hole.",
+     "tex": "uL = [[K]] \\implies u = \\frac{[[K]]}{[[leak]]} = [[above]]",
+     "where": {
+      "u": "above",
+      "L": "leak"
+     }
+    },
+    {
+     "say": "Once the pipes are shut, only the water above the hole runs out, at a steady [[leak]] litres a minute. It stops when the level reaches the hole.",
+     "tex": "\\frac{u}{L} = \\frac{[[above]]}{[[leak]]} = [[answer]]",
+     "where": {
+      "u": "above",
+      "L": "leak"
+     }
+    }
+   ],
+   "shortcut": "Find the delays first: [[E1]] and [[E2]] minutes. The delay is $\\frac{uL}{r(r-L)}$ when the inflow is $r$, so the ratio of the two delays is $\\frac{2([[2*p]]-L)}{[[p]]-L} = \\frac{[[E1]]}{[[E2]]}$. This gives $L = [[leak]]$ at once.",
+   "remember": "When a leak acts on only part of a tank, measure the extra time compared with a tank that has no leak. That cuts the part below the hole out of the problem, and the unknowns often show up only as a product."
+  }
+ },
+ {
+  "id": "qa-17",
+  "before": 3,
+  "after": 4,
+  "note": "Every line is true and follows (n(n+7)=450 gives 18, and the check works), and the opening names the plan, but it never says why worker-days is the right first move or why that makes it short, and step 5 asserts the discriminant is a perfect square without showing 7396 = 86².",
+  "old": {
+   "idea": "Measure the job in worker-days. The first team fixes the total. The growing team's daily workers form an arithmetic progression, so its sum gives one equation in the number of days.",
+   "steps": [
+    {
+     "say": "One worker does one worker-day each day. The job is the same as [[m]] workers for [[D]] days.",
+     "tex": "W = [[m]] \\times [[D]] = [[W]] \\text{ worker-days}"
+    },
+    {
+     "say": "Day 1 has [[a]] workers, day 2 has [[a + k]], day 3 has [[a + 2*k]], and so on. Each day adds [[k]]. Call the number of days $n$.",
+     "tex": "[[a]] + [[a + k]] + [[a + 2*k]] + \\cdots \\text{ for } n \\text{ days}"
+    },
+    {
+     "say": "Use the sum of an arithmetic progression with first term [[a]] and common difference [[k]], and set it equal to the work.",
+     "tex": "\\frac{n}{2}\\left(2\\cdot [[a]] + (n-1)[[k]]\\right) = [[W]]"
+    },
+    {
+     "say": "Simplify to a quadratic in $n$.",
+     "tex": "[[k]]n^2 + [[b]]n - [[2 * W]] = 0"
+    },
+    {
+     "say": "The discriminant is a perfect square, so the positive root is clean.",
+     "tex": "n = \\frac{-[[b]] + [[root]]}{[[2 * k]]} = [[n_days]]"
+    },
+    {
+     "say": "Check: by day [[n_days]] the team has [[last]] workers, and the total is [[W]] worker-days. The job takes [[answer]] days.",
+     "tex": "\\frac{[[n_days]]}{2}([[a]] + [[last]]) = [[W]]"
+    }
+   ],
+   "shortcut": "Work is [[W]]. Sum of the first n terms is n times the average of the first and last day's team. Try n near 18 with last = 8 + 2(n-1). Then n(n+7) = 450 gives 18 at once.",
+   "remember": "When a team changes by a fixed number each day, turn the job into worker-days and sum the arithmetic progression."
+  }
+ },
+ {
+  "id": "qa-18",
+  "before": 3,
+  "after": 4,
+  "note": "Every step follows and 45 is right, and the closing line gives a reusable idea (split the saving equally, count the early start first), but step 3 says the car \"passes the station at 10 minutes before 6:00\" when it turns before reaching it, and the opening never explains why separating the shift makes the problem short.",
+  "old": {
+   "idea": "Measure every time from 6:00 pm, when the car usually reaches the station. The car's whole journey is shifted early, so first see what the shift alone does, then what the meeting adds.",
+   "steps": [
+    {
+     "say": "Leaving [[L]] minutes early, the car would reach the station [[L]] minutes before 6:00 and be home [[L]] minutes early, even with no meeting.",
+     "tex": ""
+    },
+    {
+     "say": "The meeting must give the remaining saving. That is [[S]] minus [[L]] minutes, and it is saved equally on the way out and the way back.",
+     "tex": "\\frac{[[S]]-[[L]]}{2} = [[save]]"
+    },
+    {
+     "say": "So the car meets Mohan [[save]] minutes of driving before the station. The car passes the station at [[L]] minutes before 6:00, so the meeting is at this time before 6:00.",
+     "tex": "[[L]] + [[save]] = [[meet]]"
+    },
+    {
+     "say": "Mohan began walking [[E]] minutes before 6:00. He walked from then until the meeting.",
+     "tex": "[[E]] - [[meet]] = [[answer]]"
+    },
+    {
+     "say": "Mohan walked [[answer]] minutes.",
+     "tex": ""
+    }
+   ],
+   "shortcut": "The meeting happens (S + L)/2 minutes before 6:00. Subtract that from the early arrival E.",
+   "remember": "When a vehicle meets a walker and turns back, the time saved is split equally between the two legs. Count any early start separately before you split."
+  }
+ },
+ {
+  "id": "qa-19",
+  "before": 3,
+  "after": 4,
+  "note": "Every step is correct and follows (4 h + 2 h gives 240/6 = 40), and the closing rule about equal times and equal distances carries over to similar questions, but the opening never explains why the plain mean works for equal times, and \"equal distances: use total distance over total time\" is muddled because that formula always applies.",
+  "old": {
+   "idea": "Split the trip into two halves by distance. The second half is made of equal times, so its average is the plain mean of its two speeds. Then the two halves have equal distances, so use total distance over total time.",
+   "steps": [
+    {
+     "say": "Each half of the distance is [[h]] km. The first half takes distance over speed.",
+     "tex": "t_1 = \\frac{[[h]]}{[[p]]} = [[t1]]"
+    },
+    {
+     "say": "In the second half the two time parts are equal, so the average speed there is the plain mean of [[q]] and [[r]].",
+     "tex": "\\frac{[[q]] + [[r]]}{2} = [[m]]"
+    },
+    {
+     "say": "So the second half takes [[h]] km at [[m]] km/h.",
+     "tex": "t_2 = \\frac{[[h]]}{[[m]]} = [[t2]]"
+    },
+    {
+     "say": "Total time is the sum of the two. Divide the total distance by it.",
+     "tex": "\\frac{[[d]]}{[[t1]] + [[t2]]} = [[answer]]"
+    },
+    {
+     "say": "The average speed is [[answer]] km/h.",
+     "tex": ""
+    }
+   ],
+   "shortcut": "Second half averages [[m]] km/h. Now two equal distances at [[p]] and [[m]] give 2 × [[p]] × [[m]] / ([[p]] + [[m]]) = [[answer]] km/h.",
+   "remember": "Equal times: take the plain mean of the speeds. Equal distances: use total distance over total time. When both appear, treat each block separately and then combine."
+  }
+ },
+ {
+  "id": "qa-20",
+  "before": 3,
+  "after": 4,
+  "note": "Every step is true and follows (56:40 = 7:5, meetings every 7/12 lap, gcd(7,12)=1, so 12 points), and the closing rule covers opposite and same direction, but the opening only says to use the ratio instead of time and never says why the lowest-terms ratio fixes the meeting points, so the first move is not justified.",
+  "old": {
+   "idea": "Do not count meetings in time. Turn the lap times into a speed ratio in lowest terms. Then the meeting points are spaced evenly round the track, and the count follows from the ratio.",
+   "steps": [
+    {
+     "say": "Speed is the reciprocal of lap time. The faster runner has the shorter lap time, so the speeds are in the ratio of the lap times reversed.",
+     "tex": "u : v = \\frac{1}{[[t1]]} : \\frac{1}{[[t2]]} = [[t2]] : [[t1]]"
+    },
+    {
+     "say": "Cancel the common factor of the two lap times to get the ratio in lowest terms.",
+     "tex": "[[t2]] : [[t1]] = [[a]] : [[b]]"
+    },
+    {
+     "say": "Take the track as one unit. In opposite directions they close the gap of one lap at the sum of the speeds, so each meeting happens after the pair together cover one more lap. In that time the runner with speed [[a]] covers [[a]]/([[a]]+[[b]]) of the track.",
+     "tex": "\\frac{[[a]]}{[[a + b]]} \\text{ of the track between one meeting and the next}"
+    },
+    {
+     "say": "So the meeting points are at multiples of [[a]]/[[a + b]] of a lap. Since [[a]] and [[a + b]] share no factor, these multiples cover every one of the [[a + b]] equally spaced positions before repeating.",
+     "tex": "\\gcd([[a]], [[a + b]]) = 1"
+    },
+    {
+     "say": "The number of different meeting points, including the start, is the sum of the reduced ratio.",
+     "tex": "[[a]] + [[b]] = [[answer]]"
+    }
+   ],
+   "shortcut": "Divide both lap times by their gcd. Swap them to get the speed ratio, and add the two numbers: [[a]] + [[b]].",
+   "remember": "For opposite directions the number of distinct meeting points is the sum of the speed ratio in lowest terms. For the same direction it is the difference."
+  }
+ },
+ {
+  "id": "qa-21",
+  "before": 3,
+  "after": 3,
+  "note": "Every line is true and the method is clear, but step 4 gives the step sizes of 4 and 3 without showing why they work, and step 5 never says that 14 pens or more are ruled out, so the student isn't told what to notice or why the search ends at 10 pens.",
+  "old": {
+   "idea": "Both prices share a factor, so divide it out first. Then the whole-number solutions come in a fixed pattern, and the two conditions pick one.",
+   "steps": [
+    {
+     "say": "Let $x$ be the pens and $y$ the notebooks. The cost equation is below.",
+     "tex": "[[p]]x + [[n]]y = [[T]]",
+     "where": {
+      "x": "pens",
+      "y": "notebooks"
+     }
+    },
+    {
+     "say": "Divide by [[g]], which divides [[T]]. Now the numbers are smaller.",
+     "tex": "[[a]]x + [[b]]y = [[c]]",
+     "where": {
+      "x": "pens",
+      "y": "notebooks"
+     }
+    },
+    {
+     "say": "Find one solution. With $x=[[x0]]$ we get $y=[[y0]]$.",
+     "tex": "[[a]]\\cdot [[x0]] + [[b]]\\cdot [[y0]] = [[c]]"
+    },
+    {
+     "say": "The other solutions move $x$ up by [[b]] and $y$ down by [[a]]. So pens can be [[x0]], [[x0 + b]], [[x0 + 2*b]], [[x0 + 3*b]] and so on, with notebooks falling by [[a]] each time.",
+     "tex": ""
+    },
+    {
+     "say": "The pair with [[x0 + b]] pens has [[notebooks]] notebooks. That is more notebooks than pens, and [[x0 + b]] is at least [[m]]. The pair with [[x0]] pens has too few pens. The pair with [[x0 + 2*b]] pens has [[(c - a*(x0+2*b))/b]] notebooks, which is fewer than pens.",
+     "tex": ""
+    },
+    {
+     "say": "So she bought [[pens]] pens and [[notebooks]] notebooks, [[answer]] items in all.",
+     "tex": "[[pens]] + [[notebooks]] = [[answer]]"
+    }
+   ],
+   "shortcut": "Reduce to the small equation, then list the few solutions by stepping pens by the notebook coefficient. Only four exist, so check the conditions on each.",
+   "remember": "Divide out the common factor, find one solution, then step $x$ by $b/g$ and $y$ by $a/g$. Test each candidate against the conditions."
+  }
+ },
+ {
+  "id": "qa-22",
+  "before": 4,
+  "after": 4,
+  "note": "The opening says to drop the discriminant and use sum and product to eliminate k, so the problem becomes counting factor pairs of 36. Every line checks out: (r-6)(s-6)=36, 5 positive plus 5 negative unordered pairs, k=12+d+36/d is at least 24 or at most 0 so no k repeats, total 10 (A). The closing line gives a transferable rule: when a parameter is in both the sum and the product, remove it and factorise."
+ },
+ {
+  "id": "qa-23",
+  "before": 3,
+  "after": 3,
+  "note": "Every line checks out (the difference −x(x−2k+3), k=5 and k=2 each giving one shared root, and 7k²−21k+14), but the solution never says why subtracting works, which is that a common root must satisfy the difference of the two equations, so the student is left with a trick instead of the main idea.",
+  "old": {
+   "idea": "The constant terms are equal, so subtracting the equations removes the constant, not the x² term. What is left factors as x(x − 2k + [[3*n]]) = 0, which gives two cases. Common root 0 is easy to lose if you divide by x. Both cases produce k = [[n]], and there the equations are proportional, so they share both roots and k = [[n]] is out.",
+   "steps": [
+    {
+     "say": "Subtract the second equation from the first. The constant terms cancel and the rest factors.",
+     "tex": "-x^2 + (2k - [[3*n]])x = -x\\,(x - 2k + [[3*n]]) = 0"
+    },
+    {
+     "say": "Case 1: the common root is 0. Then the constant term must be zero.",
+     "tex": "k^2 - [[n+u]]k + [[n*u]] = (k-[[n]])(k-[[u]]) = 0"
+    },
+    {
+     "say": "At k = [[n]] the second equation is exactly twice the first, so they share both roots. This value is out.",
+     "tex": "k=[[n]]:\\; 2x^2 + [[2*n]]x = 2(x^2 + [[n]]x)"
+    },
+    {
+     "say": "At k = [[u]] the roots are 0, −[[u]] and 0, [[(u-3*n)/2]]. Only 0 is shared, so k = [[u]] counts.",
+     "tex": "x^2 + [[u]]x = x(x+[[u]]),\\quad 2x^2 - [[u-3*n]]x = 2x(x - [[(u-3*n)/2]])"
+    },
+    {
+     "say": "Case 2: the common root is x = 2k − [[3*n]]. Put it into the first equation.",
+     "tex": "(2k-[[3*n]])^2 + k(2k-[[3*n]]) + k^2 - [[n+u]]k + [[n*u]] = 7k^2 - [[16*n+u]]k + [[9*n*n+n*u]] = 7(k-[[n]])(k-[[k2]])"
+    },
+    {
+     "say": "k = [[n]] is already out. At k = [[k2]] the common root is [[2*k2-3*n]], and the other roots are different, so k = [[k2]] counts.",
+     "tex": "x^2 + [[k2]]x - [[(k2-n)*(u-k2)]] = (x-[[2*k2-3*n]])(x+[[3*k2-3*n]]),\\quad 2x^2 + [[3*n-k2]]x - [[(k2-n)*(u-k2)]] = (x-[[2*k2-3*n]])(2x+[[(u-k2)*(k2-n)/(2*k2-3*n)]])"
+    },
+    {
+     "say": "Two values work. Add them.",
+     "tex": "[[u]] + [[k2]] = [[answer]]"
+    }
+   ],
+   "shortcut": "Subtracting gives x(x − 2k + [[3*n]]) = 0. The common root 0 needs (k − [[n]])(k − [[u]]) = 0. The common root 2k − [[3*n]] needs 7(k − [[n]])(k − [[k2]]) = 0. At k = [[n]] the equations are proportional, so drop it. The answer is [[u]] + [[k2]] = [[answer]].",
+   "remember": "Subtract to cancel whichever terms match, and when the constants are equal, cancel the constants. Never divide by x, because a common root of 0 is a real case. Any value of k that turns up in every case should be checked: the equations may have become proportional, and then they share both roots."
+  }
+ },
+ {
+  "id": "qa-24",
+  "before": 3,
+  "after": 4,
+  "note": "The answer of 12 is correct, and the opening idea (read each modulus as a distance, so no cases are needed) is stated with its reason; but step 2 garbles the key fact, because it never says clearly that outside the points the sum is 7 plus twice the overshoot, and the closing \"split the extra equally on both sides\" wrongly suggests the 4 is divided between the two ends.",
+  "old": {
+   "idea": "Read $|x-a|$ as the distance from $x$ to $a$. The sum is then the total of the distances from $x$ to two fixed points, so no cases are needed.",
+   "steps": [
+    {
+     "say": "The two points are $[[p]]$ and $-[[q]]$ on the number line. The gap between them is [[d]].",
+     "tex": "[[p]] - (-[[q]]) = [[d]]"
+    },
+    {
+     "say": "For $x$ between the points, the two distances add up to exactly [[d]]. So the sum is at most [[c]] there. Outside the points, $x$ is the same extra distance beyond the nearer point, counted twice.",
+     "tex": ""
+    },
+    {
+     "say": "The extra over [[d]] allowed is [[c - d]]. It is shared by the two distances equally, so $x$ can go [[e]] beyond each point.",
+     "tex": "\\frac{[[c]] - [[d]]}{2} = [[e]]"
+    },
+    {
+     "say": "So $x$ runs from $-[[q]] - [[e]]$ to $[[p]] + [[e]]$, both ends included because of the $\\le$ sign.",
+     "tex": "[[lo]] \\text{ to } [[hi]]"
+    },
+    {
+     "say": "Count the integers from [[lo]] to [[hi]].",
+     "tex": "[[hi]] - ([[lo]]) + 1 = [[answer]]"
+    }
+   ],
+   "shortcut": "Gap between the points is [[d]]. Half of ([[c]] minus [[d]]) is [[e]]. Stretch the gap by [[e]] each side and count the integers.",
+   "remember": "A sum of two moduli is a sum of two distances. Find the gap between the points, then split the extra equally on both sides."
+  }
+ },
+ {
+  "id": "qa-25",
+  "before": 4,
+  "after": 4,
+  "note": "The opening says to check the AM-GM point (2,4,6) against x ≥ y, and it fails. It then explains why the maximum must lie on x = y, which turns the product into (tz)^3 and makes one AM-GM step enough. The last line gives a rule that works on similar problems, and I checked every step and the answer 5832."
+ },
+ {
+  "id": "qa-26",
+  "before": 3,
+  "after": 4,
+  "note": "Every line is true and follows (the base-change in step 2 and the base check in step 4 are right), but the opening says the product is \"really log_x(x+12)\" and then the solution never uses that form (it goes via 2log_2 x instead), and the closing takeaway covers only checking the base, not why spotting log_x 2 = 1/log_2 x first is the move to carry to the next question.",
+  "old": {
+   "idea": "The product $\\log_2(\\cdot)\\cdot\\log_x 2$ is really $\\log_x(x+[[c]])$, because $\\log_x 2 = 1/\\log_2 x$. That turns it into a quadratic. Then check the base. The argument stays positive for both roots, so the base is the only thing that rules one out.",
+   "steps": [
+    {
+     "say": "Write down the domain first. The base $x$ must be positive and not 1, and the argument $x+[[c]]$ must be positive.",
+     "tex": "x>0,\\quad x\\ne 1,\\quad x+[[c]]>0",
+     "where": {
+      "x": "p"
+     }
+    },
+    {
+     "say": "Change base: $\\log_x 2 = \\dfrac{1}{\\log_2 x}$. Multiply across, so the equation reads $\\log_2(x+[[c]]) = 2\\log_2 x$.",
+     "tex": "\\log_2(x+[[c]]) = 2\\log_2 x = \\log_2 x^2",
+     "where": {
+      "x": "p"
+     }
+    },
+    {
+     "say": "Both sides are logs to base 2, so set the arguments equal and factorise.",
+     "tex": "x^2 - x - [[c]] = (x - [[p]])(x + [[-q]]) = 0",
+     "where": {
+      "x": "p"
+     }
+    },
+    {
+     "say": "The roots are $[[p]]$ and $[[q]]$. At $x=[[q]]$ the argument is still positive, which is why many students keep it. But the base would be $[[q]]$, and a log cannot have a negative base. Reject it.",
+     "tex": "[[q]] + [[c]] = [[q + c]] > 0 \\text{ but base } [[q]] < 0"
+    },
+    {
+     "say": "Only $x=[[p]]$ survives, so the sum of all valid values is $[[answer]]$.",
+     "tex": "x = [[answer]]",
+     "where": {
+      "x": "p"
+     }
+    }
+   ],
+   "shortcut": "Read the left side as $\\log_x(x+[[c]])=2$ straight away, so $x^2=x+[[c]]$. The base must be positive, so keep only the positive root.",
+   "remember": "Check the base as well as the argument. A root can make every argument positive and still fail because it makes the base negative or 1."
+  }
+ },
+ {
+  "id": "qa-27",
+  "before": 3,
+  "after": 4,
+  "note": "Every line is true and follows (1944 = 2^3·3^5, so 1/c = 3/a + 5/b and 2m+n = 11), and the closing sentence gives a method, but the opening never says why setting the common value to k is the first move, namely that the target 1/a, 1/b, 1/c are exactly the exponents of k, so the student has no cue for spotting this type.",
+  "old": {
+   "idea": "Call the common value k. Then [[P]], [[Q]] and [[N]] are all powers of k, with exponents 1/a, 1/b and 1/c. Write [[N]] as a product of powers of [[P]] and [[Q]], and the link between the exponents appears.",
+   "steps": [
+    {
+     "say": "Call the common value $k$. Since $a>0$, $k>1$, and each base is a power of $k$.",
+     "tex": "[[P]] = k^{1/a}, \\quad [[Q]] = k^{1/b}, \\quad [[N]] = k^{1/c}"
+    },
+    {
+     "say": "Break [[N]] into prime factors.",
+     "tex": "[[N]] = [[P]]^{[[m]]} \\cdot [[Q]]^{[[n]]}"
+    },
+    {
+     "say": "Put the powers of $k$ in place of [[P]], [[Q]] and [[N]].",
+     "tex": "k^{1/c} = \\left(k^{1/a}\\right)^{[[m]]} \\left(k^{1/b}\\right)^{[[n]]}"
+    },
+    {
+     "say": "Both sides are powers of the same base $k>1$, so the exponents are equal.",
+     "tex": "\\frac{1}{c} = \\frac{[[m]]}{a} + \\frac{[[n]]}{b}"
+    },
+    {
+     "say": "The prime factorisation is unique, so $m=[[m]]$ and $n=[[n]]$ are the only whole numbers that work. Now find the asked value.",
+     "tex": "2m + n = 2\\times [[m]] + [[n]] = [[answer]]"
+    }
+   ],
+   "shortcut": "Let a log [[P]] = b log [[Q]] = c log [[N]] = L. Then 1/a = log [[P]] / L, 1/b = log [[Q]] / L and 1/c = log [[N]] / L. So the relation is just log [[N]] = m log [[P]] + n log [[Q]], which means [[N]] = [[P]]^m · [[Q]]^n. Factorise [[N]] and read off m and n.",
+   "remember": "When different bases have equal powers, set the common value to k and write each base as k to a power. Then factorise the bases into primes and compare exponents."
+  }
+ },
+ {
+  "id": "qa-29",
+  "before": 4,
+  "after": 4,
+  "note": "The opening says what to notice (the quartic is (k²+1)²−k², and its factors differ by 2k, which matches the numerator) and why that makes the sum collapse; every line checks out (the factors, the ½ factor, the shift k²+k+1=(k+1)²−(k+1)+1, and ½(1−1/111)=55/111); and the closing line gives a rule that carries to the next problem."
+ },
+ {
+  "id": "qa-30",
+  "before": 4,
+  "after": 4,
+  "note": "The opening says to write the terms in a and b and notice the 5-step return, and the final line gives a reusable method. I checked every step: the period of 5, the coprimality, the five starts, the cycle sum of 9, and 9×405+5=3650. All of it is correct and each step follows from the one before."
+ },
+ {
+  "id": "qa-31",
+  "before": 3,
+  "after": 4,
+  "note": "Every step follows and the answer 1024 is right, but step 2 argues r is \"never negative\" without saying f is never zero (needed to exclude r=0), and step 1 asserts f(x)=r^x for all real x with no reason. It never says why the product rule makes finding f(1) the first move, so the carry-away idea is only half justified.",
+  "old": {
+   "idea": "A product rule makes $f$ an exponential, so $f(x) = r^x$ with $r = f(1)$. Find $r$ from the given value, then raise it to the far power.",
+   "steps": [
+    {
+     "say": "For a product rule with $f$ not zero, $f(x) = r^x$ where $r = f(1)$. So $f(n)$ is $r$ to the power $n$.",
+     "tex": "f(x) = r^x"
+    },
+    {
+     "say": "Use the given value to find $r$. Also $f(x) = f(x/2)^2$, so $f$ is never negative and $r$ must be positive.",
+     "tex": "r^{[[a]]} = [[b]] \\implies r = [[base]]"
+    },
+    {
+     "say": "Now put the far value in.",
+     "tex": "f([[c]]) = [[base]]^{[[c]]} = [[answer]]"
+    },
+    {
+     "say": "So $f([[c]])$ is [[answer]].",
+     "tex": ""
+    }
+   ],
+   "shortcut": "Write $[[c]] = 2\\times[[c]]/2$ style splits: $f([[c]])$ is $f([[a]])$ to the power $[[c]]/[[a]]$, so $[[b]]^{2.5} = [[answer]]$.",
+   "remember": "A product rule turns addition of inputs into powers of the outputs, so find f(1) first and always check its sign."
+  }
+ },
+ {
+  "id": "qa-32",
+  "before": 3,
+  "after": 3,
+  "note": "Every line is true and follows (O+E=45, so O is 28 or 17, and 9876524130 checks out), and the closing line gives a takeaway, but step 3's \"Try to keep 98765 at the front\" never says why you build greedily from the largest digits and test whether each prefix is feasible, so the reason for the first move is missing.",
+  "old": {
+   "idea": "All the digits are used, so the digit sum is fixed at [[total]]. The test for [[k]] (odd place sum minus even place sum) then allows only two splits of the digits. Once the split is known, build the number from the front.",
+   "steps": [
+    {
+     "say": "Let $O$ be the sum of the digits in places 1, 3, 5, 7, 9 and $E$ the sum in places 2, 4, 6, 8, 10. All ten digits are used, so $O + E = [[total]]$. The number is divisible by [[k]] only if $O - E$ is a multiple of [[k]].",
+     "tex": "O + E = [[total]], \\quad O - E = [[k]]m"
+    },
+    {
+     "say": "$O - E$ is odd, because [[total]] is odd. So it is $\\pm [[k]]$ or $\\pm [[3 * k]]$ and so on. A difference of $\\pm [[3 * k]]$ would need $O = [[far_hi]]$ or $O = [[far_lo]]$, but five different digits add to between 10 and 35. So $O$ is [[big]] or [[small]].",
+     "tex": "O = [[big]] \\ \\text{or} \\ O = [[small]]"
+    },
+    {
+     "say": "Try to keep 98765 at the front. Places 1, 3, 5 hold 9, 7, 5 and add to [[head]]. Places 2, 4 hold 8, 6. The digits 0 to 4 fill places 6 to 10, and the odd places 7 and 9 must add to $[[big]] - [[head]] = [[need]]$. The only pair from 0 to 4 is 3 and 4. ($O = [[small]]$ is impossible here, since it would need a negative sum for places 7 and 9.)",
+     "tex": "[[head]] + [[need]] = [[big]]"
+    },
+    {
+     "say": "The even places 6, 8, 10 get 0, 1, 2. For the largest number, place 6 is 2, place 7 is 4, place 8 is 1, place 9 is 3, place 10 is 0.",
+     "tex": "[[answer]]"
+    },
+    {
+     "say": "Check: odd places $9 + 7 + 5 + 4 + 3 = [[big]]$, even places $8 + 6 + 2 + 1 + 0 = [[small]]$, and the difference is [[k]].",
+     "tex": "[[big]] - [[small]] = [[k]]"
+    }
+   ],
+   "shortcut": "The digit sum is [[total]], so the odd place sum must be [[big]] or [[small]]. Start with 98765. Then the odd places 7 and 9 must hold 3 and 4, and the even places 6, 8, 10 must hold 0, 1, 2. Placing the largest digit first in each case gives [[answer]].",
+   "remember": "When a number uses all ten digits once, the digit sum is always [[total]]. The test for [[k]] then reduces to one condition on the sum of the odd places."
+  }
+ },
+ {
+  "id": "qa-33",
+  "before": 3,
+  "after": 4,
+  "note": "Every step is correct and follows (the cycle 8,4,2,6 and 1018 = 4×254+2 give last digit 4), and the opening says to look at the last-digit cycle, but the closing rule \"reduce mod 4, not mod 10, use 4 in place of 0\" is stated without a reason, so the student doesn't learn why the cycle length decides the modulus.",
+  "old": {
+   "idea": "The remainder on division by [[d]] is the last digit. Last digits of powers repeat in a short cycle, so only the exponent's place in the cycle matters.",
+   "steps": [
+    {
+     "say": "List the last digits of the first four powers of [[a]]. They are 8, 4, 2, 6, and then the cycle repeats with period 4.",
+     "tex": "8^1 \\to 8,\\ 8^2 \\to 4,\\ 8^3 \\to 2,\\ 8^4 \\to 6"
+    },
+    {
+     "say": "Divide the exponent [[n]] by 4 and find the remainder.",
+     "tex": "[[n]] = 4 \\times [[n // 4]] + [[n % 4]]"
+    },
+    {
+     "say": "So [[a]] to the power [[n]] has the same last digit as [[a]] to the power [[m]].",
+     "tex": "[[a]]^{[[m]]} = [[p]]"
+    },
+    {
+     "say": "The last digit of [[p]] is [[answer]], so the remainder is [[answer]].",
+     "tex": ""
+    }
+   ],
+   "shortcut": "Only the last digit of the base and the exponent mod 4 matter. Here [[a]] to the power [[m]] is [[p]], so the answer is [[answer]].",
+   "remember": "For last digits, reduce the exponent mod 4, not mod 10, and use 4 in place of 0."
+  }
+ },
+ {
+  "id": "qa-34",
+  "before": 3,
+  "after": 3,
+  "note": "Every step is correct and follows (60 − 45 = 15), and the closing lcm rule is useful, but the opening \"multiples put a floor on exponents\" is only stated, not tied to why that makes the count short. The solution also never says what to notice first, such as that the exclusion only matters through the combined floor b ≥ 2, so the first-move reasoning is thin.",
+  "old": {
+   "idea": "A divisor of N is $2^a 3^b 5^c$. Being a multiple of a number puts a floor on the exponents. Count the multiples of [[m]], then remove those that are also multiples of [[k]].",
+   "steps": [
+    {
+     "say": "[[m]] is $2^2 \\times 3$. A divisor that is a multiple of [[m]] needs $a \\ge 2$ and $b \\ge 1$. So $a$ has [[p - 1]] choices, $b$ has [[q]] choices and $c$ has [[r + 1]] choices.",
+     "tex": "[[p - 1]] \\times [[q]] \\times [[r + 1]] = [[A]]"
+    },
+    {
+     "say": "A multiple of [[m]] that is also a multiple of [[k]] must be a multiple of lcm([[m]], [[k]]), which is [[L]]. That is $2^2 \\times 3^2$.",
+     "tex": "\\text{lcm}([[m]], [[k]]) = [[L]]"
+    },
+    {
+     "say": "Now $a \\ge 2$ and $b \\ge 2$. So $b$ has [[q - 1]] choices.",
+     "tex": "[[p - 1]] \\times [[q - 1]] \\times [[r + 1]] = [[B]]"
+    },
+    {
+     "say": "The divisors we want are the multiples of [[m]] that are not multiples of [[L]]. Subtract.",
+     "tex": "[[A]] - [[B]] = [[answer]]"
+    }
+   ],
+   "shortcut": "Multiples of [[m]] already have $a \\ge 2$, so not being a multiple of [[k]] only means $b < 2$. With $b \\ge 1$ that forces $b = 1$. Count $[[p - 1]] \\times 1 \\times [[r + 1]] = [[answer]]$.",
+   "remember": "To exclude multiples of k from multiples of m, remove the multiples of lcm(m, k), not of k."
+  }
+ },
+ {
+  "id": "qa-35",
+  "before": 4,
+  "after": 4,
+  "note": "The opening says to notice that b cancels in the reversal gap, so 99(a−c)=297 gives a−c=3. Every later step follows and checks out (825−528=297, digit sum 15, 825=11·75). The closing line leaves one reusable idea: pair the reversal gap with the 11 test and a parity check."
+ },
+ {
+  "id": "qa-36",
+  "before": 0,
+  "after": 4,
+  "note": "Step 3 ends with \"18 + t + 72/t = 35\" as if it held for every t, but that total equals 35 only when t = 8 (t = 1 gives 91), so the line is false, even though the answer of 35 and the rest of the argument are correct.",
+  "old": {
+   "idea": "Call the area of PBC b. Write the quadrilateral's area in terms of b, then add up all four pieces and find the least total. The real-number minimum is not a whole number. Both areas must be whole, so only certain values of b can be used.",
+   "steps": [
+    {
+     "say": "Draw AP. It splits AFPE into APF (area y) and APE (area z). On side AB, triangles APF and BPF share apex P, so y : [[a]] = AF : FB. Triangles ACF and BCF share apex C, so (y + z + [[a]]) : ([[a]] + b) gives the same ratio. Side AC gives z : [[a]] equal to the same fraction. So y = z, and the equation becomes the one below.",
+     "tex": "\\frac{y}{[[a]]} = \\frac{2y + [[a]]}{[[a]] + b}",
+     "where": {
+      "y": "s / (2 * t)",
+      "b": "a + t"
+     }
+    },
+    {
+     "say": "Cross-multiply. This gives y(b − [[a]]) = [[a*a]], and the quadrilateral is 2y.",
+     "tex": "x = \\frac{2 \\cdot [[a]]^2}{b - [[a]]}",
+     "where": {
+      "x": "q",
+      "b": "a + t"
+     }
+    },
+    {
+     "say": "Put t = b − [[a]]. The whole triangle is [[a]] + [[a]] + b + x. Both b and x are whole, so t is a whole number that divides [[s]].",
+     "tex": "[[3*a]] + t + \\frac{[[s]]}{t} = [[answer]]",
+     "where": {
+      "t": "t"
+     }
+    },
+    {
+     "say": "By AM ≥ GM, t + [[s]]/t is at least 2√[[s]], which is just under [[2*t+1]]. So the area is more than [[answer - 1]]. As a whole number it is at least [[answer]].",
+     "tex": "[[3*a]] + 2\\sqrt{[[s]]} > [[answer - 1]]"
+    },
+    {
+     "say": "t = [[t]] divides [[s]] and reaches this bound: PBC = [[a + t]] and AFPE = [[q]]. Medians would give [[6*a]], which is not the least.",
+     "tex": "[[a]] + [[a]] + [[a + t]] + [[q]] = [[answer]]"
+    }
+   ],
+   "shortcut": "When the two side triangles are equal (each k), the quadrilateral is 2k²/(b − k). Find two divisors of 2k² whose product is 2k² and that are as close together as possible. Here that is [[t]] × [[q]].",
+   "remember": "If a minimum from AM ≥ GM is not a whole number but the areas must be whole, look at the divisor pairs near the square root. Do not assume the symmetric case (here, medians) is the best one."
+  }
+ },
+ {
+  "id": "qa-37",
+  "before": 3,
+  "after": 4,
+  "note": "The math is correct and the opening line says R gives the hypotenuse and r gives the sum of the legs, but step 3 never explains why you go for the gap (q-p)^2 (a sum and a hypotenuse can't be split without it), and the closing takeaway \"use the sum and the squares\" is vague, so the student isn't left with a clear idea to reuse.",
+  "old": {
+   "idea": "The circumradius of a right triangle gives the hypotenuse at once, and the inradius gives the sum of the legs. A sum and a hypotenuse are enough to find each leg.",
+   "steps": [
+    {
+     "say": "The hypotenuse is a diameter of the circumcircle, so it is twice $R$.",
+     "tex": "h = 2 \\times [[R]] = [[h]]",
+     "where": {
+      "h": "h"
+     }
+    },
+    {
+     "say": "For a right triangle with legs $p, q$, the inradius is $\\frac{p+q-h}{2}$. So the legs add up to $2r + h$.",
+     "tex": "p + q = 2 \\times [[r]] + [[h]] = [[tot]]",
+     "where": {
+      "p": "answer",
+      "q": "longer"
+     }
+    },
+    {
+     "say": "Now find the gap between the legs. Since $(q-p)^2 + (p+q)^2 = 2(p^2+q^2) = 2h^2$, we can get $(q-p)^2$.",
+     "tex": "(q-p)^2 = 2h^2 - (p+q)^2 = 2 \\times [[h]]^2 - [[tot]]^2 = [[diff2]]",
+     "where": {
+      "p": "answer",
+      "q": "longer",
+      "h": "h"
+     }
+    },
+    {
+     "say": "So the legs differ by [[diff]] cm. The shorter leg is half of the sum minus the gap.",
+     "tex": "p = \\frac{[[tot]] - [[diff]]}{2} = [[answer]]",
+     "where": {
+      "p": "answer"
+     }
+    },
+    {
+     "say": "The shorter leg is [[answer]] cm.",
+     "tex": ""
+    }
+   ],
+   "shortcut": "Hypotenuse [[h]] and leg sum [[tot]] point straight to the triple 6, 8, 10. Check it: 6 + 8 - 10 = 4 = 2r.",
+   "remember": "In a right triangle, R gives the hypotenuse and r gives the sum of the legs. Then use the sum and the squares to get the legs."
+  }
+ },
+ {
+  "id": "qa-38",
+  "before": 3,
+  "after": 4,
+  "note": "The opening names the key observation (radii ⟂ tangent, so only the height PQ is missing), and every step is correct through the answer 78. Step 3 just says the leg is 9 − 4 without showing why (the line from B cuts off a piece of AP equal to BQ = 4, which leaves 5). The closing line is a formula to remember, not a reusable idea, so the solution misses a 4.",
+  "old": {
+   "idea": "The radii AP and BQ are both perpendicular to the tangent, so PQBA is a right trapezium. Its parallel sides are the two radii. Only the height PQ is missing, and a right triangle gives it.",
+   "steps": [
+    {
+     "say": "The circles touch externally, so the distance between centres is the sum of the radii.",
+     "tex": "AB = [[R]] + [[r]] = [[d]]"
+    },
+    {
+     "say": "AP and BQ are both perpendicular to PQ, so they are parallel. PQBA is a trapezium with parallel sides [[R]] and [[r]] and height PQ.",
+     "tex": ""
+    },
+    {
+     "say": "Draw a line from B parallel to PQ to meet AP. This makes a right triangle with hypotenuse AB and one leg equal to the difference of the radii.",
+     "tex": "\\text{leg} = [[R]] - [[r]] = [[g]]"
+    },
+    {
+     "say": "The other leg is PQ.",
+     "tex": "PQ = \\sqrt{[[d]]^2 - [[g]]^2} = [[t]]"
+    },
+    {
+     "say": "Now use the area of a trapezium.",
+     "tex": "\\text{Area} = \\frac{1}{2}([[R]] + [[r]]) \\times [[t]] = [[answer]]"
+    }
+   ],
+   "shortcut": "For touching circles, the common tangent length is 2 times the square root of Rr, which is 12 here. Then take half of 13 times 12.",
+   "remember": "A common external tangent of two circles has length the square root of (distance between centres squared minus difference of radii squared). For touching circles this is 2 root(Rr)."
+  }
+ },
+ {
+  "id": "qa-39",
+  "before": 4,
+  "after": 4,
+  "note": "The opening says to fix the longest side c, so a+b is fixed and \"obtuse\" becomes a lower bound on ab. That is why only c = 17, 18, 19 need checking. I checked every step: the bound ab > 40(20−c), the c = 16 cutoff (144 < 160), the counts 8, 7 and 3, the exclusion of the right triangle (8,15,17), and the total of 18. All are correct, and the closing rule ab > (p/2)(p−2c) works for other perimeters. The only small gaps are that \"c ≥ 14\" and \"smaller c do even worse\" are stated without a line of proof."
+ },
+ {
+  "id": "qa-40",
+  "before": 3,
+  "after": 4,
+  "note": "Every step is correct and follows (1152π, 144π, 1008π, h = 28), and the closing line gives a portable rule (\"subtract the similar cone\"). But the opening only says the water is a frustum. It never says why subtracting a similar cone is the shortcut, which is that the cube ratio avoids finding the frustum's radius or using the frustum formula.",
+  "old": {
+   "idea": "The water is a cone with its top sliced off, not a cone. Find it as the full cone minus the empty small cone at the top, which is similar to the full cone.",
+   "steps": [
+    {
+     "say": "Find the volume of the full cone. Keep $\\pi$ outside, since it cancels at the end.",
+     "tex": "V = \\frac{1}{3}\\pi R^2 H = [[full]]\\pi",
+     "where": {
+      "R": "R",
+      "H": "H"
+     }
+    },
+    {
+     "say": "The part with no water is a small cone at the top. Its height is the full height minus the water height.",
+     "tex": "[[H]] - [[d]] = [[top]] \\text{ cm}"
+    },
+    {
+     "say": "The small cone is similar to the full cone, so its volume is the cube of the height ratio times the full volume.",
+     "tex": "\\left(\\frac{[[top]]}{[[H]]}\\right)^3 \\times [[full]]\\pi = [[empty]]\\pi"
+    },
+    {
+     "say": "Water is the full cone minus the empty cone.",
+     "tex": "[[full]]\\pi - [[empty]]\\pi = [[water]]\\pi"
+    },
+    {
+     "say": "Equate this to the volume of water in the cylinder and solve for $h$. The height is [[answer]] cm.",
+     "tex": "\\pi ([[r]])^2 h = [[water]]\\pi \\implies h = [[answer]]",
+     "where": {
+      "h": "answer"
+     }
+    }
+   ],
+   "shortcut": "Here the empty top is half the height, so it is $\\frac{1}{8}$ of the cone. Water is $\\frac{7}{8}$ of the full cone volume.",
+   "remember": "A cone cut by a plane parallel to its base gives a similar small cone. Volumes scale as the cube of height. For a part-filled cone, subtract the similar cone."
+  }
+ },
+ {
+  "id": "qa-41",
+  "before": 3,
+  "after": 4,
+  "note": "Every step is true and follows, and the closing line gives a usable rule (area = 2AB for |x-h|/A + |y-k|/B ≤ 1). But the opening only says to factor the coefficients out. It never says what to notice first, namely that the form is a diamond with semi-axes A and B, or why that makes the problem short, so the reason for the first move is missing.",
+  "old": {
+   "idea": "Pull the coefficients out so each modulus reads |x - something| and |y - something|. Then the region is a diamond, and its area comes from its two diagonals.",
+   "steps": [
+    {
+     "say": "Factor out the coefficients inside each modulus.",
+     "tex": "[[p]]\\left|x - [[cx]]\\right| + [[q]]\\left|y + [[cy]]\\right| \\le [[c]]"
+    },
+    {
+     "say": "Divide by [[c]]. This is a diamond centred at the point where both moduli are zero.",
+     "tex": "\\frac{|x - [[cx]]|}{[[dx]]} + \\frac{|y + [[cy]]|}{[[dy]]} \\le 1"
+    },
+    {
+     "say": "Along the horizontal line through the centre, x runs [[dx]] to each side. Along the vertical line, y runs [[dy]] to each side. So the diagonals are [[2 * dx]] and [[2 * dy]].",
+     "tex": "d_1 = [[2 * dx]], \\quad d_2 = [[2 * dy]]"
+    },
+    {
+     "say": "The diagonals of this diamond are perpendicular, so the area is half their product.",
+     "tex": "\\frac{1}{2} \\times [[2 * dx]] \\times [[2 * dy]] = [[answer]]"
+    }
+   ],
+   "shortcut": "For |m x - s| + |n y - t| ≤ c, the area is 2c²/(mn). Here 2 × 144 / 6 = 48.",
+   "remember": "Write a modulus region as |x - h|/A + |y - k|/B ≤ 1. It is a diamond of area 2AB, and shifts and coefficients only change A and B."
+  }
+ },
+ {
+  "id": "qa-42",
+  "before": 4,
+  "after": 4,
+  "note": "The opening line says to notice that the digits sum to 15, so choosing the two digits to leave out fixes the digit sum at once. Every later step follows from that, and the 52 total checks out (12+10+14+6+10). The closing line gives a rule that carries over: fix the digit set through the digit sum, then apply the last-digit and first-digit rules. The only weak spot is step 6, which compresses two sets into one line."
+ },
+ {
+  "id": "qa-43",
+  "before": 4,
+  "after": 4,
+  "note": "The opening line gives the reason for the first move (the forbidden committees are easy to count, so subtract them from the total), every step is correct (126 − 21 = 105), and the last line gives a rule that carries over to the next \"pair who won't serve together\" question."
+ },
+ {
+  "id": "qa-44",
+  "before": 4,
+  "after": 4,
+  "note": "I checked every figure (220, 20, 200, the six forbidden pairs summing to 30, and 170) and all are correct; the opening names what to notice (case-by-case needs 6 cases and the minimum changes partway) and why complement is shorter (a≤b forces both shares into 3-5), and the closing line gives a reusable rule, though its last sentence is slightly loose."
+ },
+ {
+  "id": "qa-45",
+  "before": 3,
+  "after": 4,
+  "note": "Every step is true and follows (75 people miss at least one language when the groups don't overlap, so 25 speak all three, and step 4 checks it is feasible), but the opening never says why switching to non-speakers is the first thing to notice, and the opening line \"fewer who miss → more speak all three\" runs the opposite way from the goal, so the closing rule is stated without its reason, which keeps this from a 4.",
+  "old": {
+   "idea": "Work with the people who do not speak a language. The fewer people who miss something, the more speak all three. So make the three non-speaker groups share nobody.",
+   "steps": [
+    {
+     "say": "A person fails to speak all three if they are in at least one non-speaker group. Count these people.",
+     "tex": ""
+    },
+    {
+     "say": "This number is largest when the three non-speaker groups do not overlap at all. Then no one is counted twice.",
+     "tex": "[[x]] + [[y]] + [[z]] = [[miss]]"
+    },
+    {
+     "say": "These [[miss]] people each miss at least one language. They are at most [[N]], so the rest speak all three.",
+     "tex": "[[N]] - [[miss]] = [[answer]]"
+    },
+    {
+     "say": "This can really happen, since the three groups can be chosen with no common member. The least possible number is [[answer]].",
+     "tex": ""
+    }
+   ],
+   "shortcut": "Least in all three = total minus the sum of the 'not' counts, or 0 if that is negative.",
+   "remember": "For the least in all sets, count those outside each set and keep those groups apart. Subtract their sum from the total."
+  }
+ },
+ {
+  "id": "qa-46",
+  "before": 3,
+  "after": 4,
+  "note": "Every line is true and follows (y+3x=80, y+7x=120, 4x=40, x=10, y=50, which checks as 50+40+30=120), and step 3 says the exactly-one group cancels. The opening only gestures at \"extra counts\" and never says to look first for the group the question doesn't ask about, so the reason for the first move is thin, and the portable rule (total minus head count = e2 + 2·e3) is tacked on at the end.",
+  "old": {
+   "idea": "Split the students by how many clubs each is in. A student in two clubs is counted twice in the membership total, and one in three clubs is counted three times. Subtracting the head count leaves only the extra counts.",
+   "steps": [
+    {
+     "say": "Let $x$ be the number in all three clubs. Then exactly two clubs has [[k]] times $x$ students. Let $y$ be the number in exactly one club.",
+     "tex": "y + [[k]]x + x = [[n]]",
+     "where": {
+      "x": "e3",
+      "y": "e1"
+     }
+    },
+    {
+     "say": "Membership counts each student once, twice or thrice by the number of clubs.",
+     "tex": "y + 2([[k]]x) + 3x = [[s]]",
+     "where": {
+      "x": "e3",
+      "y": "e1"
+     }
+    },
+    {
+     "say": "Subtract the first equation from the second. The exactly-one group cancels.",
+     "tex": "[[k]]x + 2x = [[t]]",
+     "where": {
+      "x": "e3"
+     }
+    },
+    {
+     "say": "So [[k + 2]] times $x$ is [[t]]. That gives the all-three group, and then the exactly-two group.",
+     "tex": "x = [[e3]], \\quad [[k]]x = [[e2]]",
+     "where": {
+      "x": "e3"
+     }
+    },
+    {
+     "say": "The rest of the [[n]] students are in exactly one club.",
+     "tex": "[[n]] - [[e2]] - [[e3]] = [[e1]]"
+    }
+   ],
+   "shortcut": "Membership total minus head count is e2 + 2·e3. With e2 = [[k]]·e3 this is [[k + 2]]·e3 = [[t]], so e3 = [[e3]].",
+   "remember": "Membership total minus head count (everyone in at least one set) equals e2 + 2·e3, so the exactly-one group drops out."
+  }
+ }
+]

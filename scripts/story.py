@@ -47,13 +47,26 @@ def level(s: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def times() -> list[float]:
+    return sorted(r["s"] for r in read("check-times.json") or [{"s": 0.0}])
+
+
+def speed() -> str:
+    mid = times()[len(times()) // 2]
+    return "under a tenth of a second" if mid < 0.1 else f"under {mid + 0.05:.1f} seconds"
+
+
+def slowest() -> float:
+    return times()[-1]
+
+
 def cost(s: dict[str, Any], fresh: dict[str, Any]) -> dict[str, Any]:
     c = s["cost"]
     return {
         "lines": [
-            f"A Quant question costs about ₹{c['qa_rupees']:.0f} in model calls: a draft, sometimes a repair, and two blind readings. {c['first_try']['k']} of {c['first_try']['n']} were accepted on the first draft, and the whole trip takes about {c['qa_median_s']} seconds.",
-            f"A question in a logic set comes to about ₹{c['set_rupees']:.0f}. A reading question costs about ₹{c['reading_rupees']:.0f}, because the passage is read again with lines cut out and answered five times without the passage.",
-            "The checks written in code cost nothing and finish in well under a second. They run first, so a broken draft never reaches a paid reader.",
+            f"A Quant question costs about ₹{c['qa_rupees']:.0f} in model calls: a draft, sometimes a repair, two blind readings, a second proof and a coach. {c['first_try']['k']} of {c['first_try']['n']} were accepted on the first draft, and the whole trip takes about {c['qa_median_s']} seconds.",
+            f"A question in a logic set comes to about ₹{c['set_rupees']:.0f}. A reading question costs about ₹{c['reading_rupees']:.0f}, because each passage went through several rounds of being guessed at and written again.",
+            f"The checks written in code cost nothing. Half the questions take {speed()} and the slowest takes {slowest():.0f} seconds. They run first, so a broken draft never reaches a paid reader.",
             f"New numbers for an old question are free. {fresh['k']} of the {fresh['n']} Quant questions can be given new numbers, proved again and marked again today, with no model in the room.",
         ]
     }
@@ -68,23 +81,57 @@ def accuracy(s: dict[str, Any]) -> dict[str, Any]:
     return {"models": a.get("models") or [], "note": (read("notes.json") or {}).get("accuracy", ""), "inside": inside, "outside": outside}
 
 
+def explanations() -> dict[str, Any] | None:
+    """The Quant solutions before and after a coach sent them back, and what a judge with no part in it made of the change."""
+    coach, pair, scale = read("coach.json"), read("pairs.json"), read("explanations.json")
+    if not coach or not pair or not scale:
+        return None
+    count = lambda k: [sum(r[k] == s for r in coach) for s in range(5)]  # noqa: E731
+    false = sum(r["before"] == 0 for r in coach)
+    return {
+        "n": len(coach), "before": count("before"), "after": count("after"), "rewritten": pair["questions"],
+        "lead": f"A model in the role of a coach scored all {len(coach)} Quant solutions from 0 to 4. A 4 says what to notice first and why, and leaves one idea that works on the next question. Anything below 4 went back to the writer with the coach's note.",
+        "proof": f"The coach had a hand in the rewriting, so its scores are not proof. Another model, which had no part in it, then read old and new side by side, each pair both ways round. It preferred the new one in {pair['new']} of {pair['readings']} readings. On {pair['clearly_new']} of the {pair['questions']} rewritten solutions it chose the new one whichever came first, and on {words(pair['clearly_old'])} did it choose the old one both times.",
+        "scale": f"To see if the coach's scores mean anything, it also scored thinned copies of {scale['n']} solutions, with the same lines of maths and the teaching taken out. It put the full version higher in {scale['told_apart']['k']} of {scale['told_apart']['n']}.",
+        "caught": f"It also found {words(false)} false statements that the code had passed: a line that holds only at the answer, and a sentence of explanation that was wrong. Code works out each printed line at the numbers of the question and does not read the prose around it. Both were written again." if false else "",
+    }  # fmt: skip
+
+
+def alone() -> dict[str, Any] | None:
+    """The same spoiled questions, judged by a model that is simply asked if they are fit to go out."""
+    base, rows = read("baseline.json"), read("faults-rows.json") or []
+    if not base or "loosened" not in base["by"]:
+        return None
+    ours = {(r["fault"], r["id"]): r["caught"] for r in rows}
+    bad = [r for r in base["rows"] if r["fault"] != "clean"]
+    part = lambda want: [r for r in bad if (r["fault"] == "loosened") == want]  # noqa: E731
+    tally = lambda rs: {"model": sum(not r["fit"] for r in rs), "checks": sum(bool(ours.get((r["fault"], r["id"]))) for r in rs), "n": len(rs)}  # noqa: E731
+    return {
+        "rows": [{"name": "Wrong key, no right option, two right options, a changed number, a false line", **tally(part(False))}, {"name": "A condition taken out", **tally(part(True))}],
+        "good": {"model": base["cleanAlone"]["k"], "checks": base["cleanStet"]["k"], "n": base["clean"]["n"]},
+        "lead": "The cheap alternative is to show a model the question, the key and the working, and ask if it is fit to go out. I expected that to miss a lot. It did not.",
+        "note": "So skill is not the reason to use code. The reasons are duller. Code costs nothing, says the same thing every time, and leaves a proof that a teacher can run. The model also had the easier seat here, with one fault at a time in questions it can solve. Where the two part ways is the missing condition, and there a second program written from the print does better than an opinion.",
+    }  # fmt: skip
+
+
 NAMES = {"claude-haiku-5-5": "Haiku 5.5", "claude-sonnet-5-5": "Sonnet 5.5", "claude-opus-5-5": "Opus 5.5"}
 
 
 def guessing(s: dict[str, Any]) -> dict[str, Any]:
     """The reading questions without their passage: each batch, and who was doing the guessing."""
     b, now = read("before.json") or {}, s["closed_book"]
-    first, second = b["closed_book"], b["second_batch"]
+    first, second, third = b["closed_book"], b["second_batch"], b["third_batch"]
+    score = {now["model"]: now, **({now["other"]["model"]: now["other"]} if now.get("other") else {})}
+    pair = lambda a, b_: [{"who": a[0], "k": a[1]["right"], "n": a[1]["of"]}, {"who": b_[0], "k": b_[1]["right"], "n": b_[1]["of"]}]  # noqa: E731
     batches = [
         {"name": "First batch, written with no thought of guessing", "rows": [{"who": "Haiku 5.5", "k": first["right"], "n": first["of"]}]},
-        {"name": "Second batch, wrong options chosen to fool Haiku 5.5", "rows": [{"who": "Haiku 5.5", "k": second["right"], "n": second["of"]}, {"who": "Sonnet 5.5, not consulted", "k": second["other"]["right"], "n": second["other"]["of"]}]},
-        {"name": f"In the bank now, wrong options chosen to fool {NAMES.get(now['model'], now['model'])}", "rows": [{"who": NAMES.get(now["model"], now["model"]), "k": now["right"], "n": now["of"]}]},
+        {"name": "Second batch, wrong options chosen to fool Haiku", "rows": pair(("Haiku 5.5", second), ("Sonnet 5.5, not consulted", second["other"]))},
+        {"name": "Third batch, wrong options chosen to fool Sonnet", "rows": pair(("Sonnet 5.5", third), ("Haiku 5.5, not consulted", third["other"]))},
+        {"name": "In the bank now: the better question of the two, guessed again", "rows": [{"who": NAMES.get(m, m), "k": v["right"], "n": v["of"]} for m, v in sorted(score.items())]},
     ]
-    if now.get("other"):
-        batches[2]["rows"].append({"who": f"{NAMES.get(now['other']['model'], now['other']['model'])}, not consulted", "k": now["other"]["right"], "n": now["other"]["of"]})
     for m, v in (read("second-family.json") or {}).items():
         if v["guess"]["of"]:
-            batches[2]["rows"].append({"who": f"{FAMILY.get(m, m)}, another lab", "k": v["guess"]["right"], "n": v["guess"]["of"]})
+            batches[3]["rows"].append({"who": f"{FAMILY.get(m, m)}, another lab", "k": v["guess"]["right"], "n": v["guess"]["of"]})
     return {"batches": batches, "note": (read("notes.json") or {}).get("guessing", "")}
 
 

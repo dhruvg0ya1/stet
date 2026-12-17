@@ -1,7 +1,8 @@
-"""Three runs that need a model's opinion.
+"""Four runs that need a model's opinion.
 
     python evals/judges.py alone [--live]         the writer marks its own work, good and spoiled
     python evals/judges.py explanations [--live]  solutions scored on the rubric, next to thinned-out copies of themselves
+    python evals/judges.py pairs [--live]         old and new solutions side by side, for a judge that had no part in either
     python evals/judges.py audit [--live]         a public question bank, checked the same way
 """
 
@@ -38,15 +39,19 @@ def sheet(q: dict[str, Any]) -> tuple[str, str, str]:
 def alone(live: bool) -> None:
     """The same spoiled copies the boxes were given, but the model only has its own judgement."""
     model = tape("claude-sonnet-5-5", live)
-    kinds = ("wrong-key", "no-right-option", "two-right", "edited-number", "bad-line")
+    kinds = ("wrong-key", "no-right-option", "two-right", "edited-number", "bad-line", "loosened")
     pool: dict[str, list[tuple[str, dict[str, Any]]]] = {k: [] for k in kinds}
     qa = read(BANK / "qa.json")
     for q in qa:
         for fault, spoiled, _ in maths_faults(q):
             if fault in pool:
                 pool[fault].append((q["id"], spoiled))
+    for r in read(RESULTS / "altered.json"):
+        q = next((x for x in qa if x["id"] == r["id"]), None)
+        if q and r["loosened"]["stem"].strip():
+            pool["loosened"].append((q["id"], {**q, "stem": r["loosened"]["stem"]}))
     rng = random.Random(5)
-    jobs = [(k, i, q) for k in kinds for i, q in rng.sample(pool[k], min(20, len(pool[k])))] + [("clean", q["id"], q) for q in qa]
+    jobs = [(k, i, q) for k in kinds for i, q in (pool[k] if k == "loosened" else rng.sample(pool[k], min(20, len(pool[k]))))] + [("clean", q["id"], q) for q in qa]
 
     def one(job: tuple[str, str, dict[str, Any]]) -> dict[str, Any] | None:
         kind, qid, q = job
@@ -109,6 +114,39 @@ def explanations(live: bool) -> None:
     print({k: v for k, v in out.items() if k != "rows"})
 
 
+PAIR = obj({"better": S, "why": S})
+
+
+def pairs(live: bool) -> None:
+    """Old solution against new, for the ones the coach sent back. The judge is a model that had no part in it, and it sees each pair
+    both ways round, so a liking for whatever comes first cancels out."""
+    model = tape("claude-haiku-5-5", live)
+    qa = {q["id"]: q for q in read(BANK / "qa.json")}
+    old = {r["id"]: r["old"] for r in read(RESULTS / "coach.json") if r.get("old")}
+
+    def one(job: tuple[str, bool]) -> dict[str, Any] | None:
+        qid, flipped = job
+        q = qa[qid]
+        text, _, new = sheet(q)
+        was = sheet({**q, "solution": old[qid]})[2]
+        a, b = (new, was) if flipped else (was, new)
+        try:
+            d = plain(model.ask(render("judge_pair.md", question=text, one=a, two=b), PAIR, "You coach students for the CAT.").data)
+        except Exception as e:  # noqa: BLE001
+            print(qid, type(e).__name__)
+            return None
+        pick = d["better"].strip().lower()
+        return {"id": qid, "new_first": flipped, "better": "same" if pick not in ("one", "two") else "new" if (pick == "one") == flipped else "old", "why": d["why"]}
+
+    with ThreadPoolExecutor(5) as ex:
+        rows = [r for r in ex.map(one, [(i, f) for i in sorted(old) for f in (False, True)]) if r]
+    n = {k: sum(r["better"] == k for r in rows) for k in ("new", "old", "same")}
+    both = {i: {r["better"] for r in rows if r["id"] == i} for i in old}
+    out = {"questions": len(old), "readings": len(rows), **n, "clearly_new": sum(v == {"new"} for v in both.values()), "clearly_old": sum(v == {"old"} for v in both.values()), "rows": rows}
+    save(RESULTS / "pairs.json", out)
+    print({k: v for k, v in out.items() if k != "rows"})
+
+
 def audit(live: bool, n: int = 100) -> None:
     """AQuA-RAT, the test split: 254 questions with keys, Apache 2.0."""
     path = RESULTS / "aqua-sample.json"
@@ -136,7 +174,7 @@ def audit(live: bool, n: int = 100) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["alone", "explanations", "audit"])
+    ap.add_argument("what", choices=["alone", "explanations", "pairs", "audit"])
     ap.add_argument("--live", action="store_true")
     a = ap.parse_args()
-    {"alone": alone, "explanations": explanations, "audit": audit}[a.what](a.live)
+    {"alone": alone, "explanations": explanations, "pairs": pairs, "audit": audit}[a.what](a.live)

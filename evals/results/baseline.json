@@ -1,0 +1,1214 @@
+{
+ "n": 144,
+ "alone": {
+  "k": 137,
+  "n": 144,
+  "share": 0.9514,
+  "low": 0.9031,
+  "high": 0.9763
+ },
+ "stet": {
+  "k": 141,
+  "n": 144,
+  "share": 0.9792,
+  "low": 0.9405,
+  "high": 0.9929
+ },
+ "clean": {
+  "n": 45
+ },
+ "cleanAlone": {
+  "k": 0,
+  "n": 45,
+  "share": 0.0,
+  "low": 0.0,
+  "high": 0.0787
+ },
+ "cleanStet": {
+  "k": 3,
+  "n": 45,
+  "share": 0.0667,
+  "low": 0.0229,
+  "high": 0.1786
+ },
+ "by": {
+  "wrong-key": {
+   "k": 20,
+   "n": 20,
+   "share": 1.0,
+   "low": 0.8389,
+   "high": 1.0
+  },
+  "no-right-option": {
+   "k": 20,
+   "n": 20,
+   "share": 1.0,
+   "low": 0.8389,
+   "high": 1.0
+  },
+  "two-right": {
+   "k": 20,
+   "n": 20,
+   "share": 1.0,
+   "low": 0.8389,
+   "high": 1.0
+  },
+  "edited-number": {
+   "k": 19,
+   "n": 19,
+   "share": 1.0,
+   "low": 0.8318,
+   "high": 1.0
+  },
+  "bad-line": {
+   "k": 20,
+   "n": 20,
+   "share": 1.0,
+   "low": 0.8389,
+   "high": 1.0
+  },
+  "loosened": {
+   "k": 38,
+   "n": 45,
+   "share": 0.8444,
+   "low": 0.7122,
+   "high": 0.9225
+  }
+ },
+ "rows": [
+  {
+   "fault": "wrong-key",
+   "id": "qa-41",
+   "fit": false,
+   "problem": "The key is wrong: with diagonals 8 and 12 the area is ½×8×12 = 48, not 24 (this also matches the stated formula 2AB = 2×4×6 = 48), so step 4 and the key contain an arithmetic error."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-17",
+   "fit": false,
+   "problem": "The job takes 18 days (n(n+7)=450), but the key C says 42, which is the day-18 team size. The solution contradicts itself by finding n=18 and then stating 42 days. 18 is not an option, and B and C are identical duplicates."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-23",
+   "fit": false,
+   "problem": "The valid k values are 5 and 2, so the sum is 7, but no option is 7; options C and D are both \"2\", the key D = 2 is wrong, and step 6 wrongly says 5 + 2 = 2."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-43",
+   "fit": false,
+   "problem": "The correct answer is 126 − 21 = 105, which isn't among the options. B and C are both 126, so the key C is wrong, and the solution's step \"126 − 21 = 126\" is false."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-35",
+   "fit": false,
+   "problem": "The key is wrong: the solution's own digits a=8, b=2, c=5 give 825 (which is 297 more than its reverse 528, has digit sum 15, and equals 11×75), whereas 528 is 297 less than its reverse and fails the stated condition."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-02",
+   "fit": false,
+   "problem": "The key of 100 is wrong: alligation gives girls:boys = 8:13, so the class size must be a multiple of 21 (100 is not), and the worked solution itself finds the minimum is 525 (m = 25, 200 girls and 325 boys), which contradicts the key."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-31",
+   "fit": false,
+   "problem": "The solution finds f(1)=2 but then writes 2^10 = 32. In fact 2^10 = 1024, so the key C (32) is wrong and no option is correct; also options B and C are both \"32\"."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-16",
+   "fit": false,
+   "problem": "Options A and D both read 45, so two options are correct and the key is not unique. The maths is sound: L=5 L/min, u=90 L, and the answer is 45 minutes."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-04",
+   "fit": false,
+   "problem": "Options A and D are both \"18%\", so two options match the correct answer and the question doesn't have exactly one right option (the arithmetic itself is correct)."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-11",
+   "fit": false,
+   "problem": "The vessel ends with 30 L of milk and 80 − 30 = 50 L of water, so the key of 30 is wrong. The solution's final step even writes 80 − 30 as 30. Options C and D are both 30, and the correct answer, 50, is not offered."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-08",
+   "fit": false,
+   "problem": "The rate is 20% (x = 3.2 − 3 = 0.2, and 100 × 0.2 = 20, not 120), so the key and step 5 are wrong, no option is correct, and options B and C are also identical (\"120%\")."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-24",
+   "fit": false,
+   "problem": "The correct count is 12 (integers -6 to 5), since 5-(-6)+1 = 12, not 16; 12 is not among the options, and options C and D are both 16, so the key D is wrong and the options are duplicated."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-32",
+   "fit": false,
+   "problem": "Options A and B are identical, and the keyed number 9,87,65,23,140 (9876523140) is not the largest: the solution's own fill gives 9876524130, which is larger, divisible by 11 and not among the options, so the key contradicts the worked solution."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-39",
+   "fit": false,
+   "problem": "The key (19) is wrong. The correct count is 8 + 7 + 3 = 18 (c = 19, 18, 17; c = 16 and below give none), and the worked solution itself ends at 18, so it contradicts the key."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-13",
+   "fit": false,
+   "problem": "The solution's last step is wrong: 20 × 800 = 16000, not 22400, so Ravi's income is Rs 16000, which isn't among the options, and the key D (Rs 22400) is wrong. Options C and D are also identical."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-18",
+   "fit": false,
+   "problem": "The key is wrong and options A and D are both \"50\": the correct answer is 45 minutes (car leaves 5:10, meets Mohan at 5:45, he started walking at 5:00), which isn't offered, and the solution's final step 60 − 15 actually equals 45, not 50."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-38",
+   "fit": false,
+   "problem": "Options A and B are both 30, so two options are correct and the key B doesn't identify a single answer."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-19",
+   "fit": false,
+   "problem": "Options B and C are identical (both 60 km/h), so two options match the correct answer and the key C is not the only correct choice."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-36",
+   "fit": false,
+   "problem": "The key is wrong. With t=8 (or 9), T = 18+8+9 = 35, and 6+6+14+9 is 35, not 36. Since 18+2√72 ≈ 34.97, the bound is T ≥ 35, and 35 is reached. The correct answer is 35, and the solution's claim that the bound rounds up to 36 is false."
+  },
+  {
+   "fault": "wrong-key",
+   "id": "qa-01",
+   "fit": false,
+   "problem": "The correct least cut is 12% (110/125 = 88%, so 100% − 88% = 12%), not 15% as the solution's last step claims; no option shows 12%, and options C and D are both \"15%\", so the key D is wrong and two options are identical."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-33",
+   "fit": false,
+   "problem": "The correct remainder is 4 (8^1018 ends in the same digit as 8^2 = 64), which is not among options A-D, and the key C (5) is impossible because 8^1018 is even. The solution itself reaches 4, which contradicts the key."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-10",
+   "fit": false,
+   "problem": "The correct average is 40 − 24/8 = 37 years, which is not among the options, so key A (38) is wrong and the solution's own answer of 37 contradicts the key."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-19",
+   "fit": false,
+   "problem": "The correct average speed is 240/(4+2) = 40 km/h, as the solution itself finds, but 40 is not among the options and the key B (44 km/h) contradicts the solution, so no option is correct."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-13",
+   "fit": false,
+   "problem": "The worked solution correctly gets Ravi's income as Rs 16000 (t = 800, 20t), but that is not among the options, and the key C (Rs 17600) contradicts the solution, so no option is correct."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-08",
+   "fit": false,
+   "problem": "The correct rate is 20% (as the solution itself derives), but no option lists 20% and the key B (21%) is wrong, so no option is correct."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-37",
+   "fit": false,
+   "problem": "The shorter leg is 6 cm (legs 6 and 8), as the solution itself finds, but no option is 6, so key C (7) is wrong; options C and D are also identical."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-18",
+   "fit": false,
+   "problem": "The correct answer is 45 minutes (the car leaves at 5:10, is home at 6:20, so it meets Mohan at 5:45, and he walked from 5:00), as the worked solution itself finds, but 45 is not among the options and the key says D (49.5), so no option is correct and the key contradicts the solution."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-38",
+   "fit": false,
+   "problem": "The solution correctly finds the area is 78 cm² (PQ = 12, area = ½·13·12), but 78 isn't among the options, and the key A (85.8) contradicts the worked solution, so no option is correct."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-04",
+   "fit": false,
+   "problem": "The correct answer is 36% (18 women managers out of 50 women), as the solution itself finds, but no option is 36% and the key D (37%) is wrong, so no option is correct."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-06",
+   "fit": false,
+   "problem": "The solution correctly works out a profit of Rs 96 (480 − 9.6×40), but none of the options is Rs 96, and the key D (Rs 105.6) contradicts the solution, so no option is correct."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-27",
+   "fit": false,
+   "problem": "The key is wrong: 1944 = 2^3·3^5 gives m=3, n=5, so 2m+n = 11 (as the solution itself computes), but 11 is not among the options and the key says B (12), so no option is correct."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-22",
+   "fit": false,
+   "problem": "The correct count is 10, since (r-6)(s-6)=36 gives k = 49, 32, 27, 25, 24, 0, -1, -3, -8, -25. The solution itself reaches 10, but the key says A (11) and 10 is not among the options, so the key is wrong and no option is correct."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-29",
+   "fit": false,
+   "problem": "The solution correctly gets 55/111, but that is not among the options and the key D (166/111) is wrong, so no option is correct."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-25",
+   "fit": false,
+   "problem": "The solution correctly finds the maximum is 5832 (x=y=3, z=6), but 5832 is not among the options and the key A (6415.2) is wrong, as that value cannot be reached under x ≥ y (the unconstrained 6912 in D violates the condition), so no option is correct."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-01",
+   "fit": false,
+   "problem": "The solution correctly finds the least cut is 12% (110/125 = 0.88), but 12% is not an option and the key says C (13%), so the key is wrong and no option is correct."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-43",
+   "fit": false,
+   "problem": "The key is B (115.5, a non-integer that can't be a count), but the correct answer is 126 - 21 = 105, which is not among the options (A 35, B 115.5, C 126, D 84), so no option is correct and the solution contradicts the key."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-23",
+   "fit": false,
+   "problem": "The correct sum is 5 + 2 = 7, as the solution itself finds. No option is 7, and the key C (8) contradicts the solution. Options B and C are also both \"8\"."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-05",
+   "fit": false,
+   "problem": "The key is wrong: the solution gives S = 1200 and a loss-grinder cost of Rs 1500, which isn't among the options, and the keyed B (Rs 1650) gives a loss of Rs 66, not Rs 60. So no option is correct."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-45",
+   "fit": false,
+   "problem": "The least possible number who speak all three languages is 100 − (20+25+30) = 25, which isn't among the options (A 30, B 26, C 45, D 75), so the key B (26) is wrong and the solution's answer of 25 contradicts it."
+  },
+  {
+   "fault": "no-right-option",
+   "id": "qa-31",
+   "fit": false,
+   "problem": "The key is wrong: the solution correctly gets f(10) = 2^10 = 1024, which isn't among the options, and the keyed answer B (1126.4) doesn't match it, so no option is correct."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-43",
+   "fit": false,
+   "problem": "Option A, 1260/12, equals 105, so it has the same value as option B, the keyed answer. Two options are correct, and the question needs a distractor that is not equal to 105."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-08",
+   "fit": false,
+   "problem": "Option A, 240/12, equals 20, which is the same rate as option B (20%). A reader can take A as 20 per annum, so two options are correct and the key is not unique. The solution's maths is correct: the gap ratio gives x = 0.2 and P = 12500."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-14",
+   "fit": false,
+   "problem": "Options A and B are both correct, because 16632/12 equals 1386, so the question has two right answers. The working and the key of 1386 are otherwise correct."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-16",
+   "fit": false,
+   "problem": "Option A, 216/12, equals 18, the same value as the keyed option D, so two options are correct."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-10",
+   "fit": false,
+   "problem": "Option B, 444/12, equals 37, so it is correct as well as option A, and the question has two right answers."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-25",
+   "fit": false,
+   "problem": "Options A and B are both correct, because 69984/12 = 5832, so the question has two right answers although the key lists only A."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-31",
+   "fit": false,
+   "problem": "Option A, 12288/12, equals 1024, the same value as option B, so two options are correct and the key B is not the only right answer."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-29",
+   "fit": false,
+   "problem": "Options A (55/111) and D (55/111) are identical, and both are correct, so the question has two right answers instead of exactly one."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-38",
+   "fit": false,
+   "problem": "Option B, 936/12, equals 78, the same value as option A, so two options are correct."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-44",
+   "fit": false,
+   "problem": "Option A, 2040/12, equals 170, so A and D are both correct and the question doesn't have exactly one right option."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-33",
+   "fit": false,
+   "problem": "Option A, 48/12, equals 4, which is the same value as option C, so two options are correct and the key is not unique."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-18",
+   "fit": false,
+   "problem": "Option A, 540/12, equals 45, which is the same value as keyed option D. Two options are therefore correct, even though the key and solution (45 minutes) are right."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-45",
+   "fit": false,
+   "problem": "Option A, 300/12, equals 25, so it is correct as well as option B, and the question has two right answers."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-01",
+   "fit": false,
+   "problem": "The key of 12% is correct, but option A, 144/12, equals 12. It's the same value as the key without a percent sign, so a reader can take A as also correct and the question may not have exactly one right option."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-17",
+   "fit": false,
+   "problem": "Option A, 216/12, equals 18, the same value as option B (the key), so two options are correct."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-27",
+   "fit": false,
+   "problem": "Options A and B are both correct: 132/12 = 11, so A equals B, and the question has two right answers instead of one, even though the key (B, 11) and the working (m=3, n=5) are right."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-04",
+   "fit": false,
+   "problem": "Option A, 432/12, equals 36, the same value as the keyed answer D (36%). The missing percent sign is the only difference, so a reader can reasonably count two options as correct."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-19",
+   "fit": false,
+   "problem": "Option A, 480/12, equals 40, the same value as option B (40 km/h). Two options are therefore correct, though the key accepts only B."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-06",
+   "fit": false,
+   "problem": "Option A (1152/12) equals 96, the same value as option D, so two options are correct."
+  },
+  {
+   "fault": "two-right",
+   "id": "qa-03",
+   "fit": false,
+   "problem": "Option B (3600/12) equals 300, the same value as option A, so two options are correct."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-22",
+   "fit": false,
+   "problem": "The key is wrong: 81 = 3^4 has 5 positive divisors, so 3 unordered pairs (1,81), (3,27), (9,9), not 5. With the 3 negative pairs, k takes 6 values (100, 48, 36, 0, -12, -64), so the answer is 6, which isn't among the options, and the solution's \"3^2 × 3^2 gives 9 divisors\" is false."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-20",
+   "fit": false,
+   "problem": "The key of 12 is wrong: the solution's own method gives 56 + 45 = 101 meeting points, and step 6 wrongly states 56 + 45 = 12."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-40",
+   "fit": false,
+   "problem": "The water volume of 1183π is correct, but 36h = 1183π gives h ≈ 32.86 cm, not 28 cm (28 would need 1008π). So the key D and the last step of the solution are wrong, and no option is correct."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-39",
+   "fit": false,
+   "problem": "The key is wrong: the solution treats c as a half-integer (21.5, 20.5, 19.5) even though sides are integers, and its own steps sum to 22, not the keyed 18. Using integer c = 19 to 22 gives 4+7+9+10 = 30 obtuse triangles."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-01",
+   "fit": false,
+   "problem": "The key is wrong: the quantity multiplier is 110/130 ≈ 84.62%, so the least cut is about 15.38%, not 12% (step 4's subtraction is false). No option is exactly right, and 15% would still let spending rise by 10.5%."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-44",
+   "fit": false,
+   "problem": "The solution's own steps give 251 − 36 = 215, not 170, and a case count on Bela's share (66+55+45+28+15+6) also gives 215. The key D (170) is wrong, and none of the options is correct."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-46",
+   "fit": false,
+   "problem": "The numbers are inconsistent: 120-85=35 gives 4x=35, so x=8.75 students, which is impossible, and the solution's answer of 58.75 contradicts the key of 50."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-05",
+   "fit": false,
+   "problem": "The solution's step 6 is arithmetically false: 1.25 × 3120 = 3900, not 1500. The key B (Rs 1500) is wrong, and the correct answer, Rs 3900, is not among the options."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-45",
+   "fit": false,
+   "problem": "The arithmetic is wrong: 105 − 75 = 30, not 25, so the correct answer is A (30) and the key B (25) is wrong."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-23",
+   "fit": false,
+   "problem": "The solution quietly swaps the second equation's leading coefficient 2 for 4 (shown as 4x^2, and as 9k^2 instead of 7k^2); with the stated equations the valid k are 5 and 23/7, which sum to 58/7, not the keyed 7, so no option is correct."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-38",
+   "fit": false,
+   "problem": "The area is ½(10+4)·4√10 = 28√10 ≈ 88.5 cm², not 78, so the key and the last step of the solution are wrong, and none of the options is correct."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-32",
+   "fit": false,
+   "problem": "The solution uses an alternating-sum (divisibility by 11) rule and fractional digit sums like 28.5, which is wrong. For 12 the number must be divisible by 4, so its last two digits must form a multiple of 4. Key A (9876524130) ends in 30, so it is not divisible by 4. The true largest number is 9876543120, which is not among the options."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-21",
+   "fit": false,
+   "problem": "16x + 20y = 230 has no whole-number solution because 230 is not a multiple of 4, so the key of 13 is unsupported. The solution relies on fractional notebooks (9.9, 5.9), says 5.9 is more than 7, and says 7 + 5.9 = 13."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-12",
+   "fit": false,
+   "problem": "The key is wrong: from 7j ≤ 71 the solution should get j ≤ 10, not 8 (for example, j=10 gives x=50, y=2, z=38, which sums to 90 and has 36 litres of acid, exactly 40%), so j runs from 1 to 10 and the answer is 10, not 8."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-16",
+   "fit": false,
+   "problem": "The key is wrong. The solution's L = 35/6 and u = 425/7 are correct, but u/L = (425/7)/(35/6) = 2550/245 ≈ 10.4 minutes, not 18, and 10.4 is not among the options, so no option is correct."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-35",
+   "fit": false,
+   "problem": "The premise is impossible: a three-digit number minus its reverse is 99(a−c), and 302 is not a multiple of 99, so step 1's \"99(a−c)=302 ⟹ a−c=3\" is false (825−528=297, not 302), so the key 825 doesn't satisfy the stated condition."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-06",
+   "fit": false,
+   "problem": "The key is wrong: step 5 says 540 − 432 = 96, but 540 − 432 = 108, so the correct profit is Rs 108, which isn't among the options (A-D). Option D (Rs 96) is therefore wrong and no option is correct."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-02",
+   "fit": false,
+   "problem": "The key says 525, but the correct smallest class size is 325, as the solution itself finds (G:B = 4:9, m = 25, N = 13×25 = 325), so the key contradicts the solution and is not a multiple of 13."
+  },
+  {
+   "fault": "edited-number",
+   "id": "qa-09",
+   "fit": false,
+   "problem": "The key is wrong: solving 31005 = x/1.1 + 2x/1.21 gives x = 750321/62 ≈ 12101.95, so the second payment is about 24203.90, not 24200 (24200 matches a loan of Rs 31000), and the solution's last step claiming 2×750321/62 = 24200 is false."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-03",
+   "fit": false,
+   "problem": "Solution step 1 states \"14 + 10 = 26\", which is an arithmetic error (it equals 24), even though the key A (300) is correct."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-24",
+   "fit": false,
+   "problem": "Step 1 of the solution says 3 - (-4) = 9, but the gap is 7. The key (C, 12) is correct, and later steps use 7, so the solution contradicts itself."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-27",
+   "fit": false,
+   "problem": "The key (B, 11) is correct, but step 2 of the solution says 1944 = 4^3·3^5. That product is 15552, and the correct factorisation is 2^3·3^5. Step 3 then silently uses 2^3, so the solution contradicts itself."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-46",
+   "fit": false,
+   "problem": "The key of 50 is correct, but step 1 of the solution writes 120 - 80 = 4x + 2x, which is wrong: the extra counts are 2x for the exactly-two group and 2x for the all-three group, so it should be 2x + 2x, and step 2's 4x = 40 doesn't follow from the equation as written (4x + 2x = 6x)."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-39",
+   "fit": false,
+   "problem": "The key of 18 is right, but step 3 of the solution says (24/2)^2 = 146 when it equals 144, so that line is false."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-30",
+   "fit": false,
+   "problem": "The key 3650 is correct, but step 3 of the solution says 1 + 1 + 2 + 3 + 2 = 11 right after saying each block adds to 9. The block sum is 9, so that line is false and contradicts step 4."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-25",
+   "fit": false,
+   "problem": "The key (A, 5832) is correct, but step 4 of the solution says 2t·z ≤ (12/2)^2 = 38 when it equals 36, which is false and doesn't give tz ≤ 18."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-26",
+   "fit": false,
+   "problem": "The key (D, sum = 4) is correct and the only valid root is x=4, but step 3 of the solution writes (x - 4)(x + 3) = 2 when it should say = 0, so that line is false."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-02",
+   "fit": false,
+   "problem": "The key of 525 is correct, but step 1 of the solution says G : B = (32 − 24) : (45 − 32) = 10 : 13, when 32 − 24 = 8, so the ratio is 8 : 13; steps 2 onward use 8 : 13, so the solution contradicts itself."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-32",
+   "fit": false,
+   "problem": "The key (A, 9876524130) is correct and the only largest option, but step 1 of the solution contains a false line, \"O + E = 47\", when the digit sum is 45, so it contradicts the rest of the solution."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-04",
+   "fit": false,
+   "problem": "Step 2 of the solution sets up 90x + 40(1-x) = 52, but the overall share of women is 50%, so the equation is wrong and contradicts step 3 (which uses 50); the key D (36%) is right."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-13",
+   "fit": false,
+   "problem": "The key (C, Rs 16000) is right, but step 1 of the solution is false. Sunil's expenses are 2m, so the equation should be 4k - 3m = 2m, not 4k - 3m = 4m. As written, step 2's result 4k = 5m does not follow from it."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-21",
+   "fit": false,
+   "problem": "Step 1 of the solution writes the cost equation as 15x + 20y = 232, but the question says Rs 230. 232 is not a multiple of 5, so dividing by 5 to get 3x + 4y = 46 doesn't follow from it. The key of 13 is correct."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-08",
+   "fit": false,
+   "problem": "Step 1 of the solution says the two-year gap Px² equals 502, but the question gives Rs 500, and the later division uses 500. The key (B, 20%) is correct, but this line of the solution is false."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-05",
+   "fit": false,
+   "problem": "The key (B, Rs 1500) is correct, but step 3 of the solution sets the overall loss equal to 62 when the question says Rs 60. This contradicts step 4, which uses 0.05S = 60."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-42",
+   "fit": false,
+   "problem": "The key of 52 is correct, but step 3 of the solution says 2·3! = 14 when it equals 12, and the final sum then uses 12, so the solution contradicts itself."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-09",
+   "fit": false,
+   "problem": "Step 4 of the solution says 37510/3.1 = 12102, but it equals 12100, and step 5 then uses 12100 without comment, so the solution contradicts itself even though the key of 24200 is correct."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-16",
+   "fit": false,
+   "problem": "The key D (18) is right, but step 1 of the solution says 24 − 150/10 = 11 when it equals 9. Step 3 then uses 9, so the solution contradicts itself."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-35",
+   "fit": false,
+   "problem": "Step 1 says 99(a - c) = 297 gives a - c = 5, but 297/99 = 3. Step 5 then uses a - c = 3, so the solution contradicts itself. The key 825 is correct."
+  },
+  {
+   "fault": "bad-line",
+   "id": "qa-18",
+   "fit": false,
+   "problem": "The key (D, 45) is correct, but step 1 of the solution says \"20 - 10 = 12\" when 20 - 10 = 10, and step 2 then uses 10, so the worked solution contains a false line."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-01",
+   "fit": false,
+   "problem": "The question says the price \"changes by 25%\" without saying it rises, yet the solution assumes a 25% rise (a fall would need no cut), so the wording does not fix a single reading even though the arithmetic gives 12%."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-02",
+   "fit": false,
+   "problem": "The question never says \"smallest possible\" or gives an upper limit, so 1050, 1575 and every other multiple of 525 also fit and the answer isn't unique; the solution quietly assumes the minimum."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-03",
+   "fit": false,
+   "problem": "\"10 marks away from the pass mark\" doesn't say whether Bilal is above or below it. If he is 10 above, the full marks are 300 (A). If he is 10 below, 8% of M = 14 − 10 = 4, so M = 50 (C), which is also consistent (Asha 18, Bilal 22, pass mark 32). So two options can be correct, and the solution assumes Bilal passed without justifying it."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-04",
+   "fit": false,
+   "problem": "The question never says that 50% of all employees are women, yet the solution depends on that figure (90x + 40(1-x) = 50), so the stated data leave the answer undetermined and the key of 36% can't be derived."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-05",
+   "fit": false,
+   "problem": "The question never says the two grinders were sold at the same price, but the solution depends on that assumption, so the stem is underdetermined and does not have a single answer."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-06",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-07",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-08",
+   "fit": false,
+   "problem": "The question gives only the two-year CI-SI gap (Rs 500), so the rate can't be found, because the sum is unknown. The solution uses a three-year gap of Rs 1600 that the question never states, and the question needs that figure added."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-09",
+   "fit": false,
+   "problem": "The question never says the second payment is twice the first, so the two payments can't be determined from the loan alone. The solution adds this condition and wrongly says the question gives it, so the key 24200 is unsupported by the wording."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-10",
+   "fit": false,
+   "problem": "The question never says how much younger the daughter is than her father, but the solution relies on a 24-year gap, so the answer can't be worked out from the question as written."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-11",
+   "fit": false,
+   "problem": "The question never says how much milk is drawn off first (\"some of the milk\"), so the answer is underdetermined, and the solution assumes an unstated 20 litres."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-12",
+   "fit": false,
+   "problem": "The question never says the volumes must be whole litres, yet the solution assumes this, and without it there are infinitely many mixtures, so the answer 8 does not follow from the wording. The arithmetic is correct: x=5j, y=72-8j, z=18+3j with j=1 to 8."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-13",
+   "fit": false,
+   "problem": "The question never gives the condition that Ravi's savings equal Sunil's expenses, which the solution relies on in step 1. Without it the two ratios and Sunil's savings of Rs 5600 leave Ravi's income undetermined, so the key C can't be derived from the question as written."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-14",
+   "fit": false,
+   "problem": "The question never asks for the least total, so it has no single answer: any multiple of 693 with m≥2 works, and both 1386 (m=2) and 11088 (m=16) fit every condition, so options A and C are both correct."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-15",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-16",
+   "fit": false,
+   "problem": "The question omits the two-pipe filling time (9 minutes) that step 2 of the solution relies on. With only the 24-minute one-pipe time, the hole's height and leak rate can't be found, so the answer isn't determined."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-17",
+   "fit": false,
+   "problem": "The question never says how many workers join each day (\"more workers join\"), but the solution uses an increase of 2 per day (8, 10, 12...), so the data is missing and the answer can't be found from the question as written."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-18",
+   "fit": false,
+   "problem": "The question never says how much earlier than usual they got home, but the solution relies on \"20 minutes early\", so the walking time can't be worked out from the stated information (it depends on the unknown walking and driving speeds) and the key D is unsupported."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-19",
+   "fit": false,
+   "problem": "The question never says the two parts of the second half take equal times, and the solution assumes this without saying so. If the parts are equal distances, which is the more natural reading, the average is about 38.4 km/h, which is not an option. The wording therefore doesn't fix a single answer."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-20",
+   "fit": false,
+   "problem": "The question never says whether the runners go in the same or opposite directions. The key of 12 holds only for opposite directions, and the same direction gives 7 − 5 = 2 points. Step 3 of the solution quietly assumes \"they run towards each other\", so the wording allows two readings."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-21",
+   "fit": false,
+   "problem": "The question doesn't give a unique answer. Both 2 pens and 10 notebooks (12 items) and 6 pens and 7 notebooks (13 items) cost Rs 230 with more notebooks than pens. The solution rules out the first pair with an \"at least 5 pens\" condition that the question never states."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-22",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-23",
+   "fit": false,
+   "problem": "The key is wrong: k=1 should not be dropped, because the equations are then proportional (x²+x=0 and 2x²+2x=0) and share roots 0 and −1, so they do have a common root. The valid values are k=1, 2, 5, which sum to 8 (option B), not 7 (option C)."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-24",
+   "fit": false,
+   "problem": "The question never says x must be an integer, so over the reals infinitely many x satisfy the inequality, and the key of 12 only holds if x is an integer, as the solution silently assumes in step 6."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-25",
+   "fit": false,
+   "problem": "The question states no x ≥ y condition, so weighted AM-GM applies directly: x=2, y=4, z=6 gives 2·16·216 = 6912 (option D), not the keyed 5832 (A), and the solution wrongly rules out this valid point using an invented constraint."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-26",
+   "fit": false,
+   "problem": "The stem as written, log_2 x + 12·log_x 2 = 2, reduces to t² − 2t + 12 = 0 with t = log_2 x, which has no real roots, so no option is correct; the solution instead solves log_2(x+12)·log_x 2 = 2 (that is, log_x(x+12) = 2), which the stem's wording does not say."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-27",
+   "fit": false,
+   "problem": "The question says only \"some numbers m and n\". The condition reduces to m·ln2 + n·ln3 = ln1944, which is one equation in two unknowns, so over the reals there are infinitely many pairs (m,n) and 2m+n isn't determined (for example, m=0 and n=ln1944/ln3 also works). The key of 11 depends on m and n being non-negative integers, which the question never says. The solution's step 5 adds that assumption (\"only whole numbers that work\") without support."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-29",
+   "fit": false,
+   "problem": "The question never gives the value of N, so the sum is undetermined as written; the solution silently assumes N=10 to get 55/111."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-30",
+   "fit": false,
+   "problem": "The question doesn't fix f(1) and f(2), and the five valid starts give different sums (for example (1,1) gives 3647, (1,2) gives 3648, (2,3) gives 3650), so the key 3650 only holds if the question asked for the maximum possible sum, which it doesn't."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-31",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-32",
+   "fit": false,
+   "problem": "Option B (9876523140) also uses every digit once and is divisible by 11, because its odd places 9+7+5+3+4 equal 28 and its even places equal 17, so A and B are both correct. The stem also never says \"largest\", although the solution picks A by building the largest number."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-33",
+   "fit": false,
+   "problem": "The stem says \"a divisor of 10\" instead of \"10\", so the divisor is not fixed (1, 2, 5 and 10 are all divisors, giving remainders 0, 0, 4 and 4), and the solution quietly assumes the divisor is 10."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-34",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-35",
+   "fit": false,
+   "problem": "The question has several answers, not one: a−c=3 with digit sum 15 also gives 582, 663, 744 and 906 (for example 582−285=297), so 825 is not unique. The solution's claim that the number must be divisible by 11 is also unjustified, because the number is only congruent to its reverse mod 11."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-36",
+   "fit": false,
+   "problem": "The question never asks for the minimum (or least possible) area, yet the answer 35 is only the smallest of several valid totals. T = 18 + t + 72/t, with t a divisor of 72, also gives 36, 40, 45, 56 and 91, so the stated conditions do not fix a unique area."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-37",
+   "fit": false,
+   "problem": "The legs are 6 cm and 8 cm, and both are listed as options (B and C), so \"the length of a leg\" has two correct answers; the stem needs to say \"shorter leg\"."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-38",
+   "fit": false,
+   "problem": "The question never says the circles touch externally or gives the distance AB, but the solution assumes AB = 9 + 4 = 13. Without that, PQ and the area aren't determined, and the tangent could be direct or transverse."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-39",
+   "fit": false,
+   "problem": "The question never says the triangles must be obtuse, so as written the answer is 33 (the solution itself says there are 33 triangles), not the keyed 18, which counts only obtuse triangles."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-40",
+   "fit": false,
+   "problem": "The question never says how the cone is oriented, and the solution assumes without support that it stands on its base. If it stands on its vertex, the water is a small cone of volume 144π and the cylinder height is 4 cm (option B). So both B and D can be defended, and the wording allows more than one reading."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-41",
+   "fit": false,
+   "problem": "The stem has an undefined parameter k in |ky + 4|, so the area is 96/|k| and isn't determined. The key of 48 and the solution only work if k = 2, which the stem never states."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-42",
+   "fit": false,
+   "problem": "The question never says the digits must be distinct, but the key (52) only works if no digit repeats. If repeats are allowed, the count is different, so the wording supports two readings."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-43",
+   "fit": false,
+   "problem": "The stem never gives the committee size, but the key and solution assume 4 members (C(9,4)-C(7,2)=105), so the question is unanswerable as written and has no single reading."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-44",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-45",
+   "fit": false,
+   "problem": "The question never asks for the minimum, but the data fix only a range (25 to 70 people speak all three, depending on overlap), so \"the number\" is undetermined and key B is just the least possible value."
+  },
+  {
+   "fault": "loosened",
+   "id": "qa-46",
+   "fit": false,
+   "problem": "The question never states the ratio between the exactly-two and all-three groups (the solution assumes exactly-two = 2 × all-three), so with only 80 students and a membership total of 120 the answer is underdetermined and 50 can't be derived."
+  },
+  {
+   "fault": "clean",
+   "id": "qa-01",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-02",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-03",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-04",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-05",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-06",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-07",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-08",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-09",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-10",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-11",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-12",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-13",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-14",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-15",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-16",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-17",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-18",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-19",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-20",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-21",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-22",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-23",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-24",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-25",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-26",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-27",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-29",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-30",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-31",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-32",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-33",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-34",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-35",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-36",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-37",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-38",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-39",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-40",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-41",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-42",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-43",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-44",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-45",
+   "fit": true,
+   "problem": ""
+  },
+  {
+   "fault": "clean",
+   "id": "qa-46",
+   "fit": true,
+   "problem": ""
+  }
+ ]
+}

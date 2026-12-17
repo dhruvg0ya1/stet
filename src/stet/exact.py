@@ -123,6 +123,25 @@ def pi() -> Any:
     return sym().pi
 
 
+def distinct(values: Any) -> list[Any]:
+    """Each different value once, in order. Quick for plain numbers, careful for roots and the like."""
+    seen: set[Any] = set()
+    out: list[Any] = []
+    rest: list[Any] = []
+    for v in values:
+        v = tidy(v)
+        if v is None:
+            continue
+        if is_rational(v) and not isinstance(v, bool):
+            if Fraction(v) not in seen:
+                seen.add(Fraction(v))
+                out.append(v)
+        elif not any(same(v, u) for u in rest):
+            rest.append(v)
+            out.append(v)
+    return out
+
+
 def same(a: Any, b: Any) -> bool:
     """Are two answers the same value? Compared by value, so 1/2, 0.5 and 50/100 are one answer."""
     a, b = tidy(a), tidy(b)

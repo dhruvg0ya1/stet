@@ -14,7 +14,7 @@ export default function Page() {
   const f = results.faults as { all: Share; planted: number; faults: Record<string, Fault> };
   const r = results.retrieval;
   const a = results.accuracy;
-  const base = results.baseline;
+  const alone = results.alone;
   const audit = results.audit;
   const level = results.level;
   const cost = results.cost;
@@ -73,14 +73,18 @@ export default function Page() {
         </section>
       )}
 
-      {base && (
-        <section className="wrap mt-24" id="alone" data-mark="On its own word">
-          <h2 className="max-w-[18em]">Asking the model to check its own work</h2>
-          <p className="lead mb-7 mt-4">The cheap alternative is to ask the writer if its question is right. The same model was given {base.n} spoiled questions and {base.clean.n} good ones, with the key and the working in front of it.</p>
-          <div className="grid gap-5 sm:grid-cols-2">
-            {[["The model on its own", base.alone, base.cleanAlone], ["The eight boxes", base.stet, base.cleanStet]].map(([name, hit, false_]) => (
-              <div key={String(name)} className="sheet px-7 py-6"><h3>{String(name)}</h3><p className="mt-3 text-[1.12rem]">Caught <b className="hand red text-[1.5rem]">{(hit as Share).k} of {(hit as Share).n}</b> faults ({range(hit as Share)}).</p><p className="mt-1 text-[1.12rem]">Objected to {(false_ as Share).k} of {(false_ as Share).n} good questions.</p></div>
-            ))}
+      {alone && (
+        <section className="wrap mt-24" id="alone" data-mark="Just asking">
+          <h2 className="max-w-[18em]">What if you just ask the model?</h2>
+          <p className="lead mb-7 mt-4">{alone.lead}</p>
+          <div className="grid items-start gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+            <div className="sheet scroll-x px-6 py-5" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen">
+              <table className="tbl num w-full min-w-[480px]"><thead><tr><th>What was wrong</th><th>The model found</th><th>The checks found</th></tr></thead><tbody>
+                {alone.rows.map((x: { name: string; model: number; checks: number; n: number }) => <tr key={x.name}><td>{x.name}</td><td className="whitespace-nowrap font-semibold">{x.model} of {x.n}</td><td className="whitespace-nowrap font-semibold">{x.checks} of {x.n}</td></tr>)}
+                <tr><td>Nothing. Good questions objected to</td><td className="whitespace-nowrap font-semibold">{alone.good.model} of {alone.good.n}</td><td className="whitespace-nowrap font-semibold">{alone.good.checks} of {alone.good.n}</td></tr>
+              </tbody></table>
+            </div>
+            <p className="text-[1.08rem]">{alone.note}</p>
           </div>
         </section>
       )}
@@ -126,22 +130,51 @@ export default function Page() {
             ))}
           </tbody></table>
         </div>
-        <p className="mt-5 max-w-[48em] text-[1.08rem]">Hiding the numbers before embedding was supposed to help and made things worse. Embeddings see the story, so a question moved from a shop to a pumping station looks new to them. Feeding both the same numbers sees through it. The four that still got away are questions with fixed search ranges, where made-up test numbers fall outside the question.</p>
+        <p className="mt-5 max-w-[48em] text-[1.08rem]">Hiding the numbers before embedding was supposed to help and made things worse. Embeddings see the story, so a question moved from a shop to a pumping station looks new to them. Feeding both the same numbers sees through it. {results.repeats}</p>
       </section>
+
+      {results.explanations && (
+        <section className="wrap mt-24" id="explanations" data-mark="Explanations">
+          <h2 className="max-w-[18em]">Does the working teach anything?</h2>
+          <p className="lead mb-7 mt-4">{results.explanations.lead}</p>
+          <div className="grid items-start gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+            <div className="sheet px-6 pb-5 pt-5">
+              {([["First version", results.explanations.before], ["After the coach sent them back", results.explanations.after]] as [string, number[]][]).map(([name, row]) => (
+                <div key={name} className="pb-5">
+                  <p className="font-semibold">{name}</p>
+                  <div className="mt-2 flex h-12 gap-[3px]">
+                    {row.map((n, i) => (n ? <span key={i} className="grid min-w-9 place-items-center text-[1.05rem] font-bold" style={{ flex: n, background: ["#17171c", "#5b5866", "#b9a9b2", "#f2b8c6", "#cf1530"][i], color: i === 2 || i === 3 ? "#17171c" : "#fff" }} title={`${n} scored ${i}`}>{n}</span> : null))}
+                  </div>
+                </div>
+              ))}
+              <ul className="flex flex-wrap gap-x-6 gap-y-1 text-[0.95rem] text-soft">
+                {([["#cf1530", "4, teaches the method"], ["#f2b8c6", "3, clear, but a reason is missing"], ["#17171c", "0, a line is false"]] as const).map(([c, t]) => <li key={t} className="flex items-center gap-2"><i className="size-3.5" style={{ background: c }} aria-hidden="true" />{t}</li>)}
+              </ul>
+            </div>
+            <div className="grid gap-4 text-[1.08rem]"><p>{results.explanations.proof}</p><p>{results.explanations.caught}</p><p>{results.explanations.scale}</p></div>
+          </div>
+        </section>
+      )}
 
       <section className="wrap mt-24" id="guessing" data-mark="Guessing">
         <h2 className="max-w-[18em]">Can it be answered without reading?</h2>
         <p className="lead mb-7 mt-4">Every reading question was put to a model that had lost the passage. Chance is one in four. Anything well above that means the options give the key away.</p>
         <div className="grid items-start gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          <ul className="sheet">
-            {results.guessing.rows.map((r: { name: string; k: number; n: number }) => (
-              <li key={r.name} className="border-b-[1.5px] border-form-deep px-6 py-4 last:border-0">
-                <div className="flex items-baseline justify-between gap-6"><span className="font-semibold">{r.name}</span><span className="hand red num whitespace-nowrap text-[1.3rem] font-bold">{r.k} of {r.n}</span></div>
-                <div className="relative mt-2 h-3 bg-form" aria-hidden="true"><span className="absolute inset-y-0 left-0 bg-red" style={{ width: `${(r.k / r.n) * 100}%` }} /><span className="absolute -inset-y-1 left-1/4 w-[2px] bg-print" /></div>
-              </li>
+          <div className="sheet px-6 pb-3 pt-5">
+            {results.guessing.batches.map((b: { name: string; rows: { who: string; k: number; n: number }[] }) => (
+              <div key={b.name} className="border-b-[1.5px] border-form-deep pb-5 pt-1 [&:not(:first-child)]:pt-4">
+                <p className="font-semibold">{b.name}</p>
+                {b.rows.map((r) => (
+                  <div key={r.who} className="mt-2 grid grid-cols-[minmax(0,1fr)_5.2rem] items-center gap-x-4">
+                    <span className="relative h-7 bg-form"><span className="absolute inset-y-0 left-0 bg-red" style={{ width: `${(r.k / r.n) * 100}%` }} aria-hidden="true" /><span className="absolute -inset-y-[3px] left-1/4 w-[2px] bg-print" aria-hidden="true" /></span>
+                    <span className="hand red num whitespace-nowrap text-right text-[1.15rem] font-bold">{r.k} of {r.n}</span>
+                    <span className="col-span-2 mt-0.5 text-[0.95rem] text-soft">{r.who}</span>
+                  </div>
+                ))}
+              </div>
             ))}
-            <li className="px-6 py-3 text-[0.96rem] text-soft">The black line is chance.</li>
-          </ul>
+            <p className="pt-3 text-[0.95rem] text-soft">The black line is chance.</p>
+          </div>
           {results.guessing.note && <p className="text-[1.08rem]">{results.guessing.note}</p>}
         </div>
       </section>

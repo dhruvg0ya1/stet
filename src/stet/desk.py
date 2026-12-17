@@ -227,7 +227,35 @@ def read_by_all(q: Question, readers: list[Model], spend: Callable[[Any], None] 
     q["evidence"] = {"readers": rows, "level": settle(levels)}
 
 
+EXPLAIN = obj({"idea": S, "steps": arr({"say": S, "tex": S, "where": arr({"letter": S, "expr": S})}), "shortcut": S, "remember": S, "more": arr({"name": S, "expr": S})})
+
+
+def put_solution(q: Question, d: dict[str, Any]) -> Question:
+    """The same question with a new solution. Names the new solution needs are worked out before the answer."""
+    d = plain(d)
+    have = {*q["params"], *(n for n, _ in q["let"])}
+    q["let"] = [*q["let"], *[[x["name"], x["expr"]] for x in d["more"] if x["name"] not in have]]
+    q["solution"] = {
+        "idea": d["idea"],
+        "steps": [{"say": s["say"], "tex": s["tex"], **({"where": {w["letter"]: w["expr"] for w in s["where"]}} if s["where"] else {})} for s in d["steps"]],
+        "shortcut": d["shortcut"],
+        "remember": d["remember"],
+    }
+    return q
+
+
+def explain_again(q: Question, note: str, writer: Model, spend: Callable[[Any], None] | None = None) -> tuple[Question, str]:
+    """Sends a solution back to the writer with a coach's note. The question, its options and its proof are not touched."""
+    env = values(q)
+    names = "\n".join([*(f"- {n} = {exact.show(env[n])} (given)" for n in q["params"]), *(f"- {n} = {e} = {exact.show(env[n])}" for n, e in q["let"]), f"- answer = {q['answer']} = {exact.show(env['answer'])}"])
+    r = writer.ask(render("explain_again.md", question=printed(q)["stem"], names=names, solution=json.dumps(q["solution"], ensure_ascii=False, indent=1), note=note), EXPLAIN, prompt("system_write.md"))
+    if spend:
+        spend(r)
+    return put_solution(copy.deepcopy(q), r.data), r.key
+
+
 PROVE = obj({"proof": S, "open": S})
+PROVER = "You turn exam questions into programs, word for word."
 
 
 def second_proof(q: Question, prover: Model, spend: Callable[[Any], None] | None = None) -> dict[str, Any]:
@@ -236,7 +264,7 @@ def second_proof(q: Question, prover: Model, spend: Callable[[Any], None] | None
     The first proof was written by someone who knew what the question was meant to say. This one only knows what it says. If a
     condition is missing from the print, this is the program that finds two answers.
     """
-    r = prover.ask(render("prove_again.md", question=as_exam(q)), PROVE, "You turn exam questions into programs, word for word.")
+    r = prover.ask(render("prove_again.md", question=as_exam(q)), PROVE, PROVER)
     if spend:
         spend(r)
     d = plain(r.data)
@@ -245,10 +273,7 @@ def second_proof(q: Question, prover: Model, spend: Callable[[Any], None] | None
         got = call(out["proof"], {}, seconds=8.0)
     except Exception as e:  # noqa: BLE001 - a program that does not run tells us nothing about the question
         return {**out, "problem": f"{type(e).__name__}: {e}"[:160]}
-    found: list[Any] = []
-    for v in got if isinstance(got, list) else [got]:
-        if v is not None and not any(exact.same(v, u) for u in found):
-            found.append(v)
+    found = exact.distinct(got if isinstance(got, list) else [got])
     key = values(q)["answer"]
     return {**out, "found": [exact.show(v) for v in found[:8]], "count": len(found), "agrees": any(exact.same(v, key) for v in found)}
 
@@ -614,8 +639,9 @@ def read_passage(item: Question, readers: list[Model], guesser: Model, spend: Ca
                 hits[x["number"] - 1] += 1
                 told[x["number"] - 1].append(plain(x["why"]))
     other = [0] * len(qs)
-    for k in range(3 if len(readers) > 1 else 0):  # a model that had no part in choosing the options
-        r = readers[-1].ask(render("closed_book.md", questions=sheet) + f"\n\n(Sheet {k + 1})", GUESS, "You are guessing from the wording alone.")
+    outsider = next((m for m in readers if m.name != guesser.name), None)
+    for k in range(guesses if outsider else 0):  # a model that had no part in choosing the options
+        r = outsider.ask(render("closed_book.md", questions=sheet) + f"\n\n(Sheet {k + 1})", GUESS, "You are guessing from the wording alone.")
         spend(r)
         for x in r.data["answers"]:
             if 1 <= x["number"] <= len(qs) and x["answer"].strip()[:1].upper() == qs[x["number"] - 1]["key"]:
@@ -623,7 +649,7 @@ def read_passage(item: Question, readers: list[Model], guesser: Model, spend: Ca
                 told[x["number"] - 1].insert(0, plain(x["why"]))
     for n, (q, v) in enumerate(zip(qs, votes, strict=True)):
         levels = [x["level"] for x in v]
-        q["evidence"] = {"readers": v, "closed_book": {"right": hits[n], "of": guesses}, **({"closed_book_other": {"model": readers[-1].name, "right": other[n], "of": 3}} if len(readers) > 1 else {}), "level": settle(levels), "gave_away": told[n][:4]}
+        q["evidence"] = {"readers": v, "closed_book": {"model": guesser.name, "right": hits[n], "of": guesses}, **({"closed_book_other": {"model": outsider.name, "right": other[n], "of": guesses}} if outsider else {}), "level": settle(levels), "gave_away": told[n][:4]}
         if q["kind"] in ("main", "weaken"):
             continue  # the whole passage carries these, so cutting a few lines proves nothing
         lines = set(q["options"][LABELS.index(q["key"])]["lines"])
@@ -692,7 +718,7 @@ def write_reading(b: Brief, source: dict[str, Any], writer: Model, readers: list
         sent = json.dumps([{"stem": q["stem"], "key": q["key"], "options": [x["text"] for x in q["options"]]} for q in item["questions"]], ensure_ascii=False)
         ask = base + f"\n\nYOU HAVE TRIED BEFORE. THIS IS WHAT WAS PRINTED\n{sent}\n\nWHAT CAME BACK\n" + "\n".join(notes) + "\n\nSend all the questions again in the same order and of the same kinds. Those not listed above can stay as they are. For the listed ones, write a new question on a different part of the passage. Start from what a stranger would assume and make that a wrong option."
     if best:
-        final: Question = {**item, "questions": [copy.deepcopy(best[i][1]) for i in sorted(best)]}
+        final: Question = {**item, "cards": [], "questions": [copy.deepcopy(best[i][1]) for i in sorted(best)]}
         read_passage(final, readers, guesser, o.spend)
         rows = check_reading(final, bank)
         drafts.append(SetDraft(final, rows, [verdict(row) for row in rows]))

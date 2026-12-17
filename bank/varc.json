@@ -59,78 +59,76 @@
     "format": "mcq",
     "kind": "main",
     "lod": 2,
-    "stem": "Which of the following best states the main point of the passage?",
+    "stem": "Which of the following best captures the passage as a whole?",
     "options": [
      {
-      "text": "It tests several accounts of how a tiny, short-lived whaling camp came to be remembered as a lively town, and ends by arguing that historians' careless copying of second-hand reports fully explains the error.",
-      "stance": "too strong",
+      "text": "A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally blames writers who copied old accounts until small errors grew into a false town.",
+      "stance": "half right",
       "lines": [
        11,
        14,
        15,
-       16,
-       20
-      ],
-      "why": "Bad history is only “One explanation”. The author goes on to offer others with “Alternatively” and “A more generous interpretation”, so it cannot be the full answer."
-     },
-     {
-      "text": "It tests several accounts of how a tiny, short-lived whaling camp came to be remembered as a lively town, and ends by arguing that the real settlement, though small, deserves more attention than the legend.",
-      "stance": "not stated",
-      "lines": [
-       9,
        32
       ],
-      "why": "Line 9 corrects the numbers, but the passage never ranks the real camp above the legend. Its closing interest is in what the legend did for people."
+      "why": "Bad history is only the first explanation, offered as “One explanation”. The author's last word is “But ultimately” about entertainment and escape."
      },
      {
-      "text": "After weighing more than one reason why a small Arctic outpost grew in memory into a busy settlement, the passage settles on the story's power to lift hard and monotonous lives as the reason it endured.",
-      "stance": "supported",
-      "lines": [
-       5,
-       10,
-       11,
-       16,
-       20,
-       26,
-       32
-      ],
-      "why": "The passage moves through bad history, invention and projection, then ends: “ultimately, like many myths, Blubber Town was meant to entertain, to provide an escape for readers at sea and at home alike.”"
-     },
-     {
-      "text": "It tests several accounts of how a tiny, short-lived whaling camp came to be remembered as a lively town, and ends by arguing that respected writers made the town up to win readers.",
+      "text": "A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally finds that writers made up the town to sell books to readers who craved the strange.",
       "stance": "contradicted",
       "lines": [
        16,
        17,
        19
       ],
-      "why": "The author calls this “unlikely” and adds that “the myth was not simply the invention of profit-seeking scribes.”"
+      "why": "The author turns this down: “This feels unlikely though”, and “the myth was not simply the invention of profit-seeking scribes.”"
+     },
+     {
+      "text": "A tiny camp grew in memory into a crowded town; after testing several explanations, the author settles on the tale's power to comfort hard-pressed sailors and amuse readers on land.",
+      "stance": "supported",
+      "lines": [
+       9,
+       10,
+       26,
+       30,
+       32
+      ],
+      "why": "The passage sets out bad history, profit and projection, then closes on “But ultimately, like many myths, Blubber Town was meant to entertain, to provide an escape for readers at sea and at home alike.”"
+     },
+     {
+      "text": "A small, short-lived whaling camp was later described as a busy town; the author weighs why, and finally decides that none of the explanations can be judged.",
+      "stance": "contradicted",
+      "lines": [
+       17,
+       20,
+       32
+      ],
+      "why": "The author does judge them. One “feels unlikely”, another is “more generous”, and the passage ends on a firm “ultimately”."
      }
     ],
     "key": "C",
     "want": "supported",
     "solution": {
-     "idea": "All options share the same opening, so judge only the closing claim against where the author actually lands.",
+     "idea": "Find the author's final position, which is marked by a turn word near the end, and test each option against it.",
      "steps": [
       {
-       "say": "Notice that every option begins the same way; the difference is in what the passage is said to end on."
+       "say": "Note that the passage gives four explanations in turn: bad history, profit, projection, the sailors' longing."
       },
       {
-       "say": "Read the last sentence: “But ultimately” marks the author's own conclusion, that the myth entertained and offered escape."
+       "say": "Line 32 opens with “But ultimately” and names entertainment and escape."
       },
       {
-       "say": "Reject options built on one middle paragraph or on a view the author calls “unlikely”."
+       "say": "Only the option that ends on comfort and amusement matches that last word."
       }
      ],
-     "remember": "When options share a frame, compare only the part that changes, and look for the author's own turn word such as \"ultimately\"."
+     "remember": "When a passage lists explanations, the one after \"ultimately\" or \"in the end\" is usually the author's own."
     },
     "from": {
-     "tape": "c08a01c62a0d0ea3902ed0c8",
-     "right": 1,
+     "tape": "f30b29b516bb58a3bcafecc1",
+     "right": 0,
      "wrong": [
       0,
       2,
-      3
+      5
      ]
     },
     "evidence": {
@@ -149,19 +147,20 @@
        "answer": "C",
        "agrees": true,
        "level": 2,
-       "seconds": 100,
+       "seconds": 120,
        "rival": "",
        "rival_why": ""
       }
      ],
      "closed_book": {
+      "model": "claude-sonnet-5-5",
       "right": 0,
       "of": 5
      },
      "closed_book_other": {
-      "model": "claude-sonnet-5-5",
-      "right": 2,
-      "of": 3
+      "model": "claude-haiku-5-5",
+      "right": 0,
+      "of": 5
      },
      "level": {
       "rated": 2,
@@ -170,25 +169,20 @@
        2
       ]
      },
-     "gave_away": [
-      "Three options share the same oddly specific opening, which signals distractors. C differs and fits a passage weighing several reasons, with the story's uplifting power as the conclusion.",
-      "It's the only option that differs in form. It names a reason (the story's power to lift hard lives) rather than repeating the same lead-in with a different 'ends by' clause. The three similar options look like distractors."
-     ]
+     "gave_away": []
     },
     "marks": [
      {
       "box": "key",
       "status": "pass",
-      "note": "Rests on lines 5, 10, 11, 16, 20, 26 and 32.",
+      "note": "Rests on lines 9, 10, 26, 30 and 32.",
       "risk": 0.0,
       "evidence": {
        "lines": [
-        5,
+        9,
         10,
-        11,
-        16,
-        20,
         26,
+        30,
         32
        ]
       }
@@ -196,7 +190,7 @@
      {
       "box": "reader",
       "status": "pass",
-      "note": "Two readers who saw only the question got the same answer. Without the passage, 0 of 5 got it.",
+      "note": "Two readers who saw only the question got the same answer. Without the passage it was picked 0 times in 10.",
       "risk": 0.0,
       "evidence": {
        "readers": [
@@ -214,12 +208,13 @@
          "answer": "C",
          "agrees": true,
          "level": 2,
-         "seconds": 100,
+         "seconds": 120,
          "rival": "",
          "rival_why": ""
         }
        ],
        "closed_book": {
+        "model": "claude-sonnet-5-5",
         "right": 0,
         "of": 5
        }
@@ -244,8 +239,8 @@
       "risk": 0.0,
       "evidence": {
        "flaws": {
-        "A": "too strong",
-        "B": "not stated",
+        "A": "half right",
+        "B": "contradicted",
         "D": "contradicted"
        }
       }
@@ -253,17 +248,28 @@
      {
       "box": "working",
       "status": "pass",
-      "note": "2 quotations, each found word for word in the passage.",
+      "note": "1 quotation, each found word for word in the passage.",
       "risk": 0.0,
       "evidence": {
-       "quotes": 2
+       "quotes": 1
       }
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 81 questions. The closest scores 0.00.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "qa-01",
+         "layer": "words",
+         "score": 0.0,
+         "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+        }
+       ],
+       "compared": 81
+      }
      },
      {
       "box": "level",
@@ -291,7 +297,7 @@
     "stem": "Why does the author mention Moby-Dick?",
     "options": [
      {
-      "text": "To back the author's doubt that writers made up Blubber Town for readers, since the trade itself was thrilling enough.",
+      "text": "To show that real whaling already held readers' attention, which weakens the idea that writers made up the town to win an audience.",
       "stance": "supported",
       "lines": [
        16,
@@ -301,13 +307,13 @@
       "why": "The mention sits inside the author's rejection of the strategic-invention theory: “Whaling itself was exciting business”, so “there would be no need to invent a town”."
      },
      {
-      "text": "To prove that readers always preferred true whaling adventures to the invented towns found in sailors' tales.",
-      "stance": "too strong",
+      "text": "To contrast the excitement of whaling fiction with the dull reality that sailors recorded at sea.",
+      "stance": "not stated",
       "lines": [
        18,
-       32
+       23
       ],
-      "why": "The author makes a milder point, that invention was not needed. The passage even ends by saying the myth did entertain readers."
+      "why": "The passage calls real whaling “exciting business”. It sets up no contrast between fiction and fact here."
      },
      {
       "text": "To show that famous fiction about whaling helped spread the Blubber Town legend among readers at home.",
@@ -348,11 +354,11 @@
     },
     "from": {
      "tape": "4815d9916446afea3452c3fa",
-     "right": 1,
+     "right": 0,
      "wrong": [
       0,
       1,
-      4
+      5
      ]
     },
     "evidence": {
@@ -377,13 +383,14 @@
       }
      ],
      "closed_book": {
-      "right": 2,
+      "model": "claude-sonnet-5-5",
+      "right": 5,
       "of": 5
      },
      "closed_book_other": {
-      "model": "claude-sonnet-5-5",
-      "right": 3,
-      "of": 3
+      "model": "claude-haiku-5-5",
+      "right": 5,
+      "of": 5
      },
      "level": {
       "rated": 1,
@@ -393,21 +400,11 @@
       ]
      },
      "gave_away": [
-      "Moby-Dick is most likely cited to show whaling was inherently thrilling, so writers had no need to invent a town. That fits the author's doubt about the invention theory.",
-      "The wording 'doubt that writers made up' fits an author who argues the trade was exciting enough without invention. Moby-Dick would then be an example of that.",
-      "Moby-Dick likely shows whaling was inherently exciting, so writers needn't invent a town; the other options are too absolute or off-point.",
-      "Guessing from wording: A fits a passage that doubts invention, with Moby-Dick cited as proof the real trade was already dramatic. B's 'always' and 'prove' look like overstatements."
+      "Guessed: real whaling was already popular, which undercuts the claim that writers invented the town to attract readers.",
+      "Guessing from wording: A uses Moby-Dick to show real whaling already drew readers, so writers would have had no need to invent a town to attract an audience.",
+      "Guess: the mention of Moby-Dick reads as evidence that whaling already drew readers, which undercuts the claim that writers invented the town to attract an audience.",
+      "Mentioning Moby-Dick shows real whaling already drew readers, which undercuts the idea that writers invented the town just to attract an audience."
      ]
-    },
-    "cut": {
-     "lines": [
-      16,
-      17,
-      18
-     ],
-     "still_chosen": 0,
-     "of": 3,
-     "still_right": false
     },
     "marks": [
      {
@@ -435,9 +432,9 @@
      },
      {
       "box": "reader",
-      "status": "pass",
-      "note": "Two readers who saw only the question got the same answer. Without the passage, 2 of 5 got it.",
-      "risk": 0.0,
+      "status": "query",
+      "note": "Both readers agree, but it was also picked 10 times in 10 without the passage. The options give it away.",
+      "risk": 0.32,
       "evidence": {
        "readers": [
         {
@@ -460,7 +457,8 @@
         }
        ],
        "closed_book": {
-        "right": 2,
+        "model": "claude-sonnet-5-5",
+        "right": 5,
         "of": 5
        }
       }
@@ -484,7 +482,7 @@
       "risk": 0.0,
       "evidence": {
        "flaws": {
-        "B": "too strong",
+        "B": "not stated",
         "C": "not stated",
         "D": "contradicted"
        }
@@ -501,9 +499,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 81 questions. The closest scores 0.00.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "qa-01",
+         "layer": "words",
+         "score": 0.0,
+         "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+        }
+       ],
+       "compared": 81
+      }
      },
      {
       "box": "level",
@@ -519,11 +528,22 @@
       }
      }
     ],
-    "verdict": "stands",
-    "risk": 0.12,
+    "verdict": "waits",
+    "risk": 0.402,
     "because": [
+     "reader",
      "level"
-    ]
+    ],
+    "cut": {
+     "lines": [
+      16,
+      17,
+      18
+     ],
+     "still_chosen": 0,
+     "of": 3,
+     "still_right": false
+    }
    },
    {
     "id": "rc-01-3",
@@ -599,8 +619,8 @@
        "model": "claude-haiku-5-5",
        "answer": "D",
        "agrees": true,
-       "level": 1,
-       "seconds": 75,
+       "level": 2,
+       "seconds": 120,
        "rival": "",
        "rival_why": ""
       },
@@ -608,43 +628,35 @@
        "model": "claude-sonnet-5-5",
        "answer": "D",
        "agrees": true,
-       "level": 2,
-       "seconds": 100,
+       "level": 1,
+       "seconds": 80,
        "rival": "",
        "rival_why": ""
       }
      ],
      "closed_book": {
-      "right": 0,
+      "model": "claude-sonnet-5-5",
+      "right": 5,
       "of": 5
      },
      "closed_book_other": {
-      "model": "claude-sonnet-5-5",
-      "right": 3,
-      "of": 3
+      "model": "claude-haiku-5-5",
+      "right": 0,
+      "of": 5
      },
      "level": {
       "rated": 2,
       "ratings": [
-       1,
-       2
+       2,
+       1
       ]
      },
      "gave_away": [
-      "The generous interpretation in Q4 implies Dutch whaling was shrinking later, yet the camp emptied while the trade was still growing. D fits the 'a more generous interpretation' framing.",
-      "The 'more generous interpretation' says later writers projected their own time onto the past. That implies Dutch whaling was shrinking in their day, but Smeerenburg emptied while the trade was still expanding.",
-      "The 'generous interpretation' implies Smeerenburg was abandoned around 1670 while the Dutch trade kept growing; writers later projected a shrinking trade, so D fits."
+      "The wording of Q4 (\"after 1642, as the fleet grew\") suggests the town was abandoned while Dutch whaling was growing. That makes D the inference.",
+      "Q4 mentions the fleet growing after 1642, and the town was abandoned while Dutch whaling was still expanding. That suggests later writers wrongly assumed a big fleet had used the town.",
+      "Wording about the decline or abandonment of the camp while Dutch whaling grew (more ships after 1642) fits the idea that the camp emptied because ships stopped needing shore stations, not because of decline.",
+      "The \"more generous interpretation\" mentions the fleet growing after 1642, so Smeerenburg was abandoned while Dutch whaling was expanding, which points to a shift to open-sea whaling."
      ]
-    },
-    "cut": {
-     "lines": [
-      3,
-      4,
-      21
-     ],
-     "still_chosen": 0,
-     "of": 3,
-     "still_right": false
     },
     "marks": [
      {
@@ -673,7 +685,7 @@
      {
       "box": "reader",
       "status": "pass",
-      "note": "Two readers who saw only the question got the same answer. Without the passage, 0 of 5 got it.",
+      "note": "Two readers who saw only the question got the same answer. Without the passage it was picked 5 times in 10.",
       "risk": 0.0,
       "evidence": {
        "readers": [
@@ -681,8 +693,8 @@
          "model": "claude-haiku-5-5",
          "answer": "D",
          "agrees": true,
-         "level": 1,
-         "seconds": 75,
+         "level": 2,
+         "seconds": 120,
          "rival": "",
          "rival_why": ""
         },
@@ -690,14 +702,15 @@
          "model": "claude-sonnet-5-5",
          "answer": "D",
          "agrees": true,
-         "level": 2,
-         "seconds": 100,
+         "level": 1,
+         "seconds": 80,
          "rival": "",
          "rival_why": ""
         }
        ],
        "closed_book": {
-        "right": 0,
+        "model": "claude-sonnet-5-5",
+        "right": 5,
         "of": 5
        }
       }
@@ -738,9 +751,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 81 questions. The closest scores 0.01.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "rc-03-2",
+         "layer": "words",
+         "score": 0.0108,
+         "text": "Which of the following can be inferred about the scientist who accused Haeckel of fraud in 1997?"
+        }
+       ],
+       "compared": 81
+      }
      },
      {
       "box": "level",
@@ -750,84 +774,94 @@
       "evidence": {
        "rated": 2,
        "ratings": [
-        1,
-        2
+        2,
+        1
        ]
       }
      }
     ],
     "verdict": "stands",
     "risk": 0,
-    "because": []
+    "because": [],
+    "cut": {
+     "lines": [
+      3,
+      4,
+      21
+     ],
+     "still_chosen": 0,
+     "of": 3,
+     "still_right": false
+    }
    },
    {
     "id": "rc-01-4",
     "format": "mcq",
     "kind": "weaken",
     "lod": 2,
-    "stem": "The author offers, as \"a more generous interpretation\", the view that writers such as Scoresby pictured a crowded Smeerenburg because they projected the conditions of their own time onto the past. Which of the following, if true, would most weaken this interpretation?",
+    "stem": "Which of the following, if true, would most weaken the explanation the author calls \"a more generous interpretation\"?",
     "options": [
      {
-      "text": "The Dutch whaling fleet went on growing for several decades after 1670.",
+      "text": "The crew on each Dutch whaling ship grew larger after 1642, as the fleet itself grew.",
       "stance": "contradicted",
       "lines": [
        21,
        22
       ],
-      "why": "A still bigger later fleet would give writers even more reason to picture a crowded past. This strengthens the view."
+      "why": "Bigger crews would make the later industry look even more crowded, so this strengthens the projection theory."
      },
      {
-      "text": "By Scoresby's time the Dutch whaling trade had shrunk well below its seventeenth-century size.",
+      "text": "Scoresby's notes show he knew how few Dutch ships went whaling in the years Smeerenburg was in use.",
       "stance": "supported",
       "lines": [
        20,
        22
       ],
-      "why": "The interpretation needs a busy present to project backwards. If Scoresby's own day had fewer ships, projecting “their current situation” would make Smeerenburg seem quiet, not crowded."
+      "why": "This interpretation rests on Scoresby having “failed to appreciate how much the industry had grown”. If he knew the earlier fleet was small, he could not have read the later crowding back into the past."
      },
      {
-      "text": "Scoresby had no seventeenth-century record of how many men had actually worked at the camp.",
-      "stance": "contradicted",
-      "lines": [
-       13,
-       14,
-       22
-      ],
-      "why": "With no record to check, guessing from the present becomes more likely. This strengthens the interpretation."
-     },
-     {
-      "text": "Digs at Smeerenburg have uncovered the remains of only a handful of huts and blubber ovens.",
+      "text": "Open-sea whalers had dry, roomy quarters and went ashore every few weeks.",
       "stance": "off the point",
       "lines": [
-       9
+       24,
+       25
       ],
-      "why": "This shows the myth was false, which the passage already says. It does nothing to explain why writers believed it, so it does not touch the projection idea."
+      "why": "This would dent the account of sailors' longing in the last paragraph, not the projection theory."
+     },
+     {
+      "text": "Each writer on the town checked earlier accounts and struck out every detail he could not confirm.",
+      "stance": "off the point",
+      "lines": [
+       14,
+       15
+      ],
+      "why": "This hits the “bad history” explanation, where small exaggerations pile up. It says nothing about projecting the present onto the past."
      }
     ],
     "key": "B",
     "want": "supported",
     "solution": {
-     "idea": "Name what the interpretation takes for granted, then find the option that removes it.",
+     "idea": "Work out which explanation \"a more generous interpretation\" refers to, name the assumption it rests on, then attack that assumption.",
      "steps": [
       {
-       "say": "Lines 20 to 22: writers saw a large industry around them and assumed the camp had been crowded too."
+       "say": "Line 20 introduces it: historians “projected their current situation onto the past”."
       },
       {
-       "say": "The hidden assumption is that the writers' own era had a bigger trade than Smeerenburg's."
+       "say": "Line 22 shows it depends on Scoresby not grasping how much the fleet grew after Smeerenburg."
       },
       {
-       "say": "Pick the option that says their era had a smaller trade; reject options that only show the myth was false."
+       "say": "Only the option showing he did grasp it breaks that link. The others attack different explanations."
       }
      ],
-     "remember": "Evidence that the conclusion is false is not the same as evidence that the explanation is wrong; attack the link."
+     "remember": "In a passage with several explanations, check that the option weakens the one asked about and not a neighbour."
     },
     "from": {
-     "tape": "c08a01c62a0d0ea3902ed0c8",
-     "right": 1,
+     "tape": "f30b29b516bb58a3bcafecc1",
+     "right": 0,
      "wrong": [
       0,
-      1,
-      2
+      2,
+      5
      ]
     },
     "evidence": {
@@ -846,19 +880,20 @@
        "answer": "B",
        "agrees": true,
        "level": 2,
-       "seconds": 120,
+       "seconds": 100,
        "rival": "",
        "rival_why": ""
       }
      ],
      "closed_book": {
-      "right": 4,
+      "model": "claude-sonnet-5-5",
+      "right": 3,
       "of": 5
      },
      "closed_book_other": {
-      "model": "claude-sonnet-5-5",
-      "right": 1,
-      "of": 3
+      "model": "claude-haiku-5-5",
+      "right": 4,
+      "of": 5
      },
      "level": {
       "rated": 2,
@@ -868,10 +903,10 @@
       ]
      },
      "gave_away": [
-      "The interpretation is that writers projected their own era's conditions back. If the trade had shrunk by Scoresby's time, his era would not have looked crowded, so the interpretation is weakened.",
-      "The projection interpretation needs Scoresby's own era to be a time of big whaling. If the trade had shrunk well below its 17th-century size by then, he had no reason to project crowds, which undercuts the explanation directly. A concerns the 17th century, C is about missing records, and D is about the physical site rather than the writers' motives.",
-      "If the trade had already shrunk by Scoresby's time, his picture of a crowded town cannot be explained by projecting his own era's conditions, so this most directly undercuts the interpretation.",
-      "Guess: if Scoresby's own era had a much smaller whaling trade, projecting his conditions onto the past should have produced a small town, not a crowded one. That undercuts the projection explanation. A and C don't bear on it, and D confirms the town was small, which the interpretation already accepts."
+      "Guessed: if Scoresby knew few Dutch ships were whaling, the busy-town claim was checkable and wrong, so the charitable reading of honest copying looks less plausible. A and D would strengthen the generous reading, and C is off-topic.",
+      "Guessing from wording: if few Dutch ships were whaling while the town was in use, a busy town becomes harder to believe, which undercuts the generous reading. D would support that reading, and A and C do not bear on it.",
+      "If Scoresby knew few Dutch ships were whaling when the town was in use, the 'busy town' claims look exaggerated, which cuts against the generous reading that the writers were honest. A, C and D bear less directly on that reading.",
+      "If Scoresby knew how few Dutch ships were whaling then, the writers had evidence against the town's size and still exaggerated, which undercuts the charitable reading that they were merely copying errors in good faith."
      ]
     },
     "marks": [
@@ -889,9 +924,9 @@
      },
      {
       "box": "reader",
-      "status": "query",
-      "note": "Both readers agree, but 4 of 5 also got it without seeing the passage.",
-      "risk": 0.2,
+      "status": "pass",
+      "note": "Two readers who saw only the question got the same answer. Without the passage it was picked 7 times in 10.",
+      "risk": 0.0,
       "evidence": {
        "readers": [
         {
@@ -908,13 +943,14 @@
          "answer": "B",
          "agrees": true,
          "level": 2,
-         "seconds": 120,
+         "seconds": 100,
          "rival": "",
          "rival_why": ""
         }
        ],
        "closed_book": {
-        "right": 4,
+        "model": "claude-sonnet-5-5",
+        "right": 3,
         "of": 5
        }
       }
@@ -939,7 +975,7 @@
       "evidence": {
        "flaws": {
         "A": "contradicted",
-        "C": "contradicted",
+        "C": "off the point",
         "D": "off the point"
        }
       }
@@ -947,17 +983,28 @@
      {
       "box": "working",
       "status": "pass",
-      "note": "Each reason points to numbered lines.",
+      "note": "1 quotation, each found word for word in the passage.",
       "risk": 0.0,
       "evidence": {
-       "quotes": 0
+       "quotes": 1
       }
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 81 questions. The closest scores 0.02.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "rc-03-4",
+         "layer": "words",
+         "score": 0.0242,
+         "text": "The author holds that Haeckel's drawing was \"reckless even, but there was no intent to deceive\". Which of the following, if true, would most weaken this claim?"
+        }
+       ],
+       "compared": 81
+      }
      },
      {
       "box": "level",
@@ -974,20 +1021,11 @@
      }
     ],
     "verdict": "stands",
-    "risk": 0.2,
-    "because": [
-     "reader"
-    ]
+    "risk": 0,
+    "because": []
    }
   ],
-  "cards": [
-   "Main idea: when options share a frame, compare only the part that changes, and look for the author's own turn word such as \"ultimately\" or \"But\".",
-   "Main idea: an explanation offered as \"one explanation\" or with \"perhaps\" is a step in the passage, not its point.",
-   "Purpose: read the sentence before the detail. If it says \"This feels unlikely\", the detail backs the doubt.",
-   "Inference: join two facts the passage keeps apart, such as a date and a set of numbers.",
-   "Weaken: find the hidden assumption that links evidence to conclusion, and choose the option that removes it.",
-   "Weaken: an option that only shows the myth was false does not weaken a theory of why people believed it."
-  ],
+  "cards": [],
   "attempts": 3,
   "made": {
    "version": "2026-12-17",
@@ -1004,11 +1042,11 @@
     "rc-too-strong",
     "rc-weaken"
    ],
-   "calls": 85,
-   "in": 240094,
-   "out": 97013,
-   "usd": 1.021929,
-   "s": 1019.259462
+   "calls": 93,
+   "in": 259497,
+   "out": 79472,
+   "usd": 2.6575,
+   "s": 1029.789206
   }
  },
  {
@@ -1068,68 +1106,72 @@
     "stem": "Which of the following best states the central claim of the passage?",
     "options": [
      {
-      "text": "Widespread debt in early nineteenth-century France reflected the economic ruin left behind by revolution, war and runaway inflation.",
-      "stance": "not stated",
+      "text": "Credit in post-revolutionary France weighed on every class from peasants to aristocrats, and the manuals on running up debts were written to ease that general burden.",
+      "stance": "half right",
       "lines": [
        1,
-       15
+       2,
+       5,
+       21
       ],
-      "why": "Line 15 says these events showed how fragile private fortunes were. It never says they caused the debts listed in lines 1 to 7, and the claim would not be the whole passage's point even if it did."
+      "why": "Sentences 1 to 7 support the first half. Sentence 21 rules out the second: the manuals were for the gentleman, not for people who make “debts left and right”."
      },
      {
-      "text": "Satirical guides to living on credit grew out of post-revolutionary France's unresolved clash between credit as social standing and credit as a strict legal duty.",
+      "text": "Status-based credit survived alongside the new legal order of contract, and the literature on making debts mocked the results for the benefit of a dispossessed elite.",
       "stance": "supported",
       "lines": [
+       9,
        10,
        14,
-       17,
        19,
-       20
+       20,
+       21,
+       22
       ],
-      "why": "Paragraph 2 sets up credit as status, paragraph 3 shows the new property regime without the old culture having “vanished”, and paragraphs 4 and 5 show the “art of making debts” coming out of that clash. Every paragraph serves this claim."
+      "why": "The passage says the “economy of regard” had not “vanished” under the new contractual order. It also says the debt manuals were aimed at the “proper gentleman” and worked as “satires” of “the absurdities of wealth and inequality”. This option covers both halves of the passage."
      },
      {
-      "text": "The Napoleonic Code's stress on private property swept away the aristocratic economy of regard and made punctual repayment the new social norm.",
+      "text": "Credit in post-revolutionary France still carried the weight of rank as well as money, and the manuals on running up debts urged ruined gentlemen to repay promptly and so regain their standing.",
+      "stance": "half right",
+      "lines": [
+       14,
+       26
+      ],
+      "why": "The first half is correct. The second half is the reverse of the passage: Ymbert says insolvency should not keep a gentleman from the lifestyle “society and civilization owe [him]”."
+     },
+     {
+      "text": "Credit in post-revolutionary France rested on the Civil Code's sacred right to property, and the manuals on running up debts treated debtors as criminals for owing rather than owning.",
       "stance": "contradicted",
       "lines": [
-       12,
-       14
+       13,
+       23
       ],
-      "why": "This is what most readers assume happened. Line 14 says the new insistence on punctual payment “did not mean” the old economy of regard “had vanished”."
-     },
-     {
-      "text": "Historians have shown that credit in France was always a matter of status and power rather than of money.",
-      "stance": "too strong",
-      "lines": [
-       8,
-       9
-      ],
-      "why": "Historians “have argued” that credit's logic was “not entirely, or even primarily” financial. That is weaker than “always” and “rather than”, and it covers only paragraph 2."
+      "why": "Sentence 13 describes how the new property regime could treat debtors. Ymbert's manual does the opposite and presents the gentleman as a “victim” with a “birthright” to luxury."
      }
     ],
     "key": "B",
     "want": "supported",
     "solution": {
-     "idea": "Find the one claim that the status paragraph, the Civil Code paragraph and the manuals paragraphs all lead to, then reject anything that fits only one paragraph or assumes the old culture died.",
+     "idea": "Look for the option whose two halves both hold across all four paragraphs, then check each half on its own.",
      "steps": [
       {
-       "say": "Line 14 is the hinge: the new legal order arrived but the economy of regard did not vanish."
+       "say": "All the options share the same shape, so test each half separately."
       },
       {
-       "say": "Lines 17 to 20 say the art of making debts grew out of that unresolved tension, and lines 21 to 26 give an example."
+       "say": "Sentence 14 removes any option where regard-based credit ends, and sentence 21 removes any option where the manuals are for ordinary people."
       },
       {
-       "say": "Only the option naming both the clash and the literature it produced covers the whole passage."
+       "say": "Sentence 26 removes any option where the manuals preach repayment. Only one option is left with both halves intact."
       }
      ],
-     "remember": "When a passage says something \"did not mean\" a change was complete, expect the obvious wrong answer to say the change was complete."
+     "remember": "When options come in two halves, one correct half proves nothing. The half that fails is the one that decides."
     },
     "from": {
-     "tape": "0681280f27202b398618a263",
-     "right": 0,
+     "tape": "95ace593c59e34c21744bb24",
+     "right": 1,
      "wrong": [
-      0,
       1,
+      2,
       3
      ]
     },
@@ -1148,56 +1190,56 @@
        "model": "claude-sonnet-5-5",
        "answer": "B",
        "agrees": true,
-       "level": 1,
-       "seconds": 60,
+       "level": 2,
+       "seconds": 100,
        "rival": "",
        "rival_why": ""
       }
      ],
      "closed_book": {
-      "right": 5,
+      "model": "claude-sonnet-5-5",
+      "right": 0,
       "of": 5
      },
      "closed_book_other": {
-      "model": "claude-sonnet-5-5",
-      "right": 3,
-      "of": 3
+      "model": "claude-haiku-5-5",
+      "right": 1,
+      "of": 5
      },
      "level": {
       "rated": 2,
       "ratings": [
        2,
-       1
+       2
       ]
      },
      "gave_away": [
-      "It is the only option that covers both the satirical guides and the clash between credit as status and as legal duty. The others are too narrow or too absolute.",
-      "It is the only option that names both the satirical guides and the credit-as-status versus credit-as-legal-duty clash. The other options are too narrow or too sweeping.",
-      "Most specific, ties together satirical guides, credit as status vs legal duty; others are too narrow or absolute.",
-      "Only B names a specific, arguable thesis (satirical guides and the clash between credit as standing and credit as legal duty), and the later questions point to that theme of manuals and satire. The others are broader or assert things the passage doesn't seem to be about."
+      "Only B pairs status-based credit surviving beside the new contract law with mockery of the results. That matches the passage's apparent theme."
      ]
     },
     "marks": [
      {
       "box": "key",
       "status": "pass",
-      "note": "Rests on lines 10, 14, 17, 19 and 20.",
+      "note": "Rests on lines 9, 10, 14, 19, 20, 21 and 22.",
       "risk": 0.0,
       "evidence": {
        "lines": [
+        9,
         10,
         14,
-        17,
         19,
-        20
+        20,
+        21,
+        22
        ]
       }
      },
      {
       "box": "reader",
-      "status": "query",
-      "note": "Both readers agree, but 5 of 5 also got it without seeing the passage.",
-      "risk": 0.2,
+      "status": "pass",
+      "note": "Two readers who saw only the question got the same answer. Without the passage it was picked 1 times in 10.",
+      "risk": 0.0,
       "evidence": {
        "readers": [
         {
@@ -1213,14 +1255,15 @@
          "model": "claude-sonnet-5-5",
          "answer": "B",
          "agrees": true,
-         "level": 1,
-         "seconds": 60,
+         "level": 2,
+         "seconds": 100,
          "rival": "",
          "rival_why": ""
         }
        ],
        "closed_book": {
-        "right": 5,
+        "model": "claude-sonnet-5-5",
+        "right": 0,
         "of": 5
        }
       }
@@ -1244,9 +1287,9 @@
       "risk": 0.0,
       "evidence": {
        "flaws": {
-        "A": "not stated",
-        "C": "contradicted",
-        "D": "too strong"
+        "A": "half right",
+        "C": "half right",
+        "D": "contradicted"
        }
       }
      },
@@ -1261,9 +1304,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 81 questions. The closest scores 0.00.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "qa-01",
+         "layer": "words",
+         "score": 0.0,
+         "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+        }
+       ],
+       "compared": 81
+      }
      },
      {
       "box": "level",
@@ -1274,15 +1328,14 @@
        "rated": 2,
        "ratings": [
         2,
-        1
+        2
        ]
       }
      }
     ],
     "verdict": "stands",
-    "risk": 0.296,
+    "risk": 0.12,
     "because": [
-     "reader",
      "level"
     ]
    },
@@ -1367,7 +1420,7 @@
        "answer": "D",
        "agrees": true,
        "level": 1,
-       "seconds": 75,
+       "seconds": 60,
        "rival": "",
        "rival_why": ""
       },
@@ -1375,44 +1428,35 @@
        "model": "claude-sonnet-5-5",
        "answer": "D",
        "agrees": true,
-       "level": 2,
-       "seconds": 100,
+       "level": 1,
+       "seconds": 70,
        "rival": "",
        "rival_why": ""
       }
      ],
      "closed_book": {
-      "right": 1,
+      "model": "claude-sonnet-5-5",
+      "right": 4,
       "of": 5
      },
      "closed_book_other": {
-      "model": "claude-sonnet-5-5",
+      "model": "claude-haiku-5-5",
       "right": 3,
-      "of": 3
+      "of": 5
      },
      "level": {
-      "rated": 2,
+      "rated": 1,
       "ratings": [
        1,
-       2
+       1
       ]
      },
      "gave_away": [
-      "The question says 'mainly in order to', and D ties the list to the irony about property and to the demand for advice and satire. A is too generic.",
-      "The list of revolutionary upheavals most likely shows that wealth was arbitrary despite the rhetoric of property. That sets up the demand for advice and satire. A is plausible but too plain.",
-      "Fits the 'sanctity of property yet arbitrary wealth' setup leading to advice and satire; A is plausible but too plain.",
-      "The list of upheavals in sentence 15 is probably there to show that revolutionary property upheaval made wealth look arbitrary. That sets up the demand for advice and satire in the next sentence. The other options treat the list as a cause of debt or a reaction to confiscation, which fits less well."
+      "The list shows revolutionary upheaval exposing wealth as arbitrary, which fits the later link to advice and satire.",
+      "The list of upheavals reads as setting up a contrast: a Revolution that preached property yet showed wealth could be wiped out arbitrarily, which would create demand for advice and satire. That fits the sentence's role as a lead-in to the debt literature.",
+      "Q2's own wording points to D: turmoil showed wealth to be arbitrary, which created demand for advice and satire. The other options are broader or narrower than the list.",
+      "The list of upheavals, set against the Revolution's stress on property, probably shows wealth to be arbitrary. That would explain the demand for advice and satire."
      ]
-    },
-    "cut": {
-     "lines": [
-      12,
-      15,
-      16
-     ],
-     "still_chosen": 0,
-     "of": 3,
-     "still_right": false
     },
     "marks": [
      {
@@ -1441,7 +1485,7 @@
      {
       "box": "reader",
       "status": "pass",
-      "note": "Two readers who saw only the question got the same answer. Without the passage, 1 of 5 got it.",
+      "note": "Two readers who saw only the question got the same answer. Without the passage it was picked 7 times in 10.",
       "risk": 0.0,
       "evidence": {
        "readers": [
@@ -1450,7 +1494,7 @@
          "answer": "D",
          "agrees": true,
          "level": 1,
-         "seconds": 75,
+         "seconds": 60,
          "rival": "",
          "rival_why": ""
         },
@@ -1458,14 +1502,15 @@
          "model": "claude-sonnet-5-5",
          "answer": "D",
          "agrees": true,
-         "level": 2,
-         "seconds": 100,
+         "level": 1,
+         "seconds": 70,
          "rival": "",
          "rival_why": ""
         }
        ],
        "closed_book": {
-        "right": 1,
+        "model": "claude-sonnet-5-5",
+        "right": 4,
         "of": 5
        }
       }
@@ -1506,29 +1551,50 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 81 questions. The closest scores 0.00.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "qa-01",
+         "layer": "words",
+         "score": 0.0,
+         "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+        }
+       ],
+       "compared": 81
+      }
      },
      {
       "box": "level",
       "status": "query",
-      "note": "Asked for level 3, but it reads easier: 2.",
-      "risk": 0.12,
+      "note": "Asked for level 3, but it reads easier: 1.",
+      "risk": 0.35,
       "evidence": {
-       "rated": 2,
+       "rated": 1,
        "ratings": [
         1,
-        2
+        1
        ]
       }
      }
     ],
-    "verdict": "stands",
-    "risk": 0.12,
+    "verdict": "waits",
+    "risk": 0.35,
     "because": [
      "level"
-    ]
+    ],
+    "cut": {
+     "lines": [
+      12,
+      15,
+      16
+     ],
+     "still_chosen": 0,
+     "of": 3,
+     "still_right": false
+    }
    },
    {
     "id": "rc-02-3",
@@ -1605,8 +1671,8 @@
        "model": "claude-haiku-5-5",
        "answer": "A",
        "agrees": true,
-       "level": 2,
-       "seconds": 120,
+       "level": 1,
+       "seconds": 60,
        "rival": "",
        "rival_why": ""
       },
@@ -1615,43 +1681,34 @@
        "answer": "A",
        "agrees": true,
        "level": 2,
-       "seconds": 120,
+       "seconds": 100,
        "rival": "",
        "rival_why": ""
       }
      ],
      "closed_book": {
-      "right": 2,
+      "model": "claude-sonnet-5-5",
+      "right": 5,
       "of": 5
      },
      "closed_book_other": {
-      "model": "claude-sonnet-5-5",
-      "right": 3,
-      "of": 3
+      "model": "claude-haiku-5-5",
+      "right": 0,
+      "of": 5
      },
      "level": {
       "rated": 2,
       "ratings": [
-       2,
+       1,
        2
       ]
      },
      "gave_away": [
-      "In an economy of regard, credit was about status. Paying promptly could therefore look like a social slight, and A is the inference that fits that.",
-      "In an economy of regard, prompt payment to a tradesman could signal distrust or bad manners. B and D overstate the case. C conflicts with credit meaning standing.",
-      "In an economy of regard, prompt payment could signal distrust or bad form; the other options are too absolute or contradict the older culture.",
-      "The hedged wording 'might be seen' fits a cautious inference. It fits the idea that in the older culture of regard, prompt payment to a tradesman could look like a departure from noble norms. The absolute claims in B and D are too strong, and C says more than the passage can support."
+      "In an economy of regard, paying a tradesman promptly could look bourgeois and break the norm. This is the likeliest inference.",
+      "In an economy of regard, promptly paying a tradesman could violate aristocratic norms, so it is the most plausible inference. B, C and D are too strong or contradict this idea.",
+      "In an economy of regard, promptly paying a tradesman could be seen as bourgeois and a breach of noble norms, so it is the safest inference. C and D are less likely or too absolute.",
+      "In an aristocratic economy of regard, paying tradesmen promptly could be seen as bourgeois and a breach of norms. The other options claim duties or dishonour that are too absolute."
      ]
-    },
-    "cut": {
-     "lines": [
-      4,
-      10,
-      19
-     ],
-     "still_chosen": 0,
-     "of": 3,
-     "still_right": false
     },
     "marks": [
      {
@@ -1680,7 +1737,7 @@
      {
       "box": "reader",
       "status": "pass",
-      "note": "Two readers who saw only the question got the same answer. Without the passage, 2 of 5 got it.",
+      "note": "Two readers who saw only the question got the same answer. Without the passage it was picked 5 times in 10.",
       "risk": 0.0,
       "evidence": {
        "readers": [
@@ -1688,8 +1745,8 @@
          "model": "claude-haiku-5-5",
          "answer": "A",
          "agrees": true,
-         "level": 2,
-         "seconds": 120,
+         "level": 1,
+         "seconds": 60,
          "rival": "",
          "rival_why": ""
         },
@@ -1698,13 +1755,14 @@
          "answer": "A",
          "agrees": true,
          "level": 2,
-         "seconds": 120,
+         "seconds": 100,
          "rival": "",
          "rival_why": ""
         }
        ],
        "closed_book": {
-        "right": 2,
+        "model": "claude-sonnet-5-5",
+        "right": 5,
         "of": 5
        }
       }
@@ -1745,9 +1803,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 81 questions. The closest scores 0.02.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "rc-03-2",
+         "layer": "words",
+         "score": 0.018,
+         "text": "Which of the following can be inferred about the scientist who accused Haeckel of fraud in 1997?"
+        }
+       ],
+       "compared": 81
+      }
      },
      {
       "box": "level",
@@ -1757,7 +1826,7 @@
       "evidence": {
        "rated": 2,
        "ratings": [
-        2,
+        1,
         2
        ]
       }
@@ -1767,75 +1836,83 @@
     "risk": 0.12,
     "because": [
      "level"
-    ]
+    ],
+    "cut": {
+     "lines": [
+      4,
+      10,
+      19
+     ],
+     "still_chosen": 0,
+     "of": 3,
+     "still_right": false
+    }
    },
    {
     "id": "rc-02-4",
     "format": "mcq",
     "kind": "weaken",
     "lod": 3,
-    "stem": "The author claims (sentence 17) that the \"art of making debts\" grew out of attempts to make the post-revolutionary financial world more legible. Which of the following, if true, would most weaken this claim?",
+    "stem": "The author claims (sentence 17) that the \"art of making debts\" grew out of attempts to make the new post-revolutionary financial world more legible. Which of the following, if true, would most weaken this claim?",
     "options": [
      {
-      "text": "Most French people of the period could not read well enough to follow such printed manuals.",
-      "stance": "off the point",
-      "lines": [
-       18
-      ],
-      "why": "This is about how far the manuals reached, not where the genre came from. A guide meant to make things clearer still grew out of that aim even if few could read it."
-     },
-     {
-      "text": "Most buyers of the manuals read them for laughs rather than for practical guidance on handling creditors.",
+      "text": "Several manuals were read in cafés mainly as comedy, and were reviewed in the press as satire rather than as practical advice.",
       "stance": "off the point",
       "lines": [
        16,
        20
       ],
-      "why": "It looks like an attack, but sentence 16 says the French sought “guidance, and perhaps also comic relief”. Humour was part of how the genre made the new world readable."
+      "why": "The passage already allows for “comic relief” and satire, so being read as comedy fits the account."
      },
      {
-      "text": "Guides with the same title and much the same advice were already selling in Paris during the 1770s.",
-      "stance": "supported",
-      "lines": [
-       17,
-       18
-      ],
-      "why": "The claim makes the genre a product of the world after the Revolution. If the same guides were on sale before 1789, the genre did not grow out of that world, and the causal link breaks."
-     },
-     {
-      "text": "The manuals were addressed to ruined gentlemen rather than to the general population who made debts.",
+      "text": "Many readers of the debtors' manuals said the guides left them more confused about credit than they had been before reading them.",
       "stance": "off the point",
       "lines": [
-       21,
-       22
+       17
       ],
-      "why": "The passage says this itself (21). A narrow readership leaves untouched the claim about why the genre arose."
+      "why": "The claim concerns what the genre “grew out of attempts” to do. Whether it succeeded in making things “legible” is a separate question."
+     },
+     {
+      "text": "Handbooks teaching gentlemen how to live on tradesmen's credit, in much the same form and tone, were already selling in Paris in the 1770s.",
+      "stance": "supported",
+      "lines": [
+       17
+      ],
+      "why": "The claim is about where the genre came from: it “grew out of” a post-revolutionary need. If the same genre was already selling before 1789, that origin story fails."
+     },
+     {
+      "text": "Most copies of the debtors' manuals were bought by merchants and clerks rather than by the ruined gentlemen they claimed to address.",
+      "stance": "off the point",
+      "lines": [
+       21
+      ],
+      "why": "This tests who the manuals were “avowedly designed” for (sentence 21). It does not touch where the genre came from."
      }
     ],
     "key": "C",
     "want": "supported",
     "solution": {
-     "idea": "The claim is about origin, so the option that weakens it must show the genre came from somewhere else or came earlier.",
+     "idea": "Name exactly what the claim says, which is where the genre came from and not whether it worked, and look for the option that breaks that link.",
      "steps": [
       {
-       "say": "Name the claim: the genre grew out of the post-revolutionary world (17, 18)."
+       "say": "Sentence 17 makes a claim about origin: the genre “grew out of” efforts to make the post-revolutionary world legible."
       },
       {
-       "say": "Its hidden assumption is that the genre did not exist before that world."
+       "say": "Options about confusion, readers or comic reception deal with effect or audience, not origin."
       },
       {
-       "say": "Only evidence that the same guides predate 1789 cuts that link. Humour, a narrow readership and low literacy leave the origin untouched."
+       "say": "Only proof that the genre existed before the Revolution attacks the origin, so that is the answer."
       }
      ],
-     "remember": "To weaken a claim about cause or origin, look for an earlier start or a different source, not for flaws in the thing itself."
+     "remember": "Before choosing a weakener, pin down the exact claim. An option that echoes its words may still attack a different point."
     },
     "from": {
-     "tape": "f5aaa783a6d3f2f5322d8e30",
+     "tape": "86bc48d7ce0c3a3d84ad4c29",
      "right": 0,
      "wrong": [
       0,
       1,
-      2
+      3
      ]
     },
     "evidence": {
@@ -1854,19 +1931,20 @@
        "answer": "C",
        "agrees": true,
        "level": 2,
-       "seconds": 100,
+       "seconds": 90,
        "rival": "",
        "rival_why": ""
       }
      ],
      "closed_book": {
+      "model": "claude-sonnet-5-5",
       "right": 5,
       "of": 5
      },
      "closed_book_other": {
-      "model": "claude-sonnet-5-5",
-      "right": 3,
-      "of": 3
+      "model": "claude-haiku-5-5",
+      "right": 5,
+      "of": 5
      },
      "level": {
       "rated": 2,
@@ -1876,30 +1954,29 @@
       ]
      },
      "gave_away": [
-      "If similar guides already existed in the 1770s, they predate the post-revolutionary context. That undermines the causal claim.",
-      "If the same guides already existed in the 1770s, they can't have grown out of post-revolutionary efforts to make finance legible.",
-      "If the same guides existed in the 1770s, they predate the post-revolutionary context and undercut the causal claim.",
-      "If comparable guides already sold in Paris in the 1770s, the genre predates the post-revolutionary financial upheaval, which undercuts the claim that it grew out of attempts to make that world legible. The other options question readership or audience, not origin."
+      "If the same kind of credit handbooks existed in the 1770s, before the Revolution, the genre cannot have grown out of post-revolutionary legibility problems.",
+      "Guessing from wording: if similar handbooks already sold in the 1770s, before the Revolution, the genre cannot have grown out of post-revolutionary attempts to make finance legible. That directly undercuts the claimed origin.",
+      "If similar gentlemen's credit handbooks already sold in the 1770s, the debt manuals look like a continuation of an older genre rather than a response to the new post-revolutionary legibility problem. That undercuts the causal claim most directly. A, B and D concern reception or readership, not the origin the claim asserts.",
+      "If the same kind of handbook for living on tradesmen's credit already sold in Paris in the 1770s, before the Revolution's financial upheaval, the genre cannot have grown out of making the new financial order legible. That breaks the causal link the author asserts."
      ]
     },
     "marks": [
      {
       "box": "key",
       "status": "pass",
-      "note": "Rests on lines 17 and 18.",
+      "note": "Rests on line 17.",
       "risk": 0.0,
       "evidence": {
        "lines": [
-        17,
-        18
+        17
        ]
       }
      },
      {
       "box": "reader",
       "status": "query",
-      "note": "Both readers agree, but 5 of 5 also got it without seeing the passage.",
-      "risk": 0.2,
+      "note": "Both readers agree, but it was also picked 10 times in 10 without the passage. The options give it away.",
+      "risk": 0.32,
       "evidence": {
        "readers": [
         {
@@ -1916,12 +1993,13 @@
          "answer": "C",
          "agrees": true,
          "level": 2,
-         "seconds": 100,
+         "seconds": 90,
          "rival": "",
          "rival_why": ""
         }
        ],
        "closed_book": {
+        "model": "claude-sonnet-5-5",
         "right": 5,
         "of": 5
        }
@@ -1955,17 +2033,28 @@
      {
       "box": "working",
       "status": "pass",
-      "note": "Each reason points to numbered lines.",
+      "note": "1 quotation, each found word for word in the passage.",
       "risk": 0.0,
       "evidence": {
-       "quotes": 0
+       "quotes": 1
       }
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 81 questions. The closest scores 0.03.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "rc-03-4",
+         "layer": "words",
+         "score": 0.0278,
+         "text": "The author holds that Haeckel's drawing was \"reckless even, but there was no intent to deceive\". Which of the following, if true, would most weaken this claim?"
+        }
+       ],
+       "compared": 81
+      }
      },
      {
       "box": "level",
@@ -1981,22 +2070,15 @@
       }
      }
     ],
-    "verdict": "stands",
-    "risk": 0.296,
+    "verdict": "waits",
+    "risk": 0.402,
     "because": [
      "reader",
      "level"
     ]
    }
   ],
-  "cards": [
-   "Economy of regard (sentence 10): in the older aristocratic culture, 'credit' meant status or reputation more often than money.",
-   "Sentence 14 is the turn: the new legal demand for punctual payment did not wipe out the economy of regard.",
-   "Sentences 15 and 16: the Revolution made property sacred and also showed fortunes to be fragile, so people wanted guidance and comic relief.",
-   "Sentence 19: under the older code, paying debts to social inferiors was 'at best unimportant and at worst taboo'.",
-   "Sentences 21 to 26: the debtors' manuals were written for the dispossessed 'proper gentleman', whose 'person remains [his] capital'.",
-   "Trap to watch for: the tidy story that contract simply replaced reputation is the one the passage rejects."
-  ],
+  "cards": [],
   "attempts": 3,
   "made": {
    "version": "2026-12-17",
@@ -2013,11 +2095,11 @@
     "rc-too-strong",
     "rc-weaken"
    ],
-   "calls": 85,
-   "in": 240541,
-   "out": 86651,
-   "usd": 1.048754,
-   "s": 975.243553
+   "calls": 75,
+   "in": 225880,
+   "out": 58701,
+   "usd": 2.5526,
+   "s": 866.042222
   }
  },
  {
@@ -2072,68 +2154,72 @@
     "format": "mcq",
     "kind": "main",
     "lod": 3,
-    "stem": "Which of the following best states what the passage as a whole sets out to do?",
+    "stem": "Which of the following best describes the author's main concern in the passage?",
     "options": [
      {
-      "text": "Trace how one set of pictures moved from research to the press to classrooms as the public first saw science illustrated.",
-      "stance": "half right",
-      "lines": [
-       24
-      ],
-      "why": "This is the reason the last sentence gives for studying the pictures. It is not the question the whole passage serves."
-     },
-     {
-      "text": "Show that charges of fraud in science are worked out between friend and foe rather than settled by the evidence.",
+      "text": "Showing that scientific images, unlike other images, keep their authority long after the debates about their accuracy have begun.",
       "stance": "too strong",
-      "lines": [
-       21
-      ],
-      "why": "Line 21 says only that a fair trial would have to consider how fraud was negotiated. It never says evidence plays no part, and it is one sentence, not the thesis."
-     },
-     {
-      "text": "Show that science, unlike popular culture, keeps replacing its images as research moves on, with Haeckel's embryos as a case.",
-      "stance": "contradicted",
       "lines": [
        2
       ],
-      "why": "This is what most people would expect, and line 2 raises it only to deny it: images last “even in science, where we might have expected constant updating”."
+      "why": "Line 2 says only “a minority” of images last, and suggests science is where we “might have expected constant updating”. Haeckel's pictures were also taken out of textbooks after 1997."
      },
      {
-      "text": "Use one long-lived set of drawings to ask why a few scientific images stay in use for decades while most soon vanish.",
+      "text": "Tracing how ideologies of progress and, later, creationism rather than evidence decided the fate of Haeckel's embryo pictures.",
+      "stance": "too strong",
+      "lines": [
+       10,
+       14
+      ],
+      "why": "Ideology helped keep the plates (line 10) and creationists pushed some publishers (line 14). The passage never says evidence played no part, and many biologists rejected the pictures on their own account."
+     },
+     {
+      "text": "Weighing the old and the new fraud charges against Haeckel in order to reach a fair verdict on how far his embryo drawings misled.",
+      "stance": "half right",
+      "lines": [
+       19,
+       20,
+       21
+      ],
+      "why": "The author does give a verdict, but calls “Did he forge them” the “less interesting question” that has buried the case's real potential. The verdict is a step on the way, not the point."
+     },
+     {
+      "text": "Treating Haeckel's embryos as a case study in why some scientific images are accepted for decades in some places and rejected in others.",
       "stance": "supported",
       "lines": [
        2,
        3,
        16,
        18,
-       22
+       22,
+       24
       ],
-      "why": "The passage opens by saying “a minority represent knowledge for long periods” and offers the embryos as a case that “can illuminate these afterlives”. The fraud history is there to serve that question."
+      "why": "The case is chosen to “illuminate these afterlives”. The author says the embryos excel as “food for thought about how images succeed and fail” and asks how they “became taken for granted and caused trouble”."
      }
     ],
     "key": "D",
     "want": "supported",
     "solution": {
-     "idea": "Find the question the opening paragraph sets up, then check that each later paragraph answers to it.",
+     "idea": "Find the question the author says is worth asking, and reject options built on the question the author sets aside.",
      "steps": [
       {
-       "say": "Lines 2 and 3 set the problem: why a few images last, even in science."
+       "say": "Read lines 16 to 19. The author calls the fraud question “more obvious but less interesting”."
       },
       {
-       "say": "Lines 16 to 22 call the fraud question less interesting and turn back to how images succeed and fail."
+       "say": "Check what the case is used for: how images “succeed and fail” and how they became “taken for granted” (lines 16, 22)."
       },
       {
-       "say": "Only the option about images lasting covers the whole passage. The others each take one sentence."
+       "say": "Choose the option about acceptance and rejection of images, not the one about a verdict on Haeckel."
       }
      ],
-     "remember": "When the author calls a question 'less interesting', an option that answers that question is not the main idea, even if the author answers it too."
+     "remember": "When an author calls one question less interesting, an option built on that question is a trap, however balanced it sounds."
     },
     "from": {
-     "tape": "c49d0c5cbce6d5aa044c06fc",
-     "right": 0,
+     "tape": "d8469b850cf7947c882875a8",
+     "right": 1,
      "wrong": [
       0,
-      2,
+      1,
       3
      ]
     },
@@ -2152,40 +2238,41 @@
        "model": "claude-sonnet-5-5",
        "answer": "D",
        "agrees": true,
-       "level": 2,
-       "seconds": 100,
+       "level": 1,
+       "seconds": 60,
        "rival": "",
        "rival_why": ""
       }
      ],
      "closed_book": {
+      "model": "claude-sonnet-5-5",
       "right": 5,
       "of": 5
      },
      "closed_book_other": {
-      "model": "claude-sonnet-5-5",
-      "right": 3,
-      "of": 3
+      "model": "claude-haiku-5-5",
+      "right": 5,
+      "of": 5
      },
      "level": {
-      "rated": 2,
+      "rated": 1,
       "ratings": [
        1,
-       2
+       1
       ]
      },
      "gave_away": [
-      "The passage seems to use Haeckel's long-lived drawings to ask why some images persist. A and C are narrower or contrast science with pop culture, and B is about fraud generally.",
-      "Wording about one long-lived set of drawings and why some images persist fits a whole-passage aim. The other options are narrower or off-topic.",
-      "The wording suggests one long-lived image set used to ask why some scientific images persist, which is the broad framing.",
-      "The question reads like a case-study framing: one long-lived set of drawings used to ask why a few images persist while most disappear. Option A is a close second, but D matches the wording better."
+      "D is the broadest and most balanced summary of a case study about acceptance and rejection over time and place. B and C are narrower or pick a side the wording doesn't support.",
+      "Guess: D is a broad, balanced framing of a case study, while B and C make narrower or more loaded claims that read like distractors.",
+      "Guess: the options vary in scope, and D is the broadest. It frames the passage as a case study of why one image is accepted in some places and rejected in others, which fits a passage tracing several factors across contexts.",
+      "Broad framing about why the embryo images were accepted in some places and rejected in others. A, B, and C are narrower or make claims the wording doesn't support."
      ]
     },
     "marks": [
      {
       "box": "key",
       "status": "pass",
-      "note": "Rests on lines 2, 3, 16, 18 and 22.",
+      "note": "Rests on lines 2, 3, 16, 18, 22 and 24.",
       "risk": 0.0,
       "evidence": {
        "lines": [
@@ -2193,15 +2280,16 @@
         3,
         16,
         18,
-        22
+        22,
+        24
        ]
       }
      },
      {
       "box": "reader",
       "status": "query",
-      "note": "Both readers agree, but 5 of 5 also got it without seeing the passage.",
-      "risk": 0.2,
+      "note": "Both readers agree, but it was also picked 10 times in 10 without the passage. The options give it away.",
+      "risk": 0.32,
       "evidence": {
        "readers": [
         {
@@ -2217,13 +2305,14 @@
          "model": "claude-sonnet-5-5",
          "answer": "D",
          "agrees": true,
-         "level": 2,
-         "seconds": 100,
+         "level": 1,
+         "seconds": 60,
          "rival": "",
          "rival_why": ""
         }
        ],
        "closed_book": {
+        "model": "claude-sonnet-5-5",
         "right": 5,
         "of": 5
        }
@@ -2248,43 +2337,54 @@
       "risk": 0.0,
       "evidence": {
        "flaws": {
-        "A": "half right",
+        "A": "too strong",
         "B": "too strong",
-        "C": "contradicted"
+        "C": "half right"
        }
       }
      },
      {
       "box": "working",
       "status": "pass",
-      "note": "Each reason points to numbered lines.",
+      "note": "3 quotations, each found word for word in the passage.",
       "risk": 0.0,
       "evidence": {
-       "quotes": 0
+       "quotes": 3
       }
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 81 questions. The closest scores 0.00.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "qa-01",
+         "layer": "words",
+         "score": 0.0,
+         "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+        }
+       ],
+       "compared": 81
+      }
      },
      {
       "box": "level",
       "status": "query",
-      "note": "Asked for level 3, but it reads easier: 2.",
-      "risk": 0.12,
+      "note": "Asked for level 3, but it reads easier: 1.",
+      "risk": 0.35,
       "evidence": {
-       "rated": 2,
+       "rated": 1,
        "ratings": [
         1,
-        2
+        1
        ]
       }
      }
     ],
-    "verdict": "stands",
-    "risk": 0.296,
+    "verdict": "waits",
+    "risk": 0.558,
     "because": [
      "reader",
      "level"
@@ -2295,69 +2395,67 @@
     "format": "mcq",
     "kind": "inference",
     "lod": 3,
-    "stem": "Which of the following can be inferred about Haeckel's embryo pictures in the twentieth century?",
+    "stem": "Which of the following can be inferred about the scientist who accused Haeckel of fraud in 1997?",
     "options": [
      {
-      "text": "Textbooks kept the pictures because embryologists of the time still treated them as reliable evidence in their own research.",
-      "stance": "not stated",
+      "text": "The scientist was the first to show that Haeckel had drawn the embryos more alike than they really are.",
+      "stance": "contradicted",
       "lines": [
-       11,
-       13
+       5,
+       8
       ],
-      "why": "This is the natural guess about why a picture stays in textbooks. But line 13 says embryologists had “largely abandoned Haeckel's questions”, so their research is not what kept the pictures there."
+      "why": "Haeckel was “charged with skewing the evidence by drawing the embryos more similar” in the nineteenth century. This is what people who know the popular story assume, but the passage says the opposite."
      },
      {
-      "text": "For some decades, textbooks went on teaching with pictures built for questions that most embryologists had stopped asking.",
+      "text": "The scientist was unaware that Haeckel's drawings had already been challenged during Haeckel's own lifetime.",
       "stance": "supported",
       "lines": [
-       11,
-       12,
+       5,
        13
       ],
-      "why": "Line 11 has the diagrams standard in twentieth-century textbooks, and line 13 says that “by the mid-1900s embryologists had largely abandoned Haeckel's questions”. The pictures were removed only after 1997, so the gap between textbooks and research is forced."
+      "why": "The 1997 charge came “in ignorance of the long history of forgery charges”, and line 5 dates the first such charge to within a year of the Schöpfungsgeschichte. So the scientist cannot have known of the nineteenth-century attacks."
      },
      {
-      "text": "The pictures stayed in textbooks because the fraud charges of Haeckel's day had been forgotten by everyone.",
+      "text": "The scientist's charge was dismissed by most biologists, who went on defending the drawings.",
       "stance": "contradicted",
       "lines": [
-       10
+       14
       ],
-      "why": "Line 10 says “the fraud allegations never went away”. The 1997 accuser did not know of them, but that does not mean everyone had forgotten."
+      "why": "After the charge, “Many biologists now rejected the pictures”."
      },
      {
-      "text": "Textbook writers dropped the pictures soon after embryologists turned away from Haeckel's questions in the mid-1900s.",
-      "stance": "contradicted",
+      "text": "The scientist was a supporter of intelligent design who wanted to cast doubt on Darwin's theory.",
+      "stance": "not stated",
       "lines": [
-       12,
        13,
        14
       ],
-      "why": "The pictures stayed “Until another intense controversy”, the one after 1997. Losing the researchers' interest did not remove them."
+      "why": "Line 13 puts the accuser among embryologists who “became interested in evolution again”. The intelligent design advocates come up only in line 14, as a separate group."
      }
     ],
     "key": "B",
     "want": "supported",
     "solution": {
-     "idea": "Join two facts from different sentences: what textbooks did and what researchers did over the same years.",
+     "idea": "Join the phrase \"in ignorance of the long history\" to the date of the first charge, and accept only what the two lines force.",
      "steps": [
       {
-       "say": "Line 11: the diagrams were standard in twentieth-century textbooks."
+       "say": "Line 13: the 1997 accuser acted “in ignorance of the long history of forgery charges”."
       },
       {
-       "say": "Line 13: by the mid-1900s embryologists had largely dropped Haeckel's questions, and removal came only after 1997."
+       "say": "Line 5: that history began within a year of Haeckel's book, in his own lifetime."
       },
       {
-       "say": "Together these force a stretch in which textbooks used pictures that research had moved past."
+       "say": "So the accuser did not know of the nineteenth-century charges. Any option that has the accuser knowing, leading or being first fails."
       }
      ],
-     "remember": "An inference often comes from putting two sentences side by side, not from rewording one of them."
+     "remember": "An inference can come from joining two lines far apart. Check every verb such as \"revived\" or \"first\" against what the person is said to know."
     },
     "from": {
-     "tape": "c49d0c5cbce6d5aa044c06fc",
+     "tape": "d8469b850cf7947c882875a8",
      "right": 0,
      "wrong": [
       0,
-      1,
+      2,
       4
      ]
     },
@@ -2367,8 +2465,8 @@
        "model": "claude-haiku-5-5",
        "answer": "B",
        "agrees": true,
-       "level": 2,
-       "seconds": 120,
+       "level": 1,
+       "seconds": 50,
        "rival": "",
        "rival_why": ""
       },
@@ -2377,60 +2475,49 @@
        "answer": "B",
        "agrees": true,
        "level": 1,
-       "seconds": 75,
+       "seconds": 60,
        "rival": "",
        "rival_why": ""
       }
      ],
      "closed_book": {
-      "right": 5,
+      "model": "claude-sonnet-5-5",
+      "right": 4,
       "of": 5
      },
      "closed_book_other": {
-      "model": "claude-sonnet-5-5",
-      "right": 3,
-      "of": 3
+      "model": "claude-haiku-5-5",
+      "right": 1,
+      "of": 5
      },
      "level": {
-      "rated": 2,
+      "rated": 1,
       "ratings": [
-       2,
+       1,
        1
       ]
      },
      "gave_away": [
-      "This is the most hedged inference: textbooks kept using pictures made for questions embryologists had left behind. The others overclaim (everyone forgot, dropped soon after).",
-      "It is the hedged inference that textbooks kept using pictures for questions embryologists had abandoned. The other options say too much or contradict this.",
-      "This is the hedged inference: textbooks kept using the pictures after embryologists moved on. A and D contradict that, and C overstates with 'everyone'.",
-      "The option that fits the 'inferred' framing: textbooks kept teaching with pictures made for questions embryologists had already stopped asking. The others claim things the question wording doesn't support."
+      "Guess. A says 'first', which is a risky absolute, and the lifetime challenges to Haeckel's figures make it doubtful. C and D look like unlikely distractors, so B is the least-bad inference about the accuser's awareness.",
+      "A 1997 accuser presenting this as a new charge suggests he didn't know, or ignored, that critics had challenged Haeckel in the 1860s-70s. The other options claim more than the wording supports.",
+      "The 1997 charge is framed as a 'new' accusation, implying it overlooked or ignored the earlier challenges in Haeckel's lifetime.",
+      "The 1997 accuser reads like someone presenting the charge as new, when it had been made in Haeckel's own time. That makes 'unaware' the likely inference. The other options claim too much."
      ]
-    },
-    "cut": {
-     "lines": [
-      11,
-      12,
-      13
-     ],
-     "still_chosen": 0,
-     "of": 3,
-     "still_right": false
     },
     "marks": [
      {
       "box": "key",
       "status": "pass",
-      "note": "Rests on lines 11, 12 and 13. Take them out and readers stop choosing B.",
+      "note": "Rests on lines 5 and 13. Take them out and readers stop choosing B.",
       "risk": 0.0,
       "evidence": {
        "lines": [
-        11,
-        12,
+        5,
         13
        ],
        "cut": {
         "lines": [
-         11,
-         12,
+         5,
          13
         ],
         "still_chosen": 0,
@@ -2441,17 +2528,17 @@
      },
      {
       "box": "reader",
-      "status": "query",
-      "note": "Both readers agree, but 5 of 5 also got it without seeing the passage.",
-      "risk": 0.2,
+      "status": "pass",
+      "note": "Two readers who saw only the question got the same answer. Without the passage it was picked 5 times in 10.",
+      "risk": 0.0,
       "evidence": {
        "readers": [
         {
          "model": "claude-haiku-5-5",
          "answer": "B",
          "agrees": true,
-         "level": 2,
-         "seconds": 120,
+         "level": 1,
+         "seconds": 50,
          "rival": "",
          "rival_why": ""
         },
@@ -2460,13 +2547,14 @@
          "answer": "B",
          "agrees": true,
          "level": 1,
-         "seconds": 75,
+         "seconds": 60,
          "rival": "",
          "rival_why": ""
         }
        ],
        "closed_book": {
-        "right": 5,
+        "model": "claude-sonnet-5-5",
+        "right": 4,
         "of": 5
        }
       }
@@ -2490,47 +2578,66 @@
       "risk": 0.0,
       "evidence": {
        "flaws": {
-        "A": "not stated",
+        "A": "contradicted",
         "C": "contradicted",
-        "D": "contradicted"
+        "D": "not stated"
        }
       }
      },
      {
       "box": "working",
       "status": "pass",
-      "note": "Each reason points to numbered lines.",
+      "note": "1 quotation, each found word for word in the passage.",
       "risk": 0.0,
       "evidence": {
-       "quotes": 0
+       "quotes": 1
       }
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 81 questions. The closest scores 0.02.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "rc-02-3",
+         "layer": "words",
+         "score": 0.018,
+         "text": "Which of the following can be inferred about the older aristocratic culture of credit described in the passage?"
+        }
+       ],
+       "compared": 81
+      }
      },
      {
       "box": "level",
       "status": "query",
-      "note": "Asked for level 3, but it reads easier: 2.",
-      "risk": 0.12,
+      "note": "Asked for level 3, but it reads easier: 1.",
+      "risk": 0.35,
       "evidence": {
-       "rated": 2,
+       "rated": 1,
        "ratings": [
-        2,
+        1,
         1
        ]
       }
      }
     ],
-    "verdict": "stands",
-    "risk": 0.296,
+    "verdict": "waits",
+    "risk": 0.35,
     "because": [
-     "reader",
      "level"
-    ]
+    ],
+    "cut": {
+     "lines": [
+      5,
+      13
+     ],
+     "still_chosen": 0,
+     "of": 3,
+     "still_right": false
+    }
    },
    {
     "id": "rc-03-3",
@@ -2608,8 +2715,8 @@
        "model": "claude-haiku-5-5",
        "answer": "C",
        "agrees": true,
-       "level": 2,
-       "seconds": 90,
+       "level": 1,
+       "seconds": 60,
        "rival": "",
        "rival_why": ""
       },
@@ -2617,43 +2724,35 @@
        "model": "claude-sonnet-5-5",
        "answer": "C",
        "agrees": true,
-       "level": 1,
-       "seconds": 70,
+       "level": 2,
+       "seconds": 90,
        "rival": "",
        "rival_why": ""
       }
      ],
      "closed_book": {
-      "right": 1,
+      "model": "claude-sonnet-5-5",
+      "right": 5,
       "of": 5
      },
      "closed_book_other": {
-      "model": "claude-sonnet-5-5",
+      "model": "claude-haiku-5-5",
       "right": 3,
-      "of": 3
+      "of": 5
      },
      "level": {
       "rated": 2,
       "ratings": [
-       2,
-       1
+       1,
+       2
       ]
      },
      "gave_away": [
-      "Quoting a dismissive phrase like 'scrawled on an envelope' usually sets up an objection that the author then answers.",
-      "Quoting a dismissive remark so it can be answered is a common rhetorical move. It fits the last paragraph's likely argument that the pictures deserve study.",
-      "The quoted dismissal reads as an objection the author raises in order to rebut it.",
-      "Describing the drawings as dashed off in minutes reads as stating a likely objection that the pictures are too slight to merit scrutiny, which the author then answers."
+      "Quoting a dismissive phrase like 'scrawled on the back of an envelope' usually sets up an objection that the author then answers. The objection here is that the pictures are too slight to deserve study.",
+      "The quoted, dismissive phrasing reads like an objection that the author then answers, which fits the 'put forward so it can be answered' structure.",
+      "Guessed. The quoted phrase fits a concession-and-rebuttal structure: raise the objection that the sketch is too slight to deserve study, then answer it. A, B, and D are less consistent with that setup.",
+      "Quoting a dismissive remark like 'back of an envelope' is usually a setup: the author raises the objection that the pictures are trivial, then rebuts it."
      ]
-    },
-    "cut": {
-     "lines": [
-      23,
-      24
-     ],
-     "still_chosen": 0,
-     "of": 3,
-     "still_right": false
     },
     "marks": [
      {
@@ -2679,17 +2778,17 @@
      },
      {
       "box": "reader",
-      "status": "pass",
-      "note": "Two readers who saw only the question got the same answer. Without the passage, 1 of 5 got it.",
-      "risk": 0.0,
+      "status": "query",
+      "note": "Both readers agree, but it was also picked 8 times in 10 without the passage. The options give it away.",
+      "risk": 0.32,
       "evidence": {
        "readers": [
         {
          "model": "claude-haiku-5-5",
          "answer": "C",
          "agrees": true,
-         "level": 2,
-         "seconds": 90,
+         "level": 1,
+         "seconds": 60,
          "rival": "",
          "rival_why": ""
         },
@@ -2697,14 +2796,15 @@
          "model": "claude-sonnet-5-5",
          "answer": "C",
          "agrees": true,
-         "level": 1,
-         "seconds": 70,
+         "level": 2,
+         "seconds": 90,
          "rival": "",
          "rival_why": ""
         }
        ],
        "closed_book": {
-        "right": 1,
+        "model": "claude-sonnet-5-5",
+        "right": 5,
         "of": 5
        }
       }
@@ -2745,9 +2845,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 81 questions. The closest scores 0.00.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "qa-01",
+         "layer": "words",
+         "score": 0.0,
+         "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
+        }
+       ],
+       "compared": 81
+      }
      },
      {
       "box": "level",
@@ -2757,17 +2868,27 @@
       "evidence": {
        "rated": 2,
        "ratings": [
-        2,
-        1
+        1,
+        2
        ]
       }
      }
     ],
-    "verdict": "stands",
-    "risk": 0.12,
+    "verdict": "waits",
+    "risk": 0.402,
     "because": [
+     "reader",
      "level"
-    ]
+    ],
+    "cut": {
+     "lines": [
+      23,
+      24
+     ],
+     "still_chosen": 0,
+     "of": 3,
+     "still_right": false
+    }
    },
    {
     "id": "rc-03-4",
@@ -2794,20 +2915,21 @@
       "why": "This is about accuracy, which the author has already conceded by calling the drawing “reckless”. Inaccuracy alone says nothing about intent."
      },
      {
-      "text": "Intelligent-design advocates later used Haeckel's pictures as a weapon against Darwinism in schools.",
-      "stance": "off the point",
-      "lines": [
-       14
-      ],
-      "why": "How others used the pictures later cannot show what Haeckel intended."
-     },
-     {
       "text": "Other zoologists of Haeckel's day drew embryos with far more care and detail than he did.",
       "stance": "off the point",
       "lines": [
        20
       ],
       "why": "This only repeats the author's point that Haeckel was “unconventional” compared with “standard practice”. It does not touch intent."
+     },
+     {
+      "text": "Haeckel spent only minutes on each drawing and rarely checked his figures against real specimens.",
+      "stance": "off the point",
+      "lines": [
+       20,
+       23
+      ],
+      "why": "Haste and carelessness fit “reckless”. They do not show a wish to deceive."
      }
     ],
     "key": "A",
@@ -2832,8 +2954,8 @@
      "right": 0,
      "wrong": [
       0,
-      2,
-      5
+      1,
+      2
      ]
     },
     "evidence": {
@@ -2843,7 +2965,7 @@
        "answer": "A",
        "agrees": true,
        "level": 2,
-       "seconds": 120,
+       "seconds": 110,
        "rival": "",
        "rival_why": ""
       },
@@ -2851,33 +2973,34 @@
        "model": "claude-sonnet-5-5",
        "answer": "A",
        "agrees": true,
-       "level": 1,
-       "seconds": 70,
+       "level": 2,
+       "seconds": 90,
        "rival": "",
        "rival_why": ""
       }
      ],
      "closed_book": {
+      "model": "claude-sonnet-5-5",
       "right": 5,
       "of": 5
      },
      "closed_book_other": {
-      "model": "claude-sonnet-5-5",
-      "right": 3,
-      "of": 3
+      "model": "claude-haiku-5-5",
+      "right": 5,
+      "of": 5
      },
      "level": {
       "rated": 2,
       "ratings": [
        2,
-       1
+       2
       ]
      },
      "gave_away": [
-      "Evidence that Haeckel knowingly left out features to mislead shows intent to deceive, which directly undercuts the claim.",
-      "Evidence that Haeckel knowingly omitted features to mislead directly shows intent to deceive. The other options concern accuracy or later use, not intent.",
-      "Evidence that Haeckel knowingly omitted features shows intent to mislead, which directly undercuts 'no intent to deceive'. B and D only show inaccuracy or carelessness.",
-      "Letters showing Haeckel deliberately omitted features that would reveal the embryos' differences would directly show intent to deceive, undercutting 'no intent to deceive'. The other options don't bear on his intent."
+      "A is the only option that directly shows intent. Deliberately omitting features known to make the embryos look unlike is evidence of deception, which would contradict 'no intent to deceive'.",
+      "Letters showing he deliberately omitted features would directly contradict the claim that there was no intent to deceive. The other options only show error or carelessness, which the author already concedes.",
+      "Deliberately omitting features he knew would make the embryos look unlike is direct evidence of intent to deceive, which undercuts 'no intent to deceive' most directly.",
+      "Deliberately leaving out features to hide the dissimilarity is evidence of intent to deceive, which directly contradicts the claim of no intent."
      ]
     },
     "marks": [
@@ -2895,8 +3018,8 @@
      {
       "box": "reader",
       "status": "query",
-      "note": "Both readers agree, but 5 of 5 also got it without seeing the passage.",
-      "risk": 0.2,
+      "note": "Both readers agree, but it was also picked 10 times in 10 without the passage. The options give it away.",
+      "risk": 0.32,
       "evidence": {
        "readers": [
         {
@@ -2904,7 +3027,7 @@
          "answer": "A",
          "agrees": true,
          "level": 2,
-         "seconds": 120,
+         "seconds": 110,
          "rival": "",
          "rival_why": ""
         },
@@ -2912,13 +3035,14 @@
          "model": "claude-sonnet-5-5",
          "answer": "A",
          "agrees": true,
-         "level": 1,
-         "seconds": 70,
+         "level": 2,
+         "seconds": 90,
          "rival": "",
          "rival_why": ""
         }
        ],
        "closed_book": {
+        "model": "claude-sonnet-5-5",
         "right": 5,
         "of": 5
        }
@@ -2960,9 +3084,20 @@
      },
      {
       "box": "repeat",
-      "status": "blank",
-      "note": "There is nothing to compare it with yet.",
-      "risk": 0.0
+      "status": "pass",
+      "note": "Nothing like it among 81 questions. The closest scores 0.03.",
+      "risk": 0.0,
+      "evidence": {
+       "nearest": [
+        {
+         "other": "rc-02-4",
+         "layer": "words",
+         "score": 0.0278,
+         "text": "The author claims (sentence 17) that the \"art of making debts\" grew out of attempts to make the new post-revolutionary financial world more legible. Which of the following, if true, would most weaken this claim?"
+        }
+       ],
+       "compared": 81
+      }
      },
      {
       "box": "level",
@@ -2973,26 +3108,20 @@
        "rated": 2,
        "ratings": [
         2,
-        1
+        2
        ]
       }
      }
     ],
-    "verdict": "stands",
-    "risk": 0.296,
+    "verdict": "waits",
+    "risk": 0.402,
     "because": [
      "reader",
      "level"
     ]
    }
   ],
-  "cards": [
-   "A 'less interesting' question that the author answers is still not the main idea.",
-   "Inference: put two sentences side by side. The answer is often the gap between them.",
-   "'It might seem X. It is worth it because Y' is a concession followed by a reply. A detail inside X serves the doubt.",
-   "Weaken: name the reason the author actually gives. Attacking the subject in general is not the same as attacking that reason.",
-   "The careful option is not always right. Check which claim the lines actually force."
-  ],
+  "cards": [],
   "attempts": 3,
   "made": {
    "version": "2026-12-17",
@@ -3009,11 +3138,11 @@
     "rc-too-strong",
     "rc-weaken"
    ],
-   "calls": 85,
-   "in": 245335,
-   "out": 89683,
-   "usd": 1.20113,
-   "s": 1018.432973
+   "calls": 93,
+   "in": 274278,
+   "out": 73353,
+   "usd": 2.9397,
+   "s": 1009.305537
   }
  }
 ]

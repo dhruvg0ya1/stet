@@ -3,6 +3,7 @@
 python scripts/remark.py
 """
 
+import time
 from pathlib import Path
 
 from build_bank import read, save
@@ -30,11 +31,16 @@ def main() -> None:
         if rated.get("ratings"):
             q["evidence"]["level"] = {**rated, **settle(rated["ratings"])}
 
+    took: dict[str, float] = {}
+
     def put(q: dict, marks: list) -> None:
         q.update(marks=[m.dict() for m in marks], **verdict(marks))
 
     for q in qa:
+        began = time.perf_counter()
         put(q, check_maths(q, bank, vectors.get(q["id"])))
+        took[q["id"]] = round(time.perf_counter() - began, 3)
+    save(ROOT.parent / "evals" / "results" / "check-times.json", [{"id": k, "s": v} for k, v in took.items()])
     for s in dilr:
         for q, row in zip(s["questions"], check_puzzle(s, bank), strict=True):
             put(q, row)

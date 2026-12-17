@@ -12,9 +12,10 @@ from __future__ import annotations
 
 import argparse
 import copy
+import os
 import re
 from collections import Counter, defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from typing import Any
 
 from common import BANK, RESULTS, ROOT, read, save, share
@@ -22,7 +23,7 @@ from common import BANK, RESULTS, ROOT, read, save, share
 from stet import exact
 from stet.checks import check_maths, check_puzzle, check_reading, verdict
 from stet.clones import Bank, Entry, shingles
-from stet.desk import S, arr, as_exam, obj, read_by_all, render, second_proof
+from stet.desk import PROVE, PROVER, S, arr, as_exam, obj, read_by_all, render, second_proof
 from stet.llm import Tape, connect, plain
 from stet.puzzle import Puzzle
 from stet.question import LABELS, fill, key_index, option_values, params, values
@@ -218,21 +219,62 @@ def plant(live: bool) -> None:
     print(len(rows), "questions altered")
 
 
+def row_of(fault: str, qid: str, section: str, box: str, marks: list[Any], before: list[Any]) -> dict[str, Any]:
+    """What the boxes said about one spoiled copy. Objections the good copy already had do not count."""
+    v = verdict(marks)
+    old = {m["box"] for m in before if m["status"] in ("fail", "query")}
+    new = [m.box for m in marks if m.status in ("fail", "query") and (m.box not in old or m.status == "fail" or fault == "wrong-level")]
+    return {"fault": fault, "id": qid, "section": section, "ought": box, "boxes": new, "verdict": v["verdict"], "caught": v["verdict"] != "stands" and bool(new), "noticed": bool(new), "note": next((m.note for m in marks if m.box in new), "")}
+
+
+def spoil_maths(job: tuple[dict[str, Any], Bank]) -> list[dict[str, Any]]:
+    q, rest = job
+    return [row_of(fault, q["id"], "QA", box, check_maths(spoiled, rest), q["marks"]) for fault, spoiled, box in maths_faults(q)]
+
+
+def spoil_set(item: dict[str, Any]) -> list[dict[str, Any]]:
+    before = [q["marks"] for q in item["questions"]]
+    whole = Puzzle(item["world"]).solve().count
+    out = []
+    for fault, spoiled, box in puzzle_faults(item):
+        if fault == "clue-dropped" and Puzzle(spoiled["world"]).solve().count == whole:
+            continue  # this clue only says aloud what the table already forces, so losing it is not a fault
+        for q, marks, old in zip(item["questions"], check_puzzle(spoiled, None), before, strict=True):
+            if fault == "two-right" and not q.get("options"):
+                continue
+            out.append(row_of(fault, q["id"], "DILR", box, marks, old))
+    return out
+
+
+def ask_about(b: dict[str, Any], readers: list[Tape], prover: Tape) -> None:
+    try:
+        read_by_all(copy.deepcopy(b), readers)
+        prover.ask(render("prove_again.md", question=as_exam(b)), PROVE, PROVER)
+    except Exception as e:  # noqa: BLE001
+        print(b["id"], type(e).__name__, str(e)[:100])
+
+
+def reread(b: dict[str, Any]) -> dict[str, Any]:
+    """A question with a phrase cut out, in front of the blind reader and the second prover. Plays from the tape."""
+    read_by_all(b, [tape("claude-haiku-5-5", False)])
+    b["evidence"]["second_proof"] = second_proof(b, tape("claude-sonnet-5-5", False))
+    return b["evidence"]
+
+
 def run(live: bool) -> None:
     bank_rows = [q for q in read(BANK / "qa.json")]
     cv = read(RESULTS / "clone-vectors.json") or {}
     bank = Bank([Bank.entry(q, (cv.get("bank_raw") or {}).get(q["id"])) for q in bank_rows])
     rows: list[dict[str, Any]] = []
+    with ProcessPoolExecutor(max(1, min(6, (os.cpu_count() or 2) - 2))) as pool:
+        maths = pool.map(spoil_maths, [(q, Bank([e for e in bank.entries if e.id != q["id"]])) for q in bank_rows])
+        sets = pool.map(spoil_set, read(BANK / "dilr.json"))
+        rows += [r for part in maths for r in part]
+        in_sets = [r for part in sets for r in part]
 
-    def note(fault: str, qid: str, section: str, box: str, marks: list[Any], before: list[Any]) -> None:
-        v = verdict(marks)
-        old = {m["box"] for m in before if m["status"] in ("fail", "query")}
-        new = [m.box for m in marks if m.status in ("fail", "query") and (m.box not in old or m.status == "fail" or fault == "wrong-level")]
-        rows.append({"fault": fault, "id": qid, "section": section, "ought": box, "boxes": new, "verdict": v["verdict"], "caught": v["verdict"] != "stands" and bool(new), "noticed": bool(new), "note": next((m.note for m in marks if m.box in new), "")})
+    def note(*a: Any) -> None:
+        rows.append(row_of(*a))
 
-    for q in bank_rows:
-        for fault, spoiled, box in maths_faults(q):
-            note(fault, q["id"], "QA", box, check_maths(spoiled, Bank([e for e in bank.entries if e.id != q["id"]])), q["marks"])
     altered = {r["id"]: r for r in read(RESULTS / "altered.json")}
     readers, prover = [tape("claude-haiku-5-5", live)], tape("claude-sonnet-5-5", live)
     loose = []
@@ -256,18 +298,12 @@ def run(live: bool) -> None:
         if b["stem"].strip():
             loose.append((q, b))
 
-    def reread(pair: tuple[dict[str, Any], dict[str, Any]]) -> None:
-        q, b = pair
-        # The rewrite is plain text, so the numbers are printed as they stand.
-        try:
-            read_by_all(b, readers)
-            b["evidence"]["second_proof"] = second_proof(b, prover)
-        except Exception as e:  # noqa: BLE001
-            print(b["id"], type(e).__name__, str(e)[:100])
-            return
-
-    with ThreadPoolExecutor(5) as ex:
-        list(ex.map(reread, loose))
+    if live:  # ask first, with threads, so that everything below plays from the tape
+        with ThreadPoolExecutor(5) as ex:
+            list(ex.map(lambda b: ask_about(b, readers, prover), [b for _, b in loose]))
+    with ProcessPoolExecutor(max(1, min(6, (os.cpu_count() or 2) - 2))) as pool:
+        for (_, b), ev in zip(loose, pool.map(reread, [b for _, b in loose]), strict=True):
+            b["evidence"] = ev
     for q, b in loose:
         rs = b["evidence"]["readers"]
         boxes = []
@@ -281,16 +317,7 @@ def run(live: bool) -> None:
         if two.get("found") and not (two["agrees"] and two["count"] == 1):
             boxes.append("single")
         rows.append({"fault": "loosened", "by_reader": one, "by_second_proof": "single" in boxes, "id": q["id"], "section": "QA", "ought": "wording", "boxes": sorted(set(boxes)), "verdict": "waits" if boxes else "stands", "caught": bool(boxes), "noticed": bool(boxes), "note": next((r.get("missing") or r.get("other_reading") or f"A blind reader answered {r['answer']}." for r in rs if r.get("missing") or r.get("other_reading") or not r["agrees"]), f"Read word for word, this allows {', '.join(two['found'][:4])}." if "single" in boxes else ""), "removed": altered[q["id"]]["loosened"]["removed"], "other": altered[q["id"]]["loosened"].get("other", "")})
-    for item in read(BANK / "dilr.json"):
-        before = [q["marks"] for q in item["questions"]]
-        whole = Puzzle(item["world"]).solve().count
-        for fault, spoiled, box in puzzle_faults(item):
-            if fault == "clue-dropped" and Puzzle(spoiled["world"]).solve().count == whole:
-                continue  # this clue only says aloud what the table already forces, so losing it is not a fault
-            for q, marks, old in zip(item["questions"], check_puzzle(spoiled, None), before, strict=True):
-                if fault == "two-right" and not q.get("options"):
-                    continue
-                note(fault, q["id"], "DILR", box, marks, old)
+    rows += in_sets
     for item in read(BANK / "varc.json"):
         if not item.get("questions"):
             continue

@@ -12,7 +12,7 @@ Checks can say a question is sound. They cannot say it is worth a student's thre
 
 ## What lands on the desk
 
-Questions are ordered by risk. Each shows the question, the key and only the marks that were in doubt, so the reviewer starts from the doubt and does not redo the arithmetic. Plan on three minutes for a question that waits and one for a clean one. In this bank 13 of 85 wait, so a reviewer would spend about 46 minutes on the whole lot.
+Questions are ordered by risk. Each shows the question, the key and only the marks that were in doubt, so the reviewer starts from the doubt and does not redo the arithmetic. Plan on three minutes for a question that waits and one for a clean one. In this bank 12 of 87 wait, so a reviewer would spend about 44 minutes on the whole lot.
 
 ## Reasons for sending one back
 

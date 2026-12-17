@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+from functools import cache
 from pathlib import Path
 
 import jsonschema
@@ -22,10 +23,16 @@ READING = json.loads((ROOT / "bank/varc.json").read_text(encoding="utf-8"))
 SCHEMA = json.loads((ROOT / "schema/question.schema.json").read_text(encoding="utf-8"))
 
 
+@cache
+def marks_of(qid):
+    """Some proofs take seconds, so each question is marked once and every test reads the same marks."""
+    return check_maths(next(q for q in QA if q["id"] == qid))
+
+
 @pytest.mark.parametrize("q", QA, ids=lambda q: q["id"])
 def test_quant(q):
     jsonschema.validate(q, SCHEMA)
-    marks = check_maths(q)
+    marks = marks_of(q["id"])
     assert not [m.note for m in marks if m.status == "fail"]
     text = json.dumps(printed(q), ensure_ascii=False)
     assert "[[" not in json.dumps([printed(q)[k] for k in ("stem", "solution")]) and "—" not in text
@@ -62,9 +69,9 @@ def test_fresh_numbers_make_a_proved_question():
 
 def test_the_verdict_in_the_file_is_the_verdict_today():
     for q in QA:
-        fails = [m for m in check_maths(q) if m.status == "fail"]
+        fails = [m for m in marks_of(q["id"]) if m.status == "fail"]
         assert (q["verdict"] == "struck") == bool(fails)
-        assert verdict(check_maths(q))["verdict"] in ("stands", "waits")
+        assert verdict(marks_of(q["id"]))["verdict"] in ("stands", "waits")
 
 
 def test_the_bank_comes_out_of_the_tapes():

@@ -87,19 +87,6 @@
   "note": "The proof gets 15.39. The key says 12."
  },
  {
-  "fault": "bad-line",
-  "id": "qa-01",
-  "section": "QA",
-  "ought": "working",
-  "boxes": [
-   "working"
-  ],
-  "verdict": "struck",
-  "caught": true,
-  "noticed": true,
-  "note": "Step 4 does not hold: the left side is 12, the right side is 14."
- },
- {
   "fault": "wrong-level",
   "id": "qa-01",
   "section": "QA",
@@ -118,13 +105,12 @@
   "section": "QA",
   "ought": "key",
   "boxes": [
-   "key",
-   "working"
+   "key"
   ],
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 500. The key says 100."
+  "note": "The proof gets 525. The key says 100."
  },
  {
   "fault": "edited-number",
@@ -138,7 +124,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 2000. The key says 500."
+  "note": "The proof gets 325. The key says 525."
  },
  {
   "fault": "bad-line",
@@ -151,7 +137,20 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 5 does not hold: the left side is 500, the right side is 502."
+  "note": "Step 1 does not hold: the left side is 8/13, the right side is 10/13."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-02",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 1, but it reads harder: 3."
  },
  {
   "fault": "wrong-key",
@@ -252,19 +251,6 @@
   "caught": true,
   "noticed": true,
   "note": "Step 1 does not hold: the left side is 24, the right side is 26."
- },
- {
-  "fault": "wrong-level",
-  "id": "qa-03",
-  "section": "QA",
-  "ought": "level",
-  "boxes": [
-   "level"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "Asked for level 3, but it reads easier: 1."
  },
  {
   "fault": "wrong-key",
@@ -380,7 +366,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 1800. The key says 3500."
+  "note": "The proof gets 1500. The key says 960."
  },
  {
   "fault": "no-right-option",
@@ -394,7 +380,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 1800. The key says 1980."
+  "note": "The proof gets 1500. The key says 1650."
  },
  {
   "fault": "two-right",
@@ -451,7 +437,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 1125. The key says 1800."
+  "note": "The proof gets 3900. The key says 1500."
  },
  {
   "fault": "bad-line",
@@ -464,7 +450,107 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 3 does not hold: the left side is 100, the right side is 102."
+  "note": "Step 3 does not hold: the left side is 60, the right side is 62."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-06",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 96. The key says 144."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-06",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 96. The key says 105.6."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-06",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and D are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-06",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-06",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-06",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 108. The key says 96."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-06",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 10, the right side is 12."
  },
  {
   "fault": "wrong-key",
@@ -478,7 +564,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 60. The key says 50."
+  "note": "The proof gets 116. The key says 96."
  },
  {
   "fault": "edited-number",
@@ -505,20 +591,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 1 does not hold: the left side is 8000, the right side is 8002."
- },
- {
-  "fault": "wrong-level",
-  "id": "qa-07",
-  "section": "QA",
-  "ought": "level",
-  "boxes": [
-   "level"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "Asked for level 3, but it reads easier: 1."
+  "note": "Step 1 does not hold: the left side is 16000, the right side is 16002."
  },
  {
   "fault": "wrong-key",
@@ -620,19 +693,6 @@
   "note": "Step 1 does not hold: the left side is 500, the right side is 502."
  },
  {
-  "fault": "wrong-level",
-  "id": "qa-08",
-  "section": "QA",
-  "ought": "level",
-  "boxes": [
-   "level"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "Asked for level 3, but it reads easier: 1."
- },
- {
   "fault": "wrong-key",
   "id": "qa-09",
   "section": "QA",
@@ -671,20 +731,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 3 does not hold: the left side is 12100, the right side is 12102."
- },
- {
-  "fault": "wrong-level",
-  "id": "qa-09",
-  "section": "QA",
-  "ought": "level",
-  "boxes": [
-   "level"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "Asked for level 3, but it reads easier: 1."
+  "note": "Step 4 does not hold: the left side is 12100, the right side is 12102."
  },
  {
   "fault": "wrong-key",
@@ -784,7 +831,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 2 does not hold: the left side is 296, the right side is 298."
+  "note": "Step 2 does not hold: the left side is 3, the right side is 5."
  },
  {
   "fault": "wrong-level",
@@ -952,6 +999,19 @@
   "note": "Step 1 does not hold: the left side is 420, the right side is 462."
  },
  {
+  "fault": "wrong-level",
+  "id": "qa-12",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 1, but it reads harder: 3."
+ },
+ {
   "fault": "wrong-key",
   "id": "qa-13",
   "section": "QA",
@@ -965,7 +1025,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 10000. The key says 6000."
+  "note": "The proof gets 16000. The key says 22400."
  },
  {
   "fault": "no-right-option",
@@ -979,7 +1039,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 10000. The key says 11000."
+  "note": "The proof gets 16000. The key says 17600."
  },
  {
   "fault": "two-right",
@@ -1030,12 +1090,13 @@
   "ought": "key",
   "boxes": [
    "key",
+   "single",
    "working"
   ],
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof finds no answer that fits the question as worded."
+  "note": "The proof gets 28000. The key says 16000."
  },
  {
   "fault": "bad-line",
@@ -1048,7 +1109,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 2 does not hold: the left side is 4000, the right side is 8000."
+  "note": "Step 1 does not hold: the left side is 6400, the right side is 12800."
  },
  {
   "fault": "wrong-key",
@@ -1151,6 +1212,19 @@
   "note": "Step 5 does not hold: the left side is 1386, the right side is 1388."
  },
  {
+  "fault": "wrong-level",
+  "id": "qa-14",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 1, but it reads harder: 3."
+ },
+ {
   "fault": "wrong-key",
   "id": "qa-15",
   "section": "QA",
@@ -1203,6 +1277,118 @@
   "caught": true,
   "noticed": true,
   "note": "Asked for level 3, but it reads easier: 1."
+ },
+ {
+  "fault": "wrong-key",
+  "id": "qa-16",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 18. The key says 45."
+ },
+ {
+  "fault": "no-right-option",
+  "id": "qa-16",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 18. The key says 19."
+ },
+ {
+  "fault": "two-right",
+  "id": "qa-16",
+  "section": "QA",
+  "ought": "single",
+  "boxes": [
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Options A and D are the same value."
+ },
+ {
+  "fault": "slip-misprint",
+  "id": "qa-16",
+  "section": "QA",
+  "ought": "options",
+  "boxes": [
+   "options"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Option A does not print the number its own mistake gives."
+ },
+ {
+  "fault": "copied-proof",
+  "id": "qa-16",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single",
+   "options",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-16",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof finds no answer that fits the question as worded."
+ },
+ {
+  "fault": "bad-line",
+  "id": "qa-16",
+  "section": "QA",
+  "ought": "working",
+  "boxes": [
+   "working"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "Step 1 does not hold: the left side is 9, the right side is 11."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-16",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 1, but it reads harder: 3."
  },
  {
   "fault": "wrong-key",
@@ -1280,7 +1466,8 @@
   "section": "QA",
   "ought": "key",
   "boxes": [
-   "key"
+   "key",
+   "working"
   ],
   "verdict": "struck",
   "caught": true,
@@ -1397,7 +1584,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 2 does not hold: the left side is 5, the right side is 7."
+  "note": "Step 1 does not hold: the left side is 10, the right side is 12."
  },
  {
   "fault": "wrong-key",
@@ -1536,20 +1723,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 1 does not hold: the left side is 1.4, the right side is 1.45."
- },
- {
-  "fault": "wrong-level",
-  "id": "qa-20",
-  "section": "QA",
-  "ought": "level",
-  "boxes": [
-   "level"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "Asked for level 3, but it reads easier: 1."
+  "note": "Step 4 does not hold: the left side is 7, the right side is 9."
  },
  {
   "fault": "wrong-key",
@@ -1600,12 +1774,13 @@
   "boxes": [
    "key",
    "single",
-   "options"
+   "options",
+   "working"
   ],
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 4. The key says 2."
+  "note": "The proof gets 10. The key says 5."
  },
  {
   "fault": "no-right-option",
@@ -1619,7 +1794,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 4. The key says 5."
+  "note": "The proof gets 10. The key says 11."
  },
  {
   "fault": "two-right",
@@ -1640,13 +1815,12 @@
   "section": "QA",
   "ought": "options",
   "boxes": [
-   "single",
    "options"
   ],
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Options B and C are the same value."
+  "note": "Option B does not print the number its own mistake gives."
  },
  {
   "fault": "copied-proof",
@@ -1656,12 +1830,27 @@
   "boxes": [
    "key",
    "single",
-   "options"
+   "options",
+   "working"
   ],
   "verdict": "struck",
   "caught": true,
   "noticed": true,
   "note": "The proof gives the same answer whatever the numbers are, so it proves nothing."
+ },
+ {
+  "fault": "edited-number",
+  "id": "qa-22",
+  "section": "QA",
+  "ought": "key",
+  "boxes": [
+   "key",
+   "single"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "The proof gets 6. The key says 10."
  },
  {
   "fault": "bad-line",
@@ -1674,7 +1863,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 4 does not hold: the left side is 9, the right side is 11."
+  "note": "Step 1 does not hold: the left side is 294, the right side is 392."
  },
  {
   "fault": "wrong-key",
@@ -1684,12 +1873,13 @@
   "boxes": [
    "key",
    "single",
-   "options"
+   "options",
+   "working"
   ],
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets -3. The key says 2."
+  "note": "The proof gets 7. The key says 2."
  },
  {
   "fault": "no-right-option",
@@ -1703,7 +1893,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets -3. The key says -2."
+  "note": "The proof gets 7. The key says 8."
  },
  {
   "fault": "two-right",
@@ -1739,7 +1929,8 @@
   "boxes": [
    "key",
    "single",
-   "options"
+   "options",
+   "working"
   ],
   "verdict": "struck",
   "caught": true,
@@ -1753,12 +1944,13 @@
   "ought": "key",
   "boxes": [
    "key",
-   "single"
+   "single",
+   "working"
   ],
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets -4. The key says -3."
+  "note": "The proof gets 5. The key says 7."
  },
  {
   "fault": "bad-line",
@@ -1771,7 +1963,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 1 does not hold: the left side is 0, the right side is 2."
+  "note": "Step 2 does not hold: the left side is 0, the right side is 2."
  },
  {
   "fault": "wrong-key",
@@ -1873,19 +2065,6 @@
   "note": "Step 1 does not hold: the left side is 7, the right side is 9."
  },
  {
-  "fault": "wrong-level",
-  "id": "qa-24",
-  "section": "QA",
-  "ought": "level",
-  "boxes": [
-   "level"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "Asked for level 3, but it reads easier: 1."
- },
- {
   "fault": "wrong-key",
   "id": "qa-25",
   "section": "QA",
@@ -1899,7 +2078,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 2,79,936. The key says 50,38,848."
+  "note": "The proof gets 5832. The key says 46656."
  },
  {
   "fault": "no-right-option",
@@ -1913,7 +2092,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 2,79,936. The key says 307929.6."
+  "note": "The proof gets 5832. The key says 6415.2."
  },
  {
   "fault": "two-right",
@@ -1970,7 +2149,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 1,86,624. The key says 2,79,936."
+  "note": "The proof gets 147197952/15625. The key says 5832."
  },
  {
   "fault": "bad-line",
@@ -1983,7 +2162,20 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 1 does not hold: the left side is 36, the right side is 38."
+  "note": "Step 4 does not hold: the left side is 36, the right side is 38."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-25",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 1, but it reads harder: 3."
  },
  {
   "fault": "wrong-key",
@@ -1993,12 +2185,13 @@
   "boxes": [
    "key",
    "single",
-   "options"
+   "options",
+   "working"
   ],
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 2. The key says -6."
+  "note": "The proof gets 4. The key says 1."
  },
  {
   "fault": "no-right-option",
@@ -2012,7 +2205,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 2. The key says 3."
+  "note": "The proof gets 4. The key says 5."
  },
  {
   "fault": "two-right",
@@ -2063,12 +2256,13 @@
   "ought": "key",
   "boxes": [
    "key",
+   "single",
    "working"
   ],
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof finds no answer that fits the question as worded."
+  "note": "The proof gets 0. The key says 4."
  },
  {
   "fault": "bad-line",
@@ -2081,7 +2275,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 6 does not hold: the left side is log(6)/log(2), the right side is log(3)/log(2) + 3."
+  "note": "Step 3 does not hold: the left side is 0, the right side is 2."
  },
  {
   "fault": "wrong-key",
@@ -2183,19 +2377,6 @@
   "note": "Step 2 does not hold: the left side is 1944, the right side is 15552."
  },
  {
-  "fault": "wrong-level",
-  "id": "qa-27",
-  "section": "QA",
-  "ought": "level",
-  "boxes": [
-   "level"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "Asked for level 3, but it reads easier: 1."
- },
- {
   "fault": "wrong-key",
   "id": "qa-29",
   "section": "QA",
@@ -2208,7 +2389,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 210/421. The key says 231/463."
+  "note": "The proof gets 55/111. The key says 66/133."
  },
  {
   "fault": "no-right-option",
@@ -2222,7 +2403,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 210/421. The key says 631/421."
+  "note": "The proof gets 55/111. The key says 166/111."
  },
  {
   "fault": "two-right",
@@ -2271,13 +2452,12 @@
   "section": "QA",
   "ought": "key",
   "boxes": [
-   "key",
-   "single"
+   "key"
   ],
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 325/651. The key says 210/421."
+  "note": "The proof gets 66/133. The key says 55/111."
  },
  {
   "fault": "wrong-key",
@@ -2285,12 +2465,13 @@
   "section": "QA",
   "ought": "key",
   "boxes": [
-   "key"
+   "key",
+   "working"
   ],
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 11. The key says -3."
+  "note": "The proof gets 3650. The key says 3647."
  },
  {
   "fault": "edited-number",
@@ -2298,12 +2479,13 @@
   "section": "QA",
   "ought": "key",
   "boxes": [
-   "key"
+   "key",
+   "working"
   ],
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 18. The key says 11."
+  "note": "The proof gets 3659. The key says 3650."
  },
  {
   "fault": "bad-line",
@@ -2316,7 +2498,20 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 3 does not hold: the left side is 4, the right side is 6."
+  "note": "Step 3 does not hold: the left side is 9, the right side is 11."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-30",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 1, but it reads harder: 3."
  },
  {
   "fault": "wrong-key",
@@ -2396,7 +2591,8 @@
   "section": "QA",
   "ought": "key",
   "boxes": [
-   "key"
+   "key",
+   "working"
   ],
   "verdict": "struck",
   "caught": true,
@@ -2414,7 +2610,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 3 does not hold: the left side is 1024, the right side is 1026."
+  "note": "Step 1 does not hold: the left side is 16, the right side is 18."
  },
  {
   "fault": "wrong-key",
@@ -2511,7 +2707,20 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 3 does not hold: the left side is 28, the right side is 30."
+  "note": "Step 1 does not hold: the left side is 45, the right side is 47."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-32",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 1, but it reads harder: 3."
  },
  {
   "fault": "wrong-key",
@@ -2521,7 +2730,8 @@
   "boxes": [
    "key",
    "single",
-   "options"
+   "options",
+   "working"
   ],
   "verdict": "struck",
   "caught": true,
@@ -2576,7 +2786,8 @@
   "boxes": [
    "key",
    "single",
-   "options"
+   "options",
+   "working"
   ],
   "verdict": "struck",
   "caught": true,
@@ -2590,7 +2801,8 @@
   "ought": "key",
   "boxes": [
    "key",
-   "single"
+   "single",
+   "working"
   ],
   "verdict": "struck",
   "caught": true,
@@ -2665,19 +2877,6 @@
   "note": "Step 1 does not hold: the left side is 60, the right side is 62."
  },
  {
-  "fault": "wrong-level",
-  "id": "qa-34",
-  "section": "QA",
-  "ought": "level",
-  "boxes": [
-   "level"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "Asked for level 3, but it reads easier: 1."
- },
- {
   "fault": "wrong-key",
   "id": "qa-35",
   "section": "QA",
@@ -2730,7 +2929,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 40. The key says 30."
+  "note": "The proof gets 35. The key says 36."
  },
  {
   "fault": "edited-number",
@@ -2738,12 +2937,13 @@
   "section": "QA",
   "ought": "key",
   "boxes": [
-   "key"
+   "key",
+   "working"
   ],
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof finds no answer that fits the question as worded."
+  "note": "The proof gets 42. The key says 35."
  },
  {
   "fault": "bad-line",
@@ -2756,7 +2956,20 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 4 does not hold: the left side is 0, the right side is 2."
+  "note": "Step 2 does not hold: the left side is 36, the right side is 38."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-36",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 1, but it reads harder: 3."
  },
  {
   "fault": "wrong-key",
@@ -2980,7 +3193,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 17. The key says 19."
+  "note": "The proof gets 18. The key says 19."
  },
  {
   "fault": "edited-number",
@@ -2994,7 +3207,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 26. The key says 17."
+  "note": "The proof gets 30. The key says 18."
  },
  {
   "fault": "bad-line",
@@ -3007,7 +3220,20 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 4 does not hold: the left side is 30, the right side is 32."
+  "note": "Step 3 does not hold: the left side is 144, the right side is 146."
+ },
+ {
+  "fault": "wrong-level",
+  "id": "qa-39",
+  "section": "QA",
+  "ought": "level",
+  "boxes": [
+   "level"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Asked for level 1, but it reads harder: 3."
  },
  {
   "fault": "wrong-key",
@@ -3147,21 +3373,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 4 does not hold: the left side is 48, the right side is 50."
- },
- {
-  "fault": "wrong-level",
-  "id": "qa-41",
-  "section": "QA",
-  "ought": "level",
-  "boxes": [
-   "wording",
-   "level"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "“b”: The proof never uses this number. Either it is a red herring or the proof has skipped a condition."
+  "note": "Step 3 does not hold: the left side is 12, the right side is 14."
  },
  {
   "fault": "wrong-key",
@@ -3330,7 +3542,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 875. The key says 1331."
+  "note": "The proof gets 170. The key says 203."
  },
  {
   "fault": "no-right-option",
@@ -3344,7 +3556,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 875. The key says 962.5."
+  "note": "The proof gets 170. The key says 187."
  },
  {
   "fault": "two-right",
@@ -3401,7 +3613,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "The proof gets 1460. The key says 875."
+  "note": "The proof gets 215. The key says 170."
  },
  {
   "fault": "bad-line",
@@ -3414,7 +3626,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 2 does not hold: the left side is 1330, the right side is 1332."
+  "note": "Step 1 does not hold: the left side is 220, the right side is 222."
  },
  {
   "fault": "wrong-key",
@@ -3516,19 +3728,6 @@
   "note": "Step 2 does not hold: the left side is 75, the right side is 77."
  },
  {
-  "fault": "wrong-level",
-  "id": "qa-45",
-  "section": "QA",
-  "ought": "level",
-  "boxes": [
-   "level"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "Asked for level 3, but it reads easier: 1."
- },
- {
   "fault": "wrong-key",
   "id": "qa-46",
   "section": "QA",
@@ -3566,7 +3765,7 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "Step 1 does not hold: the left side is 80, the right side is 82."
+  "note": "Step 1 does not hold: the left side is 40, the right side is 60."
  },
  {
   "fault": "reworded",
@@ -3597,6 +3796,110 @@
  {
   "fault": "reworded",
   "id": "qa-02",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-02 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-02",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-02 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-03",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-03 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-03",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-03 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-04",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-04 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-04",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-04 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-05",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-05 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-05",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-05 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-06",
   "section": "QA",
   "ought": "repeat",
   "boxes": [
@@ -3605,11 +3908,11 @@
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "This is qa-02 again. Their meaning is 81% alike."
+  "note": "This reads a lot like qa-06. Their meaning is 91% alike."
  },
  {
   "fault": "retold",
-  "id": "qa-02",
+  "id": "qa-06",
   "section": "QA",
   "ought": "repeat",
   "boxes": [],
@@ -3620,123 +3923,30 @@
  },
  {
   "fault": "reworded",
-  "id": "qa-03",
-  "section": "QA",
-  "ought": "repeat",
-  "boxes": [
-   "repeat"
-  ],
-  "verdict": "struck",
-  "caught": true,
-  "noticed": true,
-  "note": "This is qa-03 again. Give both the same numbers and they always give the same answer."
- },
- {
-  "fault": "retold",
-  "id": "qa-03",
-  "section": "QA",
-  "ought": "repeat",
-  "boxes": [
-   "repeat"
-  ],
-  "verdict": "struck",
-  "caught": true,
-  "noticed": true,
-  "note": "This is qa-03 again. Give both the same numbers and they always give the same answer."
- },
- {
-  "fault": "reworded",
-  "id": "qa-04",
-  "section": "QA",
-  "ought": "repeat",
-  "boxes": [
-   "repeat"
-  ],
-  "verdict": "struck",
-  "caught": true,
-  "noticed": true,
-  "note": "This is qa-04 again. Give both the same numbers and they always give the same answer."
- },
- {
-  "fault": "retold",
-  "id": "qa-04",
-  "section": "QA",
-  "ought": "repeat",
-  "boxes": [
-   "repeat"
-  ],
-  "verdict": "struck",
-  "caught": true,
-  "noticed": true,
-  "note": "This is qa-04 again. Give both the same numbers and they always give the same answer."
- },
- {
-  "fault": "reworded",
-  "id": "qa-05",
-  "section": "QA",
-  "ought": "repeat",
-  "boxes": [
-   "repeat"
-  ],
-  "verdict": "struck",
-  "caught": true,
-  "noticed": true,
-  "note": "This is qa-05 again. Give both the same numbers and they always give the same answer."
- },
- {
-  "fault": "retold",
-  "id": "qa-05",
-  "section": "QA",
-  "ought": "repeat",
-  "boxes": [
-   "repeat"
-  ],
-  "verdict": "struck",
-  "caught": true,
-  "noticed": true,
-  "note": "This is qa-05 again. Give both the same numbers and they always give the same answer."
- },
- {
-  "fault": "reworded",
   "id": "qa-07",
   "section": "QA",
   "ought": "repeat",
   "boxes": [
    "repeat"
   ],
-  "verdict": "struck",
+  "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "This is qa-07 again. Give both the same numbers and they always give the same answer."
+  "note": "This reads a lot like qa-07. Their meaning is 86% alike."
  },
  {
   "fault": "retold",
   "id": "qa-07",
   "section": "QA",
   "ought": "repeat",
-  "boxes": [
-   "repeat"
-  ],
-  "verdict": "struck",
-  "caught": true,
-  "noticed": true,
-  "note": "This is qa-07 again. Give both the same numbers and they always give the same answer."
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
  },
  {
   "fault": "reworded",
-  "id": "qa-08",
-  "section": "QA",
-  "ought": "repeat",
-  "boxes": [
-   "repeat"
-  ],
-  "verdict": "struck",
-  "caught": true,
-  "noticed": true,
-  "note": "This is qa-08 again. Give both the same numbers and they always give the same answer."
- },
- {
-  "fault": "retold",
   "id": "qa-08",
   "section": "QA",
   "ought": "repeat",
@@ -3889,7 +4099,7 @@
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "This is qa-14 again. Their meaning is 93% alike."
+  "note": "This reads a lot like qa-14. Their meaning is 93% alike."
  },
  {
   "fault": "retold",
@@ -3927,6 +4137,32 @@
   "caught": true,
   "noticed": true,
   "note": "This is qa-15 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-16",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-16 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-16",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-16 again. Give both the same numbers and they always give the same answer."
  },
  {
   "fault": "reworded",
@@ -3942,7 +4178,33 @@
   "note": "This is qa-17 again. Give both the same numbers and they always give the same answer."
  },
  {
+  "fault": "retold",
+  "id": "qa-17",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-17 again. Give both the same numbers and they always give the same answer."
+ },
+ {
   "fault": "reworded",
+  "id": "qa-18",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-18 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
   "id": "qa-18",
   "section": "QA",
   "ought": "repeat",
@@ -3994,7 +4256,33 @@
   "note": "This is qa-20 again. Give both the same numbers and they always give the same answer."
  },
  {
+  "fault": "retold",
+  "id": "qa-20",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-20 again. Give both the same numbers and they always give the same answer."
+ },
+ {
   "fault": "reworded",
+  "id": "qa-21",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-21 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
   "id": "qa-21",
   "section": "QA",
   "ought": "repeat",
@@ -4017,7 +4305,18 @@
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "This is qa-22 again. Their meaning is 82% alike."
+  "note": "This reads a lot like qa-22. Their meaning is 85% alike."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-22",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
  },
  {
   "fault": "reworded",
@@ -4098,34 +4397,8 @@
   "note": "This is qa-26 again. Give both the same numbers and they always give the same answer."
  },
  {
-  "fault": "reworded",
-  "id": "qa-27",
-  "section": "QA",
-  "ought": "repeat",
-  "boxes": [
-   "repeat"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "This is qa-27 again. Their meaning is 89% alike."
- },
- {
   "fault": "retold",
-  "id": "qa-27",
-  "section": "QA",
-  "ought": "repeat",
-  "boxes": [
-   "repeat"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "This is qa-27 again. Their meaning is 83% alike."
- },
- {
-  "fault": "reworded",
-  "id": "qa-29",
+  "id": "qa-26",
   "section": "QA",
   "ought": "repeat",
   "boxes": [
@@ -4134,10 +4407,23 @@
   "verdict": "struck",
   "caught": true,
   "noticed": true,
-  "note": "This is qa-29 again. Give both the same numbers and they always give the same answer."
+  "note": "This is qa-26 again. Give both the same numbers and they always give the same answer."
  },
  {
-  "fault": "retold",
+  "fault": "reworded",
+  "id": "qa-27",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "This reads a lot like qa-27. Their meaning is 87% alike."
+ },
+ {
+  "fault": "reworded",
   "id": "qa-29",
   "section": "QA",
   "ought": "repeat",
@@ -4176,6 +4462,19 @@
   "note": "This is qa-31 again. Give both the same numbers and they always give the same answer."
  },
  {
+  "fault": "retold",
+  "id": "qa-31",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-31 again. Give both the same numbers and they always give the same answer."
+ },
+ {
   "fault": "reworded",
   "id": "qa-32",
   "section": "QA",
@@ -4186,7 +4485,7 @@
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "This is qa-32 again. Their meaning is 81% alike."
+  "note": "This reads a lot like qa-32. Their meaning is 87% alike."
  },
  {
   "fault": "retold",
@@ -4213,6 +4512,19 @@
   "note": "This is qa-33 again. Give both the same numbers and they always give the same answer."
  },
  {
+  "fault": "retold",
+  "id": "qa-33",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-33 again. Give both the same numbers and they always give the same answer."
+ },
+ {
   "fault": "reworded",
   "id": "qa-34",
   "section": "QA",
@@ -4226,7 +4538,33 @@
   "note": "This is qa-34 again. Give both the same numbers and they always give the same answer."
  },
  {
+  "fault": "retold",
+  "id": "qa-34",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-34 again. Give both the same numbers and they always give the same answer."
+ },
+ {
   "fault": "reworded",
+  "id": "qa-35",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-35 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
   "id": "qa-35",
   "section": "QA",
   "ought": "repeat",
@@ -4269,65 +4607,72 @@
   "id": "qa-37",
   "section": "QA",
   "ought": "repeat",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "retold",
+  "id": "qa-37",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-38",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-38 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-38",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-38 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "reworded",
+  "id": "qa-39",
+  "section": "QA",
+  "ought": "repeat",
   "boxes": [
    "repeat"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "This is qa-37 again. Their meaning is 88% alike."
- },
- {
-  "fault": "reworded",
-  "id": "qa-38",
-  "section": "QA",
-  "ought": "repeat",
-  "boxes": [
-   "repeat"
-  ],
-  "verdict": "struck",
-  "caught": true,
-  "noticed": true,
-  "note": "This is qa-38 again. Give both the same numbers and they always give the same answer."
- },
- {
-  "fault": "retold",
-  "id": "qa-38",
-  "section": "QA",
-  "ought": "repeat",
-  "boxes": [
-   "repeat"
-  ],
-  "verdict": "struck",
-  "caught": true,
-  "noticed": true,
-  "note": "This is qa-38 again. Give both the same numbers and they always give the same answer."
- },
- {
-  "fault": "reworded",
-  "id": "qa-39",
-  "section": "QA",
-  "ought": "repeat",
-  "boxes": [
-   "repeat"
-  ],
-  "verdict": "struck",
-  "caught": true,
-  "noticed": true,
-  "note": "This is qa-39 again. Give both the same numbers and they always give the same answer."
+  "note": "This reads a lot like qa-39. Their meaning is 85% alike."
  },
  {
   "fault": "retold",
   "id": "qa-39",
   "section": "QA",
   "ought": "repeat",
-  "boxes": [
-   "repeat"
-  ],
-  "verdict": "struck",
-  "caught": true,
-  "noticed": true,
-  "note": "This is qa-39 again. Give both the same numbers and they always give the same answer."
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": ""
  },
  {
   "fault": "reworded",
@@ -4392,7 +4737,7 @@
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "This is qa-42 again. Their meaning is 83% alike."
+  "note": "This reads a lot like qa-42. Their meaning is 88% alike."
  },
  {
   "fault": "retold",
@@ -4419,15 +4764,43 @@
   "note": "This is qa-43 again. Give both the same numbers and they always give the same answer."
  },
  {
+  "fault": "retold",
+  "id": "qa-43",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-43 again. Give both the same numbers and they always give the same answer."
+ },
+ {
   "fault": "reworded",
   "id": "qa-44",
   "section": "QA",
   "ought": "repeat",
-  "boxes": [],
-  "verdict": "stands",
-  "caught": false,
-  "noticed": false,
-  "note": ""
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-44 again. Give both the same numbers and they always give the same answer."
+ },
+ {
+  "fault": "retold",
+  "id": "qa-44",
+  "section": "QA",
+  "ought": "repeat",
+  "boxes": [
+   "repeat"
+  ],
+  "verdict": "struck",
+  "caught": true,
+  "noticed": true,
+  "note": "This is qa-44 again. Give both the same numbers and they always give the same answer."
  },
  {
   "fault": "reworded",
@@ -4483,147 +4856,212 @@
  },
  {
   "fault": "loosened",
+  "by_reader": false,
+  "by_second_proof": true,
   "id": "qa-01",
   "section": "QA",
   "ought": "wording",
   "boxes": [
+   "single"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Read word for word, this allows 0, 12.",
+  "removed": "The direction of the price change: 'rises by 25%' became 'changes by 25%', so the price could rise or fall.",
+  "other": "0 (if the price falls by 25%, no cut is needed, since the household could even buy more; if it rises, the answer is 12)"
+ },
+ {
+  "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
+  "id": "qa-02",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
    "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The question says spending is allowed to \"go up\" but never says by how much. The intended answer needs spending to stay unchanged, which the wording does not state.",
-  "removed": "by at most 10% (the limit on how much the monthly spending on oil may increase)"
+  "note": "The question gives only percentages and a ratio of girls to boys (8:13). The class size is not determined: it is any multiple of 21 (or any multiple of 525 if headcounts must be whole numbers). The question needs a further condition, such as the smallest possible class or a fixed number of girls or boys.",
+  "removed": "The requirement that the number be the smallest possible (the words \"smallest possible\"), so any multiple of 525 now fits.",
+  "other": "1050"
  },
  {
   "fault": "loosened",
-  "id": "qa-02",
-  "section": "QA",
-  "ought": "wording",
-  "boxes": [],
-  "verdict": "stands",
-  "caught": false,
-  "noticed": false,
-  "note": "",
-  "removed": "Every one of these counts is a whole number of students."
- },
- {
-  "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-03",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The pass mark (or the pass percentage) is not given, and nothing says whether Asha passed or failed. Without it, \"passes by 10 marks\" fixes only 0.44M minus the pass mark, not M.",
-  "removed": "the clause \"and fails by 14 marks\" (Asha's margin relative to the pass mark), so the pass mark is no longer fixed"
+  "note": "The question does not say whether Bilal is below or above the pass mark when it says he is \"10 marks away\". The wording \"away from\" is direction-neutral, and the answer changes with the direction.",
+  "removed": "Whether Bilal is above or below the pass mark (the words 'passes by 10 marks' became 'is 10 marks away from the pass mark').",
+  "other": "50"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-04",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The question gives no relation between the number of managers and the number of other employees (e.g. the managers' share of the company). Without it, the share of women who are managers cannot be found. The two given percentages are not enough.",
-  "removed": "Overall, 50% of all employees are women."
+  "note": "The ratio of managers to other employees (or the total number of employees in each group) is not given, so the share of women who are managers cannot be determined.",
+  "removed": "The overall share of women among all employees (50%), which fixes the proportion of managers in the company.",
+  "other": "60% (if overall 60% of all employees were women, the answer would be 60 instead of 36)"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-05",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The question gives no cost prices and no selling prices, and does not say the two watches were sold for the same price. The single condition (overall profit Rs 100) leaves infinitely many solutions, so the selling price of each watch is not determined.",
-  "removed": "at the same selling price"
+  "note": "The question gives only one equation for two unknown cost prices. It needs a second condition, such as the two grinders having the same selling price, the cost prices being equal (this is impossible, since equal costs with these percentages give a profit, not a loss), or the cost of one grinder being stated.",
+  "removed": "The condition that the two grinders were sold for the same price each.",
+  "other": "1000 (e.g. the loss-making grinder cost Rs 1000 and sold for Rs 800, while the other cost Rs 560 and sold for Rs 700, giving a net loss of Rs 60; the equal-price case gives 1500)"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
+  "id": "qa-06",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "single",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question does not say the rigging is proportional at every weight (only that 1 kg shows as 800 g); I assumed the scale holds 0.8 times the shown weight throughout. It also does not say whether the 12 kg threshold refers to the shown weight or the actual rice; I assumed shown weight.",
+  "removed": "The sentence part 'and he bills by what the scale shows', so it is unclear whether the bill uses the scale reading or the true weight.",
+  "other": "80 (if the bill is by true weight: 8 kg at Rs 50 = Rs 400, cost Rs 320; the original reading gives 96)"
+ },
+ {
+  "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": false,
   "id": "qa-07",
   "section": "QA",
   "ought": "wording",
   "boxes": [
-   "reader",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "Assumes the spoilt 40 kg has zero resale value. The question does not say this, but it is the only sensible reading, so nothing is missing that changes the answer.",
-  "removed": "and is sold at Rs 10 per kg"
+  "note": "The question does not say what the rotten apples are worth; the working assumes they fetch nothing. Otherwise the data is complete and consistent.",
+  "removed": "The words \"and are thrown away\", so it is no longer stated that the rotten apples are discarded. \"All the remaining apples\" can then mean only the 150 kg of good apples left, or also the 20 kg of rotten ones (170 kg in all).",
+  "other": "102.35 rupees per kg (17400 / 170, if the 20 kg of rotten apples are also sold). The original answer is 116."
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-08",
   "section": "QA",
   "ought": "wording",
-  "boxes": [],
-  "verdict": "stands",
-  "caught": false,
-  "noticed": false,
-  "note": "",
-  "removed": ", compounded yearly"
+  "boxes": [
+   "reader",
+   "single",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The principal sum is not stated. The data give only P·r² = 5,000,000, which fixes neither P nor r, so the rate is not unique.",
+  "removed": "The condition that compound interest exceeds simple interest by Rs 1600 over three years. That condition fixes the rate without the sum being known.",
+  "other": "10 (with a sum of Rs 50000 the two-year difference is also Rs 500; the original answer is 20, with a sum of Rs 12500)"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-09",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
   "note": "The question never says the two payments are equal. Without that, the second payment is not determined, since any split of the discounted amounts that sums to 31000 fits. The intended reading is almost certainly equal payments.",
-  "removed": "The second payment is 2 times the first. "
+  "removed": "The condition that the second payment is 2 times the first, which fixes how the loan is split between the two payments.",
+  "other": "26510 (this is the second payment if the first payment is Rs 10000: (34100 - 10000) x 1.1 = 26510)"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-10",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The ages of the father and the daughter (or the difference between them) are not given. The average depends on F − D, which is not fixed, so the question cannot be answered as stated.",
-  "removed": "24 years"
+  "note": "The ages of the departing member and/or his daughter are not given, so the new average cannot be found. The question needs the difference between the leaver's age and the daughter's age (for example, the daughter's age or the leaver's age).",
+  "removed": "The sentence giving the daughter's age relative to her father (she is 24 years younger than her father), so her age is undetermined.",
+  "other": "38 (if the daughter were 16 years younger than her father instead of 24; the original gives 37)"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-11",
   "section": "QA",
   "ought": "wording",
-  "boxes": [],
-  "verdict": "stands",
-  "caught": false,
-  "noticed": false,
-  "note": "",
-  "removed": "After thorough mixing,"
+  "boxes": [
+   "reader",
+   "single",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The amount of milk drawn off in the first step is not given. The answer is 40 + x/2 litres of water, where x is that amount, so it cannot be a fixed number. The 40 litres in the question belongs only to the second draw.",
+  "removed": "The amount drawn off the first time (20 litres), replaced with 'Some of the milk'.",
+  "other": "45 (if 10 litres were drawn off first; the original value of 20 gives 50)"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": false,
   "id": "qa-12",
   "section": "QA",
   "ought": "wording",
@@ -4633,57 +5071,53 @@
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The question does not say the litres must be whole numbers. Without that, amounts can be fractional and there are infinitely many ways, so the count only makes sense if each quantity is a whole number of litres.",
-  "removed": "\"Each solution is used in a whole number of litres, and\" (the remaining clause was capitalised to start the sentence: \"At least 1 litre of each is used.\")"
+  "note": "The question does not say the quantities must be whole litres. Without that, the amounts can be any positive reals satisfying the two equations, which gives infinitely many ways. \"Ways\" and \"at least 1 litre\" only make a finite count if the amounts are integers.",
+  "removed": "The condition that each solution is used in a whole number of litres (the sentence 'Each solution is used in a whole number of litres, and at least 1 litre of each is used' was cut down to 'At least 1 litre of each is used'). Without it, amounts can be any real values.",
+  "other": "Infinitely many ways (any real amounts allowed), instead of 8 when amounts must be whole litres."
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-13",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "No absolute amount is given for any income, expenditure or saving. The conditions fix only ratios, so Anil's monthly income is 5k for any positive k, and the question has no unique numerical answer.",
-  "removed": "Bina saves Rs 10000 a month."
+  "note": "The question gives only one monetary condition (Sunil's savings of Rs 5600). It does not give a second condition linking the income multiplier x and the expense multiplier y, such as Ravi's savings, Ravi's expenses, or either person's actual income or expense. Without one, Ravi's income is not determined.",
+  "removed": "The condition that Ravi's monthly savings equal Sunil's monthly expenses.",
+  "other": "13600 (Ravi's income, with Sunil's expenses Rs 4600 and Sunil's income Rs 10200; the original answer is 16000)"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-14",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The condition \"Amit's first gift was more than 15 coins\" does not fix the total. The gift is 11n with n >= 2, so the total can be 1386, 2079, 2772, ... The question needs a further bound, such as \"less than 15\" (which gives 693) or \"the smallest possible total\".",
-  "removed": "least possible"
+  "note": "The question gives only a lower bound on Amit's first gift (more than 15). The total is fixed only up to a multiple of 693 (T = 693n, n >= 2). An upper bound, or a further condition, is needed to pin down one total.",
+  "removed": "The word 'least possible' was removed, so the question no longer asks for the minimum total. Any multiple of 693 with Amit's first gift (11 per 693 coins) above 15 fits.",
+  "other": "2079"
  },
  {
   "fault": "loosened",
+  "by_reader": false,
+  "by_second_proof": false,
   "id": "qa-15",
-  "section": "QA",
-  "ought": "wording",
-  "boxes": [
-   "reader",
-   "wording"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "The number of days A and B work together (equivalently, when B leaves) is not given. The total time T = 12 - t/2 depends on that value t, so T is not determined.",
-  "removed": "after 4 days"
- },
- {
-  "fault": "loosened",
-  "id": "qa-17",
   "section": "QA",
   "ought": "wording",
   "boxes": [],
@@ -4691,66 +5125,126 @@
   "caught": false,
   "noticed": false,
   "note": "",
-  "removed": ", and nobody leaves"
+  "removed": "The statement that A and B start the job together (it is no longer said who works during the first 4 days, so B might have worked those days alone).",
+  "other": "14"
  },
  {
   "fault": "loosened",
-  "id": "qa-18",
+  "by_reader": true,
+  "by_second_proof": true,
+  "id": "qa-16",
   "section": "QA",
   "ought": "wording",
   "boxes": [
-   "reader"
+   "reader",
+   "single",
+   "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "A blind reader answered 50.",
-  "removed": "For another reason the driver leaves home 10 minutes earlier than usual."
+  "note": "Two conditions clash: 150 litres at 10 litres a minute takes 15 minutes, not 24. The height of the hole above the base (or the volume above it) is not given, so the drainage time cannot be found even if the leak rate were known.",
+  "removed": "The sentence giving the filling time with two pipes running (T2 = 9 minutes). Without it, the leak rate and the hole's height cannot both be found from the one-pipe time alone.",
+  "other": "10 (for example, a leak of 6 litres a minute with the hole at the 90-litre mark also fills the tank in 24 minutes with one pipe, and then 60 litres leak out in 10 minutes; the original gives 18)"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
+  "id": "qa-17",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "single",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The number of workers joining at the start of each later day (the join schedule) is not given, and there is no cap on the total workforce. Without these, the finish day is not determined.",
+  "removed": "The number of workers who join each day (originally 2) was replaced by the vague 'more workers'.",
+  "other": "If 3 workers join each day instead of 2, the job takes 16 days (the original, with 2 per day, gives 18)."
+ },
+ {
+  "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
+  "id": "qa-18",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "single",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Mohan's walking speed (or its ratio to the car's speed) is not given, so the meeting point and the walking time cannot be fixed. Any meeting time between 5:10 and 5:50 is consistent with the stated conditions.",
+  "removed": "The amount by which they reach home earlier than usual (the 20 minutes) was removed, leaving only 'earlier than usual'.",
+  "other": "38 minutes (if they reach home 14 minutes earlier than usual instead of 20; the original value gives 45)"
+ },
+ {
+  "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-19",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The question does not say how the second 120 km is divided between the two parts. The answer assumes equal distances of 60 km each. It is not stated, so the question is incomplete.",
-  "removed": "of equal time"
+  "note": "The question does not say how the second 120 km is divided between the 40 km/h and 80 km/h parts (for example, the distance or the time of each part). Without this the average speed is undetermined.",
+  "removed": "The condition that the two parts of the second half take equal time (so the split of the second half between 40 km/h and 80 km/h is no longer fixed).",
+  "other": "38.4 (if the two parts cover equal distances, 60 km each; the original equal-time reading gives 40)"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-20",
   "section": "QA",
   "ought": "wording",
-  "boxes": [],
-  "verdict": "stands",
-  "caught": false,
-  "noticed": false,
-  "note": "",
-  "removed": "at constant speeds"
+  "boxes": [
+   "reader",
+   "single"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "A blind reader answered 2.",
+  "removed": "The statement that the runners run in opposite directions.",
+  "other": "2 (if they run in the same direction; the original opposite-direction answer is 12)"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-21",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The conditions allow two purchases: 6 pens and 7 notebooks (13 items), and 2 pens and 10 notebooks (12 items). Both spend exactly Rs 230 and have more notebooks than pens, so the total is not unique. The question needs an extra condition, such as a minimum number of pens or notebooks, or a stated total.",
-  "removed": "and at least 5 pens"
+  "note": "The conditions allow two solutions: 2 pens and 10 notebooks (12 items), and 6 pens and 7 notebooks (13 items). The question asks for a single number, so it needs another condition, such as a minimum count or a fixed number of pens or notebooks.",
+  "removed": "The condition that she bought at least 5 pens.",
+  "other": "12 (2 pens and 10 notebooks; the original answer is 13 with 6 pens and 7 notebooks)"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": false,
   "id": "qa-22",
   "section": "QA",
   "ought": "wording",
@@ -4760,67 +5254,87 @@
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The question does not say what property the roots must have (for example, \"both roots are integers\"). As printed, \"both roots of ... are\" is incomplete. Read literally as \"both roots are real\", the condition is k^2 - 8k >= 0, which holds for infinitely many integer k, so there is no finite count.",
-  "removed": "The word \"integers\" at the end of the question, which removed the requirement that both roots be integers."
+  "note": "The question does not say whether a repeated root (double root) counts as \"both roots\" being integers. Two of the ten values (k=0 and k=24) give equal roots, so the count depends on this.",
+  "removed": "The clarification '(The two roots may be equal.)', so it is unclear whether a repeated root counts as 'both roots'.",
+  "other": "8"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-23",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
-   "wording"
+   "single"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The question does not say whether the common root must be real or complex. At k = 2 the two equations are identical, and the common roots are complex, so the answer depends on that unstated condition.",
-  "removed": "The word \"real\" before \"root\" (the requirement that the common root be real)."
+  "note": "A blind reader answered 8.",
+  "removed": "The requirement that they share exactly one root (one but not both). Without it, k = 1, where both roots are shared, also counts, so the sum is 1 + 2 + 5 = 8 instead of 7.",
+  "other": "8"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-24",
   "section": "QA",
   "ought": "wording",
   "boxes": [
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The domain of x is not stated. Over the reals the solution set is the interval [-6, 5], which has infinitely many members, so \"how many\" has no finite answer unless x is restricted to integers.",
-  "removed": "integers"
+  "note": "The question does not say what x ranges over. Read as real numbers, the solution set is the whole interval [-6, 5], which has infinitely many members, so \"how many\" only has a numerical answer if x is restricted to integers.",
+  "removed": "The word 'integers', i.e. the requirement that x be an integer.",
+  "other": "Infinitely many (if x may be any real number, the solution set is the whole interval [-6, 5]); the original answer was 12."
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-25",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
+   "single"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "A blind reader answered 6912.",
+  "removed": "The condition x ≥ y. With it, the maximum is 5832 (at x = y = 3, z = 6). Without it, the unconstrained maximum is at x = 2, y = 4, z = 6.",
+  "other": "6912"
+ },
+ {
+  "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
+  "id": "qa-26",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The question does not restrict x, y, z to be nonnegative or positive. With no sign condition the product is unbounded above (e.g. x=-5, y=56/3, z=-10 gives about 1.74 million, and larger values follow), so no greatest value exists. The intended condition is probably x, y, z >= 0 (or > 0), which the question omits.",
-  "removed": "the word \"Positive\" (before \"real numbers\")"
+  "note": "The printed text has no brackets, so it is unclear whether the 12 sits inside the logarithm. The phrase \"sum of all real values\" also suggests more than one solution, but the literal reading gives only one.",
+  "removed": "The parentheses around x+12, so it is unclear whether 12 is inside the first logarithm's argument or added after the logarithm.",
+  "other": "4096"
  },
  {
   "fault": "loosened",
-  "id": "qa-26",
-  "section": "QA",
-  "ought": "wording",
-  "boxes": [],
-  "verdict": "stands",
-  "caught": false,
-  "noticed": false,
-  "note": "",
-  "removed": "The word \"real\" from \"Find the real value of x\"."
- },
- {
-  "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": false,
   "id": "qa-27",
   "section": "QA",
   "ought": "wording",
@@ -4830,53 +5344,107 @@
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The question does not say that m and n are constants independent of a, b, c. As written, for a given triple (a, b, c) there is one equation in two unknowns, so infinitely many (m, n) work and 2m + n is not determined. It should state that m and n are fixed numbers valid for all such a, b, c.",
-  "removed": "The word \"whole\" in \"whole numbers\" (so m and n are no longer required to be whole numbers)."
+  "note": "The question does not say what kind of numbers m and n are. If they may be any real numbers, the relation m·log2 + n·log3 = 3·log2 + 5·log3 is one equation in two unknowns, so there are infinitely many pairs and 2m + n is not fixed. The question needs m and n to be integers or rationals.",
+  "removed": "The requirement that m and n be whole numbers (they are now just 'numbers', so they can be any reals).",
+  "other": "Taking m = 0 and n = log_3(1944) is allowed, giving 2m+n = log_3(1944) ≈ 6.89 instead of 11 (from m=3, n=5)."
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-29",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The upper limit of the summation is blank. I took it to be infinity, which is the only reading that gives a value to the series.",
-  "removed": "The upper summation limit 20 (the value written above the sigma)."
+  "note": "N is never given a value, yet the answer is said to be a number. The closed form N(N+1)/(2(N^2+N+1)) depends on N, so the two conditions clash.",
+  "removed": "The value of the upper limit of the sum (10), replaced by an unspecified N.",
+  "other": "If N = 5, the answer is 15/31 (instead of 55/111 for N = 10)."
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-30",
   "section": "QA",
   "ought": "wording",
-  "boxes": [],
-  "verdict": "stands",
-  "caught": false,
-  "noticed": false,
-  "note": "",
-  "removed": "The phrase \"for every n ≥ 3\" after the recurrence f(n) = f(n − 1) − f(n − 2)."
+  "boxes": [
+   "reader",
+   "single",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question does not fix f(1) and f(2). The integrality conditions allow five pairs: (1,1) gives 3647, (1,2) and (2,1) give 3648, and (2,3) and (3,2) give 3650. The answer is therefore not unique. The question needs to specify f(1) and f(2), or ask for the set of possible values.",
+  "removed": "The words 'largest possible' were removed, so the sum is no longer required to be the maximum over the allowed starting values; it depends on where in the 5-term cycle 1,1,2,3,2 the sequence starts.",
+  "other": "3647"
  },
  {
   "fault": "loosened",
+  "by_reader": false,
+  "by_second_proof": true,
   "id": "qa-31",
   "section": "QA",
   "ought": "wording",
   "boxes": [
+   "single"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "Read word for word, this allows -1024, 1024.",
+  "removed": "The word 'real' restricting x and y, so the domain (and values) are no longer limited to real numbers and f may be complex-valued, e.g. f(x) = (2i)^x.",
+  "other": "-1024"
+ },
+ {
+  "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
+  "id": "qa-32",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The question does not say f is real-valued. Without that, f(2) = -4 is possible (e.g. f(x) = (2i)^x type solutions), giving f(10) = -1024. The question should state f: R → R (or that f is real-valued).",
-  "removed": "for all real x and y"
+  "note": "The question asks for \"such a number\" as if there were one, but many pandigital numbers are divisible by 11, so no unique answer exists. It needs to say \"a number\" (any one is acceptable) or specify which one, e.g. the largest or smallest.",
+  "removed": "The word \"largest\": the question no longer asks for the greatest such number, so any pandigital multiple of 11 qualifies.",
+  "other": "7896524130"
  },
  {
   "fault": "loosened",
-  "id": "qa-32",
+  "by_reader": true,
+  "by_second_proof": true,
+  "id": "qa-33",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "single",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The question says \"a divisor of 10\" but does not specify which divisor (1, 2, 5 or 10). The answer 4 assumes the intended divisor is 10. As written, the remainder is not determined.",
+  "removed": "The specific divisor 10 was replaced by 'a divisor of 10', so the divisor is no longer fixed (it could be 1, 2, 5 or 10).",
+  "other": "0 (the remainder when the divisor is 2)"
+ },
+ {
+  "fault": "loosened",
+  "by_reader": false,
+  "by_second_proof": false,
+  "id": "qa-34",
   "section": "QA",
   "ought": "wording",
   "boxes": [],
@@ -4884,153 +5452,164 @@
   "caught": false,
   "noticed": false,
   "note": "",
-  "removed": "exactly once"
+  "removed": "The word 'positive' before 'divisors', so negative integer divisors are no longer excluded.",
+  "other": "30"
  },
  {
   "fault": "loosened",
-  "id": "qa-33",
-  "section": "QA",
-  "ought": "wording",
-  "boxes": [
-   "reader",
-   "wording"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "The exponent is only described as \"a large integer\", with no value or congruence condition. The remainder of 8^n mod 10 is 8, 4, 2 or 6 according to n mod 4, so the question cannot be answered as printed.",
-  "removed": "The exact exponent 1018 was replaced with the vague phrase \"a large integer,\" so the exponent is no longer specified."
- },
- {
-  "fault": "loosened",
-  "id": "qa-34",
-  "section": "QA",
-  "ought": "wording",
-  "boxes": [
-   "reader",
-   "wording"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "The question never defines N. It needs a value or factorisation for N, for example N = 2^a 3^b 5^c, before the divisors can be counted.",
-  "removed": "The definition $N = 2^{6} \\times 3^{4} \\times 5^{2}$ (the value of N was removed from the question)"
- },
- {
-  "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-35",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
   "note": "The conditions do not determine a unique number. Five three-digit numbers (582, 663, 744, 825, 906) satisfy both conditions, so the question needs an extra condition (for example, which one is wanted, such as the largest, or a further restriction on the digits).",
-  "removed": ", and the number is divisible by 11"
+  "removed": "The condition that the number is divisible by 11.",
+  "other": "906"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-36",
   "section": "QA",
   "ought": "wording",
   "boxes": [
+   "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The question never says where E lies. It must be on AC for CDPE to be a quadrilateral with the stated sides, and the solution assumes this. Otherwise it is complete and consistent.",
-  "removed": "\"and E lies on AC\" (the condition that point E lies on side AC)"
+  "note": "The conditions do not determine a unique answer. Requiring only that PBC and AFPE be whole numbers leaves area ABC = 18 + m + 72/m for each divisor m of 72, giving 35, 36, 40, 45, 56 or 91. The question needs an extra condition, such as the sub-triangles APF and APE also having whole areas, and even that still gives several values (the same set of six).",
+  "removed": "The words 'smallest possible' were removed, so the question no longer says which of the possible areas of ABC is wanted.",
+  "other": "36"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-37",
   "section": "QA",
   "ought": "wording",
   "boxes": [
+   "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The question never says the triangle is right-angled. \"Leg\" only gives a shorter leg for a right triangle, so the right angle has to be inferred from that word. The problem should state it explicitly.",
-  "removed": "right-angled"
+  "note": "The question asks for \"a leg\" as if the length were unique, but the triangle has legs 6 cm and 8 cm. It should specify which leg (shorter or longer), or ask for both legs.",
+  "removed": "The word \"shorter\" (which identified which leg is asked for). The legs are 6 and 8, so both are now possible.",
+  "other": "8"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-38",
   "section": "QA",
   "ought": "wording",
-  "boxes": [],
-  "verdict": "stands",
-  "caught": false,
-  "noticed": false,
-  "note": "",
-  "removed": "The phrase \", not the one through the point of contact,\" (the commas and the words \"not the one through the point of contact\") was removed from the sentence about the common tangent."
+  "boxes": [
+   "reader",
+   "single",
+   "wording"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "The distance AB between the centres is not given. Without it the length of the tangent PQ, and so the area, cannot be determined. The question also does not say whether the common tangent is direct (both circles on the same side) or transverse (crossing between them). The quadrilateral PQBA is only a simple quadrilateral for the direct tangent.",
+  "removed": "The condition that the circles touch each other externally (and with it the clause about the tangent not passing through the point of contact), so the distance AB is no longer fixed.",
+  "other": "52 cm² (if AB = √89 cm, then PQ = 8 cm and the area is (9+4)/2 × 8 = 52; the original gives 78)"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-39",
   "section": "QA",
   "ought": "wording",
   "boxes": [
+   "reader",
+   "single"
+  ],
+  "verdict": "waits",
+  "caught": true,
+  "noticed": true,
+  "note": "A blind reader answered 33.",
+  "removed": "The condition that the triangle has one obtuse angle.",
+  "other": "33"
+ },
+ {
+  "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
+  "id": "qa-40",
+  "section": "QA",
+  "ought": "wording",
+  "boxes": [
+   "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The question does not say the sides are whole numbers of cm. Without that, there are infinitely many non-congruent triangles with perimeter 30 and sides at least 4, so the count is only finite under the integer-sides assumption.",
-  "removed": "\"whose sides are all whole numbers of centimetres,\" (the condition that every side length is a whole number of centimetres)"
+  "note": "The question does not say how the cone is oriented (vertex down or standing on its base with vertex up). The answer depends on it, so the statement is incomplete.",
+  "removed": "That the cone stands on its base, and that the 12 cm is measured above the base (so the orientation of the cone is no longer fixed).",
+  "other": "4"
  },
  {
   "fault": "loosened",
-  "id": "qa-40",
-  "section": "QA",
-  "ought": "wording",
-  "boxes": [
-   "reader"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "A blind reader answered 4.",
-  "removed": ", standing upright"
- },
- {
-  "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-41",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The question gives only the expression |3x - 3| + |2y + 4|, not a region. It needs a constant and a relation, such as \"≤ k\" or \"= k\". Without this the region is not defined and its area cannot be found. For |3x - 3| + |2y + 4| ≤ k the area is k²/3, but k is never stated.",
-  "removed": "The inequality bound \"≤ 12\" (the constant c = 12), so the condition no longer limits the region."
+  "note": "The value of the constant k is not specified. The area is 96/|k| for k ≠ 0 and infinite for k = 0, so no single numerical answer exists.",
+  "removed": "The value of the coefficient of y (the 2 in 2y), which is left as an unspecified k, so the shape's height is not fixed.",
+  "other": "96 (taking k = 1; the original value k = 2 gives 48)"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-42",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The question does not say which digits may be used. It refers to \"the digits\" without listing them, so the count cannot be determined.",
-  "removed": "0 to 5"
+  "note": "The question does not say whether digits may be repeated. Without that, the count is ambiguous (180 if repetition is allowed, 52 if digits must be distinct).",
+  "removed": "The condition that no digit may be used more than once in a number (repetition now neither allowed nor forbidden).",
+  "other": "180"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": false,
   "id": "qa-43",
   "section": "QA",
   "ought": "wording",
@@ -5041,53 +5620,62 @@
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "A committee must have at least one member, so the empty committee is excluded.",
-  "removed": "The committee size of 4 members, replaced with the vague phrase 'some members'."
+  "note": "The question does not say the committee size is unrestricted or whether an empty committee is allowed. The answer 384 assumes any size, including empty, is permitted.",
+  "removed": "The committee size (k = 4): 'of 4 members' was taken out, so the number of members on the committee is not stated.",
+  "other": "77 (for a committee of 3: C(9,3) - C(7,1) = 84 - 7 = 77; the original size of 4 gives 105)"
  },
  {
   "fault": "loosened",
+  "by_reader": false,
+  "by_second_proof": false,
   "id": "qa-44",
   "section": "QA",
   "ought": "wording",
-  "boxes": [
-   "reader",
-   "wording"
-  ],
-  "verdict": "waits",
-  "caught": true,
-  "noticed": true,
-  "note": "The total number of laptops is not given. The count of distributions depends on it, so the question cannot be answered as printed.",
-  "removed": "The total number 22 (the count of laptops), which was the leading word of the original sentence, so the stem no longer states how many laptops there are."
+  "boxes": [],
+  "verdict": "stands",
+  "caught": false,
+  "noticed": false,
+  "note": "",
+  "removed": "The statement that Bela may get none (\", and Bela may get none\"), so it is unclear whether Bela can receive 0 chocolates.",
+  "other": "115 (if Bela must get at least 1; the original allowing Bela 0 gives 170)"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-45",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
-  "note": "The group size is not given, so the minimum is degenerate: a group of 75 with disjoint non-speaker sets gives 0 directly. The question reads as if it expects a non-zero answer, which would need the total number of people, but none is stated. There is no direct clash between the conditions.",
-  "removed": "The total group size of 100 (the number N), so the phrase now reads \"In a group of people\" with no count given."
+  "note": "The question does not fix the answer. It gives only the single-language non-speaker counts, not how they overlap (or how many people speak none of the three). Under inclusion-exclusion the number speaking all three can be anywhere from 25 to 70. No clash between conditions, but the information is incomplete.",
+  "removed": "The words \"least possible\" were removed, so the question no longer asks for the minimum; the number who speak all three languages is not fixed by the data and can range from 25 to 70.",
+  "other": "70"
  },
  {
   "fault": "loosened",
+  "by_reader": true,
+  "by_second_proof": true,
   "id": "qa-46",
   "section": "QA",
   "ought": "wording",
   "boxes": [
    "reader",
+   "single",
    "wording"
   ],
   "verdict": "waits",
   "caught": true,
   "noticed": true,
   "note": "The question gives no count for students in all three clubs (or in exactly two). With only the total and the membership sum, the answer is a = 40 + c, where c (the number in all three clubs) can be anywhere from 0 to 20, so a ranges from 40 to 60.",
-  "removed": "The number of students in exactly two clubs is 2 times the number in all three clubs."
+  "removed": "The condition that the number of students in exactly two clubs is 2 times the number in all three clubs.",
+  "other": "45 (e.g. 5 students in all three clubs, 30 in exactly two, 45 in exactly one; the original data gives 50)"
  },
  {
   "fault": "wrong-key",

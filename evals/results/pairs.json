@@ -1,0 +1,407 @@
+{
+ "questions": 33,
+ "readings": 66,
+ "new": 61,
+ "old": 5,
+ "same": 0,
+ "clearly_new": 28,
+ "clearly_old": 0,
+ "rows": [
+  {
+   "id": "qa-01",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution two states the reusable rule (quantity multiplier = spending multiplier ÷ price multiplier) before the steps and explains why the 10% spending limit gives the least cut, whereas solution one only mentions that rule as an afterthought, so the student is more likely to apply the method to a new question."
+  },
+  {
+   "id": "qa-01",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One explains why the first move works (spending is price times quantity, so the percentages become multipliers and the actual values drop out), justifies the 10% boundary case by noting that more oil means more spending, and ends with a rule the student can reuse, whereas Solution Two just assumes old values of 100 and asserts the boundary without reasoning."
+  },
+  {
+   "id": "qa-02",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution two explains why the ratio is G:B = (32-24):(45-32), that each group's share is inversely proportional to its distance from the average, and it justifies each divisibility condition by checking that 18 and 5, or 78 and 25, share no common factor, so the student can reuse that method on the next question."
+  },
+  {
+   "id": "qa-02",
+   "new_first": true,
+   "better": "old",
+   "why": "Solution two starts by deriving the 8:13 ratio from the glasses count written two ways (45G + 24B = 32(G + B)), so the student sees why the ratio is forced and can rebuild it for any weighted-average problem, whereas Solution one asserts alligation as a shortcut they must already trust and could misapply."
+  },
+  {
+   "id": "qa-04",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two gives the reason for finding the manager share first, works with concrete counts out of 100, and names the trap the student fell into (dividing by all women rather than all employees), so the student can reuse both the hidden-group-size step and the choice of base on the next question."
+  },
+  {
+   "id": "qa-04",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution one justifies its first move (the manager count isn't given, so it must be found from the weighted average) and states the reusable rule explicitly: use the overall figure to get group sizes, then divide by the base the question names (all women, not all employees), whereas Solution two starts its setup without reason and only vaguely says \"pick the right base.\""
+  },
+  {
+   "id": "qa-05",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two shows the arithmetic that Solution One skips (\"works out to a small fraction\" becomes 0.8 + 1.25 - 2 = 0.05), and it states the reason for each move, such as taking S out as a common factor, so the student can reproduce the method on a new question."
+  },
+  {
+   "id": "qa-05",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One explains why the first move divides by (100 + gain)% instead of subtracting, shows the decimal arithmetic in the bracket (0.8 + 1.25 − 2 = 0.05) and the division by 0.05, so no step has to be taken on trust, whereas Solution Two skips the bracket's value and jumps straight to S = 1200."
+  },
+  {
+   "id": "qa-06",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two states the general rule up front (within each pricing band the bill only rises, so the cheapest bill is either the smallest sufficient weight or the exact discount threshold) and justifies both candidates, which the student can reuse on any threshold-discount question, whereas Solution One gives a looser \"try the bulk amount\" check and only sketches why weights between 10 and 12 kg are excluded."
+  },
+  {
+   "id": "qa-06",
+   "new_first": true,
+   "better": "old",
+   "why": "Solution Two justifies why only two candidate weights need checking, by showing that every weight from 10 kg up to 12 kg costs at least Rs 500 and every weight above 12 kg costs more than Rs 480, and its takeaway also warns against costing the billed weight instead of the rice actually handed over, which is the second trap in this question type."
+  },
+  {
+   "id": "qa-07",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two explains why the per-kg approach fails (rotten kg earn nothing, cheap kg sell below cost), which is the reason behind the first move and the lesson the student can reuse, and it fills the 80 × 0.75 = 60 gap that Solution One skips."
+  },
+  {
+   "id": "qa-07",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One explains why per-kg averaging fails (some kg earn nothing and some sell below cost) and why totals work, so the student learns the reason behind the first move, while Solution Two only tells them to work in totals."
+  },
+  {
+   "id": "qa-08",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two derives where the Px² block comes from by expanding (1+x)² and (1+x)³ and showing P and the simple-interest terms cancel, so the student can rebuild the gap formula for any number of years and see why dividing removes the principal, whereas Solution One asserts the block and the 3 + x factor without showing how they arise."
+  },
+  {
+   "id": "qa-08",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One shows how the Px² block arises from expanding (1+x)^n with the P and nPx terms cancelling, and it states why dividing the gaps is the right first move, so the student can rebuild the method for a different number of years, whereas Solution Two asserts both gaps without showing where they come from."
+  },
+  {
+   "id": "qa-09",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution two gives the reason for dividing each payment by 1.1 raised to its number of years and states the general rule of moving everything to one date, which the student can reuse on any loan-repayment question, whereas solution one only gives a procedure for this one setup."
+  },
+  {
+   "id": "qa-09",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One explains why each payment is divided by 1.1 raised to its number of years (money paid later is worth less today), which the student can reuse on any delayed-payment loan, while Solution Two states that rule without justification and skips the arithmetic in step 2."
+  },
+  {
+   "id": "qa-10",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution two states the reusable rule (the average changes by the difference divided by the unchanged group size), so the student can apply it directly to any one-for-one swap, whereas solution one only walks through this case's totals and never shows why the group size is what matters."
+  },
+  {
+   "id": "qa-10",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution one states the reusable rule (the average changes by the difference between the two people divided by the group size), so the student can apply it to any one-for-one swap, whereas solution two only shows a numeric path that depends on the specific totals."
+  },
+  {
+   "id": "qa-11",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two gives the reason for the first move (milk is only removed, never added back, so only milk needs tracking) and explicitly closes the gap about the water put back, which is where students usually go wrong, before stating a reusable rule with V and d."
+  },
+  {
+   "id": "qa-11",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One explains why milk is the quantity to track (it is never put back, so each draw simply multiplies it) and why water is not, which is the reasoning the student needs for the next question, while Solution Two only asserts \"follow the milk\" without that justification."
+  },
+  {
+   "id": "qa-13",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two gives the same reason for separate multipliers and the same reusable rule as Solution One, but it also fills the algebra gaps where a student would get stuck (adding 3m to get 4k = 5m, combining 15t - 8t into 7t, and dividing by 7 to get t = 800), while Solution One skips those steps."
+  },
+  {
+   "id": "qa-13",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One makes the algebra explicit where Solution Two skips it (it shows adding 3m to both sides to get 4k = 5m, and dividing 7t = 5600 by 7), and its closing rule ties the two multipliers into one unit before any rupee amount, which the student can reuse on the next question."
+  },
+  {
+   "id": "qa-15",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two explains why the first move is needed (the speed changes when B leaves, so speeds can be added but days cannot) and gives a reusable check that the parts sum to the whole job, while Solution One only states the rule without the reason."
+  },
+  {
+   "id": "qa-15",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One explains why the first move works (the speed changes partway through, so split at B's departure and add shares rather than days) and ends with a reusable check that the parts sum to the whole job, while Solution Two only asserts the rules without a reason."
+  },
+  {
+   "id": "qa-16",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two shows the linear algebra (90(10−L) = 30(20−L), then expanding and collecting L terms), which Solution One skips with a bare \"⟹ L = 5\", so a student can reproduce the method on a new question without a gap."
+  },
+  {
+   "id": "qa-16",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One shows the algebra that turns the equation 90(10 − L) = 30(20 − L) into L = 5 (expand, collect the L terms, divide), whereas Solution Two jumps straight from that equation to L = 5, leaving the gap the student is most likely to get stuck on. It also states the general rule for reuse: subtract the no-leak filling time, then compare two cases to eliminate the product."
+  },
+  {
+   "id": "qa-17",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two fills the gaps that Solution One leaves: it shows the discriminant calculation (7396 = 86²) and gives the reason for taking the positive root, so the student can verify the quadratic step and not just accept \"a perfect square.\""
+  },
+  {
+   "id": "qa-17",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One shows the discriminant arithmetic (196 + 7200 = 7396 = 86²) and why the sign flips with a negative c, which are the steps a student would otherwise have to guess, while Solution Two just asserts that the discriminant is a perfect square."
+  },
+  {
+   "id": "qa-18",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two explains why the saving is halved (the cut stretch is removed from both the outbound and return drives) and states a reusable rule for turning the leftover time into a distance before the station, whereas Solution One asserts the halving and has a muddled step 3 about where the meeting falls relative to 6:00."
+  },
+  {
+   "id": "qa-18",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One's closing rule says what the halved number means (minutes of driving before the end point), which tells the student how to convert it into a clock time in the next question, while Solution Two's rule is tied to walker-and-vehicle meetings and does not say what the result represents."
+  },
+  {
+   "id": "qa-19",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two shows why the plain mean works for equal time parts (T cancels in the distance-over-time calculation), so the student can rebuild the rule for a new question, whereas Solution One only states the rule."
+  },
+  {
+   "id": "qa-19",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One explains why the plain mean works for equal times (T cancels, so each speed gets equal weight) and contrasts it with the equal-distance rule, so the student can reason about the next mixed-blocks question rather than only copy the steps."
+  },
+  {
+   "id": "qa-20",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two shows why the count is a + b: after a + b meetings the faster runner has run exactly a whole laps so the points repeat, and the lowest-terms ratio ensures no earlier repeat, which the student can reuse on any new ratio, whereas Solution One asserts the spacing and the total without showing why the cycle closes at 12."
+  },
+  {
+   "id": "qa-20",
+   "new_first": true,
+   "better": "old",
+   "why": "Solution Two opens with the reason for its approach (meeting points are evenly spaced fractions of the track, so the count is the denominator of the reduced ratio), and each step follows directly from the one before, which the student can reapply to same-direction and other track problems, whereas Solution One's meeting-count argument leans on an unexplained jump to \"12\" and repeats its gcd check without adding new reasoning."
+  },
+  {
+   "id": "qa-21",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two justifies its steps: it shows why moving x by 4 and y by -3 keeps the total unchanged, why 4 is the smallest step, and why the search can stop at 10 pens, so the student can rebuild the method on a new equation. Solution One states the same pattern without that reasoning, leaving the student to memorize it."
+  },
+  {
+   "id": "qa-21",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One explains why each move works (dividing by 5 keeps the solutions unchanged, the identity shows why the step is 4 and 3, and the pens-stay-ahead argument shows when to stop searching), so the student gets a reusable method, while Solution Two gives the same steps and formula without those reasons."
+  },
+  {
+   "id": "qa-23",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two explains why subtracting works (a common root makes the difference zero) and why only one equation needs checking in each case, and both ideas carry over to the next question, whereas Solution One's opening is muddled (\"removes the constant, not the x² term\") and gives no reason for the first move."
+  },
+  {
+   "id": "qa-23",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One gives the reasons behind each move, including that a common root makes the difference zero, that a root of the difference only needs checking against one equation, and that 0 must not be divided out, so the student can reuse the method on a new problem, while Solution Two states the same steps with less justification."
+  },
+  {
+   "id": "qa-24",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two explains why the overshoot is halved (outside the points the sum is the gap plus twice the overshoot) and that the allowance applies to each side separately, which is the reasoning the student can reuse for $|x-a|+|x-b|\\le c$; Solution One only asserts that the extra is \"shared equally\" without showing why."
+  },
+  {
+   "id": "qa-24",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One explains why the extra is halved (outside the points the sum is the gap plus twice the overshoot) and ends with a general formula, (c − gap)/2 past each point, which transfers to new values of c and the gap, while Solution Two only asserts \"split the extra equally.\""
+  },
+  {
+   "id": "qa-26",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution two says why the first move works (the unknown is the base, so flipping that log gives every term base 2) and justifies the multiplication step (x ≠ 1 means log₂x ≠ 0), while its closing rule states the reusable technique, whereas solution one just asserts the first move and skips that justification."
+  },
+  {
+   "id": "qa-26",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One states the reason for the first move (the unknown base must be flipped so every log shares base 2), justifies the multiply-through step with x≠1, and gives a general rule the student can reuse on the next base-unknown log equation, whereas Solution Two skips that justification and relies on a one-off rewriting as log_x(x+12)."
+  },
+  {
+   "id": "qa-27",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two explains why the reciprocals 1/a, 1/b, 1/c act like logarithms and derives each exponent relation from raising the bases to the powers 1/a, 1/b, 1/c, so the student can reuse the method on the next question, whereas Solution One asserts the setup (2 = k^{1/a}, etc.) without justifying it."
+  },
+  {
+   "id": "qa-27",
+   "new_first": true,
+   "better": "old",
+   "why": "Solution Two sets up the common value k and writes each base as k raised to its reciprocal exponent, so every step follows directly and its closing rule (set a common base, factor into primes, compare exponents) transfers to other equal-power problems, whereas Solution One's detour through base 2 is tied to that one choice of base and its \"behave like logs\" takeaway is vaguer."
+  },
+  {
+   "id": "qa-31",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two derives the power form from the additive rule by splitting the input into ones, and it justifies the positive root with f(0.5)·f(0.5) > 0, so the student can reuse the whole method, whereas Solution One asserts f(x) = r^x and the positivity of r without showing where either comes from."
+  },
+  {
+   "id": "qa-31",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One justifies the sign of r, using the \"not zero\" condition to show f(t) ≠ 0 and then f(1) = f(1/2)², which the student can reuse on other product-rule problems, while Solution Two just asserts that r must be positive and the f(x) = r^x form without showing why."
+  },
+  {
+   "id": "qa-32",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two states the general method (build from the left, biggest digit first, keep a digit only if the rest can still finish the sum) and explains why that works, so the student can reuse it on the next question, whereas Solution One only tries one prefix and never justifies why building from the front gives the largest number."
+  },
+  {
+   "id": "qa-32",
+   "new_first": true,
+   "better": "old",
+   "why": "Solution One's step 3 explains the logic behind building from the left (a bigger early digit beats anything later) and a keep-only-if-finishable rule, which is the reusable method, while Solution Two just asserts the prefix works and jumps to the answer, though Solution One's repeated re-explanation makes it longer, so Solution Two is more concise and still shows the key checks."
+  },
+  {
+   "id": "qa-33",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two explains why the last digits cycle (each depends only on the previous one) and why the exponent is reduced mod the cycle length rather than mod 10, and it covers the remainder-0 case, so the student can apply the method to a new base or exponent, whereas Solution One gives only a bare rule (\"use 4 in place of 0\") with no reason behind it."
+  },
+  {
+   "id": "qa-33",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One justifies the cycle (each last digit depends only on the one before it) and explains why a remainder of 0 maps to the fourth power, so the student can reuse the reasoning on other bases, whereas Solution Two states the mod-4 and \"use 4 in place of 0\" rules without any reason."
+  },
+  {
+   "id": "qa-34",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two explains why only the power of 3 changes between 12 and lcm(12, 18), and it states the general rule (choices = power in N − power in d + 1, multiplied across primes) that the student can reuse on the next divisor-counting question, whereas Solution One gives only the lcm step and the subtraction rule."
+  },
+  {
+   "id": "qa-34",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One explains why the counting works (12 and lcm(12, 18) = 36 share the power of 2, so only the range of b changes) and ends with a general rule for the next question, while Solution Two states the lcm rule without showing why it applies."
+  },
+  {
+   "id": "qa-36",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two justifies the y = z step through both side ratios, states the reusable rule (take the divisor pair closest to √N, then round the bound up and check it is reached), and avoids Solution One's unexplained jump to \"y = z\" and its unexplained claim that t = 8 \"reaches this bound.\""
+  },
+  {
+   "id": "qa-36",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One states why drawing AP works (the equal triangles at B and C make it cut the quadrilateral into equal halves), names the triangles behind each ratio so no step is skipped, and gives a reusable rule for minimising t + N/t: take the divisor pair nearest √N, round the bound up, and check that a divisor reaches it."
+  },
+  {
+   "id": "qa-37",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two explains why the sum alone is not enough and why the positive root is taken, so each step is motivated, and it ends with a general rule (smaller leg = half of sum minus difference) the student can reuse, whereas Solution One uses the squared-difference identity and jumps from (q-p)² = 4 to \"differ by 2\" without justification."
+  },
+  {
+   "id": "qa-37",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One explains why the difference is needed (many leg pairs share the same sum), why the positive root is taken, and the general rule that a sum and a difference fix two numbers, so the student can reuse the reasoning on a new problem, whereas Solution Two states the same steps without those reasons."
+  },
+  {
+   "id": "qa-38",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two justifies the auxiliary rectangle and the subtraction AM = AP - PM step by step, explains why the parallel line turns PQ into a leg, and ends with a general method covering both direct and transverse tangents, whereas Solution One asserts the construction without justification and gives only a special-case formula for touching circles."
+  },
+  {
+   "id": "qa-38",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One justifies the key construction (BMPQ is a rectangle, so PM = BQ and the leg is 9 - 4) and generalises it to any common tangent, direct or transverse, for any two circles, whereas Solution Two asserts its leg without reason and closes with a shortcut formula that only works for touching circles."
+  },
+  {
+   "id": "qa-40",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two states why the method works (the water is a frustum, the empty part is a similar cone at the tip, and the frustum's top radius is never needed) and gives a reusable rule for partly filled cones, including when to use the empty cone directly, so the student can apply it to the next question."
+  },
+  {
+   "id": "qa-40",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One gives the reason for the first move (the empty tip is a similar cone, so the frustum's top radius and formula are never needed) and says why step 5 works (pouring conserves volume), and its closing rule also covers the case where the empty part is the answer, which Solution Two does not."
+  },
+  {
+   "id": "qa-41",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two explains why the region is a diamond and shows where the 4 and 6 come from (12 ÷ 3 and 12 ÷ 2), which is the step a student is most likely to get wrong, while Solution One just states those values, and its closing rule also explains why shifts leave the area unchanged and coefficients alone set the size."
+  },
+  {
+   "id": "qa-41",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One explains why the first move works (any region of the form |x-h|/A + |y-k|/B ≤ 1 is a diamond, so only A and B are needed and the four-case split is unnecessary), and it states why shifts leave the area unchanged, which gives the student a reusable rule for the next question."
+  },
+  {
+   "id": "qa-45",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two starts from the reason for the first move (everyone either speaks all three or misses at least one, so all three = 100 minus the miss count), justifies the upper bound with the union-versus-sum fact, and then checks feasibility, while Solution One asserts \"the fewer who miss, the more who speak all three\" and the non-overlap maximum without explaining why, so the student gets a reusable complement-and-bound method rather than just the answer."
+  },
+  {
+   "id": "qa-45",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One justifies its first move: all-three equals 100 minus the number who miss at least one language, and that union is at most the sum of the three groups, so the student can rebuild the method for any similar question, including the feasibility check and the never-below-zero caveat."
+  },
+  {
+   "id": "qa-46",
+   "new_first": false,
+   "better": "new",
+   "why": "Solution Two opens with the reason for the first move (membership total minus head count cancels the exactly-one group), states the reusable strategy of solving for the groups the question does not ask about first, and ends with a check, whereas Solution One reaches the same answer without explaining why the subtraction works in its steps."
+  },
+  {
+   "id": "qa-46",
+   "new_first": true,
+   "better": "new",
+   "why": "Solution One explains why subtracting the head count from the membership total removes the exactly-one group (each one-club student is counted once in both) and turns that into a reusable rule for similar problems, whereas Solution Two starts with generic variable setup and only shows the cancellation as a step."
+  }
+ ]
+}

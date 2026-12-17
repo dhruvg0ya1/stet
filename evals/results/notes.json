@@ -1,6 +1,6 @@
 {
  "audit": {
-  "lead": "I drew 100 questions at random from the test set of AQuA-RAT, a public collection that many models are graded on. Two models solved each one without being shown the key, and each wrote a program to check itself. Both found something wrong with 17. Each of those was worked out again from scratch, and all 17 are faulty.",
+  "lead": "I drew 100 questions at random from the test set of AQuA-RAT, a public collection that many models are graded on. Two models solved each one without being shown the key, and each wrote a program to check itself. It came to about ₹1 a question. Both found something wrong with 17. Each of those was worked out again from scratch, and all 17 are faulty.",
   "examples": [
    {
     "id": "aqua-test-245",
@@ -136,6 +136,8 @@
    ]
   ]
  },
- "guessing": "The writer now sends six wrong options and two wordings of the right one. A small model that has lost the passage ranks them, and the ones it finds most convincing are printed. If it still picks the key, it says what gave it away and the question is written again. That works against the small model. A stronger one, which had no say in the choice, still finds the key nearly every time. The options are only as hard as the reader they were written against, so the next round should be written against the strongest reader there is.",
- "second_proof": "The one that did not is the train question, qa-18. The slip is in the second program, which puts 6:40 pm at 80 minutes after 5 pm. The question waits for a person all the same, because the checks cannot know whose slip it was."
+ "guessing": "The writer now sends six wrong options and two wordings of the right one. A model that has lost the passage ranks them, and the ones it finds most convincing are printed. If it still picks the key, it says what gave it away and the question is written again. Each round helped against the model it was written for and did little against the other, so the options are only as hard as the reader they were written against. The bank keeps the better question from the two later rounds. What is still guessed nearly every time waits for a person.",
+ "second_proof": "The one that did not is the train question, qa-18. The slip is in the second program, which puts 6:40 pm at 80 minutes after 5 pm. The question waits for a person all the same, because the checks cannot know whose slip it was.",
+ "repeats": "The eight copies that got away are of two kinds. Three have six or seven numbers in them, which is too many to try in every order. The other five work their answer out in steps that only make sense near the question's own numbers, so the test numbers leave nothing to compare.",
+ "missing": "The three that got by are the mildest cuts, such as the word “positive” in front of “divisors”. A student would still reach one answer, so whether they are faults at all is a matter for a teacher."
 }

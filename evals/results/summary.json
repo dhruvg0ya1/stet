@@ -2,14 +2,15 @@
  "questions": 87,
  "asked_of_panel": 81,
  "verdicts": {
-  "stands": 80,
-  "waits": 7,
+  "stands": 75,
+  "waits": 12,
   "struck": 0
  },
  "cost": {
-  "qa_usd": 0.1791,
-  "qa_rupees": 17.0,
-  "qa_median_s": 45,
+  "qa_usd": 0.2712,
+  "coach_usd": 0.0941,
+  "qa_rupees": 25.8,
+  "qa_median_s": 46,
   "first_try": {
    "k": 36,
    "n": 45,
@@ -19,10 +20,12 @@
   },
   "set_usd": 0.0819,
   "set_rupees": 7.8,
-  "reading_usd": 0.183,
-  "reading_rupees": 17.4,
-  "tokens_out": 9573,
-  "rate": 95
+  "reading_usd": 0.6792,
+  "reading_rupees": 64.5,
+  "tokens_out": 9414,
+  "rate": 95,
+  "audit_usd": 0.0113,
+  "audit_rupees": 1.07
  },
  "level": {
   "n": 87,
@@ -34,15 +37,15 @@
    "high": 0.7363
   },
   "within_one": {
-   "k": 82,
+   "k": 83,
    "n": 87,
-   "share": 0.9425,
-   "low": 0.8724,
-   "high": 0.9752
+   "share": 0.954,
+   "low": 0.8877,
+   "high": 0.982
   },
   "lower_n": 25,
   "higher_n": 6,
-  "kappa": 0.4059,
+  "kappa": 0.4326,
   "table": [
    [
     5,
@@ -55,8 +58,8 @@
     5
    ],
    [
-    5,
-    12,
+    4,
+    13,
     17
    ]
   ],
@@ -93,11 +96,11 @@
   "panel_n": 0
  },
  "second_proof": {
-  "k": 45,
+  "k": 44,
   "n": 45,
-  "share": 1.0,
-  "low": 0.9213,
-  "high": 1.0
+  "share": 0.9778,
+  "low": 0.8843,
+  "high": 0.9961
  },
  "keys": {
   "A": 16,
@@ -106,10 +109,16 @@
   "D": 15
  },
  "closed_book": {
+  "model": "claude-sonnet-5-5",
   "n": 12,
-  "right": 53,
+  "right": 46,
   "of": 60,
-  "always": 10
+  "always": 7,
+  "other": {
+   "model": "claude-haiku-5-5",
+   "right": 32,
+   "of": 60
+  }
  },
  "level_three": {
   "questions": 14,

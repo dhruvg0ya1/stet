@@ -1,0 +1,389 @@
+{
+ "n": 30,
+ "full": {
+  "0": 0,
+  "1": 0,
+  "2": 0,
+  "3": 3,
+  "4": 27
+ },
+ "thin": {
+  "0": 2,
+  "1": 18,
+  "2": 10,
+  "3": 0,
+  "4": 0
+ },
+ "mean_full": 3.9,
+ "mean_thin": 1.27,
+ "told_apart": {
+  "k": 30,
+  "n": 30,
+  "share": 1.0,
+  "low": 0.8865,
+  "high": 1.0
+ },
+ "below_three": [],
+ "rows": [
+  {
+   "id": "qa-31",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening says to find a step that fits a whole number of times into both inputs, and says why that leaves one root and one power. Each line follows from the one before, including the f(0.5)² argument that r > 0, and the closing lines give a reusable rule: use a common step, then keep the positive root."
+  },
+  {
+   "id": "qa-41",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening says to spot the diamond form |x-h|/A + |y-k|/B ≤ 1 and why that skips the four cases, every step follows (3|x-1| + 2|y+2| ≤ 12 gives 4 and 6, diagonals 8 and 12, area 48), and the closing line gives the reusable rule area = 2AB, with only a loose phrase in step 3 (\"x reaches 4\" means 4 units from the centre) keeping it from being flawless."
+  },
+  {
+   "id": "qa-24",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening line reads each absolute value as a distance to a fixed point and says this is why no cases are needed. Every step then follows (gap 7, extra room 4, overshoot 2 on each side, range -6 to 5, 12 integers), and the closing rule (c minus gap)/2 past each point carries over to the next question of this kind."
+  },
+  {
+   "id": "qa-18",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening says to subtract the 10-minute early start first and that this removes any need for speeds or distances, and steps 1-4 each follow from the one before (the 5:45 meeting time and the 45-minute answer both check out), and the closing line gives a portable rule: subtract the early start, then halve what's left."
+  },
+  {
+   "id": "qa-09",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening says what to notice (a loan equals the sum of the payments brought back to today, and the 2× link leaves one unknown and one equation), every step follows and checks out (12100/1.1 + 24200/1.21 = 11000 + 20000 = 31000), and the last line gives a reusable method: pick one date, move everything to it, and set the two sides equal."
+  },
+  {
+   "id": "qa-12",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening names the first move (measure gaps from 40% so the excess balances the shortfall) and says why it helps (a short equation, then one stepping variable); every line checks out (20x+5y=20z, 5z−3x=90, x=5j, z=18+3j, y=72−8j, j=1..8, so 8 ways), and the last line gives a method that carries to the next question."
+  },
+  {
+   "id": "qa-01",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening says to turn each percentage into a multiplier and that price and quantity drop out, so one division gives the answer. Step 2 explains why the \"at most 10%\" limit is used as an equality, every step follows, and the closing line gives a rule that transfers to the next question."
+  },
+  {
+   "id": "qa-22",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening says to drop the discriminant and use sum and product to eliminate k, so the problem becomes counting factor pairs of 36. Every line checks out: (r-6)(s-6)=36, 5 positive plus 5 negative unordered pairs, k=12+d+36/d is at least 24 or at most 0 so no k repeats, total 10 (A). The closing line gives a transferable rule: when a parameter is in both the sum and the product, remove it and factorise."
+  },
+  {
+   "id": "qa-34",
+   "kind": "full",
+   "score": 3,
+   "why": "All steps are true and follow, and the closing rule carries over, but the opening \"notice\" (only the exponent of 3 differs, so only b changes) is never used to shorten the work: it would give b=1 only, so 5×1×3=15 directly, yet the solution still computes 60−45."
+  },
+  {
+   "id": "qa-46",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening says to subtract the head count from the membership total because the exactly-one group cancels, and that is why the solution is short; every step then follows (120−80=2x+2x, x=10, two-club group 20, 80−20−10=50, and the check 50+40+30=120 works), and the last line gives a rule the student can reuse."
+  },
+  {
+   "id": "qa-06",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening says what to notice first (Ravi pays for shown kg, so convert need to shown kg, and a threshold discount leaves only two candidate bills). Every step then follows from that (10 kg gives Rs 500, 12 kg gives Rs 480, cost on the 9.6 kg actually handed over is Rs 384, profit is Rs 96), and the closing line gives a rule that works on the next threshold-discount question."
+  },
+  {
+   "id": "qa-39",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening says to fix the longest side c, so a+b is fixed and \"obtuse\" becomes a lower bound on ab. That is why only c = 17, 18, 19 need checking. I checked every step: the bound ab > 40(20−c), the c = 16 cutoff (144 < 160), the counts 8, 7 and 3, the exclusion of the right triangle (8,15,17), and the total of 18. All are correct, and the closing rule ab > (p/2)(p−2c) works for other perimeters. The only small gaps are that \"c ≥ 14\" and \"smaller c do even worse\" are stated without a line of proof."
+  },
+  {
+   "id": "qa-03",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening sentence names what to notice (same pass mark, so score difference = shortfall + margin, which is also a percentage difference), every step follows (24, 8%, 300, which checks out), and the closing line gives a transferable rule for the next question."
+  },
+  {
+   "id": "qa-25",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening says to check the AM-GM point (2,4,6) against x ≥ y, and it fails. It then explains why the maximum must lie on x = y, which turns the product into (tz)^3 and makes one AM-GM step enough. The last line gives a rule that works on similar problems, and I checked every step and the answer 5832."
+  },
+  {
+   "id": "qa-36",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening paragraph names the plan (join AP, reduce the total to 18 + t + 72/t, take the divisor nearest √72), every step checks out (e.g. y(b−6)=36, t=8 gives 14 + 9 + 12 = 35, and 18 + 2√72 > 34), and the closing rule on rounding up the AM-GM bound and checking that a divisor pair reaches it carries over to the next question."
+  },
+  {
+   "id": "qa-23",
+   "kind": "full",
+   "score": 3,
+   "why": "The opening move (subtract, because the constants match) is explained, every step checks out, and the takeaway is good, but the stray lines \"The line is shown at k = 5\" (step 2) and \"The line is shown at k = 2\" (step 4) are inaccurate, since the displayed lines are the factorizations and not evaluations at those k values, so the write-up falls short of a clean 4."
+  },
+  {
+   "id": "qa-15",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening says what to notice (the speed changes when B leaves) and why days must become daily shares, every step follows with correct arithmetic (1/8, 1/2, 1/2, 6, 10), and the closing line gives a reusable rule for any \"someone joins or leaves\" problem, though step 4's \"12 days for each full job\" wording is clumsy."
+  },
+  {
+   "id": "qa-44",
+   "kind": "full",
+   "score": 4,
+   "why": "I checked every figure (220, 20, 200, the six forbidden pairs summing to 30, and 170) and all are correct; the opening names what to notice (case-by-case needs 6 cases and the minimum changes partway) and why complement is shorter (a≤b forces both shares into 3-5), and the closing line gives a reusable rule, though its last sentence is slightly loose."
+  },
+  {
+   "id": "qa-14",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening line says to notice that the fixed total must be a multiple of each ratio's sum of parts (9, 7, 11, so T = 693m) and that the gift bound then fixes m. Every step follows from the one before, including 4/9−3/7 = 1/63 giving a gift of 11m, so m ≥ 2 and T = 1386. The closing line gives a rule that carries to the next question."
+  },
+  {
+   "id": "qa-32",
+   "kind": "full",
+   "score": 3,
+   "why": "Every line is true and follows, and the closing summary gives a reusable method (fix the digit sum, then build from the left and keep a digit only if the rest can still finish). It scores 3 because step 3 jumps to \"Try 98765\" without saying why the biggest prefix is the first thing to test, and stray fragments like \"\\frac{45 + 11}{2} = 28\" and \"28 - 21 = 7\" are pasted in unexplained."
+  },
+  {
+   "id": "qa-26",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening line names what to notice (the unknown is in the base) and the reason for flipping (every log then has base 2 and the equation becomes a quadratic), each step follows from the last with no false line (x=4 checks: 4·½=2), and the closing rule, \"flip to a fixed base, then check each root against the base as well as the argument\", carries over to the next question."
+  },
+  {
+   "id": "qa-08",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening line names what to notice (both gaps share the factor P·x², so dividing cancels P), every step follows with the algebra checked (Px²=500, Px²(3+x)=1600, 3.2=3+x, r=20%), and the closing rule on dividing two figures that share an unknown carries over to the next question of this kind."
+  },
+  {
+   "id": "qa-02",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening paragraph says to use alligation first because it makes the class 21m with one unknown, every step (8:13, 18m/5, 78m/25, m=25, 525) checks out numerically, and the closing line gives a transferable method: alligation, then each group as ratio×m, then integrality per group."
+  },
+  {
+   "id": "qa-04",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening says to find the manager share first and why (the 50% is a weighted average of 90% and 40%), every step from 90x+40(1-x)=50 to 18/50=36% follows and checks out, and the closing line gives a portable idea: use the weighted average to get group sizes, then divide by the base the question asks for."
+  },
+  {
+   "id": "qa-05",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening says to notice the equal selling price and take it as the single unknown, which gives the one-step equation. Every line is correct (A=0.8S, B=1.25S, 0.05S=60, S=1200, B=1500), and the closing rule of dividing by (100±%) and never taking the per cent off S carries over to the next question."
+  },
+  {
+   "id": "qa-17",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening paragraph names what to notice first (equal speed makes the job a fixed 450 worker-days, so the growing team is an AP sum) and why that leaves one equation, every step checks out (n(n+7)=450 gives n=18, and the day-18 check gives 450), and the closing line gives a rule that carries over to the next question."
+  },
+  {
+   "id": "qa-19",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening says to notice that equal times make the second half a plain mean, and step 2 shows why T cancels. Every step then follows to 240/6 = 40, and the closing rule (equal times give the plain mean, equal distances give the harmonic mean, and mixed trips are solved block by block) carries over to the next question."
+  },
+  {
+   "id": "qa-38",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening line spots the right trapezium and says why the parallel from B helps (\"turns the missing PQ into a leg of a right triangle\"), every step then follows to 12 and 78, and the closing line gives a rule for both direct and transverse tangents that works on the next question."
+  },
+  {
+   "id": "qa-13",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening explains why the incomes and expenses need separate multipliers (nothing says the two ratios share a scale) and why the solution is short (everything ends up in one unit t). Every step checks out (4k=5m, k=5t, m=4t, 7t=5600, 4k=16000), and the closing line gives a rule that carries over to similar questions."
+  },
+  {
+   "id": "qa-35",
+   "kind": "full",
+   "score": 4,
+   "why": "The opening says to notice that b cancels in the reversal gap, so 99(a−c)=297 gives a−c=3. Every later step follows and checks out (825−528=297, digit sum 15, 825=11·75). The closing line leaves one reusable idea: pair the reversal gap with the 11 test and a parity check."
+  },
+  {
+   "id": "qa-31",
+   "kind": "thin",
+   "score": 1,
+   "why": "Step 1 uses r and claims f(4) = r^4 without ever defining r as f(1) or showing f(n) = f(1)^n, and step 2's \"r > 0\" skips the needed argument that f is never zero, so the steps don't follow from each other."
+  },
+  {
+   "id": "qa-41",
+   "kind": "thin",
+   "score": 2,
+   "why": "Every line is true and the answer 48 is right, but the solution never says to factor out the coefficients to reach the |x-h|/a + |y-k|/b ≤ 1 form, and it never says why the diagonals are 2a and 2b (step 3 just gives 8 and 12), so the student sees only the calculation and not how to start the next one."
+  },
+  {
+   "id": "qa-24",
+   "kind": "thin",
+   "score": 1,
+   "why": "Line 3 uses 4/2 = 2 when the 4 (which is 11 − 7) was never computed, and the solution never says that 7 is the sum of the distances between −4 and 3 or that each end must extend by 2, so the steps don't follow from each other, even though every line is true and the answer 12 is right."
+  },
+  {
+   "id": "qa-18",
+   "kind": "thin",
+   "score": 2,
+   "why": "Every line is true and the answer of 45 is right, but it only shows bare arithmetic (for example, \"10 + 5 = 15\" has no label saying it is the minutes before 6:00 when they met), and it never says to notice that the car's saved time is split between going and returning, so the student couldn't start the next one."
+  },
+  {
+   "id": "qa-09",
+   "kind": "thin",
+   "score": 2,
+   "why": "The arithmetic is correct throughout (31000×1.21 = 37510, 37510/3.1 = 12100, 2x = 24200), but line 1 starts with \"Then:\" and never defines x as the first payment. It also never says why each payment is divided by 1.1 or 1.1² (equate the loan to the present value of the payments), so the student sees only the calculation and not how to start the next one."
+  },
+  {
+   "id": "qa-12",
+   "kind": "thin",
+   "score": 1,
+   "why": "Every line is true (I checked: j = 1 to 8 gives 8 ways), but line 5 jumps from the parametrisation x=5j, y=72-8j, z=18+3j to \"the answer is 8\" without the bounds x≥1 and y≥1 (so 1≤j≤8) that give the count, and it never defines x, y, z or explains line 1 or why x must be a multiple of 5."
+  },
+  {
+   "id": "qa-01",
+   "kind": "thin",
+   "score": 1,
+   "why": "Step 2 brings in q, which is never defined as the new quantity as a fraction of the old, and it turns the \"≤\" of step 1 into \"=\" without saying that the least cut matches the largest allowed spending, so a step is missing even though 12% is correct."
+  },
+  {
+   "id": "qa-22",
+   "kind": "thin",
+   "score": 1,
+   "why": "The answer of 10 is right and the factoring in line 2 is a good move, but the steps after it don't follow: line 3 counts 9 divisors and takes (9+1)/2 = 5 without saying these are the positive divisors of 36 or why that gives unordered pairs, line 4 uses d without defining it, and line 5 adds 5+5 without ever mentioning the negative factor pairs or checking that the k values are distinct."
+  },
+  {
+   "id": "qa-34",
+   "kind": "thin",
+   "score": 2,
+   "why": "The arithmetic is correct (60, lcm 36, 45, 15), but the solution never says that \"multiple of 12\" means a≥2, b≥1, c≥0, that \"multiple of both 12 and 18\" means \"multiple of 36\", or why you subtract. A student would not know how to start the next problem."
+  },
+  {
+   "id": "qa-46",
+   "kind": "thin",
+   "score": 1,
+   "why": "Line 1, \"120 - 80 = 2x + 2x\", comes from nowhere: the solution never defines x as the number in all three clubs, and it never explains that 120 − 80 counts the extra memberships (1 for each two-club student, 2 for each three-club student). Because that step is missing, the student can't see why the rest follows, even though the arithmetic and the answer of 50 are correct."
+  },
+  {
+   "id": "qa-06",
+   "kind": "thin",
+   "score": 2,
+   "why": "Every line is true and the answer of 96 is right, but the solution only shows the calculation: step 3 brings in 12 kg with no reason (the discount threshold, and that 9.6 kg actual still meets the 8 kg need), and it never says to compare \"exactly enough\" with \"enough to get the discount\", so the student couldn't start the next one."
+  },
+  {
+   "id": "qa-39",
+   "kind": "thin",
+   "score": 0,
+   "why": "Line 2 is false: with s = 40, (s−c)(s+c) = (40−c)(40+c), not 40(40−2c), and line 1 wrongly sets a²+b² = s²−2ab. Beyond that, lines 3 and 6 (144<160, 8×15=120) are unexplained and c is never stated, even though the final count of 18 happens to be right."
+  },
+  {
+   "id": "qa-03",
+   "kind": "thin",
+   "score": 2,
+   "why": "The arithmetic is correct and each line follows, but the solution never explains why the gap between the two scores (14 + 10 = 24 marks) must equal the 8% difference, so line 1 is an unexplained first move and the student gets no idea to reuse on the next one."
+  },
+  {
+   "id": "qa-25",
+   "kind": "thin",
+   "score": 0,
+   "why": "Line 1 is false: x/1 = y/2 = z/3 = 2 would mean x=2, y=4, z=6, which breaks x ≥ y, and the solution later uses x=y=t, which contradicts that line. The solution never defines t, and it never says that the x ≥ y constraint is what makes the maximum occur at x=y."
+  },
+  {
+   "id": "qa-36",
+   "kind": "thin",
+   "score": 1,
+   "why": "Step 1 appears from nowhere, with y, b and t never defined and no area-ratio reasoning behind it, and step 3 (T = 18 + t + 72/t) does not follow from step 2 (y(b − 6) = 36). Step 4 then jumps to \">34\" with no mention that quadrilateral area can be a half-integer (so t must divide 72), which is what lets t = 8 give 35."
+  },
+  {
+   "id": "qa-23",
+   "kind": "thin",
+   "score": 1,
+   "why": "Every line is true, but line 6 jumps to \"5 + 2\" after lines 2 and 4 both gave k = 1. The solution never says k = 1 is dropped because both roots are shared (0 and -1), so the check for \"exactly one\" is missing; it also never says that line 1 means a common root must be 0 or 2k-3."
+  },
+  {
+   "id": "qa-15",
+   "kind": "thin",
+   "score": 2,
+   "why": "The arithmetic is correct from line 1 to line 6, but each line is a bare \"Then:\" calculation. It never says to treat the job as one whole and add the daily rates, or to find what is left for A alone, so a student would not know how to start the next one."
+  },
+  {
+   "id": "qa-44",
+   "kind": "thin",
+   "score": 1,
+   "why": "Every number is true and 170 is right (I checked it by direct enumeration), but line 4 uses 200 though no line computes it (it needs 220 − 20, which is never written), and no line says what 220, 20 or 30 count, so the student can't follow the steps or learn how to start."
+  },
+  {
+   "id": "qa-14",
+   "kind": "thin",
+   "score": 1,
+   "why": "Line 1 asserts T = 693m with no reason (T must be a multiple of 9, 7 and 11 so the shares stay whole), and line 2 brings in 4/9 T and 3/7 T without saying where they come from, so the opening steps don't follow from anything and the student can't tell how to start."
+  },
+  {
+   "id": "qa-32",
+   "kind": "thin",
+   "score": 1,
+   "why": "Line 3 (\"28 - 21 = 7\") uses a 21 that never appears: O and E are never defined, and nothing says 21 is the sum of the odd-place digits 9, 7 and 5 in a prefix 98765 that was never justified, so the steps don't follow from each other and the arrangement of the last digits is never shown."
+  },
+  {
+   "id": "qa-26",
+   "kind": "thin",
+   "score": 1,
+   "why": "Step 2 jumps from log_2(x+12)·log_x 2 = 2 to log_2(x+12) = 2log_2 x without ever stating the change of base log_x 2 = 1/log_2 x (the key move), and step 3 also skips x+12 = x² before the quadratic, so the steps don't follow from each other and no idea is left to carry over."
+  },
+  {
+   "id": "qa-08",
+   "kind": "thin",
+   "score": 1,
+   "why": "Step 1 starts with \"Then:\" and uses x and P without defining them (x = r/100, P = principal), so step 4's \"r/100 = 3.2 − 3\" doesn't follow from anything stated; the algebra is true, but it never says why to look at the CI-SI difference or why dividing the two equations is the first move."
+  },
+  {
+   "id": "qa-02",
+   "kind": "thin",
+   "score": 1,
+   "why": "Nothing is false, but the step from lines 3-4 to line 5 is missing: it never says 18m/5 and 78m/25 must both be whole numbers, so m must be a multiple of 25 and m = 25 is the smallest, so \"N = 21×25\" is an unexplained jump on the very point that makes this a \"smallest possible\" question."
+  },
+  {
+   "id": "qa-04",
+   "kind": "thin",
+   "score": 2,
+   "why": "The arithmetic is correct and gives 36%, but Step 1 opens with \"Then:\" and never defines x or says the total is 100. The solution also never says why a weighted-average equation is the first move, so the student can't tell how to start the next question of this kind."
+  },
+  {
+   "id": "qa-05",
+   "kind": "thin",
+   "score": 1,
+   "why": "The numbers are right (1500), but Step 1 uses A and B without defining them, so it never says A is the cost of the 25%-profit grinder or B the cost of the 20%-loss grinder; Step 3 also never states that total cost minus total selling price equals the loss, and A and B clash with the option letters, so the student can't tell why the steps follow."
+  },
+  {
+   "id": "qa-17",
+   "kind": "thin",
+   "score": 2,
+   "why": "Every line is true and follows (2n²+14n−900=0, discriminant 7396=86², n=18), but it only runs the calculation: it never says to treat the job as 450 worker-days and add up each day's workers, or why that makes it short, so the student wouldn't know how to start the next one."
+  },
+  {
+   "id": "qa-19",
+   "kind": "thin",
+   "score": 2,
+   "why": "The arithmetic is correct and the answer of 40 is right, but line 2 uses an undefined T and jumps to 60 without saying that equal times make the average the simple mean. Nothing says to use total distance over total time, so the student can't tell how to start the next one."
+  },
+  {
+   "id": "qa-38",
+   "kind": "thin",
+   "score": 1,
+   "why": "Step 3 uses a point M that was never defined (the foot of the perpendicular from B to AP) and gives no reason for PM = 4 or AP ∥ BQ (both radii are perpendicular to the tangent), so the key construction is missing and the steps don't follow from what came before. The solution also never says what to notice first, namely that drawing BM ∥ PQ gives a right triangle with legs 5 and 12."
+  },
+  {
+   "id": "qa-13",
+   "kind": "thin",
+   "score": 1,
+   "why": "Line 1 (\"4k - 3m = 2m\") appears with no setup, because k and m are never defined as the income and expense multipliers (incomes 4k and 3k, expenses 3m and 2m), so the first step doesn't follow from anything the student has been shown, even though the arithmetic after it is correct and gives 16000."
+  },
+  {
+   "id": "qa-35",
+   "kind": "thin",
+   "score": 1,
+   "why": "Step 2's \"2(a + c) - 11 = 15\" appears with no source, since the solution never states the 11-divisibility rule (a + c - b = 11, with 0 ruled out) or that it is combined with a + b + c = 15. Step 3 then jumps to 825 without finding a = 8, c = 5 and b = 2. All the lines are true, but those two steps don't follow from what came before."
+  }
+ ]
+}

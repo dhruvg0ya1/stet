@@ -19,7 +19,9 @@ export default function Home() {
   const leaky = rows.filter(([, r]) => r.k < r.n).sort((a, b) => a[1].share - b[1].share);
   const { verdicts, questions } = site.counts;
 
-  const guess = results.guessing.rows as { k: number; n: number }[];
+  const guess = (results.guessing.batches as { rows: { k: number; n: number }[] }[]).flatMap((b) => b.rows);
+  const last = (results.guessing.batches as { rows: { k: number; n: number }[] }[]).at(-1)!.rows;
+  const left = last.reduce((a, r) => ({ k: a.k + r.k, n: a.n + r.n }), { k: 0, n: 0 });
   return (
     <>
       <section id="top" data-mark="The question" className="wrap pt-9 md:pt-12">
@@ -117,9 +119,9 @@ export default function Home() {
         <h2 className="max-w-[16em]">What it cannot tell you</h2>
         <div className="mt-8 grid max-w-[78rem] gap-x-16 gap-y-7 text-[1.12rem] md:grid-cols-2">
           <p><b>How hard a question is for a student.</b> The models that read these find almost everything easy, and they rate {results.level?.lower ?? "most"} questions below the level that was asked for. Real levels need real attempts.</p>
-          <p><b>How to write a reading question nobody can guess.</b> It can measure the leak. In the first batch a small model picked the key {guess[0].k} times in {guess[0].n} without seeing the passage. Now it is {guess[1].k} in {guess[1].n}, where chance would be {Math.round(guess[1].n / 4)}. The ones it nearly always gets wait for a person.</p>
+          <p><b>How to write a reading question nobody can guess.</b> It can measure the leak. In the first batch a small model picked the key {guess[0].k} times in {guess[0].n} without seeing the passage. After two rewrites, models still manage it {left.k} times in {left.n}, where chance would be {Math.round(left.n / 4)}. The ones that are nearly always guessed wait for a person.</p>
           <p><b>Whether a question is any good.</b> All {questions} have been read by models and none has been signed by a teacher yet. The desk for that is built and empty.</p>
-          <p><b>What it has never been shown.</b> The wording check knows the traps it was given. A new kind of ambiguity gets caught only if a blind reader trips on it, and {Math.round((1 - (f.faults.loosened?.share ?? 1)) * 100)}% of the time nobody did.</p>
+          <p><b>What it has never been shown.</b> The wording check knows the traps it was given, and the planted faults are the ones I could think of. Real mistakes will be stranger.</p>
         </div>
       </section>
     </>

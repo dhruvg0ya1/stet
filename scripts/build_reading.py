@@ -27,6 +27,7 @@ def main() -> None:
     ap.add_argument("--only", nargs="*", default=[])
     ap.add_argument("--writer", default="claude-cli:claude-opus-5-5")
     ap.add_argument("--readers", nargs="*", default=["claude-cli:claude-haiku-5-5", "claude-cli:claude-sonnet-5-5"])
+    ap.add_argument("--guesser", default="claude-sonnet-5-5", help="who chooses the wrong options by guessing without the passage")
     ap.add_argument("--at-once", type=int, default=2)
     a = ap.parse_args()
 
@@ -45,7 +46,7 @@ def main() -> None:
         b = Brief(rid, "reading-comprehension", sources[rid]["title"], lod)
         cards = [c for c in shelf.cards if c.topic == "reading" and c.id.startswith("rc-")]
         try:
-            drafts, usage, problem = write_reading(b, sources[rid], writer, readers, readers[0], Bank(), "\n".join(c.brief() for c in cards), letters=letters, sents=(done.get(rid) or {}).get("sentences"), paras=(done.get(rid) or {}).get("paras"))
+            drafts, usage, problem = write_reading(b, sources[rid], writer, readers, next(r for r in readers if r.name == a.guesser), Bank(), "\n".join(c.brief() for c in cards), letters=letters, sents=(done.get(rid) or {}).get("sentences"), paras=(done.get(rid) or {}).get("paras"))
         except Exception:  # noqa: BLE001
             print(rid, "CRASHED", traceback.format_exc()[-800:], flush=True)
             return

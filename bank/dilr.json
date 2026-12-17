@@ -309,7 +309,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.05.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.05.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -320,7 +320,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -540,7 +540,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.07.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.07.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -551,7 +551,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -730,7 +730,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.05.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.05.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -741,7 +741,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -885,7 +885,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.06.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.06.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -896,7 +896,7 @@
          "text": "What is the largest possible number of talks held between S and R?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -1261,7 +1261,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.03.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.03.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -1272,7 +1272,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -1458,7 +1458,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.05.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.05.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -1469,7 +1469,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -1635,7 +1635,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.03.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.03.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -1646,7 +1646,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -1792,7 +1792,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.03.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.03.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -1803,7 +1803,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -2188,18 +2188,18 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.01.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.00.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
         {
-         "other": "qa-44",
+         "other": "qa-01",
          "layer": "words",
-         "score": 0.0132,
-         "text": "22 identical laptops are to be given to four different departments, A, B, C and D. A must get at least 4 laptops, B must get at most 5 laptops, and C and D may get any number, including none. In how many ways can all the laptops be given out?"
+         "score": 0.0,
+         "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -2413,7 +2413,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.01.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.01.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -2424,7 +2424,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -2600,18 +2600,18 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.01.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.00.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
         {
-         "other": "qa-44",
+         "other": "qa-01",
          "layer": "words",
-         "score": 0.0125,
-         "text": "22 identical laptops are to be given to four different departments, A, B, C and D. A must get at least 4 laptops, B must get at most 5 laptops, and C and D may get any number, including none. In how many ways can all the laptops be given out?"
+         "score": 0.0,
+         "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -2763,18 +2763,18 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.01.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.00.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
         {
-         "other": "qa-44",
+         "other": "qa-01",
          "layer": "words",
-         "score": 0.013,
-         "text": "22 identical laptops are to be given to four different departments, A, B, C and D. A must get at least 4 laptops, B must get at most 5 laptops, and C and D may get any number, including none. In how many ways can all the laptops be given out?"
+         "score": 0.0,
+         "text": "The price of cooking oil rises by 25%. A household will allow its monthly spending on oil to go up by at most 10%. By what least percentage of its earlier quantity must it cut the oil it buys?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -3138,7 +3138,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.05.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.05.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -3149,7 +3149,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -3338,7 +3338,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.07.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.07.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -3349,7 +3349,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -3522,7 +3522,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.05.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.05.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -3533,7 +3533,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -3679,7 +3679,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.06.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.06.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -3690,7 +3690,7 @@
          "text": "Call a person a riser if they hold more coins than the person sitting immediately to their left. What is the largest possible number of risers in the row?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -4024,7 +4024,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.03.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.03.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -4035,7 +4035,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -4235,7 +4235,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.04.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.04.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -4246,7 +4246,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -4425,7 +4425,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.03.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.03.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -4436,7 +4436,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -4594,7 +4594,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.03.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.03.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -4605,7 +4605,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -4989,7 +4989,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.03.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.03.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -5000,7 +5000,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -5143,7 +5143,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.01.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.01.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -5154,7 +5154,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -5348,7 +5348,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.03.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.03.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -5359,7 +5359,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {
@@ -5528,7 +5528,7 @@
      {
       "box": "repeat",
       "status": "pass",
-      "note": "Nothing like it among 79 questions. The closest scores 0.01.",
+      "note": "Nothing like it among 81 questions. The closest scores 0.01.",
       "risk": 0.0,
       "evidence": {
        "nearest": [
@@ -5539,7 +5539,7 @@
          "text": "Which of the following must be true?"
         }
        ],
-       "compared": 79
+       "compared": 81
       }
      },
      {

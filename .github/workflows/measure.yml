@@ -1,0 +1,25 @@
+name: measure
+# Marks the bank again, plays the planted faults back from the tapes and adds everything up. No key is needed.
+on:
+  workflow_dispatch:
+permissions: { contents: write, actions: write }
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    env: { PYTHONPATH: "src:scripts:evals" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -e . sympy
+      - run: python scripts/remark.py
+      - run: python scripts/replay.py
+      - run: python evals/faults.py run
+      - run: python evals/summary.py
+      - run: |
+          git config user.name "Dhruv Goyal"; git config user.email "dhruvg096@gmail.com"
+          git add bank evals/results
+          git commit -qm "Measure again" || exit 0
+          git pull -q --rebase && git push -q
+          gh workflow run site
+        env: { GH_TOKEN: "${{ github.token }}" }

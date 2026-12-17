@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { REPO, item, results, site } from "@/lib/data";
+import { REPO, item, site } from "@/lib/data";
 import { rich } from "@/lib/rich";
 
 export const metadata: Metadata = { title: "How it works", description: "The path one question takes, the decisions behind it, and how a teacher should review what comes out." };
 
 const DECISIONS: [string, string][] = [
-  ["The writer cannot mark its own paper", "The model that drafts a question supplies evidence, and code decides. A model is asked for an opinion only where code has none to give: reading a question cold, and judging how hard it is."],
+  ["The writer cannot mark its own paper", "The model that drafts a question supplies evidence, and code decides. Code gives the same answer every time, costs nothing and leaves a proof that a teacher can run. A model is asked for an opinion only where code has none to give: reading a question cold, and judging how hard it is or how well it is explained."],
   ["The proof has to take another road", "The worked solution uses algebra. The proof searches: it walks through every candidate and keeps the ones that fit the words of the question. If two fit, the question is ambiguous, and that costs nothing to find out."],
   ["A second proof, from the print", "The author knows what the question was meant to say. So another model, which has seen neither the key nor the first proof, writes its own program from the printed words alone. If a condition is missing from the print, that program finds two answers."],
   ["A stranger picks the wrong options", "For a reading question the writer sends six wrong options. A model that has never seen the passage ranks them, and the three it finds most convincing are the ones printed."],
@@ -97,9 +97,9 @@ options   A  a + b              "take the two draws as
         <h2>What I would do next</h2>
         <div className="mt-7 grid gap-x-16 gap-y-5 text-[1.1rem] md:grid-cols-2">
           <p><b>Get real attempts.</b> Level is the weakest mark on the sheet, because models are poor judges of what a student finds hard. A few hundred attempts per question would replace the guess with a measurement.</p>
-          <p><b>Point it at an existing bank.</b> The audit on the <Link href="/results#audit">results page</Link> needs only the printed question and its key. Old questions with wrong keys cost students marks today.</p>
-          <p><b>Send the missing-condition check to two readers.</b> One small model caught {results.faults.faults.loosened.k} of {results.faults.faults.loosened.n}. A second reader from another family is the cheapest way to raise that.</p>
-          <p><b>Write reading questions that cannot be guessed.</b> The closed-book test shows which ones leak. The writer should see that score and try again until a reader without the passage does no better than chance.</p>
+          <p><b>Go through a bank students already use.</b> The audit on the <Link href="/results#audit">results page</Link> needs only the printed question and its key, and costs about ₹1 a question. Wrong keys in old questions cost students marks today.</p>
+          <p><b>Let another lab write the second proof.</b> Today both programs come from one family of models, and a family can share a blind spot. A model from somewhere else would share fewer.</p>
+          <p><b>Write reading questions against the right guessers.</b> Options are only as hard as the reader they were written against, and the <Link href="/results#guessing">measurements</Link> show it. The guessers that matter are students who skip the passage.</p>
         </div>
         <p className="mt-9 flex flex-wrap gap-3"><a className="btn" href={REPO}>Read the code</a><a className="btn line" href={`${REPO}/blob/main/docs/Stet.pdf`}>Read the write-up</a></p>
       </section>
@@ -113,7 +113,7 @@ function Path() {
     { ink: "text-print", name: "Brief", text: "A topic, what it should test, a level." },
     { ink: "text-blue", name: "Shelf", text: "Four cards that fit the brief, and what is already in the bank." },
     { ink: "text-blue", name: "Draft", text: "Stem, options with their mistakes, working, and a separate proof." },
-    { ink: "text-red", name: "Checks", text: "Code runs the proof and tests each line. Two models read it blind." },
+    { ink: "text-red", name: "Checks", text: "Code runs the proof and tests each line. Two models read it blind, and a coach reads the working." },
     { ink: "text-green", name: "Desk", text: "Anything in doubt goes to a teacher, with the doubt written down." },
     { ink: "text-print", name: "Bank", text: "It goes in with its marks, its tape and its cost." },
   ];
