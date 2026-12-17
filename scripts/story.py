@@ -83,6 +83,38 @@ def accuracy(s: dict[str, Any]) -> dict[str, Any]:
     return {"models": a.get("models") or [], "note": missed(a.get("models") or []), "inside": inside, "outside": outside}
 
 
+WAYS = {"words": "Words (BM25)", "meaning": "Meaning (bge-small)", "both": "Both, joined by rank"}
+
+
+def search() -> dict[str, Any]:
+    """How well the shelf hands over the right card: the cards as first written, what was wrong with them, and what mending them did."""
+    r = read("retrieval.json")
+    first, fresh = r["sets"]["first"], r["sets"].get("fresh")
+    sets = [x for x in (first, fresh) if x]
+    line = lambda s: {"at1": s["all"]["at1"], "at5": s["all"]["at5"], "mrr": s["all"]["mrr"]}  # noqa: E731
+    rows = [{"name": name, "named": text == "named", "best": (text, how) == ("named", "both"), "sets": [line(x[text][how]) for x in sets]} for text in ("plain", "named") for how, name in WAYS.items()]
+    trust = fresh or first
+    was, now = max((trust["plain"][h]["all"] for h in WAYS), key=lambda s: s["at5"]["k"]), trust["named"]["both"]["all"]
+    notes = [
+        f"Many misses in the first round had the same cause. A student types *factors* and the card says divisors. A student types *evenly spaced* and the card says arithmetic progression. So every card now carries its other names, {r['names']} in all, written by a model that had seen the cards and none of the searches.",
+        "Joining the two kinds of search lost to plain embeddings at first, which I had not expected. With the other names on the cards, word search has something to match, and the joined search comes out ahead. The desk uses that one.",
+    ]
+    if fresh:
+        notes.insert(1, f"I had read those misses by the time I mended the cards, so the first set can no longer judge the cure. {FAMILY[fresh['by']]}, from another lab, wrote {fresh['n']} fresh searches afterwards. On those, the right card is in the top five {pct(now['at5']['share'])} of the time, up from {pct(was['at5']['share'])}, and in first place {pct(now['at1']['share'])}, up from {pct(was['at1']['share'])}.")
+    return {"cards": r["cards"], "n": sum(x["n"] for x in sets), "lead": f"The shelf holds {r['cards']} reference cards. Each was searched for twice, once with a student's doubt and once with an exam question, by a model told not to borrow the card's words.", "heads": ["First searches", "Fresh searches"][: len(sets)], "rows": rows, "notes": notes, "at5": now["at5"], "was5": was["at5"], "bigger": bigger(r)}
+
+
+def bigger(r: dict[str, Any]) -> str:
+    """What the larger models added, if they have been tried."""
+    rows = [x for x in r.get("contenders") or [] if "fresh" in x]
+    if not rows:
+        return ""
+    desk = r["sets"]["fresh"]["named"]["both"]["all"]
+    names = {"bge-base": "bge-base", "bge-large": "bge-large", "nomic": "nomic-embed", "minilm": "MiniLM", "bge-reader": "bge-reranker", "jina-turbo": "jina-reranker"}
+    say = lambda kind: ", ".join(f"{names[x['name']]} {pct(x['fresh']['all']['at1']['share'])} and {pct(x['fresh']['all']['at5']['share'])} at {x['ms']:.0f} ms" for x in rows if x["kind"] == kind and x["name"] in names)  # noqa: E731
+    return f"I also tried bigger models on the fresh searches, where the one in use puts the right card first {pct(desk['at1']['share'])} of the time and in the top five {pct(desk['at5']['share'])}. Larger embedders: {say('embedder')} a search. A second model that reads the ten best cards again: {say('second reader')}."
+
+
 def missed(models: list[dict[str, Any]]) -> str:
     """What became of the questions the open models got wrong. Each one has to be on the worked-again list, or the sentence says so."""
     if not models:

@@ -139,13 +139,18 @@ Neither opinion is trusted alone. The printed level moves only when the readers 
 
 Each card was searched for twice, with a student's doubt and with an exam question, written by a model told not to borrow the card's words. 234 searches in all.
 
-| Search | First | Top 3 | Top 5 | MRR | nDCG@5 |
-|---|---|---|---|---|---|
-| Words (BM25) | 55% | 73% | 79% | 0.65 | 0.67 |
-| Meaning (bge-small) | 66% | 85% | 88% | 0.76 | 0.78 |
-| Both, joined by rank | 64% | 82% | 87% | 0.75 | 0.77 |
+| Search | Cards | First searches: first, top 5, MRR |
+|---|---|---|
+| Words (BM25) | as first written | 55%, 79%, 0.64 |
+| Meaning (bge-small) | as first written | 66%, 88%, 0.76 |
+| Both, joined by rank | as first written | 64%, 87%, 0.74 |
+| Words (BM25) | with other names | 66%, 85%, 0.75 |
+| Meaning (bge-small) | with other names | 71%, 92%, 0.80 |
+| Both, joined by rank | with other names | 72%, 94%, 0.81 |
 
-I expected the joined ranking to win. It lost a little to plain embeddings, because the searches avoid the card's vocabulary on purpose and word matching then adds noise. The desk uses embeddings when vectors exist.
+Many misses in the first round had the same cause. A student types *factors* and the card says divisors. A student types *evenly spaced* and the card says arithmetic progression. So every card now carries its other names, 653 in all, written by a model that had seen the cards and none of the searches.
+
+Joining the two kinds of search lost to plain embeddings at first, which I had not expected. With the other names on the cards, word search has something to match, and the joined search comes out ahead. The desk uses that one.
 
 For repeats, each method's bar was set so that one genuine new question in twenty is stopped by mistake.
 

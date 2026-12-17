@@ -58,7 +58,7 @@ Each card was searched for twice, with a student's doubt and with an exam questi
 
 {{s.table}}
 
-I expected the joined ranking to win. It lost a little to plain embeddings, because the searches avoid the card's vocabulary on purpose and word matching then adds noise. The desk uses embeddings when vectors exist.
+{{s.text}}
 
 For repeats, each method's bar was set so that one genuine new question in twenty is stopped by mistake.
 

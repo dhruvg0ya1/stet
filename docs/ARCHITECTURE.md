@@ -42,7 +42,7 @@ Retrieval does three jobs here.
 
 | Job | Query | Index | Method |
 |---|---|---|---|
-| Ground the writer | the brief | 117 reference cards | meaning, then words if there are no vectors |
+| Ground the writer | the brief | 117 reference cards | meaning and words, joined by rank. Words alone if there are no vectors |
 | Find repeats | a new question | the bank | phrases, embeddings and behaviour |
 | Ground reading options | each option | the sentences of its passage | quoted line numbers, checked word for word |
 

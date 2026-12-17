@@ -4,8 +4,8 @@ Each card states one fact, when it applies and the usual slips. Where the fact i
 test suite tries it on hundreds of random numbers. A wrong formula on the shelf would quietly poison every question that
 leans on it, so the shelf has to earn its place as well.
 
-There are three ways to search it: BM25 on words, cosine on embeddings, and the two rankings joined. Embeddings did best when
-measured (evals/results/retrieval.json), so they are the default wherever the vectors are at hand. Words are the fallback.
+There are three ways to search it: BM25 on words, cosine on embeddings, and the two rankings joined. Joined did best when measured
+(evals/results/retrieval.json), so it is the default wherever the vectors are at hand. Words alone are the fallback.
 """
 
 from __future__ import annotations
@@ -141,7 +141,7 @@ def rrf(rankings: Sequence[Sequence[int]], k: int = 20, weights: Sequence[float]
 
 
 def ready() -> Shelf:
-    """The shelf as the desk uses it: by meaning if the vectors and fastembed are there, by words if not."""
+    """The shelf as the desk uses it: meaning and words joined if the vectors and fastembed are there, words alone if not."""
     cards = load()
     if not VECTORS.exists():
         return Shelf(cards)
@@ -167,7 +167,7 @@ class Shelf:
 
     def order(self, query: str, how: str = "", qvec: Sequence[float] | None = None) -> list[int]:
         """Card positions, best first. how is 'words', 'meaning' or 'both'. Left empty, it is the best one available."""
-        how = how or ("meaning" if self.vectors is not None and (self.embedder or qvec is not None) else "words")
+        how = how or ("both" if self.vectors is not None and (self.embedder or qvec is not None) else "words")
         n = range(len(self.cards))
         lists = []
         if how in ("words", "both"):

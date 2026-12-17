@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { results, site } from "@/lib/data";
 import { rich } from "@/lib/rich";
@@ -19,7 +20,7 @@ export default function Page() {
   const level = results.level;
   const cost = results.cost;
   const missing = results.missing;
-  const ways = [["words", "Words (BM25)"], ["meaning", "Meaning (bge-small)"], ["both", "Both, joined by rank"]] as const;
+  const look = results.search as { lead: string; heads: string[]; rows: { name: string; named: boolean; best: boolean; sets: { at1: Share; at5: Share; mrr: number }[] }[]; notes: string[]; bigger: string };
   return (
     <>
       <section className="wrap pt-10" id="top" data-mark="Results">
@@ -109,14 +110,23 @@ export default function Page() {
 
       <section className="wrap mt-24" id="retrieval" data-mark="Search">
         <h2>Finding the right card</h2>
-        <p className="lead mb-7 mt-4">The shelf holds {r.cards} reference cards. Each was asked for twice, once as a student&apos;s doubt and once as an exam question, by a model told not to borrow the card&apos;s words.</p>
+        <p className="lead mb-7 mt-4">{look.lead}</p>
         <div className="grid items-start gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
           <div className="sheet scroll-x px-6 py-5" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen">
-            <table className="tbl num w-full min-w-[520px]"><thead><tr><th>Search</th><th>First</th><th>In top 3</th><th>In top 5</th><th>MRR</th><th>nDCG@5</th></tr></thead><tbody>
-              {ways.map(([k, name]) => { const s = r.shelf[k].all; return <tr key={k} className={k === "meaning" ? "font-bold" : ""}><td>{name}</td><td>{pct(s.at1.share)}</td><td>{pct(s.at3.share)}</td><td>{pct(s.at5.share)}</td><td>{s.mrr.toFixed(2)}</td><td>{s.ndcg5.toFixed(2)}</td></tr>; })}
-            </tbody></table>
+            <table className="tbl num w-full min-w-[540px]">
+              <thead>
+                {look.heads.length > 1 && <tr><td className="!border-0 !p-0" />{look.heads.map((h) => <th key={h} colSpan={2} scope="colgroup" className="!border-0 !pb-0">{h}</th>)}</tr>}
+                <tr><th>Search</th>{look.heads.map((h) => <Fragment key={h}><th>First</th><th>In top 5</th></Fragment>)}</tr>
+              </thead>
+              {[false, true].map((named) => (
+                <tbody key={String(named)}>
+                  <tr><th colSpan={1 + 2 * look.heads.length} scope="rowgroup" className="!pt-5 !text-print">{named ? "Cards with their other names" : "Cards as first written"}</th></tr>
+                  {look.rows.filter((x) => x.named === named).map((x) => <tr key={x.name} className={x.best ? "font-bold" : ""}><td>{x.name}</td>{x.sets.map((s, i) => <Fragment key={i}><td>{pct(s.at1.share)}</td><td>{pct(s.at5.share)}</td></Fragment>)}</tr>)}
+                </tbody>
+              ))}
+            </table>
           </div>
-          <p className="text-[1.08rem]">I expected the joined search to win, because it usually does. Here it lost a little to plain embeddings: the searches avoid the card&apos;s words on purpose, so word matching mostly adds noise. The desk uses meaning when vectors are there and words when they are not, as in your browser.</p>
+          <div className="grid gap-4 text-[1.08rem]">{[...look.notes, look.bigger].filter(Boolean).map((n) => <p key={n} dangerouslySetInnerHTML={{ __html: rich(n).replace(/\*([^*]+)\*/g, "<i>$1</i>") }} />)}</div>
         </div>
       </section>
 

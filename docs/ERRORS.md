@@ -25,7 +25,7 @@
 ## What I got wrong on the way
 
 - I hid the numbers before embedding questions, so that copies with new figures would look alike. Measured, it made things worse: a reworded copy keeps its numbers, and they were the best clue there was.
-- I assumed that joining word search and embeddings would beat either one. It did not.
+- I assumed that joining word search and embeddings would beat either one. It did not, until I read the misses. Students search for factors and the card said divisors. With the other names printed on each card, word search had something to match and the joined search came out ahead.
 - I expected a model to be poor at checking questions when it is simply asked. It was not, as [the results](RUBRIC.md) show, so I rewrote my reasons for using code.
 - The check on the working reads equations and nothing else. A coach found two false statements it had passed: a line that holds only at the answer, and a wrong sentence of explanation.
 - My first planted gaps were often not gaps. A small model cut phrases such as "at constant speeds" or "compounded yearly", and a student would still reach one answer. 34 of 43 were noticed, and most of the nine misses were harmless. I had them planted again by a stronger model, which must name the second answer that each cut allows.

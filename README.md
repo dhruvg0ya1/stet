@@ -27,7 +27,7 @@ I built this as the screening assignment for AI Engineer, Retrieval and Evaluati
 | Keys an open model from another lab reached on its own (Gemma 4 E4B) | 68 of 78 |
 | Copies with a new story and new numbers, caught by embeddings alone | 0 of 40 |
 | The same copies, caught by feeding both questions the same numbers | 32 of 40 |
-| Right reference card in the top five | 88% |
+| Right reference card in the top five | 94% |
 | Level asked for and level rated agree | 56 of 87 |
 | Model cost of one finished Quant question | about ₹26 |
 
@@ -35,7 +35,7 @@ The level row is the one I trust least. Models find nearly everything easy, and 
 
 ## Try it
 
-On the site you can spoil a question and watch it get caught, take a clue out of a logic set, sit a six-question paper that tells you which mistakes you made, or run the Python checks in your own browser. On your machine:
+On the site you can [watch a question being written](https://dhruvg0ya1.github.io/stet/how/#watch), spoil one and see it get caught, take a clue out of a logic set, sit a six-question paper that tells you which mistakes you made, or run the Python checks in your own browser. On your machine:
 
 ```bash
 git clone https://github.com/dhruvg0ya1/stet && cd stet
@@ -124,7 +124,7 @@ The full shape is in [schema/question.schema.json](schema/question.schema.json).
 | Wrong options | Does each come from a mistake a student would make? | The mistake is stored as a calculation and run |
 | Working | Does every line of the solution hold? | Each printed equation is evaluated as printed; each deduction is tried against only the clues it quotes |
 | Repeats | Have we asked this before in other clothes? | Shared phrases, embeddings, and identical behaviour |
-| Level | Is it as hard as it says? | The blind readers, who are not told |
+| Level | Is it as hard as it says? | The blind readers, who are not told, and how often small open models get it right |
 
 One failure strikes the question. Doubts add up to a risk, and above 0.30 the question waits for a person.
 

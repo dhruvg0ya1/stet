@@ -52,7 +52,7 @@ def tokens() -> dict[str, Any]:
     struck = read(BANK / "struck.json") or []
     nq, nd, nv = len(qa), sum(len(x["questions"]) for x in dilr), sum(len(x["questions"]) for x in rc) + len(va)
     v, fa = s["verdicts"], f["faults"]
-    c = r["clones"]["retold"]
+    c, look = r["clones"]["retold"], story.search()
     t: dict[str, Any] = {
         "q.total": nq + nd + nv, "q.qa": nq, "q.dilr": nd, "q.sets": words(len(dilr)), "q.varc": nv, "two.k": s["second_proof"]["k"], "two.n": s["second_proof"]["n"], "v.stands": v["stands"], "v.waits": v["waits"], "v.struck": words(v["struck"]), "tally": story.tally(v),
         "f.k": f["all"]["k"], "f.n": f["all"]["n"], "f.pct": pct(f["all"]["share"]), "f.lo": pct(f["all"]["low"]), "f.hi": pct(f["all"]["high"]),
@@ -60,8 +60,8 @@ def tokens() -> dict[str, Any]:
         "f.table": table(["What was done", "Stopped", "Range", "Box that objected most"], [[x["name"], f"{x['k']} of {x['n']}", rng(x), next(iter(x["boxes"]), "-")] for x in fa.values()]),
         "c.emb": c["meaning_raw"]["caught"]["k"], "c.beh": c["behaviour"]["caught"]["k"], "c.n": c["behaviour"]["caught"]["n"], "c.miss": words(c["together"]["caught"]["n"] - c["together"]["caught"]["k"]).capitalize(),
         "c.table": table(["Method", "Same numbers, reworded", "New story, new numbers"], [[n, *[f"{r['clones'][k][m]['caught']['k']} of {r['clones'][k][m]['caught']['n']}" for k in ("reworded", "retold")]] for m, n in (("words", "Shared phrases"), ("meaning_raw", "Embeddings"), ("meaning", "Embeddings, numbers hidden"), ("behaviour", "Same numbers in, same answer out"), ("together", "Embeddings and behaviour together"))]),
-        "s.at5": pct(r["shelf"]["meaning"]["all"]["at5"]["share"]), "s.n": r["shelf"]["meaning"]["all"]["n"],
-        "s.table": table(["Search", "First", "Top 3", "Top 5", "MRR", "nDCG@5"], [[n, *[pct(r["shelf"][k]["all"][a]["share"]) for a in ("at1", "at3", "at5")], f"{r['shelf'][k]['all']['mrr']:.2f}", f"{r['shelf'][k]['all']['ndcg5']:.2f}"] for k, n in (("words", "Words (BM25)"), ("meaning", "Meaning (bge-small)"), ("both", "Both, joined by rank"))]),
+        "s.at5": pct(look["at5"]["share"]), "s.n": look["n"],
+        "s.table": table(["Search", "Cards", *[f"{h}: first, top 5, MRR" for h in look["heads"]]], [[x["name"], "with other names" if x["named"] else "as first written", *[f"{pct(c['at1']['share'])}, {pct(c['at5']['share'])}, {c['mrr']:.2f}" for c in x["sets"]]] for x in look["rows"]]), "s.text": "\n\n".join([*look["notes"], *([look["bigger"]] if look["bigger"] else [])]),
         "l.k": s["level"]["same"]["k"], "l.n": s["level"]["same"]["n"], "cost.qa": round(s["cost"]["qa_rupees"]), "cards": len(cards), "cards.tested": sum(1 for x in cards if x["test"]), "review.minutes": 3 * v["waits"] + round(v["stands"] / 10),
         "m.qa": models(qa), "m.sets": models([*dilr, *rc]),
     }  # fmt: skip
