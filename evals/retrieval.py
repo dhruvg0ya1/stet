@@ -1,7 +1,7 @@
 """Does the shelf hand over the right card?
 
 Two searches are written for every card by a model that is told not to borrow the card's words: a student's doubt and an exam
-question that needs it. Then three ways of searching are compared on the same list.
+question that needs it. Then every way of searching is compared on the same list, with the bigger models from evals/contenders.py.
 
     python evals/retrieval.py queries [--live]
     python evals/retrieval.py embed              makes the vectors (needs fastembed)
@@ -79,8 +79,22 @@ def embed() -> None:
 
 
 def score(ranks: list[int]) -> dict[str, Any]:
+    """Ranks count from 1. Only the first ten places are looked at, for every way of searching alike."""
     n = len(ranks)
-    return {"n": n, "at1": share(sum(r == 1 for r in ranks), n), "at3": share(sum(r <= 3 for r in ranks), n), "at5": share(sum(r <= 5 for r in ranks), n), "mrr": round(sum(1 / r for r in ranks) / n, 4), "ndcg5": round(sum(1 / math.log2(r + 1) for r in ranks if r <= 5) / n, 4)}
+    top = lambda k: share(sum(r <= k for r in ranks), n)  # noqa: E731
+    return {"n": n, "at1": top(1), "at3": top(3), "at4": top(4), "at5": top(5), "mrr": round(sum(1 / r for r in ranks if r <= 10) / n, 4), "ndcg5": round(sum(1 / math.log2(r + 1) for r in ranks if r <= 5) / n, 4)}
+
+
+def contenders(qs: list[dict[str, str]], base: list[int]) -> list[dict[str, Any]]:
+    """The bigger models, each with the number of searches where it did better or worse than the one in use."""
+    out = []
+    for x in read(RESULTS / "contenders.json"):
+        ranks = [top.index(q["card"]) + 1 if q["card"] in top else 99 for q, top in zip(qs, x["top"], strict=True)]
+        split = {k: score([r for r, q in zip(ranks, qs, strict=True) if q["kind"] == k]) for k in ("doubt", "problem")}
+        out.append({**{k: x[k] for k in ("name", "kind", "model", "ms")}, "all": score(ranks), **split, "better": sum(r < b for r, b in zip(ranks, base, strict=True)), "worse": sum(r > b for r, b in zip(ranks, base, strict=True)), "first_gained": sum(r == 1 < b for r, b in zip(ranks, base, strict=True)), "first_lost": sum(b == 1 < r for r, b in zip(ranks, base, strict=True))})
+        a = out[-1]["all"]
+        print(f"{x['name']:28} R@1 {a['at1']['share']:.2f}  R@3 {a['at3']['share']:.2f}  R@5 {a['at5']['share']:.2f}  MRR {a['mrr']:.2f}  nDCG@5 {a['ndcg5']:.2f}  better {out[-1]['better']} worse {out[-1]['worse']}  {x['ms']} ms")
+    return out
 
 
 def auc(pos: list[float], neg: list[float]) -> float:
@@ -95,18 +109,21 @@ def run() -> None:
     at = {c.id: i for i, c in enumerate(cards)}
     qs, qv = read(RESULTS / "queries.json"), read(RESULTS / "query-vectors.json")
     table: dict[str, Any] = {}
-    misses = []
+    misses, in_use = [], []
     for how in ("words", "meaning", "both"):
         ranks: dict[str, list[int]] = {"doubt": [], "problem": []}
         for q, vec in zip(qs, qv, strict=True):
             order = shelf.order(q["text"], how, vec)
             r = order.index(at[q["card"]]) + 1
             ranks[q["kind"]].append(r)
-            if how == "both" and r > 5:
+            if how == "meaning":
+                in_use.append(min(r, 99))
+            if how == "meaning" and r > 5:
                 misses.append({"asked": q["text"], "wanted": q["card"], "rank": r, "got": [cards[i].id for i in order[:3]]})
         table[how] = {"all": score(ranks["doubt"] + ranks["problem"]), "doubt": score(ranks["doubt"]), "problem": score(ranks["problem"])}
         a = table[how]["all"]
         print(f"{how:8} R@1 {a['at1']['share']:.2f}  R@3 {a['at3']['share']:.2f}  R@5 {a['at5']['share']:.2f}  MRR {a['mrr']:.2f}  nDCG@5 {a['ndcg5']:.2f}")
+    bigger = contenders(qs, in_use)
     # repeats: for each planted copy, does each layer put the original first, and how well does its score separate copies from strangers?
     qa = [q for q in read(BANK / "qa.json")]
     cv, alt = read(RESULTS / "clone-vectors.json"), {r["id"]: r for r in read(RESULTS / "altered.json")}
@@ -135,7 +152,7 @@ def run() -> None:
         both = sum(hit["meaning_raw"][i] or hit["behaviour"][i] for i in ids)
         clones[kind]["together"] = {"caught": share(both, len(ids))}
         print(f"{kind:9} meaning or behaviour: {both}/{len(ids)}")
-    save(RESULTS / "retrieval.json", {"shelf": table, "cards": len(cards), "misses": misses[:12], "missed": len(misses), "clones": clones})
+    save(RESULTS / "retrieval.json", {"shelf": table, "contenders": bigger, "cards": len(cards), "misses": misses[:12], "missed": len(misses), "clones": clones})
 
 
 if __name__ == "__main__":
