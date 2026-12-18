@@ -63,9 +63,11 @@ def level(q: dict[str, Any], asked: int) -> int:
 
 
 def third(i: str) -> dict[str, Any] | None:
-    """The program a model from another lab wrote for this question, if it ran."""
-    r = OUTSIDE.get(i)
-    return {"model": story.FAMILY[r["model"]], "code": r["proof"], "found": r["found"], "alone": r["agrees"] and r["count"] == 1, "open": ""} if r and not r["problem"] else None
+    """The program a model from another lab wrote for this question, with what I found when it did not reach the key alone."""
+    r, note = OUTSIDE.get(i), ((story.read("notes.json") or {}).get("outside_proof_by_id") or {}).get(i, "")
+    if not r or (r["problem"] and not note):
+        return None
+    return {"model": story.FAMILY[r["model"]], "code": r["proof"], "found": r["found"], "alone": r["agrees"] and r["count"] == 1, "open": "", "ran": not r["problem"], "note": note, "count": r["count"]}
 
 
 def second(p: dict[str, Any] | None) -> dict[str, Any] | None:

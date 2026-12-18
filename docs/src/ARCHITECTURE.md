@@ -80,7 +80,8 @@ Two questions can share no phrase and still be the same sum. A job done by two p
 | Writing logic sets and reading questions | {{m.sets}} |
 | Writing the second proof, coaching the solutions | Sonnet 5.5 |
 | Reading blind | Haiku 5.5 and Sonnet 5.5 |
-| Sitting the paper afterwards | Qwen 3.5 9B, Gemma 4 E4B, Qwen 3.5 2B, on free GitHub runners |
+| Writing a third proof for every Quant question | GPT-OSS 20B, on free GitHub runners |
+| Sitting the paper afterwards | GPT-OSS 20B, Qwen 3.5 9B, Gemma 4 E4B, Qwen 3.5 2B, on free GitHub runners |
 
 ## The website
 

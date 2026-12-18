@@ -1,7 +1,7 @@
 """The loop around the model, tried with a model that reads from a script."""
 
 from stet.checks import CLUMSY, Mark, _plain, maths_single
-from stet.desk import Brief, Draft, Outcome, code, second_proof, settle, tempting
+from stet.desk import Brief, Draft, Outcome, code, second_proof, settle, tempting, you_form
 from stet.llm import Reply
 from stet.sandbox import call
 
@@ -83,3 +83,10 @@ def test_harmless_imports_are_dropped_and_their_nicknames_kept():
     src = code("from fractions import Fraction as F, Fraction\nimport math as m\nimport itertools\ndef answer():\n    assert F(1, 2) == Fraction(1, 2)\n    return F(m.floor(F(7, 2)), 2) + len(list(itertools.permutations([1, 2])))")
     assert "import" not in src
     assert call(src, {}) == call("def answer():\n    return Fraction(7, 2)", {})
+
+
+def test_a_slip_reads_after_if_you():
+    assert you_form("finds the ratio 8 : 13 and stops there, without checking") == "find the ratio 8 : 13 and stop there, without checking"
+    assert you_form("makes one count whole but forgets to check the other") == "make one count whole but forget to check the other"
+    assert you_form("add the costs and taxes") == "add the costs and taxes"
+    assert you_form("assume BE and CF are medians") == "assume BE and CF are medians"

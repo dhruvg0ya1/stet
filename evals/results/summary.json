@@ -98,6 +98,47 @@
  "accuracy": {
   "models": [
    {
+    "id": "gpt-oss:20b",
+    "name": "GPT-OSS 20B, thinking",
+    "DILR": {
+     "k": 19,
+     "n": 22,
+     "share": 0.8636,
+     "low": 0.6666,
+     "high": 0.9525
+    },
+    "all": {
+     "k": 73,
+     "n": 78,
+     "share": 0.9359,
+     "low": 0.8586,
+     "high": 0.9723
+    },
+    "QA": {
+     "k": 43,
+     "n": 44,
+     "share": 0.9773,
+     "low": 0.8819,
+     "high": 0.996
+    },
+    "VARC": {
+     "k": 11,
+     "n": 12,
+     "share": 0.9167,
+     "low": 0.6461,
+     "high": 0.9851
+    },
+    "unfinished": 3,
+    "asked": 81,
+    "wrong": [
+     "dilr-03-1",
+     "dilr-03-4",
+     "dilr-06-2",
+     "qa-36",
+     "rc-02-4"
+    ]
+   },
+   {
     "id": "gemma4:e4b",
     "name": "Gemma 4 E4B",
     "DILR": {
@@ -150,24 +191,24 @@
     "id": "qwen3.5:9b",
     "name": "Qwen 3.5 9B, thinking",
     "DILR": {
-     "k": 6,
-     "n": 6,
+     "k": 11,
+     "n": 11,
      "share": 1.0,
-     "low": 0.6097,
+     "low": 0.7412,
      "high": 1.0
     },
     "all": {
-     "k": 44,
-     "n": 44,
+     "k": 61,
+     "n": 61,
      "share": 1.0,
-     "low": 0.9197,
+     "low": 0.9408,
      "high": 1.0
     },
     "QA": {
-     "k": 26,
-     "n": 26,
+     "k": 38,
+     "n": 38,
      "share": 1.0,
-     "low": 0.8713,
+     "low": 0.9082,
      "high": 1.0
     },
     "VARC": {
@@ -177,7 +218,7 @@
      "low": 0.7575,
      "high": 1.0
     },
-    "unfinished": 37,
+    "unfinished": 20,
     "asked": 81,
     "wrong": []
    },
@@ -234,7 +275,7 @@
     ]
    }
   ],
-  "best": "gemma4:e4b"
+  "best": "gpt-oss:20b"
  },
  "second_proof": {
   "k": 44,
@@ -242,6 +283,66 @@
   "share": 0.9778,
   "low": 0.8843,
   "high": 0.9961
+ },
+ "outside_proof": {
+  "model": "gpt-oss:20b",
+  "k": 39,
+  "n": 45,
+  "share": 0.8667,
+  "low": 0.7382,
+  "high": 0.9374,
+  "ran": 44,
+  "other": [
+   {
+    "id": "qa-02",
+    "found": [
+     "525",
+     "1050",
+     "1575",
+     "2100",
+     "2625",
+     "3150",
+     "3675",
+     "4200"
+    ],
+    "count": 61,
+    "key": "525",
+    "agrees": true
+   },
+   {
+    "id": "qa-06",
+    "found": [
+     "96",
+     "180"
+    ],
+    "count": 2,
+    "key": "96",
+    "agrees": true
+   },
+   {
+    "id": "qa-18",
+    "found": [],
+    "count": 0,
+    "key": "45",
+    "agrees": false
+   },
+   {
+    "id": "qa-36",
+    "found": [],
+    "count": 0,
+    "key": "35",
+    "agrees": false
+   },
+   {
+    "id": "qa-40",
+    "found": [
+     "4"
+    ],
+    "count": 1,
+    "key": "28",
+    "agrees": false
+   }
+  ]
  },
  "keys": {
   "A": 16,

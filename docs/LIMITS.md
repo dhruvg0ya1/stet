@@ -11,7 +11,7 @@
 ## Limits
 
 - **No teacher has signed these.** Every statement about quality here comes from code or from models.
-- **One family wrote and read.** The writer and both readers are Claude models, so they can share a blind spot. The open-weights panel is the guard against that.
+- **One family wrote and read.** The writer, both readers and the second proof are Claude models, which can share a blind spot. Quant gets a third proof from another lab; sets and passages only the outside exam.
 - **Small samples.** 87 questions is enough to show a method and too few for fine claims. Ranges are given for that reason.
 - **Planted faults are mine.** They cover the mistakes I could think of. Real ones will be stranger.
 - **The level is a guess** until students have tried the questions.

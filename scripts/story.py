@@ -82,17 +82,20 @@ def accuracy(s: dict[str, Any]) -> dict[str, Any]:
     third = s.get("outside_proof")
     outside = "The authors of both programs belong to one family of models, though, and a family can share a blind spot. So open-weights models from other labs sat the whole paper on free GitHub machines. They saw the question and the options and nothing else. Nothing they said changed a question or a key. How often the small ones failed was used once, to settle the levels."
     if third:
-        outside = outside.replace("So open-weights models from other labs sat the whole paper", "So open-weights models from other labs were brought in. " + third_proof(third) + " Then they sat the whole paper")
+        outside = outside.replace(" So open-weights models from other labs sat the whole paper", " " + third_proof(third) + "\n\nThen open-weights models from other labs sat the whole paper")
     return {"models": a.get("models") or [], "note": missed(a.get("models") or []), "inside": inside, "outside": outside}
 
 
 def third_proof(v: dict[str, Any]) -> str:
     """How many keys the program from another lab reached, and what happened with the others."""
-    name, idle, other = FAMILY[v["model"]], v["n"] - v["ran"], len(v["other"])
-    out = f"{name} wrote a third program for every Quant question, again from the printed words alone, and {v['k']} of {v['n']} reached the key and nothing else."
-    bits = ([f"{words(other)} found something else"] if other else []) + ([f"{words(idle)} would not run"] if idle else [])
+    name, idle, other = FAMILY[v["model"]], v["n"] - v["ran"], v["other"]
+    out = f"So {name}, from another lab, wrote a third program for every Quant question, again from the printed words alone. {v['k']} of {v['n']} reached the key and nothing else."
+    among, empty = sum(bool(r.get("agrees")) for r in other), sum(not r["count"] for r in other)
+    wrong = len(other) - among - empty
+    bits = [f"{words(n)} {what}" for n, what in ((among, "reached it among other answers"), (empty, "found nothing"), (wrong, "found something else"), (idle, "would not run")) if n]
+    bits = [", ".join(bits[:-1]) + " and " + bits[-1]] if len(bits) > 1 else bits
     note = ((read("notes.json") or {}).get("outside_proof") or "").strip()
-    return out + (f" {' and '.join(bits).capitalize()}." if bits else "") + (f" {note}" if note else "")
+    return out + (f" {bits[0][0].upper()}{bits[0][1:]}." if bits else "") + (f"\n\n{note}" if note else "")
 
 
 WAYS = {"words": "Words (BM25)", "meaning": "Meaning (bge-small)", "both": "Both, joined by rank"}

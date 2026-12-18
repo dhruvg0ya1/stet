@@ -117,7 +117,8 @@ def accuracy_text(s: dict[str, Any]) -> dict[str, Any]:
     text += f"\n\n{a['outside']}\n\n" + table(["Examiner", "Quant", "Logic sets", "Reading", "All", "Did not finish"], [[m["name"], *[cell(m.get(k)) for k in ("QA", "DILR", "VARC", "all")], m["unfinished"]] for m in a["models"]])
     if a["note"]:
         text += "\n\n" + a["note"]
-    return {"acc.rows": f"| Keys an open model from another lab reached on its own ({best['name']}) | {best['all']['k']} of {best['all']['n']} |", "acc.text": text, "acc.line": f"The strongest of them reached the key on {best['all']['k']} of {best['all']['n']}.", "third.row": f"\n| A third program, by a model from another lab ({story.FAMILY[s['outside_proof']['model']]}), reaches the same key | {s['outside_proof']['k']} of {s['outside_proof']['n']} |" if s.get("outside_proof") else ""}
+    done = f"{best['all']['k']} of {best['all']['n']}" + (f" it answered ({best['unfinished']} gave no answer)" if best["unfinished"] else "")
+    return {"acc.rows": f"| Keys an open model from another lab reached on its own ({best['name']}) | {done} |", "acc.text": text, "acc.line": f"The strongest of them reached the key on {best['all']['k']} of the {best['all']['n']} it answered.", "third.row": f"\n| A third program, by a model from another lab ({story.FAMILY[s['outside_proof']['model']]}), reaches the same key | {s['outside_proof']['k']} of {s['outside_proof']['n']} |" if s.get("outside_proof") else ""}
 
 
 def level_text(s: dict[str, Any]) -> dict[str, Any]:

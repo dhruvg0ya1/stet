@@ -171,5 +171,14 @@
    "rc-02-4",
    "rc-03-3"
   ]
+ },
+ "outside_proof": "I went through the six by hand. For qa-02 it listed every class size that fits instead of the smallest, and the smallest is the key, 525. For qa-06 it also read the 12 kg rule against the true weight, which the question rules out when it says he bills by what the scale shows. For qa-40 it took the empty top of the cone as the water and got 4 cm, which is option B, the slip that option was written for. The key is 28. Its programs for qa-18 and qa-36 gave up and returned nothing. The one for qa-32 used a step the sandbox does not allow; run outside it, it finds the key. No key moved.",
+ "outside_proof_by_id": {
+  "qa-02": "It lists every class size that fits, not only the smallest. The smallest is 525, the key.",
+  "qa-06": "The second answer comes from reading the 12 kg rule against the true weight. The question rules that out when it says he bills by what the scale shows.",
+  "qa-18": "It gave up and returned nothing. Worked by hand, Mohan walks for 45 minutes, the key.",
+  "qa-32": "It uses a step the sandbox does not allow, so it did not run here, even after one more try. Run outside the sandbox, it returns 9876524130, the key.",
+  "qa-36": "Its search found nothing. Worked by hand, the smallest area is 35, the key.",
+  "qa-40": "It takes the empty top of the cone as the water. That is the slip option B was written for. The key is 28."
  }
 }

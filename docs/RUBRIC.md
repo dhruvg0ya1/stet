@@ -30,15 +30,20 @@ Wrong options are not on this scale, because code already checks that each one i
 
 Every key in the bank is reached by a proof, or it would not be here. For each Quant question another model wrote its own program, from the printed words alone. 44 of 45 reached the key and nothing else. The one that did not is the train question, qa-18. The slip is in the second program, which puts 6:40 pm at 80 minutes after 5 pm. The question waits for a person all the same, because the checks cannot know whose slip it was.
 
-The authors of both programs belong to one family of models, though, and a family can share a blind spot. So open-weights models from other labs sat the whole paper on free GitHub machines. They saw the question and the options and nothing else. Nothing they said changed a question or a key. How often the small ones failed was used once, to settle the levels.
+The authors of both programs belong to one family of models, though, and a family can share a blind spot. So GPT-OSS 20B, from another lab, wrote a third program for every Quant question, again from the printed words alone. 39 of 45 reached the key and nothing else. Two reached it among other answers, two found nothing, one found something else and one would not run.
+
+I went through the six by hand. For qa-02 it listed every class size that fits instead of the smallest, and the smallest is the key, 525. For qa-06 it also read the 12 kg rule against the true weight, which the question rules out when it says he bills by what the scale shows. For qa-40 it took the empty top of the cone as the water and got 4 cm, which is option B, the slip that option was written for. The key is 28. Its programs for qa-18 and qa-36 gave up and returned nothing. The one for qa-32 used a step the sandbox does not allow; run outside it, it finds the key. No key moved.
+
+Then open-weights models from other labs sat the whole paper on free GitHub machines. They saw the question and the options and nothing else. Nothing they said changed a question or a key. How often the small ones failed was used once, to settle the levels.
 
 | Examiner | Quant | Logic sets | Reading | All | Did not finish |
 |---|---|---|---|---|---|
+| GPT-OSS 20B, thinking | 43 of 44 (88% to 100%) | 19 of 22 (67% to 95%) | 11 of 12 (65% to 99%) | 73 of 78 (86% to 97%) | 3 |
 | Gemma 4 E4B | 39 of 45 (74% to 94%) | 19 of 24 (60% to 91%) | 10 of 12 (55% to 95%) | 68 of 81 (74% to 90%) | 0 |
-| Qwen 3.5 9B, thinking | 26 of 26 (87% to 100%) | 6 of 6 (61% to 100%) | 12 of 12 (76% to 100%) | 44 of 44 (92% to 100%) | 37 |
+| Qwen 3.5 9B, thinking | 38 of 38 (91% to 100%) | 11 of 11 (74% to 100%) | 12 of 12 (76% to 100%) | 61 of 61 (94% to 100%) | 20 |
 | Qwen 3.5 2B, three tries | 54 of 69 (67% to 86%) | 3 of 3 (44% to 100%) | 26 of 36 (56% to 84%) | 83 of 108 (68% to 84%) | 135 |
 
-Qwen 3.5 9B never finished on a wrong answer. It thinks at length, though, and 37 of its 81 answers ran out of room or time before the end. Between them the models got 27 questions wrong. Each of those was worked out again from the printed words, the numbers with new code and the passages with a slow second reading. The key held every time.
+Qwen 3.5 9B never finished on a wrong answer. It thinks at length, though, and 20 of its 81 answers ran out of room or time before the end. Between them the models got 28 questions wrong. Each of those was worked out again from the printed words, the numbers with new code and the passages with a slow second reading. The key held every time.
 
 ## Results: planted faults
 

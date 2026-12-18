@@ -145,7 +145,7 @@ docs/            architecture, decisions, rubric, review plan, errors
 ## What to know before you trust it
 
 - No teacher has signed any of these questions yet. The [sign-off desk](https://dhruvg0ya1.github.io/stet/desk/) is built for that.
-- The writer and the two blind readers come from one model family. The open-weights panel does not, which is why it is there.
+- The writer, the two blind readers and the second proof come from one model family. The third proof and the open-weights exam do not, which is why they are there.
 - Planted faults are ones I thought of. A kind of mistake nobody has planted may still get through.
 - Reading questions can often be guessed without the passage. I tried to fix it and mostly did not. The closed-book test measures it and holds the worst ones back.
 - The sandbox is meant for code from a model that makes mistakes. I would put a real container around it before running code from strangers.

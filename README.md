@@ -24,7 +24,8 @@ I built this as the screening assignment for AI Engineer, Retrieval and Evaluati
 | Faulty questions found in 100 from a public test set | 17, and all 17 are faulty |
 | Weakest spot: a condition was taken out | 42 of 45 noticed |
 | A second program, written by another model from the printed words alone, reaches the same key | 44 of 45 |
-| Keys an open model from another lab reached on its own (Gemma 4 E4B) | 68 of 81 |
+| A third program, by a model from another lab (GPT-OSS 20B), reaches the same key | 39 of 45 |
+| Keys an open model from another lab reached on its own (GPT-OSS 20B, thinking) | 73 of 78 it answered (3 gave no answer) |
 | Copies with a new story and new numbers, caught by embeddings alone | 0 of 40 |
 | The same copies, caught by feeding both questions the same numbers | 32 of 40 |
 | Right reference card in the top five, on searches written after the last change | 97% |
@@ -42,7 +43,7 @@ git clone https://github.com/dhruvg0ya1/stet && cd stet
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 
-pytest                                   # 254 tests, about a minute
+pytest                                   # 255 tests, about a minute
 stet mark bank/qa.json --id qa-11        # mark one question again, offline
 stet fresh bank/qa.json --id qa-11       # the same question with new numbers, proved again
 python scripts/replay.py                 # build every question again from the taped replies
@@ -174,7 +175,7 @@ docs/            architecture, decisions, rubric, review plan, errors
 ## What to know before you trust it
 
 - No teacher has signed any of these questions yet. The [sign-off desk](https://dhruvg0ya1.github.io/stet/desk/) is built for that.
-- The writer and the two blind readers come from one model family. The open-weights panel does not, which is why it is there.
+- The writer, the two blind readers and the second proof come from one model family. The third proof and the open-weights exam do not, which is why they are there.
 - Planted faults are ones I thought of. A kind of mistake nobody has planted may still get through.
 - Reading questions can often be guessed without the passage. I tried to fix it and mostly did not. The closed-book test measures it and holds the worst ones back.
 - The sandbox is meant for code from a model that makes mistakes. I would put a real container around it before running code from strangers.

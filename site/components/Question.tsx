@@ -269,7 +269,7 @@ function Again({ p, name }: { p?: Proof | null; name: string }) {
   return (
     <details className="mt-5">
       <summary className="cursor-pointer font-semibold">{name}</summary>
-      <p className="my-3 max-w-[40em]">{p.alone ? `It knew neither the key nor the first proof. Its program returns ${p.found[0]} and nothing else, so no condition is missing from the print.` : `It knew neither the key nor the first proof. Its program returns ${p.found.join(", ") || "nothing"}.`}{p.open ? ` It also noted: ${p.open}` : ""}</p>
+      <p className="my-3 max-w-[40em]">{p.alone ? `It knew neither the key nor the first proof. Its program returns ${p.found[0]} and nothing else, so no condition is missing from the print.` : p.ran === false ? "It knew neither the key nor the first proof." : `It knew neither the key nor the first proof. Its program returns ${p.found.join(", ") || "nothing"}${p.found.length < (p.count ?? 0) ? " and more" : ""}.`}{p.open ? ` It also noted: ${p.open}` : ""}{p.note ? ` ${p.note}` : ""}</p>
       <pre className="scroll-x border-[1.5px] border-rule bg-[#fffafb] p-4 text-[0.92rem] leading-[1.55]" tabIndex={0} role="group" aria-label="Scrolls sideways on a narrow screen"><code>{p.code}</code></pre>
     </details>
   );

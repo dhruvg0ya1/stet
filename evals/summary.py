@@ -116,7 +116,7 @@ def main() -> None:
     if third := [r for r in read(RESULTS / "outside-proofs.json") if now.get(r["id"]) == r["q"]]:
         alone = [r for r in third if r["agrees"] and r["count"] == 1]
         ran = [r for r in third if not r["problem"]]
-        out["outside_proof"] = {"model": third[0]["model"], **share(len(alone), len(third)), "ran": len(ran), "other": [{"id": r["id"], "found": r["found"], "count": r["count"], "key": r["key"]} for r in ran if r not in alone]}
+        out["outside_proof"] = {"model": third[0]["model"], **share(len(alone), len(third)), "ran": len(ran), "other": [{"id": r["id"], "found": r["found"], "count": r["count"], "key": r["key"], "agrees": r["agrees"]} for r in ran if r not in alone]}
     keys = [q["key"] for q in bank if q.get("key")]
     out["keys"] = {x: keys.count(x) for x in "ABCD"}
     closed = [q["evidence"]["closed_book"] for q in bank if (q.get("evidence") or {}).get("closed_book")]

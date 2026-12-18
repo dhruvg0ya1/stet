@@ -147,6 +147,36 @@ def code(text: str) -> str:
     return re.sub(rf"\b(?:{'|'.join([tables, *short])})\.(?=[A-Za-z])", "", t).strip()
 
 
+_NOT_VERBS = {"this", "its", "his", "hers", "ours", "yours", "theirs", "thus", "plus", "minus", "less", "unless", "as", "is", "was", "has"}
+_AFTER = {"the", "a", "an", "to", "there", "only", "that", "it", "them", "with", "for", "on", "up", "out", "back", "all", "both", "at", "in"}
+
+
+def _base(word: str) -> str | None:
+    """'takes' -> 'take', 'stops' -> 'stop', 'applies' -> 'apply'; None when the word does not look like a verb with -s."""
+    w = word.lower()
+    if len(w) < 4 or not w.isalpha() or not w.endswith("s") or w.endswith(("ss", "us", "is")) or w in _NOT_VERBS:
+        return None
+    if w.endswith("ies"):
+        return word[:-3] + "y"
+    if w.endswith(("sses", "shes", "ches", "xes", "zes", "oes")):
+        return word[:-2]
+    return word[:-1]
+
+
+def you_form(slip: str) -> str:
+    """A slip has to finish "You get this if you ...". Writers sometimes give it as "takes the LCM ... and stops there", which would
+    print as "if you takes". The leading verb, and a verb that follows "and" or "but", go back to the plain form."""
+    words = slip.split(" ")
+    first = _base(words[0]) if words else None
+    if not first:
+        return slip
+    words[0] = first
+    for i in range(1, len(words) - 1):
+        if words[i] in ("and", "but", "then") and (b := _base(words[i + 1])) and (i + 2 == len(words) or words[i + 2].lower().strip(",.;:") in _AFTER):
+            words[i + 1] = b
+    return " ".join(words)
+
+
 def assemble(b: Brief, d: dict[str, Any]) -> Question:
     """The model's answer, put into the stored shape with the options in a fixed shuffled order."""
     d = plain(d)
@@ -155,7 +185,7 @@ def assemble(b: Brief, d: dict[str, Any]) -> Question:
         "stem": d["stem"].strip(), "params": {p["name"]: _number(p["value"]) for p in d["params"]},
         "let": [[x["name"], x["expr"]] for x in d["let"]], "answer": d["answer"], "unit": d.get("unit", ""),
     }  # fmt: skip
-    wrong = [{"text": w["text"], "expr": w["expr"], "slip": w["slip"].strip().rstrip(".")} for w in d["wrong"]]
+    wrong = [{"text": w["text"], "expr": w["expr"], "slip": you_form(w["slip"].strip().rstrip("."))} for w in d["wrong"]]
     if b.format == "mcq":
         if len(wrong) < 3:
             raise ValueError(f"a multiple-choice question needs three wrong options, got {len(wrong)}")
